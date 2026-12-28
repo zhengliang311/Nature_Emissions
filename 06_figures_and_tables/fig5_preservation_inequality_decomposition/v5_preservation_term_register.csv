@@ -1,0 +1,6 @@
+inequality_term,measured_proxy,value,status
+B_micro,weighted fixed-route SUMO route and micro CO2,route benefit 0.686596 pct; micro benefit 1.324006 pct,benefit_present_but_not_sufficient
+R_route + R_exposure,B1/B2/B3 MATSim city waterfall,fixed-route -0.686596 pct -> B3 0.158806 pct,dominates_and_flips_sign
+R_queue,lane/FCD queue-front and edgeData proxy evidence,4/9 queue-front candidates; max lane queue delta 226.99 s; high-VSP -8.459 pp,physical_rebound_risk_detected
+B_outside,outside-route intensity boundary,observed -3.331814 pct vs required 0.163555 pct,observed_outside_benefit_below_required
+G_policy,policy-cost seed panel,first all-tested-seed preserved offset -0.0600; transition band remains seed-sensitive below this level,seed_sensitive_boundary_detected

@@ -1,0 +1,26 @@
+{
+  "schema": "v7_6_forensic_audit_v1",
+  "prose_audit": {
+    "abstract_words": 146,
+    "abstract_pass_le_150": true,
+    "main_body_words": 3437,
+    "main_body_pass_le_3500": true,
+    "forbidden_jargon_hits": {},
+    "raw_snake_case_tokens": [],
+    "prose_clean": true
+  },
+  "gate_audit": {
+    "checks": {
+      "gate_v7_1_isolated_4fam_le_m6pct": true,
+      "gate_v7_1_actuated_4di_negative_and_zero_coll": true,
+      "gate_v7_2_zero_bad_live_and_bus": true,
+      "gate_v7_2_reconcile_lt_0p5pct": true,
+      "gate_v7_3_holdout_beats_zero": true,
+      "gate_v7_4_all_di_corridor_median_negative": true,
+      "gate_v7_4_berlin_mitte_all_di_F_and_R_negative": true,
+      "gate_v7_5_all_matsim_arms_converged": true
+    },
+    "all_gates_passed": true
+  },
+  "all_passed": true
+}

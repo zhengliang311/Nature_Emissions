@@ -1,0 +1,52 @@
+{
+  "status": "single_native_engine_completed_but_loading_invalid_teleports_and_source_queue",
+  "authoritative_host": "311linux",
+  "authoritative_result": "/home/zhengliang/Nature_Emissions_Central/repo/Nature_Emissions/05_experiment_runs/phase7_reference_completed_loading_human_20261015/FINAL_LOADING_RESULT.json",
+  "input_task": "t0245",
+  "human_task": "t0246",
+  "terminal_analysis_task": "t0273",
+  "engines_started": 1,
+  "seed": 1001,
+  "expected_reference_entries": 84500,
+  "retained_parents": 845,
+  "synthetic_entries": 83655,
+  "inserted": 84500,
+  "completed": 84500,
+  "exact_completed_cohort_and_route_coverage": true,
+  "simulation_end_s": 118800,
+  "native_engine_wall_s": 116.942,
+  "running_residual": 0,
+  "uninserted_residual": 0,
+  "teleports": {
+    "total": "78",
+    "jam": "26",
+    "yield": "52",
+    "wrongLane": "0"
+  },
+  "safety": {
+    "collisions": "0",
+    "emergencyStops": "0",
+    "emergencyBraking": "1"
+  },
+  "first_recorded_teleport": {
+    "vehicle": "reference_completion_block_36_copy_5",
+    "lane": "328426208#0_2",
+    "time_s": 21242
+  },
+  "unmodeled_source_queue_vehicle_s": 289879614,
+  "reported_depart_delay_vehicle_s": 289921453.971,
+  "completed_travel_vehicle_s": 10470773,
+  "completed_waiting_vehicle_s_already_in_travel_time": 5555463,
+  "wrapper_exitcode": -15,
+  "native_stop_request_effective": false,
+  "new_engine_retry": false,
+  "operational_failure": "The wheel launcher starts a child native binary. SIGINT and SIGTERM were sent only to the launcher, not the native child. Buffered warning output also delayed detection. The child finished after the launcher reported partial outputs.",
+  "traffic_valid": false,
+  "complete_boundary_hot_mass_ready": false,
+  "whole_boundary_hot_co2_kg": null,
+  "T115_ready": false,
+  "limitations": "Hypothetical reference fragments, not recovered real arrivals. No CO2 effect, real-city overload conclusion, pure bottleneck mechanism or saturated-capacity estimate is supported. Source emissions are unmodeled; teleported trajectories are not an acceptable physical benchmark.",
+  "next_action": "Close the sole engine and this100-fold loading branch. Define a common loading/supply representation consistent with the sampled city and microscopic physical activity before another human or controller dispatch. Preserve official baselines; no automatic retry, demand reduction, source extension or favorable-sign tuning.",
+  "official_baselines_geometry_signal_profiles_changed": false,
+  "local_copy_scope": "Final small summary only; all source, lineage, XML and logs remain on311linux."
+}

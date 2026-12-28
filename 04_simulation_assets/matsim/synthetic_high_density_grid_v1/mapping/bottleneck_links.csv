@@ -1,0 +1,3 @@
+bottleneck_id,matsim_link_id,capacity_factor,signalized_downstream_node
+bn_central_eastbound,l_n_r7_c6_n_r7_c7,0.65,yes
+bn_central_eastbound,l_n_r7_c7_n_r7_c8,0.65,yes

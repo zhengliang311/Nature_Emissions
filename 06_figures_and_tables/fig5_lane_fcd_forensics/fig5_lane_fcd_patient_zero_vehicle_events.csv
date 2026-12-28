@@ -1,0 +1,6 @@
+candidate_id,candidate_label,has_patient_zero_vehicle,queue_event_type,event_min,event_s_from_start,event_lane_id,event_edge_id,event_role,event_delta_queue_proxy_s,vehicle_id,vehicle_type,strategy_time_s,strategy_time_min_from_start,strategy_pos,strategy_speed_m_s,human_speed_same_vehicle_time_m_s,speed_delta_strategy_minus_human_m_s,strategy_acceleration_m_s2,strategy_vsp_proxy
+4615457#0,4615457#0_landsberger_allee,True,onset,6.0,360.0,341080390_0,341080390,downstream,48.87,1328716,mild_weaker,54400.0,6.666666666666667,39.71,0.0,,,0.0,0.0
+60333313,60333313_molkenmarkt,True,onset,7.0,420.0,328426208#0_2,328426208#0,upstream,32.9,1307154,mild_weaker,54470.0,7.833333333333333,40.2,0.0,,,-0.02,-0.0
+-159081775,-159081775_hans_von_b_low_stra_e,True,onset,13.0,780.0,36259520#0_0,36259520#0,downstream,30.930000000000007,1483628,mild_weaker,58380.0,13.0,34.15,0.0,0.0,0.0,0.0,0.0
+-4399488,-4399488_john_foster_dulles_allee,True,onset,21.0,1260.0,623593133#2_0,623593133#2,cluster,57.48,1708060,mild_weaker,62490.0,21.5,1107.74,0.0,12.58,-12.58,0.0,0.0
+-24242882,-24242882_behrenstra_e,True,peak_only,60.0,3600.0,196850605#0_0,196850605#0,downstream,19.2,1787493,mild_weaker,64820.0,60.333333333333336,22.76,3.66,,,-4.05,-14.823

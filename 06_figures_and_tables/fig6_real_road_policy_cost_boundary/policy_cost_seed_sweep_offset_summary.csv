@@ -1,0 +1,6 @@
+offset,n_seeds,mean_city_delta_pct,median_city_delta_pct,min_city_delta_pct,max_city_delta_pct,preserved_seed_count,preserved_seed_share,stability_class
+-0.052500,3,-0.088987,-0.139654,-0.188894,0.061588,2,0.666667,majority-preserved seed-unstable
+-0.053750,3,0.011454,-0.036853,-0.061594,0.132808,2,0.666667,majority-preserved seed-unstable
+-0.055000,3,-0.040453,-0.003265,-0.159113,0.041018,2,0.666667,majority-preserved seed-unstable
+-0.057500,3,-0.031812,-0.014017,-0.086018,0.004599,2,0.666667,majority-preserved seed-unstable
+-0.060000,3,-0.052389,-0.023637,-0.110125,-0.023405,3,1.000000,all-tested-seed preserved

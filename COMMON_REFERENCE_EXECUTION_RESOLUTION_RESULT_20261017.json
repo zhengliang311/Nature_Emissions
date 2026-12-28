@@ -1,0 +1,284 @@
+{
+  "status": "complete_three_route_execution_resolution_common_source_human_pending",
+  "unit": "phase7_common_reference_execution_resolution_20261017",
+  "scheduler_task": "t7223",
+  "child_tasks": {
+    "t7192": 0,
+    "t7198": 0,
+    "t7199": 0,
+    "t7201": 0,
+    "t7202": 1,
+    "t7203": 0,
+    "t7205": 0,
+    "t7206": 0,
+    "t7207": 0,
+    "t7208": 0
+  },
+  "child_terminal_count": 10,
+  "child_success_count": 9,
+  "failed_child_preserved": {
+    "task": "t7202",
+    "reason": "Original bus store key encodes zero as integer; internal physical key uses float. Lookup corrected without changing original keys",
+    "accepted_partial_private_slots": [
+      {
+        "task": "t7202",
+        "slot": 0,
+        "attempt": 1,
+        "receipt": "access/private/slot_0/attempt_1/RESULT.json"
+      },
+      {
+        "task": "t7202",
+        "slot": 1,
+        "attempt": 1,
+        "receipt": "access/private/slot_1/attempt_1/RESULT.json"
+      },
+      {
+        "task": "t7202",
+        "slot": 2,
+        "attempt": 1,
+        "receipt": "access/private/slot_2/attempt_1/RESULT.json"
+      },
+      {
+        "task": "t7202",
+        "slot": 3,
+        "attempt": 1,
+        "receipt": "access/private/slot_3/attempt_1/RESULT.json"
+      }
+    ],
+    "bus_recovery_task": "t7205",
+    "bus_attempt": 2,
+    "original_failure_preserved": true
+  },
+  "distinct_new_implementation_and_input_cases": 22,
+  "scientific_seeds": 0,
+  "native_traffic_engines": 1,
+  "emissions": {
+    "native_task": "t7203",
+    "reducer": "t7206",
+    "root_cause": "Negative automatic shutoff threshold was not a disable sentinel; omission restores native disabled default",
+    "common_epoch": {
+      "operator": "Native post-step rate with one owner per body/time; getter where available, same-state native XML for invisible idling, absent both stays unknown",
+      "common_epoch_s": 13.5,
+      "hot_co2_g": 565.5919011633031,
+      "hot_co2_g_by_phase": {
+        "parking": 0,
+        "source": 0,
+        "road": 565.5919011633031
+      },
+      "unknown_body_intervals": 0,
+      "complete_for_artificial_common_epoch": true,
+      "getter_unavailable_vehicle_s": 2.5,
+      "measured_native_xml_fallback_rows": 5,
+      "overlap_rows": 519,
+      "getter_xml_mismatches": 0,
+      "unknown_filled_with_zero": false,
+      "preparation_observed_hot_co2_g": 58.665136329621724,
+      "preparation_uninserted_vehicle_s": 2.5,
+      "preparation_uninserted_activity_not_imputed": true,
+      "phase_and_body_mass_reconcile": true
+    },
+    "operator_comparison": {
+      "export_lifetime_hot_co2_g": 624.2570374975,
+      "cumulative_device_hot_co2_g": 623.458170826,
+      "cumulative_minus_export_g": -0.7988666715,
+      "source_order": "notifyMove integrates with prior dynamic energy state; setDynamicValues follows; export/getter compute after update",
+      "observed_initial_insertions": 2,
+      "observed_planned_stop_entries": 6,
+      "observed_resume_first_moves": [
+        {
+          "key": [
+            "fixture-p0",
+            0
+          ],
+          "vehicle": "persistent-v0",
+          "start_s": 15,
+          "speed": 1,
+          "acceleration": 2,
+          "rate_mg_s": 3024.155556
+        },
+        {
+          "key": [
+            "fixture-p1",
+            0
+          ],
+          "vehicle": "persistent-v1",
+          "start_s": 17.5,
+          "speed": 1,
+          "acceleration": 2,
+          "rate_mg_s": 3024.155556
+        },
+        {
+          "key": [
+            "fixture-p0",
+            1
+          ],
+          "vehicle": "persistent-v0",
+          "start_s": 63.5,
+          "speed": 1,
+          "acceleration": 2,
+          "rate_mg_s": 3024.155556
+        },
+        {
+          "key": [
+            "fixture-p1",
+            1
+          ],
+          "vehicle": "persistent-v1",
+          "start_s": 83.5,
+          "speed": 1,
+          "acceleration": 2,
+          "rate_mg_s": 3024.155556
+        }
+      ],
+      "native_idle_rate_mg_s": 2624.722222,
+      "predicted_boundary_operator_difference_g": -0.798866668,
+      "observed_difference_explained": true,
+      "counter_is_not_added_or_scaled": true
+    },
+    "lifecycle": {
+      "completed_legs": 4,
+      "retained_bodies": [
+        "persistent-v0",
+        "persistent-v1"
+      ],
+      "terminal_s": 167,
+      "raw_steps": 307,
+      "body_intervals": 614,
+      "missing_keys": 0,
+      "duplicate_keys": 0,
+      "collision_teleport_events": 0,
+      "source_queue_vehicle_s": 4.5,
+      "destination_access_wait_vehicle_s": 11.5
+    },
+    "profile": {
+      "correction": "Remove erroneous -1 automatic threshold, use native disabled default",
+      "planned_stop_shutoff_s": 300,
+      "emission_class": "HBEFA3/PC_G_EU4",
+      "native_moving_rows": 451,
+      "moving_rows_with_positive_rate": 416,
+      "native_engine_state_is_not_empirically_observed": true
+    },
+    "actual_source_fleet_profiles_bound": false
+  },
+  "access": {
+    "merge_task": "t7208",
+    "counts": {
+      "facilities": 63646,
+      "private_links": 165608,
+      "bodies": 90749,
+      "occurrences": 162810,
+      "departures": 33837
+    },
+    "physical_vehicles": {
+      "private": 23075,
+      "road_bus": 33837,
+      "total": 56912
+    },
+    "body_binding_roles": [
+      {
+        "domain": "bus",
+        "role": "source",
+        "records": 33837,
+        "unique_vehicles": 33837
+      },
+      {
+        "domain": "bus",
+        "role": "terminal",
+        "records": 33837,
+        "unique_vehicles": 33837
+      },
+      {
+        "domain": "private",
+        "role": "initial",
+        "records": 23075,
+        "unique_vehicles": 23075
+      }
+    ],
+    "body_binding_rows_are_not_fleet_size": true,
+    "orphan_private_facility_links": 0,
+    "native_xml_facilities": 63646,
+    "accepted_as_conditional_input_definition": true,
+    "actual_source_activity_coordinates_unchanged": true,
+    "original_50m_and_class_support_unchanged": true,
+    "native_traffic_or_initialized_body_qualification": false,
+    "endpoint_scope": {
+      "private_anchors": 5858,
+      "bus_storage_anchors": 30,
+      "unique_bus_stops": 91,
+      "bus_stop_occurrences": 3125
+    },
+    "maximum_requested_vehicle_front_delta_m": 15.5,
+    "additional_file": "access/analysis/attempt_1/native_inputs.proposal.add.xml",
+    "native_callbacks_and_last_meter_service_time_pending": true
+  },
+  "adaptation": {
+    "native_source_task": "t7198",
+    "source_attribute_task": "t7207",
+    "result_alias_to_scheduler": {
+      "native_wholeplan_first_source": "t7198",
+      "actual_source_activity_attribute_receipt": "t7207"
+    },
+    "person": "bb_01554db8",
+    "primary_trips": 9,
+    "legs": 29,
+    "activities": 30,
+    "PT_legs": 5,
+    "private_physical_legs": 3,
+    "verified_native_dimensions": {
+      "route": false,
+      "departure": true,
+      "mode": false
+    },
+    "actual_native_proposals_generated": 1,
+    "source_roundtrip_and_request_identity_preserved": true,
+    "departure_policy": {
+      "adopted_for_development": true,
+      "native_provider": "MATSim MutateActivityTimeAllocation from retained source config",
+      "center": "original per-activity initialEndTime, not recentered current selected time",
+      "mutation_range_s": 1800,
+      "step_s": 1,
+      "latest_activity_end_s": 86400,
+      "mutation_affects_duration": true,
+      "duration_only_activities": "Preserve native source handling",
+      "unchanged_selected_initial_plan": "Retained for matched F/R/A initialization; source-window policy defines new timing proposals, not a silent rewrite of human.",
+      "feasible_choice_universe_complete": false,
+      "bulk_export_authorized_now": false,
+      "reason_no_bulk": "R/M common-cost providers, new PT request clocks/service reselection and physical initialization/vehicle continuity remain incomplete."
+    },
+    "all_person_export_dispatched": false,
+    "feasible_A": false,
+    "common_R_M_cost_providers_pending": true,
+    "actual_new_service_selection_vehicle_initialization_and_joint_capacities_pending": true
+  },
+  "fixed_scope": {
+    "candidate_persons": 49006,
+    "candidate_legs": 452773,
+    "private_vehicles": 23075,
+    "physical_bus_vehicles": 33837,
+    "body_binding_rows": 90749,
+    "body_binding_rows_are_not_fleet_size": true,
+    "physical_weight": 1
+  },
+  "parent_model_decisions": "REFERENCE_EXECUTION_DECISIONS.json",
+  "accepted_input_slots_from_predecessor_recompiled": 0,
+  "cross_branch_reconciliation": "Exact child/attempt/partial-slot acceptance; body roles and physical fleet separated; source scope and actual first native plan preserved; no outcomes joined to artificial fixture.",
+  "scientific_state": {
+    "T105": "Native operator and conditional access definition available; complete-source execution and source profile binding pending",
+    "T107": "Two fixed local controller traffic implementations unqualified",
+    "T115": "Not started; common human/accounting and feasible F/R/A still required",
+    "new_R1_effects": false,
+    "new_R2_predictions": false,
+    "new_R3_results": false,
+    "independent_external_validation_not_waived": true
+  },
+  "next": [
+    "Bind supported native reference profiles to actual source vehicle types and the same hot-mass operator without inferred empirical joint fleet.",
+    "Integrate the adopted access definition with actual source/body initialization and actual road-bus stop/boarding/egress/holding callbacks; observe entry and parked pose separately from activities.",
+    "Implement native R/M proposals against the common prospective/experienced cost provider and executable new request/service clocks; complete full alternative itineraries and vehicle/parking continuity.",
+    "Define one bounded real-source end-to-end feasibility check after these concrete bindings; only then separately specify common human, both-controller traffic validity and T115.",
+    "Reuse accepted source inputs; no mass all-person proposal export until executable common choices/services exist."
+  ],
+  "limits": "One artificial native validation and one actual-source MATSim timing proposal. Inputs are a conditional reference, not actual Berlin traffic/fleet or urban treatment effects. No source-person exclusion or zero imputation added.",
+  "human_ready": false,
+  "FRA_ready": false
+}

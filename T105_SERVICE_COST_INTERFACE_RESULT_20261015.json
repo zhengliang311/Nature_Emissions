@@ -1,0 +1,51 @@
+{
+  "status": "reference_cost_interface_complete_common_supply_not_established",
+  "primary_task": "t0220",
+  "reduction_task": "t0223",
+  "focused_tests_passed": 10,
+  "merge_verification": {
+    "reference_blocks": 845,
+    "source_vehicle_ids": 481,
+    "selected_blocks": 268,
+    "road_visits": 2764,
+    "context_roads": 20,
+    "exact_expected_identity_coverage": true,
+    "duplicate_or_missing_visits": 0,
+    "shared_time_boundaries_verified": true,
+    "source_categories_retained": 8
+  },
+  "road_costs": {
+    "units": "s",
+    "max_interval_width": 2,
+    "native_partial_extent_visits": 5,
+    "waiting_included_in_experienced_time": true,
+    "zero_change_overlay_preserves_base": true,
+    "capacity_response_identified": false
+  },
+  "supply_comparison": {
+    "native_flow_capacity_factor": 0.01,
+    "native_storage_capacity_factor": 0.01,
+    "reference_demand_expanded": false,
+    "reference_vehicle_time_s": 36421,
+    "native_fragment_clock_span_vehicle_s": 209697,
+    "full_nominal_extent_visits": 2759,
+    "native_full_extent_time_s": 209662,
+    "reference_full_extent_time_support_s": [
+      34464,
+      38299
+    ],
+    "native_minus_reference_full_extent_time_support_s": [
+      171363,
+      175198
+    ]
+  },
+  "existing_unlocated_CO2_fraction_retained": 0.1404351845760219,
+  "new_traffic_engines": 0,
+  "new_seeds": 0,
+  "native_baseline_modified": false,
+  "native_corrections_emitted": 0,
+  "T115_ready": false,
+  "core_decision": "Do not inject the recorded-reference travel-time ratios or legacy outflow/capacity multipliers into the official native city. Reference road identity and cost accounting are usable, but a common supply/loading definition and service response are not established.",
+  "next_action": "Define a common reference supply/loading benchmark and a QSim-consistent service-response representation before city experiments; separately justify two valid local controls. No default x100 expansion, official baseline rescaling, closed-controller retry or repeated interface accounting.",
+  "limitations": "The time difference is a descriptive matched-provenance model comparison, not a treatment effect. Explicit0.01 native flow/storage factors and unexpanded microscopic vehicles do not establish physical-flow equivalence. These observations do not identify the unique cause of clock drift or prescribe a capacity adjustment."
+}

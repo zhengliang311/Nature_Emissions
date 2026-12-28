@@ -1,0 +1,475 @@
+{
+  "status": "parallel_reference_implementations_merged_physical_execution_pending",
+  "unit": "/home/zhengliang/Nature_Emissions_Central/repo/Nature_Emissions/05_experiment_runs/phase7_executable_common_reference_20261016",
+  "finalizer_task": "t5446",
+  "roads": {
+    "status": "common_physical_route_alternatives_constructed",
+    "logical_slots": 64,
+    "accepted_attempts": {
+      "0": 1,
+      "1": 1,
+      "2": 1,
+      "3": 1,
+      "4": 1,
+      "5": 1,
+      "6": 1,
+      "7": 1,
+      "8": 2,
+      "9": 1,
+      "10": 1,
+      "11": 1,
+      "12": 1,
+      "13": 2,
+      "14": 1,
+      "15": 1,
+      "16": 1,
+      "17": 1,
+      "18": 1,
+      "19": 1,
+      "20": 1,
+      "21": 1,
+      "22": 1,
+      "23": 1,
+      "24": 1,
+      "25": 1,
+      "26": 1,
+      "27": 1,
+      "28": 1,
+      "29": 1,
+      "30": 1,
+      "31": 1,
+      "32": 1,
+      "33": 1,
+      "34": 1,
+      "35": 1,
+      "36": 1,
+      "37": 1,
+      "38": 1,
+      "39": 1,
+      "40": 1,
+      "41": 1,
+      "42": 1,
+      "43": 1,
+      "44": 1,
+      "45": 1,
+      "46": 1,
+      "47": 1,
+      "48": 1,
+      "49": 1,
+      "50": 1,
+      "51": 1,
+      "52": 1,
+      "53": 1,
+      "54": 1,
+      "55": 1,
+      "56": 1,
+      "57": 1,
+      "58": 1,
+      "59": 1,
+      "60": 1,
+      "61": 1,
+      "62": 1,
+      "63": 1
+    },
+    "exact_identity_coverage_passed": true,
+    "scheduler_task": "t5445",
+    "failed_attempts_retained": [
+      {
+        "shard": 8,
+        "attempt": 1,
+        "task": "t5102",
+        "reason": "Legacy bridge not position-usable after endpoint correspondence; negative partial distance"
+      },
+      {
+        "shard": 13,
+        "attempt": 1,
+        "task": "t5107",
+        "reason": "Legacy bridge not position-usable after endpoint correspondence; negative partial distance"
+      }
+    ],
+    "counts": {
+      "candidate_role_physical_shortest_distance": 83692,
+      "candidate_role_physical_fastest_network_speed": 83692,
+      "candidate_role_legacy_waypoint_bridge": 83643,
+      "legs": 83814,
+      "geometry_reference_endpoint_unresolved_legs": 108,
+      "distinct_candidates": 177055,
+      "legs_with_multiple_candidates": 62518,
+      "source_route_physically_legal": 63877,
+      "unresolved_route": 122,
+      "geometry_reference_choice_pending": 0,
+      "touches_corridor_source": 822,
+      "any_candidate_touches_corridor": 1437,
+      "all_geographic_endpoints_supported": 81106,
+      "directed_node_correspondence_endpoints": 167628,
+      "source_supported_linear_reference_endpoints": 167520,
+      "candidate_role_original_source": 63877,
+      "unresolved_route_mode_car": 114,
+      "unresolved_endpoint_class_passenger": 96,
+      "unresolved_endpoint_class_delivery": 12,
+      "unresolved_route_mode_truck": 6,
+      "unresolved_route_mode_bike": 2
+    },
+    "legs_by_mode": {
+      "car": 53635,
+      "bike": 26724,
+      "freight": 511,
+      "truck": 2944
+    },
+    "bridge_minus_shortest_distance_m": {
+      "paired_legs": 83643,
+      "median": 1.9699999999993452,
+      "p95": 3111.9079999999963,
+      "max": 66322.24000000017
+    },
+    "bridge_minus_network_fastest_time_s": {
+      "paired_legs": 83643,
+      "median": 21.398581030684426,
+      "p95": 352.08615046180773,
+      "max": 6435.311744947729
+    },
+    "largest_bridge_detour_examples": [
+      [
+        66322.24000000017,
+        [
+          "commercialPersonTraffic_service_re_vkz.0053_3_357",
+          4
+        ]
+      ],
+      [
+        52360.68000000001,
+        [
+          "bb_eea1f210",
+          4
+        ]
+      ],
+      [
+        50899.12000000006,
+        [
+          "berlin_d7da3349",
+          16
+        ]
+      ],
+      [
+        49622.38999999999,
+        [
+          "bb_ced95afd",
+          4
+        ]
+      ],
+      [
+        48487.65000000008,
+        [
+          "goodsTraffic_1206400008_5_3",
+          1
+        ]
+      ],
+      [
+        46558.56000000014,
+        [
+          "goodsTraffic_1206200007_4_73",
+          1
+        ]
+      ]
+    ],
+    "corridor_people_with_any_candidate": 1068,
+    "interaction_role": "Candidate-support set, not a proof of closed physical/behavioral interactions",
+    "source_linear_reference_is_actual_geographic_validation": false,
+    "geometry_reference_definition_choice_pending": false,
+    "population_initial_routes_instantiated": false,
+    "traffic_engines_started": 0,
+    "development_corridor_edges": [
+      "23851922",
+      "60333311#0",
+      "60333313",
+      "606078070#0",
+      "81112790",
+      "82649618",
+      "82654059#0"
+    ],
+    "corridor_basis": "User-approved unified native topology; membership recomputed without rerouting",
+    "human_ready": false,
+    "T115_ready": false
+  },
+  "services": {
+    "status": "complete_callable_service_timing_api_geometry_and_occurrences_pending",
+    "results": {
+      "routes": 19098,
+      "departures": 78106,
+      "source_transit_vehicles": 78106,
+      "source_transit_types": 7,
+      "stop_occurrences": 376524,
+      "passenger_legs": 69351,
+      "unique_ordered_stop_pairs": 60980,
+      "ambiguous_ordered_stop_pairs": 8371,
+      "bus_routes": 16876,
+      "unsupported_bus_anchors": 4108,
+      "bus_routes_with_unresolved_anchors": 10186,
+      "nonzero_first_stop_offset_routes": 943,
+      "departures_after_24h": 7027,
+      "source_bus_timing_overlap_routes": 8,
+      "selected_passenger_legs_on_overlap_routes": 1,
+      "focused_tests_passed": 7,
+      "real_database_interface_cases_passed": 7,
+      "exact_source_accepted_identity_merge": true
+    },
+    "completed_tasks": [
+      {
+        "id": "t5055",
+        "status": "done",
+        "exit_code": 0,
+        "node": "311linux",
+        "role": "seven focused new runtime tests",
+        "result": "tests/attempt_1/result.json"
+      },
+      {
+        "id": "t5057",
+        "status": "done",
+        "exit_code": 0,
+        "node": "311linux",
+        "role": "complete accepted-data constructor",
+        "result": "outputs/attempt_1/FINAL_SERVICE_RESULT.json"
+      },
+      {
+        "id": "t5067",
+        "status": "done",
+        "exit_code": 0,
+        "node": "311linux",
+        "role": "constructed database interface check across six modes plus ambiguity",
+        "result": "tests/constructed_database/result.json"
+      }
+    ],
+    "changed_dependency": "A callable service executor now links complete accepted passenger identities to source direction/ordered stop occurrences, reference nonroad service timing and actual bus stop callbacks, with source-defined segment capacities. This replaces a descriptive boarding rule with runnable API and exact complete data."
+  },
+  "activity": {
+    "status": "implementation_and_complete_population_merge_finished_physical_reference_choices_remain",
+    "results": {
+      "persons": 52263,
+      "legs": 509829,
+      "physical_legs": 83814,
+      "motorized_legs": 57090,
+      "bicycle_legs": 26724,
+      "ride_legs": 11018,
+      "ride_source_linked_driver_operator": 0,
+      "ride_unassigned": 11018,
+      "continuity_gaps_preserved": 32,
+      "continuity_gaps_resolved": 0,
+      "physical_vehicles_needing_explicit_initial_state": 23343,
+      "nonterminal_activities_without_source_release_rule": 0,
+      "distinct_accepted_runtime_tests": 26,
+      "exact_source_and_accepted_keys": true
+    },
+    "changed_dependency": "Whole-person requests, physical vehicle availability, source/parking measurement accounting and modal service callbacks are now callable and have complete retained-population records, not only textual chronology rules.",
+    "remaining_choices": [
+      "Specify common initial person epoch and physically supported initial vehicle parking/availability/engine states. Source first origin is retained but is not observed initial parking.",
+      "Define supported physical access or vehicle relocation for the32 retained gaps; no source-supported exact same-location resolution exists.",
+      "Define supported ride operator/service representation for11018 legs; compiled source contains no explicit matching driverId. Vehicle references alone are insufficient.",
+      "Join common road/activity source coordinate correspondence and actual source queue/parking measurements; uninserted and unmeasured activity remains incomplete.",
+      "Parent-owned one cross-branch integration check can exercise this API against B without rerunning C's focused suites."
+    ]
+  },
+  "controller": {
+    "status": "approved_unified_native_source_binding_ready_for_adapter",
+    "target": {
+      "edge": "60333313",
+      "from_node": "258045538",
+      "to_node": "cluster_25665883_262469634_29219439_29219441",
+      "length_m": 162.37,
+      "lanes": [
+        "60333313_0",
+        "60333313_1"
+      ],
+      "approach_intervals_m": [
+        {
+          "lane_id": "60333313_0",
+          "role": "approach",
+          "start_m": 62.37,
+          "end_m": 162.37
+        },
+        {
+          "lane_id": "60333313_1",
+          "role": "approach",
+          "start_m": 62.37,
+          "end_m": 162.37
+        }
+      ],
+      "core_lanes": [],
+      "internal_source_fact": "Both source endpoint junctions have empty intLanes and the selected movements have no via attribute",
+      "legacy_equivalent_replay": false
+    },
+    "signal_ids": [
+      "GS_cluster_25665883_262469634_29219439_29219441"
+    ],
+    "original_program_types": [
+      "actuated"
+    ],
+    "controlled_movements": [
+      {
+        "tls_id": "GS_cluster_25665883_262469634_29219439_29219441",
+        "link_index": 4,
+        "from_lane": "60333313_0",
+        "to_lane": "60333311#0_0",
+        "dir": "s",
+        "junction_id": "cluster_25665883_262469634_29219439_29219441"
+      },
+      {
+        "tls_id": "GS_cluster_25665883_262469634_29219439_29219441",
+        "link_index": 5,
+        "from_lane": "60333313_1",
+        "to_lane": "60333311#0_1",
+        "dir": "s",
+        "junction_id": "cluster_25665883_262469634_29219439_29219441"
+      },
+      {
+        "tls_id": "GS_cluster_25665883_262469634_29219439_29219441",
+        "link_index": 6,
+        "from_lane": "60333313_1",
+        "to_lane": "60333311#0_2",
+        "dir": "s",
+        "junction_id": "cluster_25665883_262469634_29219439_29219441"
+      },
+      {
+        "tls_id": "GS_cluster_25665883_262469634_29219439_29219441",
+        "link_index": 7,
+        "from_lane": "60333313_1",
+        "to_lane": "606078070#0_1",
+        "dir": "l",
+        "junction_id": "cluster_25665883_262469634_29219439_29219441"
+      },
+      {
+        "tls_id": "GS_cluster_25665883_262469634_29219439_29219441",
+        "link_index": 8,
+        "from_lane": "60333313_1",
+        "to_lane": "606078070#0_2",
+        "dir": "l",
+        "junction_id": "cluster_25665883_262469634_29219439_29219441"
+      },
+      {
+        "tls_id": "GS_cluster_25665883_262469634_29219439_29219441",
+        "link_index": 9,
+        "from_lane": "60333313_1",
+        "to_lane": "81112790_1",
+        "dir": "t",
+        "junction_id": "cluster_25665883_262469634_29219439_29219441"
+      }
+    ],
+    "native_binding_job": {
+      "id": "t5299",
+      "node": "311linux",
+      "cpu": 1,
+      "vram": 0,
+      "ram_mb": 2048,
+      "env_spec": "none",
+      "max_auto_retry": 0,
+      "exit_code": 0,
+      "exit_receipt": "/tmp/scheduleurm_exit_t5299_fbb413cbfb7fbfc0706286cb.status",
+      "new_integration_tests": 1,
+      "passed": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "elapsed_s": 0.13490784401074052,
+      "check": "Actual SQLite target movement identities and native100m lane intervals load unchanged into both candidate adapters",
+      "raw_network_reads": 0,
+      "traffic_engines_started": 0,
+      "optimizer_calls": 0,
+      "accepted_tests_rerun": false
+    },
+    "changed_dependency": "The accepted adapter pair now has concrete lane/TLS/link identities from the user-approved unified source, with original actuated program records and a shared source-backed development corridor list",
+    "two_traffic_valid_controls_available": false
+  },
+  "integration": {
+    "status": "complete_cross_branch_runtime_identity_and_clock_integration",
+    "scheduler_task": "t5446",
+    "physical_leg_keys_matched": 83814,
+    "passenger_leg_keys_matched": 69351,
+    "duplicate_or_missing_keys": 0,
+    "nonroad_source_identity_case": {
+      "status": "passed",
+      "person": "bb_00719565",
+      "leg": 1,
+      "prefix_walk_legs": 1,
+      "new_service_arrival_s": 30890.56570497498,
+      "boarding_s": 30930,
+      "alighting_s": 33210,
+      "mode": "subway",
+      "scope": "Actual accepted identities with declared nonroad reference schedule; API integration, not traffic"
+    },
+    "controller_handoff_status": "approved_unified_native_source_binding_ready_for_adapter",
+    "traffic_engines_started": 0,
+    "source_queue_measured": false,
+    "human_ready": false,
+    "T115_ready": false
+  },
+  "approved_geometry_definition": {
+    "status": "user_approved",
+    "date": "2026-10-16",
+    "approval": "User explicitly approved source-supported same-road mileage-ratio correspondence in this thread.",
+    "rule": "Retain existing within50m geographic projection. Where source simplified geometry prevents physical-lane projection, adopt same-directed-road linear referencing only with matching native/physical from/to node identities, source point within unchanged50m of its source segment and an allowed physical lane.",
+    "implementation": "Use the stored linear_reference.edge_pos_m and lane_pos_m already constructed by workers; no successful worker rerun and no coordinate provenance overwrite.",
+    "meaning": "Conditional reference geometry correspondence, not recovered actual geographic driveway or actualBerlin activity access.",
+    "unsupported": "No default acceptance of unmatched road identity, unsupported source segment, absent permitted lane or missing physical route.",
+    "infrastructure_changed": false,
+    "signal_rules_changed": false,
+    "source_coordinates_preserved": true,
+    "anchor_support_m": 50
+  },
+  "approved_native_corridor_definition": {
+    "status": "user_approved",
+    "date": "2026-10-16",
+    "approval": "User explicitly approved redefining development corridor from the unified physical source in this thread.",
+    "source_database": "05_experiment_runs/phase7_unified_physical_reference_inputs_20261016/shards/network/attempt_1/inputs.sqlite",
+    "target_edge": "60333313",
+    "target_source_geometry": {
+      "length_m": 162.37,
+      "lanes": 2,
+      "from_node": "258045538",
+      "to_node": "cluster_25665883_262469634_29219439_29219441"
+    },
+    "legacy_comparison": {
+      "target_length_m": 0.2,
+      "target_lanes": 3,
+      "missing_downstream_ids": [
+        "82654055#0",
+        "60333311#1"
+      ],
+      "equivalent_replay": false
+    },
+    "corridor_rule": "Use the actual target edge, its actual incident native signal junctions and native directed connections/incoming/outgoing roads. Derive context from source topology, not responses. No renaming old missing IDs or importing oldgneJ7.",
+    "controller_rule": "Same fixed100m approach boundary and unchanged native source signal rules/programs, local exit release and safety controls. Use only actual controlled movements and supported lane intervals; do not invent internal lanes absent from source.",
+    "old_trials_preserved": true,
+    "infrastructure_changed": false,
+    "signal_rules_changed": false,
+    "effects_used_for_selection": false,
+    "worker_reuse": "All route alternatives remain unchanged. Derive new corridor membership from persisted candidate paths at reduction, preserving raw old-cluster flags."
+  },
+  "collection": {
+    "manifest": "roads/task_manifest.json",
+    "route_slots": 64,
+    "accepted_original_slots_reused": 62,
+    "repaired_slots": 2,
+    "failed_outputs_preserved_separately": true,
+    "merged_exact_keys_no_duplicate_or_missing": true,
+    "processing_and_archive_host": "311linux",
+    "local_intermediate_transfer": false
+  },
+  "scientific_state": {
+    "traffic_engines_started": 0,
+    "new_scientific_seeds": 0,
+    "emission_effects_evaluated": false,
+    "source_queue_physically_measured": false,
+    "human_ready": false,
+    "T105_complete": false,
+    "T107_traffic_validation_complete": false,
+    "T115_ready": false,
+    "closed_branches_restarted": false
+  },
+  "next_priority": "Instantiate the common physical person/vehicle/source and road-transit services using these runnable interfaces and approved native geometry before defining one separate human feasibility/accounting run.",
+  "next_work": [
+    "Define common initial person epoch, source-supported reference parking/availability and engine-state initialization once across all treatments.",
+    "Resolve or explicitly specify supported reference ride service and the32 retained vehicle access/relocation transitions; do not create inferred real drivers or imputed emissions.",
+    "Realize interacting road buses with actual source-supported stop geometry, new boarding and physical stop callbacks; retain all source service identities and repeated-stop alternatives.",
+    "Connect physical source queue/parking measurements to the ledger, native road requests and service completions. Do not use a complete source request count as complete physical activity.",
+    "Only after executable common human accounting, separately validate both fixed controllers in connected traffic, then T115F/R/A."
+  ]
+}

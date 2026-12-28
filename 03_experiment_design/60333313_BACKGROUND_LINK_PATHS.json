@@ -1,0 +1,22 @@
+{
+  "site": "gneJ7 upstream of the 60333313 corridor",
+  "matsim_crs": "EPSG:25832",
+  "source": "Historical B3_20it_uncorrected_baseline output network and berlin_mitte_best/berlin.net.xml",
+  "mapping_basis": "Transformed MATSim endpoint geometry, road direction and continuous SUMO connectivity; no shortest-path demand rerouting.",
+  "link_paths": {
+    "1040934262": ["30705211#0"],
+    "1102369964": ["30705211#1"],
+    "-1102369963": ["-30705211#1"],
+    "-30705211": ["-30705211#0"],
+    "1102369945#1": ["4610610#0"],
+    "4610610#0": ["4610610#1"],
+    "4610610#1": ["4610610#2"]
+  },
+  "unresolved_movement": {
+    "from": "328426193#0",
+    "to": "-328426193#2",
+    "reason": "Both edges meet at cluster_21487285_29207836 but the direct SUMO U-turn connection is absent. The network's recorded netedit generation settings include no-turnarounds=true; this is not observed turn legality. No alternative route is substituted.",
+    "topology_evidence": "05_experiment_runs/phase7_accounting_interface_60333313_20261004/complete_background_demand/unresolved_turn_topology.json"
+  },
+  "limits": "Lane-0 projection is representative geometry, not an observed entry lane or speed. Link endpoints near junction centers need common trajectory boundaries. This mapping does not establish observed turn legality, demand scaling, fleet emissions or traffic calibration."
+}

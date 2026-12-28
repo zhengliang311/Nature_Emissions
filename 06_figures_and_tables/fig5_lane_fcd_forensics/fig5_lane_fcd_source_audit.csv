@@ -1,0 +1,11 @@
+candidate_label,candidate_id,scenario,has_cluster_definition,micro_edge_count,has_lane_60s,lane_60s_bytes,has_fcd,fcd_bytes,has_edge_60s,has_emissions
+-159081775_hans_von_b_low_stra_e,-159081775,human_baseline,True,8,True,2679657,True,1882276,True,True
+-159081775_hans_von_b_low_stra_e,-159081775,trip_wide_mild_eco_weaker_p100,True,8,True,2688164,True,1926707,True,True
+-24242882_behrenstra_e,-24242882,human_baseline,True,11,True,941682,True,583997,True,True
+-24242882_behrenstra_e,-24242882,trip_wide_mild_eco_weaker_p100,True,11,True,909004,True,590130,True,True
+-4399488_john_foster_dulles_allee,-4399488,human_baseline,True,4,True,1582087,True,1290761,True,True
+-4399488_john_foster_dulles_allee,-4399488,trip_wide_mild_eco_weaker_p100,True,4,True,1571686,True,1319751,True,True
+4615457#0_landsberger_allee,4615457#0,human_baseline,True,5,True,8579050,True,9851219,True,True
+4615457#0_landsberger_allee,4615457#0,trip_wide_mild_eco_weaker_p100,True,5,True,8597462,True,9828060,True,True
+60333313_molkenmarkt,60333313,human_baseline,True,5,True,8715729,True,12626198,True,True
+60333313_molkenmarkt,60333313,trip_wide_mild_eco_weaker_p100,True,5,True,8682349,True,12752290,True,True

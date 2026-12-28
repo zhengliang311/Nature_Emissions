@@ -1,0 +1,54 @@
+\usepackage{geometry}
+\geometry{a4paper, left=16mm, right=16mm, top=18mm, bottom=18mm, headheight=14pt, footskip=10mm}
+\usepackage{seqsplit}
+\usepackage{fontspec}
+\IfFontExistsTF{Liberation Sans}{\setmainfont{Liberation Sans}}{\IfFontExistsTF{Arial}{\setmainfont{Arial}}{\setmainfont{DejaVu Sans}}}
+\IfFontExistsTF{DejaVu Sans Mono}{\setmonofont[Scale=0.78]{DejaVu Sans Mono}}{\setmonofont[Scale=0.78]{Consolas}}
+\usepackage{unicode-math}
+\IfFontExistsTF{Latin Modern Math}{\setmathfont{Latin Modern Math}}{}
+\usepackage{microtype}
+\usepackage{booktabs,longtable,array,tabularx,multirow}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\definecolor{nsred}{HTML}{B93B25}
+\definecolor{nsblue}{HTML}{004C78}
+\definecolor{nsaccent}{HTML}{0072B2}
+\definecolor{nsmuted}{HTML}{4C566A}
+\definecolor{nsrule}{HTML}{CBD5E1}
+\definecolor{nsbg}{HTML}{F7FAFC}
+\usepackage{hyperref}
+\hypersetup{
+  colorlinks=true,
+  linkcolor=nsblue,
+  citecolor=nsaccent,
+  urlcolor=nsaccent,
+  bookmarksopen=true
+}
+\usepackage[nobottomtitles*]{titlesec}
+\renewcommand{\bottomtitlespace}{0.14\textheight}
+\titleformat{\section}{\large\bfseries\color{nsblue}}{}{0em}{}[\vspace{2pt}\color{nsred}\rule{\linewidth}{0.75pt}]
+\titleformat{\subsection}{\normalsize\bfseries\color{nsblue}}{}{0em}{}
+\titleformat{\subsubsection}{\small\bfseries\color{nsmuted}}{}{0em}{}
+\titlespacing*{\section}{0pt}{13pt}{5pt}
+\titlespacing*{\subsection}{0pt}{9pt}{3pt}
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\scriptsize\color{nsred}\textbf{nature sustainability}\;\color{nsmuted}| Article Submission}
+\fancyhead[R]{\scriptsize\color{nsmuted}Discharge-invariant eco-driving prevents urban emission backfires}
+\fancyfoot[C]{\scriptsize\color{nsmuted}\thepage}
+\renewcommand{\headrulewidth}{0.5pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{nsred}\leaders\hrule height \headrulewidth\hfill}}
+\usepackage{caption}
+\captionsetup{font={footnotesize},labelfont={bf,color=nsblue},labelformat=empty,justification=raggedright,singlelinecheck=false}
+\usepackage{setspace}
+\setstretch{1.10}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5.0pt}
+\setlength{\emergencystretch}{4em}
+\sloppy
+\renewcommand{\arraystretch}{1.18}
+\let\oldlongtable\longtable
+\let\endoldlongtable\endlongtable
+\renewenvironment{longtable}{\fontsize{7.4pt}{8.8pt}\selectfont\setlength{\tabcolsep}{3.0pt}\oldlongtable}{\endoldlongtable}
+\AtBeginDocument{\let\oldtable\table\let\endoldtable\endtable}

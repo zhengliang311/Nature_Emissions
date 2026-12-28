@@ -1,0 +1,76 @@
+{
+  "status": "all_seven_authorized_retries_terminal",
+  "unit": "phase7_actual_source_authorized_rerun_20261017",
+  "task_mapping": [
+    {
+      "original": "t7305",
+      "retry": "t7336",
+      "role": "R",
+      "actual_exit_code": 0
+    },
+    {
+      "original": "t7314",
+      "retry": "t7337",
+      "role": "M",
+      "actual_exit_code": 0
+    },
+    {
+      "original": "t7307",
+      "retry": "t7338",
+      "role": "bus",
+      "actual_exit_code": 0
+    },
+    {
+      "original": "t7318",
+      "retry": "t7339",
+      "role": "native",
+      "actual_exit_code": 1
+    },
+    {
+      "original": "t7320",
+      "retry": "t8152",
+      "role": "analysis",
+      "actual_exit_code": 0
+    },
+    {
+      "original": "t7323",
+      "retry": "t8153",
+      "role": "merge",
+      "actual_exit_code": 0
+    },
+    {
+      "original": "t7325",
+      "retry": "t8154",
+      "role": "verify",
+      "actual_exit_code": 0
+    }
+  ],
+  "successful_tasks": 6,
+  "failed_tasks": 1,
+  "all_successful": false,
+  "same_input_R_M_reproduced": true,
+  "deterministic_bus_preparation_reproduced": true,
+  "merged_and_verified": true,
+  "merge_task": "t8153",
+  "verification_task": "t8154",
+  "native_execution_complete": false,
+  "native_process_exit_code": 0,
+  "failure": "Native stop insertion changed the declared next-leg path",
+  "private_completed_person_legs": 16,
+  "private_source_legs": 18,
+  "pending_source_leg": [
+    "bb_00005f6f",
+    16
+  ],
+  "private_vehicle_readds": 0,
+  "private_vehicle_removes": 0,
+  "bus_completed_services": 0,
+  "bus_next_occurrence": 0,
+  "hot_mass_complete": false,
+  "human_ready": false,
+  "T115_FRA_started": false,
+  "scientific_seeds_added": 0,
+  "original_outputs_preserved": true,
+  "no_further_native_retry": true,
+  "next": "Resolve the preserved leg16 retained-body route/stop contract and actual bus stop progression before a separately bounded native completion check."
+}

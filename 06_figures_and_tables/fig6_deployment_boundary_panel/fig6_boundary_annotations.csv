@@ -1,0 +1,19 @@
+source,sweep_cell_id,pressure_label,boundary_label,found_avoids_reversal,route_guard,demand_guard,city_delta_tailpipe_proxy_pct,city_delta_car_trip_share,city_delta_car_distance_pct,preserved_seed_share,seed_stability_class,figure_note
+coarse_single_seed,d2_b7p0,"Low pressure 2x demand, 7.0 m/s",coarse_min_guard,true,0.25,0.00,-0.004480,0.002000,-0.004228,,,
+coarse_single_seed,d2_b7p0,"Low pressure 2x demand, 7.0 m/s",coarse_nearest_break_even,false,0.00,0.00,0.000199,0.001000,0.000338,,,
+refined_three_seed,d2_b7p0,"Low pressure 2x demand, 7.0 m/s",refined_mean_min_guard,true,0.00,0.15,-0.019705,-0.009333,-0.019561,0.666667,majority_seeds,mean boundary
+refined_three_seed,d2_b7p0,"Low pressure 2x demand, 7.0 m/s",refined_majority_min_guard,true,0.00,0.15,-0.019705,-0.009333,-0.019561,0.666667,majority_seeds,mean and majority-seed boundary
+refined_three_seed,d2_b7p0,"Low pressure 2x demand, 7.0 m/s",refined_all_seed_min_guard,true,0.00,0.25,-0.064144,-0.031333,-0.064040,1.000000,all_seeds,
+refined_three_seed,d2_b7p0,"Low pressure 2x demand, 7.0 m/s",refined_nearest_break_even,false,0.00,0.10,0.000609,0.003333,0.000733,0.333333,single_seed,near break-even but seed-unstable
+coarse_single_seed,d3_b5p0,"Medium pressure 3x demand, 5.0 m/s",coarse_min_guard,true,0.00,0.25,-0.062044,-0.032000,-0.062532,,,
+coarse_single_seed,d3_b5p0,"Medium pressure 3x demand, 5.0 m/s",coarse_nearest_break_even,true,0.75,0.00,-0.002043,0.004000,-0.001709,,,
+refined_three_seed,d3_b5p0,"Medium pressure 3x demand, 5.0 m/s",refined_mean_min_guard,true,0.00,0.15,-0.011142,-0.000667,-0.011675,0.666667,majority_seeds,mean boundary
+refined_three_seed,d3_b5p0,"Medium pressure 3x demand, 5.0 m/s",refined_majority_min_guard,true,0.00,0.15,-0.011142,-0.000667,-0.011675,0.666667,majority_seeds,mean and majority-seed boundary
+refined_three_seed,d3_b5p0,"Medium pressure 3x demand, 5.0 m/s",refined_all_seed_min_guard,false,,,,,,,,no all-seed boundary in tested grid
+refined_three_seed,d3_b5p0,"Medium pressure 3x demand, 5.0 m/s",refined_nearest_break_even,false,0.00,0.10,0.006357,0.011000,0.005695,0.333333,single_seed,near break-even but seed-unstable
+coarse_single_seed,d4_b3p5,"High pressure 4x demand, 3.5 m/s",coarse_min_guard,true,0.00,0.25,-0.006640,-0.002000,-0.006647,,,
+coarse_single_seed,d4_b3p5,"High pressure 4x demand, 3.5 m/s",coarse_nearest_break_even,false,0.50,0.25,0.001319,0.001000,0.001364,,,
+refined_three_seed,d4_b3p5,"High pressure 4x demand, 3.5 m/s",refined_mean_min_guard,true,0.00,0.15,-0.039755,-0.013000,-0.039770,1.000000,all_seeds,mean boundary
+refined_three_seed,d4_b3p5,"High pressure 4x demand, 3.5 m/s",refined_majority_min_guard,true,0.00,0.15,-0.039755,-0.013000,-0.039770,1.000000,all_seeds,mean and majority-seed boundary
+refined_three_seed,d4_b3p5,"High pressure 4x demand, 3.5 m/s",refined_all_seed_min_guard,true,0.00,0.15,-0.039755,-0.013000,-0.039770,1.000000,all_seeds,
+refined_three_seed,d4_b3p5,"High pressure 4x demand, 3.5 m/s",refined_nearest_break_even,true,0.45,0.00,-0.000904,0.007000,-0.000852,0.333333,single_seed,near break-even but seed-unstable

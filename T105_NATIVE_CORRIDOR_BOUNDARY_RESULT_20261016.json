@@ -1,0 +1,43 @@
+{
+  "server_unit": "/home/zhengliang/Nature_Emissions_Central/repo/Nature_Emissions/05_experiment_runs/phase7_native_corridor_boundary_interface_20261016",
+  "canonical_server_result": "/home/zhengliang/Nature_Emissions_Central/repo/Nature_Emissions/05_experiment_runs/phase7_native_corridor_boundary_interface_20261016/analysis/FINAL_BOUNDARY_RESULT.json",
+  "task": {
+    "task_id": "t3841",
+    "status": "done",
+    "exit_code": 0,
+    "focused_tests_passed": 13,
+    "node": "311linux",
+    "traffic_engines_started": 0,
+    "auto_retry_count": 0
+  },
+  "status": "native_boundary_topology_compiled_request_receiving_scale_pending",
+  "source_episodes": 629,
+  "native_vehicles": 481,
+  "context_roads": 20,
+  "context_passages": 845,
+  "corridor_road_visits": 2764,
+  "outside_road_visits": 91938,
+  "total_road_visits": 94702,
+  "entry_network_cut": 840,
+  "exit_network_cut": 840,
+  "local_origins": 5,
+  "local_destinations": 5,
+  "unique_entry_ports": 12,
+  "unique_exit_ports": 13,
+  "native_supply_roads_at_interface": 38,
+  "episodes_with_reentry": 214,
+  "elapsed_partition_vehicle_s": {
+    "origin_request_to_traffic_entry": 19678,
+    "corridor": 209697,
+    "outside": 2585850,
+    "between_road_events": 0
+  },
+  "observed_origin_request_to_episode_exit_vehicle_s": 2815225,
+  "every_native_road_visit_owned_once": true,
+  "every_fragment_linked_once": true,
+  "boundary_network_requests_recovered": 0,
+  "downstream_receiving_state_recovered": false,
+  "population_expansion_applied": false,
+  "T115_ready": false,
+  "next_action": "Implement a justified scenario-specific upstream-request/downstream-receiving generator and physical-to-sampled service relation on these ports before defining a new traffic unit."
+}

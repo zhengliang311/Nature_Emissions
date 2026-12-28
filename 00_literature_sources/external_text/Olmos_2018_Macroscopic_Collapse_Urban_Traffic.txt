@@ -1,0 +1,565 @@
+                                                                                                       Macroscopic dynamics and the collapse of urban traffic
+                                                                                                       Luis E. Olmosa,b,c,d , Serdar Çolakb , Sajjad Shafieie , Meead Saberif , and Marta C. Gonzálezb,c,d,1
+                                                                                                       a
+                                                                                                        Department of Physics, National University of Colombia, Bogotá 111321, Colombia; b Department of Civil and Environmental Engineering, Massachusetts
+                                                                                                       Institute of Technology, Cambridge, MA 02139; c Department of City and Regional Planning, University of California, Berkeley, CA 94720; d Energy Analysis &
+                                                                                                       Environmental Impacts Division, Lawrence Berkeley National Laboratory, Berkeley, CA 94720; e Institute of Transport Studies, Civil Engineering Department,
+                                                                                                       Monash University, Melbourne, VIC 3800, Australia; and f School of Civil and Environmental Engineering, University of New South Wales, Sydney, NSW 2052,
+                                                                                                       Australia
+
+                                                                                                       Edited by Paul Trunfio, Boston University, Boston, MA, and accepted by Editorial Board Member Pablo G. Debenedetti June 14, 2018 (received for review
+                                                                                                       February 15, 2018)
+
+                                                                                                       Stories of mega-jams that last tens of hours or even days appear               Comparing various cities, scaling of urban indicators emerges
+                                                                                                       not only in fiction but also in reality. In this context, it is impor-         (27, 28). Examples are travel times and road network charac-
+                                                                                                       tant to characterize the collapse of the network, defined as the               teristics as a function of population and socioeconomic charac-
+                                                                                                       transition from a characteristic travel time to orders of magni-               teristics (27, 29, 30). For operational and planning purposes, a
+                                                                                                       tude longer for the same distance traveled. In this multicity study,           macroscopic description of the urban traffic dynamics and their
+                                                                                                       we unravel this complex phenomenon under various conditions                    vulnerability to collapse, measured in terms of car volumes, road
+                                                                                                       of demand and translate it to the travel time of the individual                network supply, and individual travels, is essential, yet still miss-
+                                                                                                       drivers. First, we start with the current conditions, showing that             ing. In other words, In what way does the information contained
+                                                                                                       there is a characteristic time τ that takes a representative group             in the ODs determine the travel time of target individuals and
+                                                                                                       of commuters to arrive at their destinations once their maximum                how can these dynamics be understood in terms of actionable
+                                                                                                       density has been reached. While this time differs from city to                 quantities to explain when the system will collapse?
+                                                                                                       city, it can be explained by Γ, defined as the ratio of the vehi-                 As a first step in that direction, Çolak et al. (22) used a frame-
+                                                                                                       cle miles traveled to the total vehicle distance the road network              work of static equilibrium to compare the morning conditions of
+                                                                                                       can support per hour. Modifying Γ can improve τ and directly                   congested travel times (tue ) along the routes of five cities as a
+                                                                                                       inform planning and infrastructure interventions. In this study we             function of the road supply to vehicle demand (Γ). In this work
+                                                                                                       focus on measuring the vulnerability of the system by increas-                 we go a step farther, fully studying the nonequilibrium dynamics
+                                                                                                       ing the volume of cars in the network, keeping the road capacity               of six cities for which we have information on their empirical
+                                                                                                       and the empirical spatial dynamics from origins to destinations                vehicular demand. We show that the state of the system can
+                                                                                                       unchanged. We identify three states of urban traffic, separated by             be characterized by the time that a representative number of
+                                                                                                       two distinctive transitions. The first one describes the appearance            commuters take to depart at the beginning of the peak hour
+                                                                                                       of the first bottlenecks and the second one the collapse of the                and arrive at their destinations. We formulate the measurements
+                                                                                                       system. This collapse is marked by a given number of commuters                 as the unloading time of individuals departing within the same
+Downloaded from https://www.pnas.org by 23.93.169.218 on May 24, 2024 from IP address 23.93.169.218.
+
+
+
+
+                                                                                                       in each city and it is formally characterized by a nonequilibrium              hour and then measure after they reach their maximum num-
+                                                                                                       phase transition.                                                              ber in the network. As recently proposed in simulations of the
+                                                                                                                                                                                      Chicago road network (31), the concept of the recovery period is
+                                                                                                       urban traffic gridlock | nonequilibrium phase transition |
+                                                                                                                                                                                      an important element to diagnose urban congested states. Here
+                                                                                                       directed percolation | human mobility | mobile phone
+                                                                                                                                                                                      we focus in the travelers departing at the beginning of the peak
+                                                                                                                                                                                      hour in diverse cities.
+                                                                                                                                                                                         First we directly measure the reported times of individual
+
+                                                                                                       T   he steady increase of traffic congestion not only trans-
+                                                                                                           lates into overpowering travel times (1–3), but also erodes
+                                                                                                       economic growth (4) and has negative environmental impacts
+                                                                                                                                                                                      travel diaries in Boston, San Francisco, and Bogotá, and we build
+                                                                                                                                                                                      their reported temporal profile of car trips vs. time in the morn-
+                                                                                                                                                                                      ing peak period. We focus on the target group of vehicles that
+                                                                                                       (5–7). Urban traffic has extensively been studied through com-                 enter the network within the peak hour (7:00–8:00 AM) and
+                                                                                                       puter simulations with particular interest in the characterization             find that they have an exponential unloading period. This empir-
+                                                                                                       of the transition from free flow to congestion (8–10). Tra-                    ical observation is corroborated by a calibrated and validated
+                                                                                                       ditional approaches in traffic engineering have described the
+                                                                                                       phenomenon within the framework of a well-defined relation-
+                                                                                                       ship between network-wide average flow and the density of cars                 This paper results from the Arthur M. Sackler Colloquium of the National Academy of Sci-
+                                                                                                       (11–17). Considering the network density as the control param-                 ences, “Modeling and Visualizing Science and Technology Developments,” held Decem-
+                                                                                                       eter, a congested state at the network level emerges when car                  ber 4–5, 2017, at the Arnold and Mabel Beckman Center of the National Academies of
+                                                                                                       outflow starts decreasing when the vehicular demand exceeds a                  Sciences and Engineering in Irvine, CA. The complete program and video recordings of
+                                                                                                                                                                                      most presentations are available on the NAS website at www.nasonline.org/modeling
+                                                                                                       certain value. In parallel, critical loads Rc at which vehicles start          and visualizing.
+                                                                                                       accumulating in a road network have been studied in abstract
+                                                                                                                                                                                      Author contributions: L.E.O. and M.C.G. designed research; L.E.O. and M.C.G. performed
+                                                                                                       frameworks unrelated to empirical travel demand of cities (18–                 research; L.E.O., S.Ç., S.S., M.S., and M.C.G. analyzed data; and L.E.O. and M.C.G. wrote
+                                                                                                       20). All these approaches fall short by assuming steady-state                  the paper.
+                                                                                                       traffic conditions and using state parameters unrelated to the                 The authors declare no conflict of interest.
+                                                                                                       individual travelers. Congestion at the urban scale is by nature               This article is a PNAS Direct Submission. P.T. is a guest editor invited by the Editorial
+                                                                                                       unevenly distributed in space and the volume of cars varies                    Board.
+                                                                                                       strongly during the day.                                                       Published under the PNAS license.
+                                                                                                          The recent availability of data on personal tracking devices                Data deposition: The data of the OD matrices, software to replicate the method,
+                                                                                                       has enriched the study of traffic models. Origin–destination                   and the appropriate documentation can be accessed on GitHub at https://github.com/
+                                                                                                       (OD) tables can be extracted from call-detailed records (CDRs)                 leolmoss/CollapseUrbanTraffic.
+                                                                                                       of mobile phones (21, 22) and GPS-equipped vehicles can act                    1
+                                                                                                                                                                                          To whom correspondence should be addressed. Email: martag@berkeley.edu.y
+                                                                                                       as sensors of traffic conditions (15, 23). Patterns of individual              This article contains supporting information online at www.pnas.org/lookup/suppl/doi:10.
+                                                                                                       mobility have been uncovered (24, 25) and allow us to model                    1073/pnas.1800474115/-/DCSupplemental.
+                                                                                                       individual daily mobility from passively collected sources (26).               Published online December 10, 2018.
+
+
+
+                                                                                                       12654–12661 | PNAS | December 11, 2018 | vol. 115 | no. 50                                                          www.pnas.org/cgi/doi/10.1073/pnas.1800474115
+                                                                                                                                                                                                                                                                       COLLOQUIUM
+                                                                                                                                                                                                                                                                          PAPER
+                                                                                                       simulation-based dynamic traffic assignment model of the entire                 Francisco, and Bogotá. This allows us to build an approximate
+                                                                                                       city of Melbourne. We argue that this characteristic unload-                    temporal profile of car trips in the network. To have a controlled
+                                                                                                       ing time τ faced by commuters can be related by macroscopic                     sample, we focus on the target group of vehicles that enter the
+                                                                                                       characteristics that contain the overall road capacity and travel               network within the peak hour, defined as the hour immediately
+                                                                                                       demand. To uncover the macroscopic dynamic that explains                        before the peak, here from 7:00 AM to 8:00 AM. Remarkably,
+                                                                                                       τ , we implemented a cellular automata (CA) model on the                        we observe a generic behavior: After a loading period, the num-
+                                                                                                       road networks of five cities around the world, namely Boston,                   ber of target group vehicles still in the network, N (t), follows a
+                                                                                                       Porto, Lisbon, Rio de Janeiro, and the San Francisco Bay area.                  characteristic unloading time that follows an exponential decay
+                                                                                                       Informed by the empirical trip demand derived from CDRs                         that is depicted in Fig. 1B. It is important to note that this obser-
+                                                                                                       from each city, we analyze the morning peak hour by loading                     vation is in contrast with that of all of the vehicles of commuters
+                                                                                                       constantly during 1 h and letting the drivers arrive at their des-              also shown in Fig. 1B. This sample has a more heterogeneous
+                                                                                                       tination. We show that the exponential form of the unloading                    mix of times to unload, not properly characterized by a single
+                                                                                                       time is a consequence of the log-normal distribution exhibited                  relaxation time.
+                                                                                                       by the commuting distances. As expected, τ ∼ Γ, each city has                      We further measure the loading and unloading with the
+                                                                                                       a different τ every morning, and the differences are explained                  simulation-based dynamic traffic assignment (DTA) model of
+                                                                                                       by the ratio of the total vehicle demand to their available street              the city of Melbourne (32). This model has been carefully cal-
+                                                                                                       capacity. We further conduct a scenario analysis for a different                ibrated for the entire city and simulates almost 2.1 million
+                                                                                                       number of cars entering for the peak hour, keeping the empir-                   commuters in a 4-h morning peak period (Materials and Meth-
+                                                                                                       ical distribution of OD trips in the morning peak. In doing so,                 ods). Similar to the empirical results reported in surveys, we
+                                                                                                       we uncover three different states of urban traffic and the critical             observe a recovery period that follows an exponential decay that
+                                                                                                       demand beyond which the system collapses. As an illustration,                   can be written as
+                                                                                                       snapshots of these states at the same hour are shown in Fig. 1A
+                                                                                                       for Boston. We show that the dynamical response is indepen-                                                                     t−t0
+
+                                                                                                       dent of the level of detail of the traffic model and the city under                                    N (t)t≥t0 = N (t0 )e − τ ,                        [1]
+                                                                                                       consideration.
+                                                                                                                                                                                       with t0 = 8:30 AM and the unloading time τ = 0.51(4) h (Fig.
+                                                                                                       The Unloading Time of Urban Road Networks                                       1C). This implies a proportionality between the exit function
+                                                                                                       Peak-hour traffic congestion is inherent to the circadian rhythm                G(N (t)) and the number of vehicles, namely
+                                                                                                       of modern city life. After an intense and heterogeneous load-
+                                                                                                       ing period, there is a recovery period where traffic jams on                                                 dN (t)
+                                                                                                       major arterial roads dissipate, thus relieving the city traffic. We                          G(N (t)) =             ∝ N (t)      for    t ≥ t0 .         [2]
+                                                                                                       focus, in this work, on the recovery period after the morn-                                                   dt
+                                                                                                       ing peak hours under current traffic conditions and further
+                                                                                                       see how it changes as a function of the number of cars in                       This relation is confirmed by simulations (SI Appendix, Fig. S2).
+Downloaded from https://www.pnas.org by 23.93.169.218 on May 24, 2024 from IP address 23.93.169.218.
+
+
+
+
+                                                                                                       diverse cities, paying particular attention to the collapse of the              Thus, τ should indicate the network response to the conges-
+                                                                                                       system.                                                                         tion, including also vehicles not belonging to the target group.
+                                                                                                         We start by gathering empirical observations on urban con-                    We further study how τ depends on network characteristics and
+                                                                                                       gestion. We analyze individual travel diaries in Boston, San                    different travel demands over diverse cities.
+
+
+
+
+                                                                                                                                                                                                                                                                       ENGINEERING
+                                                                                                       A                                                                                   B
+
+
+
+
+                                                                                                                                                                                           C
+
+
+
+
+                                                                                                       Fig. 1. Urban traffic dynamics. (A) Snapshots of the simulated Boston network just in the morning peak hour (8:30 AM) for three different demand levels.
+                                                                                                       For very low traffic demand (free flow), interaction between vehicles can be neglected and the spatial distribution of short queues at intersections looks
+                                                                                                       uncorrelated. For current traffic demands, traffic jams emerge along the roads, showing a clear heterogeneous spatial distribution, but even so vehicles
+                                                                                                       still flow. For high demands, these traffic jams grow to such an extent that they merge into each other, leading to the eventual network collapse. Road
+                                                                                                       segments are classified into four depicted categories according to the speed ratio, i.e., the current speed divided by the speed limit of the street (empty
+                                                                                                       roads are included in the green category). (B) Temporal profile of the vehicle trips in the road network during the morning peak hour built from travel
+                                                                                                       diaries in Boston and San Francisco. For the target group (TG) of vehicles entering from 7:00 AM to 8:00 AM, we observe a clear exponential unloading
+                                                                                                       process; i.e., N(t) = N(to ) exp(− t−t o
+                                                                                                                                           τ ). In contrast, the profile for all commuters (AC) shows a more heterogeneous behavior. Similar results for Bogotá are
+                                                                                                       presented in SI Appendix, Fig. S1. (C) A simulation-based dynamics traffic assignment model of Melbourne confirms the exponential decay of the TG, here
+                                                                                                       defined from 7:30 AM to 8:30 AM. In contrast, all of the vehicles of commuters have a more heterogeneous unloading, not properly characterized by a single
+                                                                                                       relaxation time.
+
+
+                                                                                                       Olmos et al.                                                                                      PNAS | December 11, 2018 | vol. 115 | no. 50 | 12655
+                                                                                                       CA Model                                                                             In each time step in a random sequence, the intersections
+                                                                                                       Due to the complexities of large-scale traffic simulations, to com-               transmit the first vehicles of the originating streets. The vehi-
+                                                                                                       pare cities we implement a CA model (33). As an input, we                         cles pass through a street segment (i) if the first cell in the
+                                                                                                       use validated travel demand models obtained by Çolak et al.                      next desired street is empty and (ii) if the road capacity of
+                                                                                                       (22). We focus on traffic demand from 7:30 AM to 8:30 AM                          the originating street allows it. In the latter case, the vehicle
+                                                                                                       for the subject cities (22) (Materials and Methods). To model                     is delivered with a probability p proportional to the road ca-
+                                                                                                       the observed recovery, we load the road network during 1 h;                       pacity of the originating street, Ce (SI Appendix, Table S1). In
+                                                                                                       i.e., every time step ∆t, the network is loaded with R randomly                   the case of long waiting times, we introduce a basic dynamic rout-
+                                                                                                       chosen trips. After that, we stop the loading and let the system                  ing strategy, commonly known as adaptive driving: A vehicle that
+                                                                                                       recover within a long time window. We select a sufficiently long                  has been stopped at an intersection during more than twait = 96
+                                                                                                       time of observation that allows us later to observe the dynamics                  time steps (approximately 2 min) can decide to reroute to a less
+                                                                                                       of long-lasting traffic jams.                                                     congested destination street and recomputes its route.
+                                                                                                          The initial route in the road networks is precalculated with                      In SI Appendix, Fig. S3, we show how this simple model offers a
+                                                                                                       the congested traveled time tue as weights assuming the shortest                  reasonable description of important empirical features of urban
+                                                                                                       time path. Vehicles depart from origin nodes (intersections) and                  traffic reported in previous works (12, 15, 17).
+                                                                                                       then are inserted into the network according to the initial routing
+                                                                                                       strategy, such that, for high insertion rates, queues of new vehi-                Comparing Morning Traffic
+                                                                                                       cles can be formed at origin nodes. Once vehicles are inserted                    Due to the one-lane representation of the streets and the sim-
+                                                                                                       into the network, the trips toward their destinations are deter-                  plicity of the vehicle dynamics, the networks studied via the CA
+                                                                                                       mined by two processes: the dynamics along the streets and the                    model are more susceptible to congestion if using the empirical
+                                                                                                       routing at the intersections (Fig. 2A).                                           volume demand (V ). We thus rescaled V by the ratio between
+                                                                                                          We implement the deterministic Nagel–Schreckenberg CA                          the space demands in simulated and real networks, given by
+                                                                                                       model (33), where for simplicity each edge only has one lane.                                                      P
+                                                                                                       When a car is traveling in free flow and approaches an inter-                                                          xe · `e
+                                                                                                                                                                                                                         e∈E
+                                                                                                       section, it decreases its speed to vuts . In the implementation                                     Vca ≡ 0.7 × P                 ·V,           [3]
+                                                                                                                                                                                                                            xe · `e · ne
+                                                                                                       presented here our unit time step (uts) is ∆t = 1.2375[s] and                                                        e∈E
+                                                                                                       the cell sizes are l = 5.5[m]. This defines the minimum distance
+                                                                                                       per uts that vehicles can travel in the absence of congestion,                    where `e and ne are the length (in kilometers) and number of
+                                                                                                       which corresponds to vuts = 16[km/h]. Each vehicle keeps a gap                    lanes that a road segment e contains in the shortest path from
+                                                                                                       distance which creates congestion when cars accumulate in the                     origin to destination, and xe is the number of cars that pass
+                                                                                                       streets, taking speeds in the range [0, vmax ], where vmax is the                 through it. With the calibration factor 0.7, we obtain a reason-
+                                                                                                       speed limit of the road segment.                                                  able correlation between the travel times obtained from our
+Downloaded from https://www.pnas.org by 23.93.169.218 on May 24, 2024 from IP address 23.93.169.218.
+
+
+
+
+                                                                                                                                    A                                                    B
+
+
+
+
+                                                                                                                                    C                                                    D
+
+
+
+
+                                                                                                       Fig. 2. Comparison of congestion levels for five studied cities. (A) Schematic for the proposed CA model. (Lower Inset) The snapshot illustrates the various
+                                                                                                       cases of the NaSch CA dynamics (33) using vmax = 3 cells/∆t; black vehicles correspond to the configuration at time t and gray ones correspond to the
+                                                                                                       position at t + 1 after the velocity updating. (Upper Inset) Colored arrows illustrate several possibilities of moving in the intersections: green (successful),
+                                                                                                       red (not successful), and blue (a new route chosen). A light-blue vehicle means that the cell is occupied by a vehicle that has crossed before or by one
+                                                                                                       that just entered the network. (B) During the first hour every city is loaded homogeneously with a rescaled loading rate R = Rca (Table 1) from their
+                                                                                                       empirical travel demand. Inset shows the log-lin plot of the recovery period with the unloading time τ of the fitted exponential function depicted in the
+                                                                                                       key. Every curve here is an average over 30 realizations. (C) After the loading hour, the remaining distance dˆ and the remaining travel time t̂ for the cars
+                                                                                                       in the network can be fitted by a Weibull distribution with parameters shown in the keys (see SI Appendix, Fig. S7 and Table S2, for more details). This
+                                                                                                       explains the exponential behavior in B. (D) Under current traffic conditions, we observe a linear trend between τ and Γ, the actual demand to supply
+                                                                                                       ratio for each city. Error bars show the SD. A comparison between τ and both the TomTom traffic index and data derived from GoogleAPI is shown in SI
+                                                                                                       Appendix, Fig. S8.
+
+
+                                                                                                       12656 | www.pnas.org/cgi/doi/10.1073/pnas.1800474115                                                                                                Olmos et al.
+                                                                                                                                                                                                                                                                     COLLOQUIUM
+                                                                                                                                                                                                                                                                        PAPER
+                                                                                                                             Table 1. A comparison of the actual travel demand and road network in the subject cities
+                                                                                                                                                                                                      City
+
+                                                                                                                             City characteristics               Boston        Porto       Lisbon       Rio de Janeiro          San Francisco Bay
+                                                                                                                             Population, millions                4.5         1.7          2.8                12.6                    7.15
+                                                                                                                             Area, 1,000 km2                     4.6         2.0          2.9                 4.6                   18.1
+                                                                                                                             Roads, thousand miles              12           3            7                   6                     30
+                                                                                                                             Total volume, V, millions           0.916       0.171        0.324               0.432                  1.015
+                                                                                                                             Vca /V                              0.292       0.282        0.290               0.307                  0.274
+                                                                                                                             Rca [veh/∆t ]                      92          16           33                  45                     94
+
+
+
+                                                                                                       simulations and the publicly available Google Maps Application                     Note that κ takes values very close to 1.0 and the λ values
+                                                                                                       Programming Interface (API) (SI Appendix, Fig. S4). Despite                        are similar to the τca of each city; this explains the exponential
+                                                                                                       the differences in road infrastructure, there are small differ-                    recovery time. Similar results are obtained for Melbourne (SI
+                                                                                                       ences between these ratios for the considered cities, as shown                     Appendix, Fig. S6).
+                                                                                                       in Table 1.                                                                           We can further explain τca as a function of the vehicle miles
+                                                                                                          Next, we distribute the calibrated volume demand (Vca ) in the                  traveled and the road network capacity. To that end, we measure
+                                                                                                       1-h loading, such that Rca = V1cah · ∆t randomly chosen trips are                  the demand-to-supply ratio, defined as
+                                                                                                       inserted each time step ∆t.                                                                                       P
+                                                                                                          The observed patterns here are independent of the simula-                                                          `e xe
+                                                                                                                                                                                                                        e∈E
+                                                                                                       tion modeling methodology. Both the simplified simulation and                                             Γ≡     P              .                [5]
+                                                                                                       the more complex DTA model reveal similar outcomes. Fig.                                                                 ` e Ce
+                                                                                                                                                                                                                             xe >0,e∈E
+                                                                                                       2B shows the loading and unloading in terms of the fraction
+                                                                                                       of vehicles in the network, n(t) ≡ NV(t) ca
+                                                                                                                                                     . The exponential decay              This measure is a simple ratio. The numerator is the distance that
+                                                                                                       is reproduced with unloading times τca ranging from 0.26 h to                      needs to be traveled from origin to destination, in the static equi-
+                                                                                                       0.66 h (Fig. 2B, Inset). As expected, we can see the network                       librium with the estimates of current demand, adding the trips
+                                                                                                       responds differently from city to city. Note that the values of                    of the target group that departs in the peak hour. The denom-
+                                                                                                       τca of the empirical representation are higher than those of                       inator is the upper bound of the total vehicle kilometers the
+                                                                                                       the empirical travel conditions. Because the same simplifica-                      road network can support per hour. Thus, it captures the spatial
+                                                                                                       tions are done for each city, the relative differences of τca are                  distribution of the loading on the available road infrastructure
+                                                                                                       preserved.                                                                         of the city. This definition differs from the one used in ref. 22;
+                                                                                                          The exponential recovery can be explained by commuting trip                     here Γ has dimensions of time. The values of this parameter
+Downloaded from https://www.pnas.org by 23.93.169.218 on May 24, 2024 from IP address 23.93.169.218.
+
+
+
+
+                                                                                                       distances, d , which can be approximated by a log-normal distribu-                 under current traffic conditions, Γca , are shown in Table 2. As
+                                                                                                                                                                         2    2
+                                                                                                       tion (SI Appendix, Fig. S5), P (d ; µ, σ) = √2πσd 1
+                                                                                                                                                             e −(ln(d)−µ) /2σ             shown in Fig. 2D there is an increasing relation between τca and
+                                                                                                       with medians ranging from 10 [km] to 16 [km] and the SD rang-                      Γca . Remarkably, the congestion levels suffered by commuters in
+                                                                                                       ing from 2.13 km to 2.91 km: µ(σ)Boston = 2.31(1.07), µ(σ)Porto =                  diverse cities can be defined by a metric that synthesizes the trip
+                                                                                                       2.52(0.76), µ(σ)Lisbon = 2.77(0.91), µ(σ)Rio = 2.48(1.04), and                     distribution of a target group and the available road infrastruc-
+
+
+
+
+                                                                                                                                                                                                                                                                     ENGINEERING
+                                                                                                       µ(σ)San Francisco Bay = 2.73(0.97). After the first hour there is an               ture. SI Appendix, Fig. S9 shows a sensitivity analysis of τca with
+                                                                                                                                                                                          respect to the parameter twait of the CA model.
+                                                                                                       important fraction of vehicles that have not reached their des-
+                                                                                                       tination. The remaining distance of these vehicles follows a                       Dynamics of Urban Traffic
+                                                                                                                                                   ˆ         ˆ   κ
+                                                                                                       Weibull distribution, P (dˆ; κ, λ) = λκ ( λd )κ−1 e −(d/λ) (presented              To have a complete understanding of τ and the macroscopic
+                                                                                                       in Fig. 2C, Left). In a noncollapsed state, the remaining travel                   dynamics of urban traffic, we analyze different demand levels,
+                                                                                                       times, t̂, follow the same distribution, as shown in Fig. 2C,                      keeping the spatial distribution of trips and the loading in the
+                                                                                                       Right. Thus, in the recovery period after the first hour, the                      morning peak hour. In doing so, we uncover three different states
+                                                                                                       number of vehicles as a function of time, tr = t − to , can be                     of urban traffic (Fig. 3). We call them free flow, traffic jam, and
+                                                                                                       estimated as                                                                       network collapse, also known as gridlock. We further use the
+                                                                                                                                                                                          superscript i to emphasize that the values are calculated for each
+                                                                                                                                                                                        city i. First, for very low Γi , as vehicles do not affect each other,
+                                                                                                                                  Ztr
+                                                                                                                                                                             κ            τ i = τoi is independent of the volume of cars and depends only on
+                                                                                                         n(tr ) = n(to ) · 1 −         P (t̂; κ, λ) d t̂ = n(to ) · e −(tr /λ) . [4]    the distribution of travel distances in each city (Table 3). After a
+                                                                                                                                  0                                                       certain value Γi1 , queues start to emerge at the intersections. As a
+
+
+                                                                                                                           Table 2. Comparison of metrics associated with urban traffic in the subject cities
+                                                                                                                                                                                                           City
+
+                                                                                                                           City metrics                                Boston         Porto       Lisbon      Rio de Janeiro     San Francisco Bay
+                                                                                                                           Demand to supply, Γca [h]                  0.092        0.068       0.085               0.130              0.145
+                                                                                                                           Unloading time, τca [h]                    0.34(1)      0.26(2)     0.52(2)             0.66(2)            0.65(2)
+                                                                                                                           Mean commuting distance d[km]             10.07        12.45       15.99               11.98              15.33
+                                                                                                                           SD commuting distance [km]                 2.91         2.13        2.48                2.82               2.64
+                                                                                                                                                     ˆ
+                                                                                                                           Mean remaining distance d[km]             16.22        11.48       18.52               18.34              19.53
+                                                                                                                           Mean remaining travel time, t̂[h]          0.321        0.258       0.501               0.534              0.629
+
+
+
+                                                                                                       Olmos et al.                                                                                           PNAS | December 11, 2018 | vol. 115 | no. 50 | 12657
+                                                                                                        A
+
+
+
+
+                                                                                                        B                                                                                       C
+
+
+
+
+                                                                                                       Fig. 3. Effects of Γ on the unloading time τ . (A) When scanning different demand levels, we can identify a transition from a free-flow state with a constant
+                                                                                                       τ i = τoi to a traffic jam phase where τ i increases linearly with Γi . (B) Comparison between previous curves for all cities for a wider travel demand range.
+                                                                                                       Beyond the linear region, τ increases dramatically as evidence of the transition to a collapsed state. (C) Plot of τ i − τoi vs. Γi − Γi1 . The traffic jam phases for
+                                                                                                       all cities collapse onto a thin band, meaning that urban traffic networks respond similarly to the congestion. Vertical lines identify the critical threshold to
+                                                                                                       the network collapse. Every point is an average over 30 realizations. Stars represent the current traffic conditions for each city.
+Downloaded from https://www.pnas.org by 23.93.169.218 on May 24, 2024 from IP address 23.93.169.218.
+
+
+
+
+                                                                                                       result, while preserving the exponential recovery, τ depends lin-                    cities recover algebraically over a wide time window up to an
+                                                                                                       early on Γ. This is the state observed in the studied cities under                   exponential cutoff. As depicted, the power-law decay is fitted as
+                                                                                                       the current commuting conditions. Interestingly, when we plot                        n(t) ∼ t −α , where the critical exponent α is obtained from the
+                                                                                                       τ i − τoi vs. Γi − Γi1 , the linear regions for all cities collapse into             slopes of the black solid lines. For R > Rc , the unloading follows
+                                                                                                       a band as shown in Fig. 3C, indicating that after their partic-                      a slower recovery until an inflection point appears, where the
+                                                                                                       ular threshold Γi1 , all observed cities respond similarly to the                    outflow rate decreases to very low levels and remains so for a con-
+                                                                                                       congestion. It is worth mentioning that Γi1 coincides with the                       siderable time, as shown in SI Appendix, Fig. S12. In this transient
+                                                                                                       critical insertion rates studied in previous works with constant                     collapsed state, most of the vehicles remain trapped in long-
+                                                                                                       loadings (18–20) (SI Appendix, Fig. S10). Now, if the demand                         lasting gridlocks. Eventually, due to the rerouting possibilities,
+                                                                                                       keeps growing, long-lasting traffic jams emerge, deforming the                       the system recovers and unloads completely.
+                                                                                                       initially exponential unloading, and thus τ increase dramatically                       The dynamics of n(t) resemble the critical behavior of the
+                                                                                                       as shown in Fig. 3C. This is the onset of the transition to the                      directed percolation (DP) universality class, with the difference
+                                                                                                       network collapse, because for a large number of cars we do not                       that traffic systems do not have irreversible absorbing states due
+                                                                                                       observe an exponential unloading anymore. From this state, τ is                      to the rerouting rules. Prompted by this analogy, we follow the
+                                                                                                       measured as how long it takes to unload the network to reach the                     scaling approach in the DP framework (34–36) for characteriz-
+                                                                                                       value of n(to ) exp(−1).                                                             ing the transition to the network collapse. As Fig. 4B shows, we
+                                                                                                           Γ is a state variable that allows us to compare the congestion                   find that curves collapse when n(t) · t α is plotted as a function
+                                                                                                       level for different cities. Interestingly, according to its definition                                             |R2 −Rc2 |
+                                                                                                                                                                                            of (t − to )ε, where ε =         Rc2
+                                                                                                                                                                                                                                     is the deviation from criticality.
+                                                                                                       (Eq. 5), Γ is an extensive variable, and thus we can expect a
+                                                                                                       dependency on the city size. SI Appendix, Fig. S11 suggests that
+                                                                                                       Γca may be set just by population (P) and spatial extent of the                      Table 3. Comparison of metrics associated to the phase
+                                                                                                       urban area (A). We find Γca ∼ (PA)0.21(4) , a result aligned with                    transitions observed in the CA model of the subject cities
+                                                                                                       the recently reported scaling laws for urban systems (28–30).
+                                                                                                                                                                                                                                         City
+                                                                                                       Urban Vulnerability and Transition to a Collapsed State                              Critical                                               Rio de    San Francisco
+                                                                                                       While the considered cities already face high traffic demand, the                    parameters      Boston        Porto       Lisbon      Janeiro         Bay
+                                                                                                       studied exponential decay indicates a characteristic time in the
+                                                                                                                                                                                            Γi1 [h]         0.0843       0.055       0.0531       0.0703         0.1077
+                                                                                                       recovery without the occurrence of long-lasting traffic jams that
+                                                                                                                                                                                            τoi [h]         0.247(2)     0.184(2)    0.287(2)     0.269(2)       0.326(1)
+                                                                                                       expand to the majority of the network. We further compare the
+                                                                                                                                                                                            Ric vehs
+                                                                                                                                                                                                 ∆t           178           37          66           86           168
+                                                                                                       emergence of collapse induced by the number of cars.
+                                                                                                                                                                                            α               1.54(1)      0.60(2)     0.56(1)      0.65(1)        0.75(1)
+                                                                                                          Fig. 4A shows the recovery period for all five cities under high
+                                                                                                                                                                                            β               0.8(1)       0.21(2)     0.27(2)      0.61(3)        0.53(5)
+                                                                                                       loading rates. At a certain critical value Rci (colored symbols),
+
+                                                                                                       12658 | www.pnas.org/cgi/doi/10.1073/pnas.1800474115                                                                                                      Olmos et al.
+                                                                                                                                                                                                                                                                               COLLOQUIUM
+                                                                                                                                                                                                                                                                                  PAPER
+                                                                                                       A
+
+
+
+
+                                                                                                       B
+
+
+
+
+                                                                                                       Fig. 4. Critical behavior of the fraction of vehicles in the network n(t). To study the transition to urban gridlock, we systematically increase the traffic
+                                                                                                       demand per time step in each city. (A) Number of vehicles in the network n(t) after the loading, for several loading rates. The critical condition is indicated
+                                                                                                       by the solid black lines where the n(t), the order parameter, follows a power law t −α . The nonuniversal values of the critical exponent α are shown for
+                                                                                                       each city. The critical loading rate Rc is estimated as the average loading rate of the two colored curves. Vertical lines define the time at which the order
+                                                                                                                                                                                                       |R2 −R2
+                                                                                                                                                                                                             c | is the deviation from criticality. Above the critical point
+                                                                                                       parameter n(R) is measured (SI Appendix, Fig. S13). (B) Scaling plot of data in A, where ε =
+                                                                                                                                                                                                          R2
+                                                                                                                                                                                                           c
+                                                                                                       R > Rc , the system falls into a gridlock state that eventually resolves after several hours.
+
+
+                                                                                                       Even though α is different for each city, indicating nonuniversal-                    We further study the transition in the supercritical region,
+                                                                                                       ity, this behavior evidences that the onset of the traffic gridlock                 using the loading rate as a control parameter. The natural
+                                                                                                       is a nonequilibrium phase transition (34–36).                                       order parameter is the remaining percentage of vehicles in the
+Downloaded from https://www.pnas.org by 23.93.169.218 on May 24, 2024 from IP address 23.93.169.218.
+
+
+
+
+                                                                                                       A                                                        B                                                   C
+
+
+
+
+                                                                                                                                                                                                                                                                               ENGINEERING
+                                                                                                       D
+
+
+
+
+                                                                                                       Fig. 5. Phase transition vs. the control parameter R/Rc . (A) Order parameter n(R) vs. R/Rc for the five cities. Inset shows the same data in logarithmic scales,
+                                                                                                       and the solid lines show n(R) ∼ εβ . (B) Relationship between the critical exponents α and β. Black lines depict the universal values of β1D (dashed-dotted
+                                                                                                       line) and β2D (solid line) of DP. (C) Recovery time T diverges at the critical point. A data collapse can be obtained by plotting the quantity (T/τ )α . (D)
+                                                                                                       Snapshots of long-lasting gridlock configurations for all cities with R > Rc . The color code of the road segments is the same as in Fig. 1A, and the orange
+                                                                                                       shading indicates zones with a high density of destinations.
+
+
+                                                                                                       Olmos et al.                                                                                         PNAS | December 11, 2018 | vol. 115 | no. 50 | 12659
+                                                                                                       network at very long times, n(R), where it is expected that a scal-                      is studied as a nonequilibrium phase transition. In a data-rich
+                                                                                                       ing law n(R) ∼ εβ . However, since the gridlocks always recover,                         reality, the aim of this work is to open avenues for direct mea-
+                                                                                                       it becomes difficult to define the proper time t to measure n(R).                        surements and description of urban traffic with methods of
+                                                                                                       We define it as the moment at which the best fit of β is obtained                        statistical physics.
+                                                                                                       for each city, indicated by the vertical lines in Fig. 4A (also SI
+                                                                                                       Appendix, Fig. S13).                                                                     Materials and Methods
+                                                                                                          Fig. 5A shows n(R) as a function of RRc for all cities. As                            Surveys Datasets. Data were derived from the 2010/2011 Massachusetts
+                                                                                                                                                                                                Travel Survey (MTS) and the 2000 Bay Area Transportation Survey (BATS).
+                                                                                                       depicted, with increasing RRc , n(R) increases continuously at the
+                                                                                                       vicinity of RRc = 1.0. The power law n(R) ∼ εβ in this second-                           Extraction of Validated Travel Demand Information. Travel information can
+                                                                                                                                                                                                be extracted from the analysis of CDRs from mobile phones. Çolak et al.
+                                                                                                       order transition is shown in Fig. 5A, Inset. Fig. 5B shows how                           (22) estimated and validated the OD tables during the morning peak hour
+                                                                                                       β increases with increasing α. For comparison, the universal                             for the same five cities discussed here. Using these OD tables, along with
+                                                                                                       exponents of (1 + 1) and (2 + 1) dimensions in DP are also                               road networks publicly available on OpenStreetMaps (OSM), the congested
+                                                                                                       sketched.                                                                                travel time (tue ) for each road was estimated through a static traffic assign-
+                                                                                                          To compare the response of various cities, we define (τ /τca )α                       ment algorithm. In summary, we implement a four-step travel model (31,
+                                                                                                       as the temporal order parameter. Note that τca are the reference                         32). For the CA simulations, we start from OD matrices aggregated at a level
+                                                                                                       values that resemble the traffic conditions in the city today. Fig.                      of census tracts. Once a trip is chosen to enter the network, both the origin
+                                                                                                       5C shows that this quantity diverges at the vicinity of RRc = 1.0                        and destination nodes are assigned at random from the nodes within the
+                                                                                                                                                                                                corresponding census tract.
+                                                                                                       and, once again, we obtain a data collapse onto a single curve.
+                                                                                                       Thus, the transition point separates a traffic jam phase with finite                     Simulations of Melbourne. DynaMel is a large-scale simulation-based DTA
+                                                                                                       recovery times and a collapsed phase in which the dynamics are                           model of Melbourne, Australia. The model has been calibrated and val-
+                                                                                                       almost frozen.                                                                           idated to simulate the 6:00 AM to 10:00 AM morning peak period. The
+                                                                                                          The dynamics of the presented results do not depend on                                model consists of 55, 719 links and 24, 502 nodes and simulates almost 2.1
+                                                                                                       the rules of the CA. A sensitivity analysis (SI Appendix, Fig.                           million commuters in the 6:00 AM to 10:00 AM morning peak period. As
+                                                                                                                                                                                                an input of the DTA model, DynaMel applies a machine-learning–based
+                                                                                                       S14) indicates that, as expected, Rc increases and α decreases
+                                                                                                                                                                                                technique to calibrate the traffic-flow fundamental diagram using the
+                                                                                                       with increasing twait . In contrast, the critical exponent β seems                       observed traffic data from hundreds of freeway loop detectors across the
+                                                                                                       to be robust, suggesting that it does not depend on details                              entire network.
+                                                                                                       of the model such as rerouting strategy, but rather depends
+                                                                                                       on the structural shape of the traffic gridlocks in the city. To                         Details of the CA Model. Vehicle dynamics along road segments are modeled
+                                                                                                       have some insights about the differences in the cities’ criti-                           with the deterministic Nagel–Schreckenberg CA model (33). For simplicity,
+                                                                                                       cal behavior, we show snapshots of long-lasting gridlock con-                            each edge has only one lane. Therefore, every road segment is discretized in
+                                                                                                       figurations along with the business districts for each city. At                          cells of equal length, l = 5.5[m], and no more than one vehicle can occupy
+                                                                                                                                                                                                a cell at every time step ∆t = 1.2375[s]; hence the speed unity is fixed to
+                                                                                                       one extreme, Porto exhibits a single mega-jam spreading in its
+                                                                                                                                                                                                vuts = 16[km/h] corresponding to 1 cell per time step. At each time step, all
+                                                                                                       unique business district. At the other end, Boston shows several
+Downloaded from https://www.pnas.org by 23.93.169.218 on May 24, 2024 from IP address 23.93.169.218.
+
+
+
+
+                                                                                                                                                                                                vehicles update in parallel their velocities and move according to the rule
+                                                                                                       big traffic jams, one for each working zone. The differences in                          vt+1 = min(vt + 1, gap, vmax ), where gap is the distance from the car ahead
+                                                                                                       the spatial structure from a monocentric to a polycentric orga-                          or to the next intersection and vmax taken from the speed limit of the road
+                                                                                                       nization generate differences in the values of the exponents                             network data (Fig. 1A). When a car is traveling in free flow and approaches
+                                                                                                       that characterize the collapse. Further spatial studies of traffic                       an intersection, it decreases its speed to vuts . The dynamic at the intersection
+                                                                                                       dynamics under actual conditions have been studied with perco-                           has three steps. First, the first new vehicle in the queue is chosen to pass.
+                                                                                                       lation theory (23). In SI Appendix, Figs. S15 and S16, we study                          Second, incoming streets are checked in a random sequence asking for the
+                                                                                                       the percolation transition with various demand volumes. From                             destination of the first vehicle in the street. If the intersection is just the des-
+                                                                                                                                                                                                tination node, then the vehicle is removed from the network. Otherwise, if
+                                                                                                       the perspective of the nonequilibrium phase transitions, future
+                                                                                                                                                                                                the first cell of the desired destination street is free, the vehicle is delivered
+                                                                                                       work should focus on studying the spatial and temporal corre-                            with a probability p proportional to the empirical flow capacity of the origi-
+                                                                                                       lation lengths around the criticality (Rc ). Further comparative                         nating street, Ce (see Table S1 for the values used). Finally, in the case of long
+                                                                                                       studies of cities can give insights into evaluating mitigation strate-                   waiting times, there is the rerouting strategy we have already explained.
+                                                                                                       gies like congestion pricing (37–39) and routing policies (40). A                            For contractual and privacy reasons, we cannot make the raw data avail-
+                                                                                                       discussion on this can be found in SI Appendix, section A.                               able. We are pleased to make available the data of the OD matrices,
+                                                                                                                                                                                                software to replicate the method, and the appropriate documentation. This
+                                                                                                       Discussion                                                                               information may be accessed at the GitHub repository https://github.com/
+                                                                                                       We have uncovered an exponential recovery in urban traffic,                              leolmoss/CollapseUrbanTraffic. This repository is sufficient to reproduce the
+                                                                                                                                                                                                results of this paper.
+                                                                                                       given by the unloading time of a target group in the peak hour.
+                                                                                                       This value relates individual mobility with traffic congestion lev-                      ACKNOWLEDGMENTS. This work was supported by the Massachusetts Insti-
+                                                                                                       els and depends on the road infrastructure and travel demand.                            tute of Technology Energy Initiative (MITEI), and the MIT Environmental
+                                                                                                       Within this framework, we measure the vulnerability of urban                             Solutions Initiative as well as by Lawrence Berkeley National Laboratory’s
+                                                                                                                                                                                                Laboratory Directed Research and Development (LDRD) funds. Views and
+                                                                                                       networks to loading vehicles, while keeping the trip distributions                       conclusions in this document are those of the authors and should not be
+                                                                                                       and street capacities unchanged. We show that the transition                             interpreted as representing the policies, either expressed or implied, of the
+                                                                                                       to urban gridlock resembles the DP universality class, and it                            sponsors.
+
+
+                                                                                                       1. Hanna R, Kreindler G, Olken BA (2017) Citywide effects of high-occupancy              5. McDonald RI, et al. (2011) Urban growth, climate change, and freshwater availability.
+                                                                                                          vehicle restrictions: Evidence from “three-in-one” in Jakarta. Science 357:89–           Proc Natl Acad Sci USA 108:6312–6317.
+                                                                                                          93.                                                                                   6. Shindell D, et al. (2011) Climate, health, agricultural and economic impacts of tighter
+                                                                                                       2. Molloy M (2015) World’s worst traffic jam? Thousands of cars left stranded on            vehicle-emission standards. Nat Clim Change 1:59–66.
+                                                                                                          motorway in China. The Telegraph, Section World News - China. Available at https://   7. Lelieveld J, Evans JS, Fnais M,Giannadaki D, Pozzer A (2015) The contribution of
+                                                                                                          www.telegraph.co.uk/news/worldnews/asia/china/11919370/Worlds-worst-traffic-jam-         outdoor air pollution sources to premature mortality on a global scale. Nature
+                                                                                                          Thousands-of-cars-left-stranded-on-motorway-in-China.html. Accessed July 5, 2018.        525:367–371.
+                                                                                                       3. TomTom (2016) Traffic congestion index. Available at tomtom.com/. Accessed            8. Helbing D (2001) Traffic and related self-driven many-particle systems. Rev Mod Phys
+                                                                                                          November 2016.                                                                           73:1067–1141.
+                                                                                                       4. Sweet M (2014) Traffic congestion’s economic impacts: Evidence from US metropoli-     9. Chowdhury D, Santen L, Schadschneider A (2000) Statistical physics of vehicular traffic
+                                                                                                          tan regions. Urban Stud 51:2088–2110.                                                    and some related systems. Phys Rep 329:199–329.
+
+
+
+                                                                                                       12660 | www.pnas.org/cgi/doi/10.1073/pnas.1800474115                                                                                                                 Olmos et al.
+                                                                                                                                                                                                                                                                                               COLLOQUIUM
+                                                                                                                                                                                                                                                                                                  PAPER
+                                                                                                       10. Treiber M, Kesting A (2013) Traffic Flow Dynamics (Springer, Berlin).                   25. González M, Hidalgo C, Barabási A (2008) Understanding individual human mobility
+                                                                                                       11. Godfrey J (1969) The mechanism of a road network. Traffic Eng Control 11:323–327.           patterns. Nature 453:779–782.
+                                                                                                       12. Herman R, Prigogine I (1979) A two-fluid approach to town traffic. Science 204:148–     26. Jiang S, et al. (2016) The TimeGeo modeling framework for urban mobility without
+                                                                                                           151.                                                                                        travel surveys. Proc Natl Acad Sci USA 113:E5370–E5378.
+                                                                                                       13. Mahmassani H, Williams J, Herman R (1984) Investigation of network-level traffic flow   27. Bettencourt LM, Lobo J, Helbing, DKC, West GB (2007) Growth, innovation, scaling,
+                                                                                                           relationships: Some simulation results. Transportation Research Record: Journal of          and the pace of life in cities. Proc Natl Acad Sci USA 104:7301–7306.
+                                                                                                           the Transportation Research Board, ed Kaplan EW (Transportation Research Board,         28. Bettencourt LMA (2013) The origins of scaling in cities. Science 340:
+                                                                                                           Washington, D.C.), pp 121–130.                                                              1438–1441.
+                                                                                                       14. Daganzo CF, Geroliminis N (2008) An analytical approximation for the macroscopic        29. Samaniego H, Moses ME (2008) Cities as organisms: Allometric scaling of urban road
+                                                                                                           fundamental diagram of urban traffic. Transportation Research Part B 42:771–                networks. J Transport Land Use 1:21–39.
+                                                                                                           781.                                                                                    30. Louf R, Barthelemy M (2014) How congestion shapes cities: From mobility patterns to
+                                                                                                       15. Daganzo CF, Geroliminis N (2008) Existence of urban-scale macroscopic fun-                  scaling. Sci Rep 4:5561.
+                                                                                                           damental diagrams: Some experimental findings. Transportation Res B 42:759–             31. Mahmassani HS, Saberi M, Zockaie A (2013) Urban network gridlock: Theory,
+                                                                                                           770.                                                                                        characteristics, and dynamics. Transp Res C Emerg Technol 36:480–497.
+                                                                                                       16. Daganzo CF (2007) Urban gridlock: Macroscopic modeling and mitigation ap-               32. Shafiei S, Gu Z, Sarvi M, Saberi M (2018) Calibration and validation of a simulation-
+                                                                                                           proaches. Transportation Res B 41:49–62.                                                    based dynamic traffic assignment model for a large-scale congested network. Simul
+                                                                                                       17. Mazloumian A, Geroliminis N, Helbing D (2010) The spatial variability of vehi-              Model Pract Th 86:169–186.
+                                                                                                           cle densities as determinant of urban network capacity. Philos Trans R Soc A            33. Nagel K, Schreckenberg M (1992) A cellular automaton model for freeway traffic. J
+                                                                                                           368:4627–4647.                                                                              Phys France 2:2221–2229.
+                                                                                                       18. Arenas A, Dı́az-Guilera A, Guimerà R (2001) Communication in networks with             34. Henkel M, Hinrichsen H, Lüfcbeck S (2008) Non-Equilibrium Phase Transitions
+                                                                                                           hierarchical branching. Phys Rev Lett 86:3196–3199.                                         (Springer, Dordrecht, The Netherlands), Vol 1.
+                                                                                                       19. Echenique P, Gómez-Gardeñes J, Moreno Y (2005) Dynamics of jamming transitions        35. Marro J, Dickman R (1999) Nonequilibrium Phase Transitions in Lattice Models
+                                                                                                           in complex networks. Europhys Lett 71:325–331.                                              (Cambridge Univ Press, New York).
+                                                                                                       20. Çolak S, Schneider CM, González MC (2013) On the role of spatial dynamics and         36. Grassberger P, Krause F, von der Twer T (1984) A new type of kinetic critical
+                                                                                                           topology on network flows. New J Phys 15:113037.                                            phenomenon. J Phys A Math Gen 17:L105–L109.
+                                                                                                       21. Toole JL, et al. (2015) The path most traveled: Travel demand estimation using big      37. Mun Si, Konishi Kj, Yoshikawa K (2003) Optimal cordon pricing. J Urban Econ 54:21–
+                                                                                                           data resources. Transport Res C Emerg Technol 58:162–167.                                   38.
+                                                                                                       22. Çolak S, Lima A, González MC (2016) Understanding congested travel in urban areas.    38. Kraus M (1989) The welfare gains from pricing road congestion using automatic
+                                                                                                           Nat Commun 7:10793.                                                                         vehicle identification and on vehicle meters. J Urban Econ 25:261–281.
+                                                                                                       23. Li D, et al. (2015) Percolation transition in dynamical traffic network with evolving   39. Solé-Ribalta A, Gómez S, Arenas A (2017) Decongestion of urban areas with hotspot
+                                                                                                           critical bottlenecks. Proc Natl Acad Sci USA 112:669–672.                                   pricing. Netw Spat Econ 18:33–50.
+                                                                                                       24. Alexander L, Jiang S, Murga M, González MC (2015) Origin-destination trips by pur-     40. Zhang J, Pourazarm S, Cassandras CG, Paschalidis IC (2018) The price of anarchy in
+                                                                                                           pose and time of day inferred from mobile phone data. Transport Res C Emerg                 transportation networks: Data-driven evaluation and reduction strategies. Proc IEEE
+                                                                                                           Technol 58:240–250.                                                                         106:538–553.
+Downloaded from https://www.pnas.org by 23.93.169.218 on May 24, 2024 from IP address 23.93.169.218.
+
+
+
+
+                                                                                                                                                                                                                                                                                               ENGINEERING
+
+
+
+
+                                                                                                       Olmos et al.                                                                                                     PNAS | December 11, 2018 | vol. 115 | no. 50 | 12661

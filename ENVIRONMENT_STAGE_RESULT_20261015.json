@@ -1,0 +1,46 @@
+{
+  "scope": "environment preparation; not scientific effect analysis",
+  "task_counts": {
+    "cancelled": 4,
+    "done": 12,
+    "failed": 2
+  },
+  "verified_hpc_nodes": [
+    "node001",
+    "node002",
+    "node004",
+    "node005",
+    "node006",
+    "node007"
+  ],
+  "verified_hpc_physical_cores": 512,
+  "online_runtime_ready": [
+    "311linux",
+    "gpu1",
+    "gpu2"
+  ],
+  "deferred_nodes": {
+    "node003": "t0083 cancelled before execution; no per-node proof"
+  },
+  "merge_checks": [
+    "exact task coverage",
+    "unique task IDs",
+    "terminal state and exit code",
+    "node-to-task-to-proof identity",
+    "matching worker dependency profile",
+    "cancelled/failed attempts retained separately"
+  ],
+  "scientific_simulations_started": 0,
+  "scientific_outputs_available_from_this_campaign": 0,
+  "next_scientific_dependencies": [
+    "T105 supported native common accounting",
+    "T107 two implementation-valid local controllers"
+  ],
+  "next_city_campaign": "T115 waits for T105 and T107; no automatic simulation dispatch",
+  "merge_tests": {
+    "valid_case": 1,
+    "rejected_invalid_cases": 5
+  },
+  "processed_on": "311linux",
+  "processed_at_utc": "2026-10-15T10:10:39.984644+00:00"
+}

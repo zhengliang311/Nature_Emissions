@@ -1,0 +1,279 @@
+{
+  "schema": "paper1_ns_v7_reproducibility_sha256_v1",
+  "generated_utc": "2026-12-27T16:06:26.722412+00:00",
+  "total_files": 68,
+  "files": {
+    "07_submission_package_paper1_ns_v7/01_Main_Manuscript/NS_Main_Manuscript_V7.docx": {
+      "bytes": 3360275,
+      "sha256": "4628a040c88b71cc9acd2313c302c3a44226d273050afd9646e6fe0b78296636"
+    },
+    "07_submission_package_paper1_ns_v7/01_Main_Manuscript/NS_Main_Manuscript_V7.md": {
+      "bytes": 46967,
+      "sha256": "2b98c0afe98365005a3c0fcb4cf620c560e90a98ae12db93566939dd128c9892"
+    },
+    "07_submission_package_paper1_ns_v7/01_Main_Manuscript/NS_Main_Manuscript_V7.pdf": {
+      "bytes": 701955,
+      "sha256": "e60de8e53284bd4860de45cdd13effef23b1d7af34f090dc6365c90fe1f94753"
+    },
+    "07_submission_package_paper1_ns_v7/01_Main_Manuscript/NS_Main_Manuscript_V7.tex": {
+      "bytes": 61799,
+      "sha256": "0160c047f7f93d06b1032d94ac3317aa5bb3a15237c6921e415afdcc7cd54a94"
+    },
+    "07_submission_package_paper1_ns_v7/02_Supplementary_Information/NS_Supplementary_Information_V7.docx": {
+      "bytes": 23260,
+      "sha256": "fe2fa91ac655fc1694b3992ee1daee663ddd362b7a347e1cb31948e76e7e28de"
+    },
+    "07_submission_package_paper1_ns_v7/02_Supplementary_Information/NS_Supplementary_Information_V7.md": {
+      "bytes": 24468,
+      "sha256": "da4357e8391aebb5f566c8afd3ae01f2d5a5f8deba00b8ebc16ac10be9162a8c"
+    },
+    "07_submission_package_paper1_ns_v7/02_Supplementary_Information/NS_Supplementary_Information_V7.pdf": {
+      "bytes": 118797,
+      "sha256": "e1fcc68a2d81ad886147878408dfa437c68c203af513a22e6bb2e524f587a8d9"
+    },
+    "07_submission_package_paper1_ns_v7/03_Figures_HighRes/Fig1_CrossScale_Divergence_And_MFD.pdf": {
+      "bytes": 280697,
+      "sha256": "d8dae1191c3feb06861ac3b8c79b3fb9e1f7d427ca43f611817f063b1b776365"
+    },
+    "07_submission_package_paper1_ns_v7/03_Figures_HighRes/Fig1_CrossScale_Divergence_And_MFD.png": {
+      "bytes": 1129491,
+      "sha256": "22b90e609ebb0a55b0d75adf83c21d912a04586c19b213e6fa0225cc28ba5e5d"
+    },
+    "07_submission_package_paper1_ns_v7/03_Figures_HighRes/Fig1_CrossScale_Divergence_And_MFD.svg": {
+      "bytes": 1217966,
+      "sha256": "3c242846428fce34d2d85fb13f6336e8a72809da7dfab0d00097552761661104"
+    },
+    "07_submission_package_paper1_ns_v7/03_Figures_HighRes/Fig2_Actuated_Causality_And_Phase_Transition.pdf": {
+      "bytes": 69817,
+      "sha256": "7f2acc5eff7b41a29a8ef74e090b2b796b62ad2a84d8efbcbc4f37b67a7d6718"
+    },
+    "07_submission_package_paper1_ns_v7/03_Figures_HighRes/Fig2_Actuated_Causality_And_Phase_Transition.png": {
+      "bytes": 658647,
+      "sha256": "321310c202c71f69f3927767d9929468d9aaa2a05fbca798ab4728c5538bfc60"
+    },
+    "07_submission_package_paper1_ns_v7/03_Figures_HighRes/Fig2_Actuated_Causality_And_Phase_Transition.svg": {
+      "bytes": 198070,
+      "sha256": "1dfd5a12492f00e1220f6a2bbbf2514fbc8f8e39e8ae672c0485b3b51f29d627"
+    },
+    "07_submission_package_paper1_ns_v7/03_Figures_HighRes/Fig3_Universal_Criticality_Law_And_Shapley.pdf": {
+      "bytes": 72845,
+      "sha256": "37b2aa38d222daf4a39cd3c5f327cce9cbd92c0d83cd6781410ac4ca5825c413"
+    },
+    "07_submission_package_paper1_ns_v7/03_Figures_HighRes/Fig3_Universal_Criticality_Law_And_Shapley.png": {
+      "bytes": 686261,
+      "sha256": "9ee17206fc2c2277b583fc95573ae61271f69ac5c25afa083c74cab4dad503ba"
+    },
+    "07_submission_package_paper1_ns_v7/03_Figures_HighRes/Fig3_Universal_Criticality_Law_And_Shapley.svg": {
+      "bytes": 176779,
+      "sha256": "df86f6637ebdf2934fff9445b6b2b999345c6fa932392ba0b67a4e4ec9a254ec"
+    },
+    "07_submission_package_paper1_ns_v7/03_Figures_HighRes/Fig4_DIEco_Universal_Transfer_And_Pareto.pdf": {
+      "bytes": 63039,
+      "sha256": "6afe5e919b49aa407d70fab0f2de6709c8f32b0d38c36ac7ef53ca01c3a19add"
+    },
+    "07_submission_package_paper1_ns_v7/03_Figures_HighRes/Fig4_DIEco_Universal_Transfer_And_Pareto.png": {
+      "bytes": 528262,
+      "sha256": "66ca430dde17c33793d6807682656551285893bfcc32ac36b982074310c38dab"
+    },
+    "07_submission_package_paper1_ns_v7/03_Figures_HighRes/Fig4_DIEco_Universal_Transfer_And_Pareto.svg": {
+      "bytes": 154896,
+      "sha256": "33063a0bdaf139d3a9883afd074a264e7f7cc7f43ef8fca4a0b5bde90b69d985"
+    },
+    "07_submission_package_paper1_ns_v7/03_Figures_HighRes/Fig5_Metropolitan_Equilibrium_Global_Scaling_Governance.pdf": {
+      "bytes": 74710,
+      "sha256": "cd0e41605aa005fc0147aa6fc480162fd746245d01171972d39f79e8d8b45370"
+    },
+    "07_submission_package_paper1_ns_v7/03_Figures_HighRes/Fig5_Metropolitan_Equilibrium_Global_Scaling_Governance.png": {
+      "bytes": 637613,
+      "sha256": "0f036b11d0c0a4f745d0e459bd86b965a23c2db4f59dcfe13cd23339f27c3cd5"
+    },
+    "07_submission_package_paper1_ns_v7/03_Figures_HighRes/Fig5_Metropolitan_Equilibrium_Global_Scaling_Governance.svg": {
+      "bytes": 179813,
+      "sha256": "75db477959e8e41de04f0584944c5878411637af4a1510451f88c7f318d613b0"
+    },
+    "07_submission_package_paper1_ns_v7/04_Source_Data/Source_Data_Fig1.xlsx": {
+      "bytes": 22170,
+      "sha256": "4f4902199f379f679449e48c4becd65cce6e1866cc7d8084e6065b94e824af2d"
+    },
+    "07_submission_package_paper1_ns_v7/04_Source_Data/Source_Data_Fig2.xlsx": {
+      "bytes": 25323,
+      "sha256": "545b1a8ee2d20139d1f94e6366e98956a795c5692e4485ff262ae031c80706f9"
+    },
+    "07_submission_package_paper1_ns_v7/04_Source_Data/Source_Data_Fig3.xlsx": {
+      "bytes": 10963,
+      "sha256": "e945106bd5ee5009fb602ef1fcbe578bdb6167c9fff30d72df631b92c61f0c28"
+    },
+    "07_submission_package_paper1_ns_v7/04_Source_Data/Source_Data_Fig4.xlsx": {
+      "bytes": 7143,
+      "sha256": "7db6ff4bab03c9b0461a334d76e5aac014acb9fed9ace966f64c1a14d3edc351"
+    },
+    "07_submission_package_paper1_ns_v7/04_Source_Data/Source_Data_Fig5.xlsx": {
+      "bytes": 12047,
+      "sha256": "d51ad4d46e810544378c22ab10048f449b92a0029a320cca90a3d365b832d2bd"
+    },
+    "07_submission_package_paper1_ns_v7/05_Editorial_Submission_Forms/Cover_Letter_Nature_Sustainability_V7.docx": {
+      "bytes": 13892,
+      "sha256": "daf4f5e3424a293bd567cf7694a4a4142ca05de1ec9f78296d30bb94d6d31ba7"
+    },
+    "07_submission_package_paper1_ns_v7/05_Editorial_Submission_Forms/Cover_Letter_Nature_Sustainability_V7.md": {
+      "bytes": 5523,
+      "sha256": "3c43c91d3db6c070438a5780b364ddc7e93f67e68e91dabc634f3e3f91592bcd"
+    },
+    "07_submission_package_paper1_ns_v7/05_Editorial_Submission_Forms/Cover_Letter_Nature_Sustainability_V7.pdf": {
+      "bytes": 91186,
+      "sha256": "1892bb832390e5283a1c3d66b5ea7b38e47f9b06b00398a3300af791518d4386"
+    },
+    "07_submission_package_paper1_ns_v7/05_Editorial_Submission_Forms/Nature_Portfolio_Reporting_Summary_V7.docx": {
+      "bytes": 12995,
+      "sha256": "11ec2df398ab7d7bfca181f4dea7192ded76595398f9428c5ca3b13d0f98f352"
+    },
+    "07_submission_package_paper1_ns_v7/05_Editorial_Submission_Forms/Nature_Portfolio_Reporting_Summary_V7.md": {
+      "bytes": 3458,
+      "sha256": "1d7086c35c33a8fb662bd4017b760885c72bb599ed3f4ca71cc726dda7399538"
+    },
+    "07_submission_package_paper1_ns_v7/05_Editorial_Submission_Forms/Nature_Portfolio_Reporting_Summary_V7.pdf": {
+      "bytes": 77097,
+      "sha256": "a8e035b38a0dfa7d5b70376fdb090b2ca38665bcf091d27df55ccb4402f4ae30"
+    },
+    "07_submission_package_paper1_ns_v7/06_Code_and_Data_Reproducibility_Release/BUILD_MANIFEST_V7.json": {
+      "bytes": 879,
+      "sha256": "a9808130deffe0553df2d2a2c290ac383b239c39cee3dd426e3cd67c827ae9b8"
+    },
+    "07_submission_package_paper1_ns_v7/06_Code_and_Data_Reproducibility_Release/canonical_data/FormalV7DischargeInvarianceLaws.lean": {
+      "bytes": 17779,
+      "sha256": "ca500d60820ee35b96bfdcb1f2eef538b50247c3b6cdc222f02a957763cc294c"
+    },
+    "07_submission_package_paper1_ns_v7/06_Code_and_Data_Reproducibility_Release/canonical_data/GATE_V7_1_CERTIFICATION.json": {
+      "bytes": 15501,
+      "sha256": "66b9a3bb1bfa335934e1b37a6bc66713fcd54c820334476906f73ddf3d03665c"
+    },
+    "07_submission_package_paper1_ns_v7/06_Code_and_Data_Reproducibility_Release/canonical_data/V7_0_MULTICITY_EMPIRICAL_GROUNDING.json": {
+      "bytes": 7556,
+      "sha256": "b8ce58062fff99b06c283f0fdce4c4c7dc2f6076c3e59fb76eafc7e5e512897c"
+    },
+    "07_submission_package_paper1_ns_v7/06_Code_and_Data_Reproducibility_Release/canonical_data/V7_0_NGSIM_SIGNALIZED_EMPIRICAL_BENCHMARK.json": {
+      "bytes": 2255,
+      "sha256": "5a973b88b5987aacfcbbfec752dc1f7c68f38452d2108cfd4537431cd793db1e"
+    },
+    "07_submission_package_paper1_ns_v7/06_Code_and_Data_Reproducibility_Release/canonical_data/V7_0_SIND_3CITY_EMPIRICAL_BENCHMARK.json": {
+      "bytes": 1569,
+      "sha256": "e938ad1c1dd8f393b047ed4fda86a3f863947adc74a48d21a74e171a7ef61198"
+    },
+    "07_submission_package_paper1_ns_v7/06_Code_and_Data_Reproducibility_Release/canonical_data/V7_2_MASTER_SUMMARY.json": {
+      "bytes": 507378,
+      "sha256": "bfd6d61c2e8405760b044b0f0e78469ed7c95f03ee48abf546109212f2a2fb5d"
+    },
+    "07_submission_package_paper1_ns_v7/06_Code_and_Data_Reproducibility_Release/canonical_data/V7_3_CRITICALITY_LAW_RESULTS.json": {
+      "bytes": 198252,
+      "sha256": "7c86bcea37543111e56fa2bceb7f8a1d5b4041de67834ece231a7b793ebe873b"
+    },
+    "07_submission_package_paper1_ns_v7/06_Code_and_Data_Reproducibility_Release/canonical_data/V7_5_CITYWIDE_MATSIM_SUMMARY.json": {
+      "bytes": 44615,
+      "sha256": "18c070975d59046769b5f2ad7cc5275db7377832969cf1cd75abd3f21da1502c"
+    },
+    "07_submission_package_paper1_ns_v7/06_Code_and_Data_Reproducibility_Release/canonical_data/V7_5_CITYWIDE_MATSIM_TVN_ID1_BASELINES.json": {
+      "bytes": 2054,
+      "sha256": "52811b554e6052c9d6ea04ba088eb1ba4bdd5c34ab9b352d9fa2fb999995fd80"
+    },
+    "07_submission_package_paper1_ns_v7/06_Code_and_Data_Reproducibility_Release/canonical_data/V7_5_EMPIRICAL_TRANSFER_FACTORS.json": {
+      "bytes": 12905,
+      "sha256": "aa5df91ba8a3c31c1f44b2ac54df9c52820ec1ad92f2e4f92b78e884ac8e23c7"
+    },
+    "07_submission_package_paper1_ns_v7/06_Code_and_Data_Reproducibility_Release/canonical_data/V7_5_GLOBAL_EMPIRICAL_SCALING.json": {
+      "bytes": 26704,
+      "sha256": "b688d6f3154cf653aa9a0d217d6bfddf5666aea006631774a0538d6f669d0f04"
+    },
+    "07_submission_package_paper1_ns_v7/06_Code_and_Data_Reproducibility_Release/FORENSIC_AUDIT_REPORT_V7.json": {
+      "bytes": 816,
+      "sha256": "c2f77a9ef07900289fb49d1cd658775577567359458f879a53a66fc5e2aca7c3"
+    },
+    "07_submission_package_paper1_ns_v7/build_v7_submission_package.py": {
+      "bytes": 7821,
+      "sha256": "51b4787a184eb77afb88fde64e09bb6d7dd68678d94d3a2420f3b6cb30b8f68e"
+    },
+    "07_submission_package_paper1_ns_v7/nature_v7_header.tex": {
+      "bytes": 2437,
+      "sha256": "78a0b39256053d1a0ec3f29d715a0ee3f4a0d003dc87a27444611f3aa145a991"
+    },
+    "05_experiment_runs/stage10_v7_rebirth/GATE_V7_1_CERTIFICATION.json": {
+      "bytes": 15501,
+      "sha256": "66b9a3bb1bfa335934e1b37a6bc66713fcd54c820334476906f73ddf3d03665c"
+    },
+    "05_experiment_runs/stage10_v7_rebirth/V7_0_MULTICITY_EMPIRICAL_GROUNDING.json": {
+      "bytes": 7556,
+      "sha256": "b8ce58062fff99b06c283f0fdce4c4c7dc2f6076c3e59fb76eafc7e5e512897c"
+    },
+    "05_experiment_runs/stage10_v7_rebirth/V7_0_NGSIM_SIGNALIZED_EMPIRICAL_BENCHMARK.json": {
+      "bytes": 2255,
+      "sha256": "5a973b88b5987aacfcbbfec752dc1f7c68f38452d2108cfd4537431cd793db1e"
+    },
+    "05_experiment_runs/stage10_v7_rebirth/V7_0_SIND_3CITY_EMPIRICAL_BENCHMARK.json": {
+      "bytes": 1569,
+      "sha256": "e938ad1c1dd8f393b047ed4fda86a3f863947adc74a48d21a74e171a7ef61198"
+    },
+    "05_experiment_runs/stage10_v7_rebirth/V7_2_MASTER_SUMMARY.json": {
+      "bytes": 507378,
+      "sha256": "bfd6d61c2e8405760b044b0f0e78469ed7c95f03ee48abf546109212f2a2fb5d"
+    },
+    "05_experiment_runs/stage10_v7_rebirth/V7_3_BERLIN32_BASE_NOECO_TELEMETRY.json": {
+      "bytes": 16383,
+      "sha256": "df46c19a9c2ca199c604fb1e5d02984c4d17c8894b0929f4995c7e38a40edd1f"
+    },
+    "05_experiment_runs/stage10_v7_rebirth/V7_3_BERLIN32_EXANTE_PHYSICS.json": {
+      "bytes": 57816,
+      "sha256": "4554de024258b403fe58017bd6c68b5aeda13905b9f503d31e79ce3576a4132d"
+    },
+    "05_experiment_runs/stage10_v7_rebirth/V7_3_CRITICALITY_LAW_RESULTS.json": {
+      "bytes": 198252,
+      "sha256": "7c86bcea37543111e56fa2bceb7f8a1d5b4041de67834ece231a7b793ebe873b"
+    },
+    "05_experiment_runs/stage10_v7_rebirth/V7_3_CROSSCITY20_EXANTE_PHYSICS.json": {
+      "bytes": 50667,
+      "sha256": "8f6118a9dcc66c94a47bff7ac6bf555e2b0891f9abbe1b1d5164804dc42d139c"
+    },
+    "05_experiment_runs/stage10_v7_rebirth/V7_3_CROSSCITY28_BASE_NOECO_TELEMETRY.json": {
+      "bytes": 8802,
+      "sha256": "ea41075111db55fa7c31b03a6040e712660441dee6a6c16020942d8943aaaeaa"
+    },
+    "05_experiment_runs/stage10_v7_rebirth/V7_5_CITYWIDE_MATSIM_SUMMARY.json": {
+      "bytes": 44615,
+      "sha256": "18c070975d59046769b5f2ad7cc5275db7377832969cf1cd75abd3f21da1502c"
+    },
+    "05_experiment_runs/stage10_v7_rebirth/V7_5_CITYWIDE_MATSIM_SUMMARY_A_gp.json": {
+      "bytes": 5039,
+      "sha256": "c2dedfc5f5b07e6162d3c31ad2d86d8dfe24a389b5bea1ad5044ed0f75c48357"
+    },
+    "05_experiment_runs/stage10_v7_rebirth/V7_5_CITYWIDE_MATSIM_SUMMARY_A_gq.json": {
+      "bytes": 9176,
+      "sha256": "d08ed5a88195872a194b75dce2c7e72a29cc0f8182532921245b4444065833d7"
+    },
+    "05_experiment_runs/stage10_v7_rebirth/V7_5_CITYWIDE_MATSIM_SUMMARY_F_all6.json": {
+      "bytes": 11999,
+      "sha256": "523b07f9932c79f6e346663b9b60f39dbc6e8ee295fbf5ec7c6eb292440946e3"
+    },
+    "05_experiment_runs/stage10_v7_rebirth/V7_5_CITYWIDE_MATSIM_SUMMARY_R_gp.json": {
+      "bytes": 5045,
+      "sha256": "8f5cd082bc7df298081ff57d06349fcb0495589b145d7d253009d27a3f543754"
+    },
+    "05_experiment_runs/stage10_v7_rebirth/V7_5_CITYWIDE_MATSIM_SUMMARY_R_gq.json": {
+      "bytes": 8508,
+      "sha256": "8f0f5715a245cc201ccf45b8ef254120023638ec40f17fdcc505700401dde005"
+    },
+    "05_experiment_runs/stage10_v7_rebirth/V7_5_CITYWIDE_MATSIM_TVN_ID1_BASELINES.json": {
+      "bytes": 2054,
+      "sha256": "52811b554e6052c9d6ea04ba088eb1ba4bdd5c34ab9b352d9fa2fb999995fd80"
+    },
+    "05_experiment_runs/stage10_v7_rebirth/V7_5_EMPIRICAL_TRANSFER_FACTORS.json": {
+      "bytes": 12905,
+      "sha256": "aa5df91ba8a3c31c1f44b2ac54df9c52820ec1ad92f2e4f92b78e884ac8e23c7"
+    },
+    "05_experiment_runs/stage10_v7_rebirth/V7_5_GLOBAL_EMPIRICAL_SCALING.json": {
+      "bytes": 26704,
+      "sha256": "b688d6f3154cf653aa9a0d217d6bfddf5666aea006631774a0538d6f669d0f04"
+    },
+    "scripts/stage10_v7_rebirth/FormalV7DischargeInvarianceLaws.lean": {
+      "bytes": 17779,
+      "sha256": "ca500d60820ee35b96bfdcb1f2eef538b50247c3b6cdc222f02a957763cc294c"
+    }
+  }
+}

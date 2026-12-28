@@ -1,0 +1,37 @@
+# MATSim 2025 B1_route_only Runtime Config
+
+Status: generated for a synthetic behavior run.
+
+Behavior layer: route choice only
+Iterations: 0-20
+
+Strategies:
+
+- ChangeExpBeta: 0.80
+- ReRoute: 0.20
+
+Mode counts in initial plans:
+
+- car: 709
+- pt: 186
+- walk: 105
+
+Important limitations:
+
+- This is still a runtime check, not a calibrated behavior experiment.
+- `pt` is teleported; no transit schedule is claimed.
+- Opening and closing times are added only to make departure-time mutation identifiable.
+
+Expected output directory:
+
+- `05_experiment_runs/phase3_outer_loop_feedback_mvp/runs/B1_route_only_sumo_sweep_d4_b3p5_twcap_feedback_v1_20it`
+
+SUMO-derived feedback:
+
+- Source measured table: `05_experiment_runs/phase3_outer_loop_feedback_mvp/feedback_tables/sumo_sweep_time_windowed_feedback_v1.csv`
+- Network correction table: `05_experiment_runs/phase3_outer_loop_feedback_mvp/feedback_tables/sumo_sweep_time_windowed_capacity_network_corrections_v1.csv`
+- Source SUMO run: `B1_baseline_20it_sweep_d4_b3p5_tau2p5_gap8p0`
+- Corrected links: 32
+- Freespeed factor min/mean/max: 0.100/0.675/0.944
+- Injection method: static network freespeed correction from measured SUMO edgeData; capacity unchanged
+- Output variant: `B1_route_only_sumo_sweep_d4_b3p5_twcap_feedback_v1_20it`

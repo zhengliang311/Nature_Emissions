@@ -1,0 +1,350 @@
+{
+  "schema": "v7_0_multicity_empirical_grounding_v1",
+  "zurich_miv_2024": {
+    "status": "ok",
+    "source": "Stadt Zuerich Open Data MIV 2024",
+    "rows_parsed": 1794699,
+    "n_directional_detectors": 203,
+    "m_cap_p90_over_cap_median": 0.8541,
+    "m_cap_p75": 0.9567,
+    "m_cap_p90": 0.9792,
+    "frac_ge_0p75": 0.6256,
+    "frac_ge_0p85": 0.5123,
+    "median_peak_q_veh_h": 439.0,
+    "m_cap_hist_10bins": [
+      0,
+      0,
+      1,
+      8,
+      21,
+      15,
+      21,
+      22,
+      33,
+      82
+    ]
+  },
+  "berlin_teu_2023": {
+    "status": "ok",
+    "source": "Berlin VIZ TEU Inductive Loops 2023",
+    "n_detectors": 221,
+    "m_cap_p90_over_cap_median": 0.8206,
+    "frac_ge_0p75": 0.6471,
+    "frac_ge_0p85": 0.4344,
+    "median_peak_speed_kmh": 43.0,
+    "m_cap_hist_10bins": [
+      0,
+      0,
+      1,
+      0,
+      5,
+      21,
+      35,
+      36,
+      57,
+      66
+    ]
+  },
+  "paris_loops_live": {
+    "status": "ok",
+    "source": "Ville de Paris OpenData comptages-routiers-permanents",
+    "n_records": 1700,
+    "n_unique_arcs": 429,
+    "flow_q_median_veh_h": 499.0,
+    "occ_k_median_pct": 6.59,
+    "occ_k_p75_pct": 12.25,
+    "occ_k_p90_pct": 22.09,
+    "frac_occ_ge_15pct": 0.1988,
+    "frac_occ_ge_25pct": 0.0776
+  },
+  "trafficgcn_40cities": {
+    "status": "ok",
+    "source": "https://github.com/TrafficGCN/40_cities_osmnx_adjacency_matrices_for_graph_convolutional_networks",
+    "branch": "main",
+    "n_cities": 40,
+    "city_names": [
+      "adj_matrix",
+      "augsburg",
+      "basel",
+      "bern",
+      "birmingham",
+      "bolton",
+      "bordeaux",
+      "bremen",
+      "cagliari",
+      "constance",
+      "darmstadt",
+      "essen",
+      "frankfurt",
+      "graz",
+      "groningen",
+      "hamburg",
+      "innsbruck",
+      "kassel",
+      "london",
+      "losangeles",
+      "luzern",
+      "madrid",
+      "manchester",
+      "marseille",
+      "melbourne",
+      "munich",
+      "paris",
+      "rotterdam",
+      "santander",
+      "speyer",
+      "strasbourg",
+      "stuttgart",
+      "taipeh",
+      "torino",
+      "toronto",
+      "toulouse",
+      "utrecht",
+      "vilnius",
+      "wolfsburg",
+      "zurich"
+    ],
+    "cities": {
+      "adj_matrix": {
+        "total_bytes": 747202279,
+        "n_nodes": 77,
+        "n_edges": 5744,
+        "mean_degree": 74.597
+      },
+      "augsburg": {
+        "total_bytes": 45049966,
+        "n_nodes": 0,
+        "n_edges": 0,
+        "mean_degree": 0.0
+      },
+      "basel": {
+        "total_bytes": 2018671,
+        "n_nodes": 0,
+        "n_edges": 2016,
+        "mean_degree": 0.0
+      },
+      "bern": {
+        "total_bytes": 23088297,
+        "n_nodes": 0,
+        "n_edges": 2016,
+        "mean_degree": 0.0
+      },
+      "birmingham": {
+        "total_bytes": 1777893,
+        "n_nodes": 0,
+        "n_edges": 2497,
+        "mean_degree": 0.0
+      },
+      "bolton": {
+        "total_bytes": 5188425,
+        "n_nodes": 0,
+        "n_edges": 1487,
+        "mean_degree": 0.0
+      },
+      "bordeaux": {
+        "total_bytes": 15532499,
+        "n_nodes": 0,
+        "n_edges": 2016,
+        "mean_degree": 0.0
+      },
+      "bremen": {
+        "total_bytes": 46001097,
+        "n_nodes": 0,
+        "n_edges": 0,
+        "mean_degree": 0.0
+      },
+      "cagliari": {
+        "total_bytes": 38360655,
+        "n_nodes": 0,
+        "n_edges": 0,
+        "mean_degree": 0.0
+      },
+      "constance": {
+        "total_bytes": 4008996,
+        "n_nodes": 0,
+        "n_edges": 0,
+        "mean_degree": 0.0
+      },
+      "darmstadt": {
+        "total_bytes": 119930417,
+        "n_nodes": 0,
+        "n_edges": 0,
+        "mean_degree": 0.0
+      },
+      "essen": {
+        "total_bytes": 6710813,
+        "n_nodes": 0,
+        "n_edges": 0,
+        "mean_degree": 0.0
+      },
+      "frankfurt": {
+        "total_bytes": 775962,
+        "n_nodes": 0,
+        "n_edges": 0,
+        "mean_degree": 0.0
+      },
+      "graz": {
+        "total_bytes": 10601909,
+        "n_nodes": 0,
+        "n_edges": 0,
+        "mean_degree": 0.0
+      },
+      "groningen": {
+        "total_bytes": 1030379,
+        "n_nodes": 0,
+        "n_edges": 525,
+        "mean_degree": 0.0
+      },
+      "hamburg": {
+        "total_bytes": 399923302,
+        "n_nodes": 0,
+        "n_edges": 0,
+        "mean_degree": 0.0
+      },
+      "innsbruck": {
+        "total_bytes": 3153137,
+        "n_nodes": 0,
+        "n_edges": 8640,
+        "mean_degree": 0.0
+      },
+      "kassel": {
+        "total_bytes": 8839632,
+        "n_nodes": 0,
+        "n_edges": 0,
+        "mean_degree": 0.0
+      },
+      "london": {
+        "total_bytes": 626439355,
+        "n_nodes": 0,
+        "n_edges": 0,
+        "mean_degree": 0.0
+      },
+      "losangeles": {
+        "total_bytes": 133607714,
+        "n_nodes": 0,
+        "n_edges": 0,
+        "mean_degree": 0.0
+      },
+      "luzern": {
+        "total_bytes": 341420692,
+        "n_nodes": 0,
+        "n_edges": 0,
+        "mean_degree": 0.0
+      },
+      "madrid": {
+        "total_bytes": 77873548,
+        "n_nodes": 0,
+        "n_edges": 0,
+        "mean_degree": 0.0
+      },
+      "manchester": {
+        "total_bytes": 33559747,
+        "n_nodes": 0,
+        "n_edges": 0,
+        "mean_degree": 0.0
+      },
+      "marseille": {
+        "total_bytes": 34251218,
+        "n_nodes": 0,
+        "n_edges": 0,
+        "mean_degree": 0.0
+      },
+      "melbourne": {
+        "total_bytes": 10658692,
+        "n_nodes": 0,
+        "n_edges": 0,
+        "mean_degree": 0.0
+      },
+      "munich": {
+        "total_bytes": 4332643,
+        "n_nodes": 0,
+        "n_edges": 288,
+        "mean_degree": 0.0
+      },
+      "paris": {
+        "total_bytes": 21996569,
+        "n_nodes": 0,
+        "n_edges": 8036,
+        "mean_degree": 0.0
+      },
+      "rotterdam": {
+        "total_bytes": 11668962,
+        "n_nodes": 0,
+        "n_edges": 0,
+        "mean_degree": 0.0
+      },
+      "santander": {
+        "total_bytes": 7922878,
+        "n_nodes": 0,
+        "n_edges": 2239,
+        "mean_degree": 0.0
+      },
+      "speyer": {
+        "total_bytes": 16709090,
+        "n_nodes": 0,
+        "n_edges": 0,
+        "mean_degree": 0.0
+      },
+      "strasbourg": {
+        "total_bytes": 17190402,
+        "n_nodes": 0,
+        "n_edges": 0,
+        "mean_degree": 0.0
+      },
+      "stuttgart": {
+        "total_bytes": 8205608,
+        "n_nodes": 0,
+        "n_edges": 2304,
+        "mean_degree": 0.0
+      },
+      "taipeh": {
+        "total_bytes": 59717334,
+        "n_nodes": 0,
+        "n_edges": 0,
+        "mean_degree": 0.0
+      },
+      "torino": {
+        "total_bytes": 56418812,
+        "n_nodes": 0,
+        "n_edges": 0,
+        "mean_degree": 0.0
+      },
+      "toronto": {
+        "total_bytes": 19547005,
+        "n_nodes": 0,
+        "n_edges": 0,
+        "mean_degree": 0.0
+      },
+      "toulouse": {
+        "total_bytes": 35203157,
+        "n_nodes": 0,
+        "n_edges": 3360,
+        "mean_degree": 0.0
+      },
+      "utrecht": {
+        "total_bytes": 8685881,
+        "n_nodes": 0,
+        "n_edges": 1152,
+        "mean_degree": 0.0
+      },
+      "vilnius": {
+        "total_bytes": 3481973,
+        "n_nodes": 0,
+        "n_edges": 481,
+        "mean_degree": 0.0
+      },
+      "wolfsburg": {
+        "total_bytes": 17025655,
+        "n_nodes": 0,
+        "n_edges": 6720,
+        "mean_degree": 0.0
+      },
+      "zurich": {
+        "total_bytes": 59498285,
+        "n_nodes": 0,
+        "n_edges": 0,
+        "mean_degree": 0.0
+      }
+    }
+  }
+}

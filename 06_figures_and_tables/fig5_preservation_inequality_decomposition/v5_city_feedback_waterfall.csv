@@ -1,0 +1,6 @@
+term,display_label,delta_city_pct_component,running_city_delta_pct,term_side,interpretation
+B_micro_fixed_route,SUMO fixed-route benefit,-0.686596,-0.686596,benefit,Weighted V5 fixed-route route-slice CO2 benefit used as the AMF denominator.
+R_route_city_absorption,B1 route-choice absorption,0.542626,-0.14397,rebound,Change from fixed-route SUMO signal to B1 route-choice city proxy.
+R_departure_increment,B2 departure-time increment,0.13052399999999997,-0.013446,rebound,Increment from B1 to B2 after departure-time adaptation.
+R_mode_full_behavior_increment,B3 mode/full-behavior increment,0.17225200000000002,0.158806,rebound,Increment from B2 to B3 after full behavior including mode choice.
+B3_final_city_proxy,Final B3 city proxy,0.158806,0.158806,outcome,Observed V5 B3 city tailpipe-proxy direction.

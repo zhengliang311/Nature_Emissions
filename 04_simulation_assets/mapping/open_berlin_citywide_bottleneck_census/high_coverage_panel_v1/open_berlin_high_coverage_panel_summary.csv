@@ -1,0 +1,2 @@
+candidate_links_used,group_count,current_v5_or_completed_group_count,current_v5_or_completed_group_coverage_pct,top_60pct_group_count,top_70pct_group_count,top_80pct_group_count,missing_groups_to_80pct,existing_mitte_ready_groups_to_80pct,new_or_mixed_cutout_groups_to_80pct
+500,266,10,14.351900279199171,67,95,128,67,54,67

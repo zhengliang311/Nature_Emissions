@@ -1,0 +1,16 @@
+offset,seed,city_delta_pct,amf_proxy,delta_car_trips,delta_car_km_pct,direction,boundary_class
+-0.052500,101,-0.139654,0.203401,-347,-0.114307,benefit_preserved,majority_preserved_seed_unstable
+-0.052500,202,0.061588,-0.089700,-74,0.060011,benefit_reversed,majority_preserved_seed_unstable
+-0.052500,303,-0.188894,0.275117,-312,-0.176453,benefit_preserved,majority_preserved_seed_unstable
+-0.053750,101,0.132808,-0.193429,-36,0.136385,benefit_reversed,majority_preserved_seed_unstable
+-0.053750,202,-0.061594,0.089710,-278,-0.065678,benefit_preserved,majority_preserved_seed_unstable
+-0.053750,303,-0.036853,0.053676,-178,-0.024281,benefit_preserved,majority_preserved_seed_unstable
+-0.055000,101,-0.003265,0.004755,-176,-0.014275,benefit_preserved,majority_preserved_seed_unstable
+-0.055000,202,-0.159113,0.231742,-471,-0.162635,benefit_preserved,majority_preserved_seed_unstable
+-0.055000,303,0.041018,-0.059741,-344,0.067255,benefit_reversed,majority_preserved_seed_unstable
+-0.057500,101,-0.014017,0.020415,-135,-0.006096,benefit_preserved,majority_preserved_seed_unstable
+-0.057500,202,-0.086018,0.125281,-232,-0.080218,benefit_preserved,majority_preserved_seed_unstable
+-0.057500,303,0.004599,-0.006699,-287,-0.012714,benefit_reversed,majority_preserved_seed_unstable
+-0.060000,101,-0.110125,0.160392,-279,-0.075364,benefit_preserved,all_seed_preserved
+-0.060000,202,-0.023405,0.034088,-112,-0.037240,benefit_preserved,all_seed_preserved
+-0.060000,303,-0.023637,0.034427,-177,-0.029663,benefit_preserved,all_seed_preserved

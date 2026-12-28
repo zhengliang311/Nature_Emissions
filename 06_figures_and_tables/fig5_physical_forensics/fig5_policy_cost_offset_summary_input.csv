@@ -1,0 +1,6 @@
+offset,n_seeds,preserved_count,preserved_frequency,mean_city_delta_pct,median_city_delta_pct,min_city_delta_pct,max_city_delta_pct,mean_amf_proxy,mean_delta_car_trips,mean_delta_car_km_pct,boundary_class
+-0.0525,3,2,0.666667,-0.088987,-0.139654,-0.188894,0.061588,0.129606,-244.333333,-0.076916,majority_preserved_seed_unstable
+-0.05375,3,2,0.666667,0.011454,-0.036853,-0.061594,0.132808,-0.016681,-164.0,0.015475,majority_preserved_seed_unstable
+-0.055,3,2,0.666667,-0.040453,-0.003265,-0.159113,0.041018,0.058919,-330.333333,-0.036552,majority_preserved_seed_unstable
+-0.0575,3,2,0.666667,-0.031812,-0.014017,-0.086018,0.004599,0.046332,-218.0,-0.033009,majority_preserved_seed_unstable
+-0.06,3,3,1.0,-0.052389,-0.023637,-0.110125,-0.023405,0.076302,-189.333333,-0.047422,all_seed_preserved

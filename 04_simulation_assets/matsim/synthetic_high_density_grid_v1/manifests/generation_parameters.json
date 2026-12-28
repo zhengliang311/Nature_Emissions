@@ -1,0 +1,42 @@
+{
+  "scenario_id": "synthetic_high_density_grid_v1",
+  "generated_at": "2026-05-26T17:44:35",
+  "grid_size": 15,
+  "spacing_m": 250.0,
+  "agents_planned": 1000,
+  "seed": 251920,
+  "modes": [
+    "car",
+    "pt",
+    "walk_bike"
+  ],
+  "road_freespeed_mps": 13.89,
+  "road_capacity_veh_h": 900.0,
+  "road_lanes": 1,
+  "bottleneck_capacity_factor": 0.65,
+  "counts": {
+    "nodes": 225,
+    "directed_links": 840,
+    "signalized_candidate_nodes": 81,
+    "micro_region_links": 32,
+    "entry_gates": 12,
+    "exit_gates": 12,
+    "facilities": 198,
+    "persons": 1000
+  },
+  "link_roles": {
+    "road": 808,
+    "micro_entry": 12,
+    "micro_internal": 6,
+    "micro_exit": 12,
+    "bottleneck": 2
+  },
+  "behavior_variants": [
+    "B0_no_feedback",
+    "B1_route_only",
+    "B2_route_departure",
+    "B3_full_behavior"
+  ],
+  "generated_scope": "scenario_skeleton_without_runtime_validation",
+  "mat_sim_run_performed": false
+}

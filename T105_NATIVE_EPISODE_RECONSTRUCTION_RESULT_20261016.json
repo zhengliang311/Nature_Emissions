@@ -1,0 +1,82 @@
+{
+  "status": "native_origin_requests_and_full_road_episode_routes_reconstructed_common_micro_inputs_not_ready",
+  "source_episodes": 629,
+  "native_vehicle_ids": 481,
+  "source_people": 481,
+  "context_fragments": 845,
+  "retained_context_clocks": 2764,
+  "native_origin_request_events_recovered": 629,
+  "native_origin_request_to_traffic_entry_elapsed_vehicle_s": 19678,
+  "native_origin_request_to_traffic_entry_elapsed_range_s": [
+    1,
+    1258
+  ],
+  "selected_plan_correspondence": {
+    "selected_plan_and_executed_route_match": 629
+  },
+  "episodes_with_context_reentry": 214,
+  "additional_fragments_not_independent_trips": 216,
+  "full_native_route_visits": 94702,
+  "unique_native_route_roads": 21875,
+  "existing_micro_external_roads": 20,
+  "native_route_roads_outside_micro_network": 21855,
+  "whole_episode_routes_covered_by_existing_micro_network": 0,
+  "retained_context_clock_and_fragment_identity_reconciled": true,
+  "full_native_route_topology_issues": 0,
+  "events_receipt": {
+    "events_consumed": 20503034,
+    "last_event_s": 129600,
+    "episode_count": 629,
+    "fragment_count": 845,
+    "context_clock_count": 2764,
+    "request_count": 629,
+    "event_scan_count": 1,
+    "engines_started": 0,
+    "elapsed_s": 56.732224690000294
+  },
+  "plans_receipt": {
+    "expected_people": 481,
+    "found_people": 481,
+    "unique_selected_plan_people": 481,
+    "missing_people": [],
+    "plans_source_scans": 1,
+    "engines_started": 0
+  },
+  "native_context_boundary_requests_recovered": 0,
+  "service_response_mapping_identified": false,
+  "traffic_engines_started": 0,
+  "new_scientific_seeds": 0,
+  "official_baselines_modified": false,
+  "T115_ready": false,
+  "core_progress": "Replace845 independent reference-fragment identities with629 linked native road episodes, their original leg requests and executed full paths. Origin requests are no longer silently replaced by accepted context entry.",
+  "limitations": "Origin requests are not requests at the local boundary; elapsed request-to-traffic-entry time is not measured engine-idling emission. Full native route identity does not create missing microscopic geometry or outside background. No replay, physical full-traffic recovery, controller effect or independent validation is established.",
+  "next_action": "Use the episode manifest and supply contract to choose the common physical execution domain and a supported city/micro supply representation. Do not inject these full paths into the20-road micro network, expand fragments, or start human/control/F/R/A before that new definition is complete.",
+  "planned_departure_equals_observed_request_episodes": 209,
+  "planned_departure_differs_from_observed_request_episodes": 420,
+  "observed_request_minus_planned_departure_range_s": [
+    -1615,
+    17482
+  ],
+  "plan_clock_correction": "Planned departure is not the native event request. Match by actual departure ordinal, mode, vehicle, both endpoints and complete executed route; retain both clocks without substitution.",
+  "supersedes": "analysis/FINAL_RECONSTRUCTION_RESULT.json",
+  "canonical_episode_manifest": "final/native_episode_reference_manifest.json",
+  "supply_and_boundary_contract": "analysis/supply_and_boundary_contract.json",
+  "additional_event_or_plan_source_scans": 0,
+  "authoritative_host": "311linux",
+  "authoritative_result": "/home/zhengliang/Nature_Emissions_Central/repo/Nature_Emissions/05_experiment_runs/phase7_native_episode_reference_reconstruction_20261016/final/FINAL_RECONSTRUCTION_RESULT.json",
+  "source_task_ids": {
+    "events": "t3289",
+    "plans": "t3290",
+    "merge": "t3291",
+    "plan_clock_separation": "t3292"
+  },
+  "focused_tests_passed": 18,
+  "source_task_exit_codes": {
+    "t3289": 0,
+    "t3290": 0,
+    "t3291": 0,
+    "t3292": 0
+  },
+  "scheduler_tracking_note": "All four processes have exited0; queue status remains running with terminal_transition_deferred because terminal log/result diagnosis is pending outside state lock. Do not resubmit these completed input tasks.",
+  "local_copy_scope": "Final small summary only; full episodes, selected plans, path crosswalk, source, network data and logs remain on311linux."
+}

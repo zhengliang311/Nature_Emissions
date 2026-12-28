@@ -1,0 +1,84 @@
+{
+  "status": "reference_regional_partial_accounting_complete_endpoint_reconstruction_not_validated",
+  "cohort_blocks": 845,
+  "selected_source_blocks": 268,
+  "source_vehicle_ids": 481,
+  "source_categories": {
+    "mercedes313": 71,
+    "freight": 44,
+    "vwCaddy": 142,
+    "golf1.4": 358,
+    "light8t": 88,
+    "car": 72,
+    "medium18t": 50,
+    "heavy40t": 20
+  },
+  "reference_profiles": {
+    "delivery_reference": 213,
+    "truck_reference": 202,
+    "passenger_reference": 430
+  },
+  "reference_hot_CO2_kg": {
+    "inside": 44.56903762598728,
+    "outside": 115.34017638555773,
+    "unlocated": 26.125871583099997,
+    "total": 186.03508559464498
+  },
+  "trip_device_hot_CO2_kg": 186.03508559452303,
+  "device_partition_difference_kg": 1.219575551658636e-10,
+  "boundary_residual_CO2_kg": 5.443019773361001,
+  "boundary_quantization_clamp_kg": 1.2200010678498074e-10,
+  "xml_mass_serialization_envelope_kg": 1.82105e-8,
+  "independent_endpoint_reconstruction": {
+    "outside_serialization_envelope": 3,
+    "max_abs_difference_mg": 7376.670512000099,
+    "status": "diagnostic_only_not_a_validated_arrival_reconstruction"
+  },
+  "serialization_envelope_kg": 0.000019204900500006777,
+  "spatial_support_for_reconstructed_rates_kg": {
+    "inside": [
+      44.56903762598728,
+      70.69490920908727
+    ],
+    "outside": [
+      115.34017638555773,
+      141.46604796865773
+    ]
+  },
+  "unlocated_mass_fraction": 0.1404351845760219,
+  "unlocated_movement_reasons_count": {
+    "lane_or_edge_transition_unlocated": 4261,
+    "terminal_movement_not_observed": 845
+  },
+  "exit_clock_difference_s": {
+    "mean": -205.0603550295858,
+    "min": -2388,
+    "p10": -684.9999999999998,
+    "median": -33,
+    "p90": 3,
+    "max": 17
+  },
+  "checks": {
+    "all_845_ids_preserved": true,
+    "recorded_movement_mass_partition_closed": true,
+    "whole_device_mass_residual_nonnegative_within_xml_precision": true,
+    "time_coverage_complete": true,
+    "device_partition_within_xml_precision": true,
+    "mass_partition_closed": true
+  },
+  "unobserved_terminal_rate_steps": 845,
+  "all_per_step_rates_observed": false,
+  "whole_device_mass_closure_by_nonnegative_boundary_residual": true,
+  "max_time_partition_residual_s": 1.1102230246251565e-16,
+  "max_lifecycle_time_coverage_error_s": 0,
+  "new_traffic_engines": 0,
+  "new_seeds": 0,
+  "population_expansion": false,
+  "source_delay_vehicle_s": 0,
+  "reference_model_only": true,
+  "treatment_effect_established": false,
+  "native_city_accounting_established": false,
+  "T115_ready": false,
+  "limitations": "Conditional lane-centre reconstruction with unchanged six-road support and physical planes. Lane/edge transitions, unsupported motion and the unobserved final movement retain their mass as unlocated. Spatial supports are conditional allocation supports, not statistical intervals. The whole-trip device integral minus recorded movement mass is retained entirely as unlocated boundary residual; negative residuals within propagated XML rounding are set to zero with the tiny mass correction reported. This arithmetic closure is not independent arrival-step validation. Speed-difference endpoint reconstruction fails for part of this cohort; its serialization envelope is diagnostic only. Native exit clocks are comparison observations, not imposed reference arrivals. This uncalibrated block-demand cohort is not full native journeys, actual fleet, population or city emissions.",
+  "next_action": "Use this whole-cohort ledger and retained regional supports to define a bounded micro/macro service correspondence; resolve usable local controls before T115. No new human run, profile sweep or seed."
+}

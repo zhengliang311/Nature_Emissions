@@ -1,0 +1,145 @@
+{
+  "status": "complete_runtime_binding_and_interface_construction",
+  "scheduler_task": "t8253",
+  "retained_persons": 49006,
+  "retained_legs": 452773,
+  "runtime_binding_shards": 128,
+  "runtime_membership_exact": true,
+  "private_physical_bodies": 23075,
+  "shared_finite_facilities": 56444,
+  "source_people_with_unresolved_physical_dependencies": 407,
+  "unresolved_dependency_counts": {
+    "source_person_last_meter_speed_unidentified": 376,
+    "vehicle_relocation_not_implemented": 31
+  },
+  "dependency_examples": {
+    "vehicle_relocation_not_implemented": [
+      {
+        "person": "bb_0dbcfec7",
+        "leg": 11,
+        "reason": "vehicle_relocation_not_implemented",
+        "vehicle": "bb_0dbcfec7_car"
+      },
+      {
+        "person": "bb_3c0e1df6",
+        "leg": 14,
+        "reason": "vehicle_relocation_not_implemented",
+        "vehicle": "bb_3c0e1df6_car"
+      },
+      {
+        "person": "bb_48d448b8",
+        "leg": 5,
+        "reason": "vehicle_relocation_not_implemented",
+        "vehicle": "bb_48d448b8_car"
+      }
+    ],
+    "source_person_last_meter_speed_unidentified": [
+      {
+        "person": "commercialPersonTraffic_12051000_4_1",
+        "reason": "source_person_last_meter_speed_unidentified"
+      },
+      {
+        "person": "commercialPersonTraffic_12051000_5_19",
+        "reason": "source_person_last_meter_speed_unidentified"
+      },
+      {
+        "person": "commercialPersonTraffic_12054000_2_176",
+        "reason": "source_person_last_meter_speed_unidentified"
+      }
+    ]
+  },
+  "identified_person_walk_speeds_m_s": {
+    "1.23": 43595
+  },
+  "physical_bodies_reused_across_source_legs": 22558,
+  "input_only_passenger_paths_touching_development_corridor": {
+    "persons": 81,
+    "physical_bodies": 81,
+    "legs": 85,
+    "target_edge": "60333313",
+    "equipment_not_selected": true,
+    "observed_controller_exposure_or_treatment_effect": false
+  },
+  "branches": {
+    "ride": {
+      "status": "adopted_fixed_fleet_source_profile_endpoint_inputs_complete_native_join_pending",
+      "interface": "ride/INTERFACE.json"
+    },
+    "adaptation": {
+      "status": "implementation_closed_parent_binding_pending",
+      "interface": "adaptation/INTERFACE.json"
+    },
+    "controller": {
+      "status": "shared_runtime_owner_implemented_five_new_tests_passed_full_lifecycle_pending",
+      "interface": "controller/INTERFACE.json"
+    }
+  },
+  "ride_model_authorization": {
+    "status": "user_explicitly_approved_input_construction",
+    "source_reference_count": 5503,
+    "operators_per_carrier": 1,
+    "passenger_seats_per_carrier": 1,
+    "physical_weight": 1,
+    "initial_locations": "First retained source origin per ride vehicle reference; preserve original coordinates and require supported physical binding",
+    "supply": "One fixed ex-ante roster shared by all F and A passengers; no choice-triggered vehicles",
+    "dispatch": "FCFS, then carrier ID; no inferred pooling",
+    "physical_phases": [
+      "pickup_deadhead",
+      "occupied",
+      "return_to_initial_anchor"
+    ],
+    "raw_source_capacity": "Preserve original zero seats and zero standing; one passenger seat and added operator are explicit conditional inputs, not observations",
+    "geometry": "Reuse unified source network and adopted endpoint support; do not alter signals, source network or old facility capacities; unsupported entries remain retained",
+    "runtime_packets": "The 128 original-source packets prepared before this decision remain unchanged; new conditional carrier bindings live separately under ride/fleet",
+    "traffic_engines_authorized": 0
+  },
+  "ride_fleet_inputs": {
+    "status": "complete_named_native_entry_input_mapping_finite_parking_allocation_pending",
+    "task": {
+      "id": "t8251",
+      "exit": 0,
+      "cpu": 1,
+      "elapsed_s": 4.399019241333008,
+      "max_rss_mb": 160.890625,
+      "max_auto_retry": 0
+    },
+    "findings": {
+      "carriers": 5503,
+      "supported_adopted_mapper_input": 5503,
+      "unsupported": 0,
+      "ride_anchor_groups": 5421,
+      "shared_ride_private_initial_anchor_groups": 78,
+      "new_ride_bodies_joined": 5503,
+      "private_initial_bodies_joined": 23075,
+      "requested_front_differs_from_activity": 307,
+      "new_access_candidates_differ_from_existing_intervals": 36
+    },
+    "runtime_ready": false,
+    "parking_allocated": false,
+    "remaining_dependencies": [
+      "Explicit common finite initial/return slot allocation including new and existing bodies",
+      "Resolve 36 candidate common-access interval differences without implicitly changing existing facility geometry",
+      "Actual native placement/entry observation belongs to a separately authorized execution unit"
+    ]
+  },
+  "actual_traffic_engines": 0,
+  "scientific_seeds": 0,
+  "common_human_complete": false,
+  "T107_traffic_validity_complete": false,
+  "T115_FRA_started": false,
+  "preserved_failed_input_attempts": [
+    {
+      "task": "t8240",
+      "node": "gpu1",
+      "attempt": 1,
+      "shards": [
+        1,
+        2,
+        3
+      ],
+      "reason": "Python3.6 sqlite.connect rejected PosixPath before any binding database was created"
+    }
+  ],
+  "next": "Complete shared whole-person/source/parking/transit/ride physical binding, then a separately bounded joint check before common human and the fixed controller pair",
+  "wall_s": 5.335477630025707
+}

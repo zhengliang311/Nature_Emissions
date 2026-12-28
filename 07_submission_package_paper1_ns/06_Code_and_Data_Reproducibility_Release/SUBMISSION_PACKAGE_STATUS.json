@@ -1,0 +1,61 @@
+{
+  "package_version": "V6_20261225",
+  "target_journal": "Nature Sustainability (Article)",
+  "title": "Local and network emission effects of eco-driving can diverge",
+  "ns_limits_verified": {
+    "title": "Local and network emission effects of eco-driving can diverge",
+    "title_words": 9,
+    "title_words_ok": true,
+    "title_chars": 61,
+    "title_chars_ok": true,
+    "abstract_words": 149,
+    "abstract_ok": true,
+    "main_text_words": 3233,
+    "main_text_ok": true,
+    "methods_words": 1409,
+    "n_references": 37,
+    "refs_ok": true
+  },
+  "all_audits_passed": true,
+  "pdf_layout_verified": {
+    "NS_Main_Manuscript_Submission.pdf": {
+      "pages": 16,
+      "bad_tokens": 0,
+      "margin_overflows": 0
+    },
+    "NS_Supplementary_Information.pdf": {
+      "pages": 14,
+      "bad_tokens": 0,
+      "margin_overflows": 0
+    },
+    "Cover_Letter_Nature_Sustainability.pdf": {
+      "pages": 2,
+      "bad_tokens": 0,
+      "margin_overflows": 0
+    },
+    "Nature_Portfolio_Reporting_Summary.pdf": {
+      "pages": 2,
+      "bad_tokens": 0,
+      "margin_overflows": 0
+    }
+  },
+  "complete_boundary_micro_runs": 2700,
+  "max_xml_vs_live_rel_diff_pct": 0.191,
+  "near_zero_sign_flips": "0/25",
+  "key_test19_asymmetry": {
+    "n_corridors": 19,
+    "I_n_pos": 17,
+    "I_mean_kg": -2.063,
+    "I_median_kg": 20.254,
+    "N_n_pos_mean": 16,
+    "N_n_pos_site_median": 15,
+    "N_equal_weight_mean_kg": -69.183,
+    "N_median_kg": 1.778,
+    "N_worst_corridor_kg": -2111.391,
+    "joint_I_and_N_pos": 15,
+    "J_n_pos": 8,
+    "J_mean_kg": 20.027,
+    "J_median_kg": -2.257
+  },
+  "n_checksummed_files": 121
+}

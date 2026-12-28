@@ -1,0 +1,576 @@
+{
+  "isolated_18offset": {
+    "no_eco": {
+      "co2_all18_mean_g": 163.955,
+      "co2_iz400_mean_g": 79.695,
+      "tt_all18_mean_s": 82.44,
+      "stops_total": 8,
+      "mpc_stats": null,
+      "co2_all18_pct": 0.0,
+      "co2_iz400_all18_pct": 0.0,
+      "tt_all18_pct": 0.0,
+      "co2_red_stop_1km_pct": 0.0,
+      "co2_red_stop_iz400_pct": 0.0
+    },
+    "glosa_std": {
+      "co2_all18_mean_g": 160.542,
+      "co2_iz400_mean_g": 76.227,
+      "tt_all18_mean_s": 82.11,
+      "stops_total": 3,
+      "mpc_stats": null,
+      "co2_all18_pct": -2.08,
+      "co2_iz400_all18_pct": -4.35,
+      "tt_all18_pct": -0.4,
+      "co2_red_stop_1km_pct": -4.49,
+      "co2_red_stop_iz400_pct": -8.03
+    },
+    "glosa_di": {
+      "co2_all18_mean_g": 162.725,
+      "co2_iz400_mean_g": 78.357,
+      "tt_all18_mean_s": 82.22,
+      "stops_total": 4,
+      "mpc_stats": null,
+      "co2_all18_pct": -0.75,
+      "co2_iz400_all18_pct": -1.68,
+      "tt_all18_pct": -0.27,
+      "co2_red_stop_1km_pct": -1.5,
+      "co2_red_stop_iz400_pct": -2.86
+    },
+    "glidepath_ead": {
+      "co2_all18_mean_g": 159.742,
+      "co2_iz400_mean_g": 75.157,
+      "tt_all18_mean_s": 82.47,
+      "stops_total": 5,
+      "mpc_stats": null,
+      "co2_all18_pct": -2.57,
+      "co2_iz400_all18_pct": -5.69,
+      "tt_all18_pct": 0.04,
+      "co2_red_stop_1km_pct": -5.5,
+      "co2_red_stop_iz400_pct": -10.37
+    },
+    "glidepath_di": {
+      "co2_all18_mean_g": 160.707,
+      "co2_iz400_mean_g": 76.446,
+      "tt_all18_mean_s": 82.28,
+      "stops_total": 5,
+      "mpc_stats": null,
+      "co2_all18_pct": -1.98,
+      "co2_iz400_all18_pct": -4.08,
+      "tt_all18_pct": -0.19,
+      "co2_red_stop_1km_pct": -3.87,
+      "co2_red_stop_iz400_pct": -6.94
+    },
+    "queue_ead": {
+      "co2_all18_mean_g": 161.096,
+      "co2_iz400_mean_g": 76.728,
+      "tt_all18_mean_s": 82.25,
+      "stops_total": 4,
+      "mpc_stats": null,
+      "co2_all18_pct": -1.74,
+      "co2_iz400_all18_pct": -3.72,
+      "tt_all18_pct": -0.23,
+      "co2_red_stop_1km_pct": -3.9,
+      "co2_red_stop_iz400_pct": -7.09
+    },
+    "queue_di": {
+      "co2_all18_mean_g": 162.353,
+      "co2_iz400_mean_g": 78.039,
+      "tt_all18_mean_s": 82.22,
+      "stops_total": 4,
+      "mpc_stats": null,
+      "co2_all18_pct": -0.98,
+      "co2_iz400_all18_pct": -2.08,
+      "tt_all18_pct": -0.27,
+      "co2_red_stop_1km_pct": -1.96,
+      "co2_red_stop_iz400_pct": -3.67
+    },
+    "eco_mpc_opt": {
+      "co2_all18_mean_g": 164.146,
+      "co2_iz400_mean_g": 79.778,
+      "tt_all18_mean_s": 84.92,
+      "stops_total": 3,
+      "mpc_stats": {
+        "solves": 327,
+        "cache_hits": 628,
+        "failures": 0,
+        "yields": 0
+      },
+      "co2_all18_pct": 0.12,
+      "co2_iz400_all18_pct": 0.1,
+      "tt_all18_pct": 3.01,
+      "co2_red_stop_1km_pct": -5.28,
+      "co2_red_stop_iz400_pct": -9.75
+    },
+    "eco_mpc_di": {
+      "co2_all18_mean_g": 161.032,
+      "co2_iz400_mean_g": 76.717,
+      "tt_all18_mean_s": 82.25,
+      "stops_total": 2,
+      "mpc_stats": {
+        "solves": 179,
+        "cache_hits": 346,
+        "failures": 0,
+        "yields": 0
+      },
+      "co2_all18_pct": -1.78,
+      "co2_iz400_all18_pct": -3.74,
+      "tt_all18_pct": -0.23,
+      "co2_red_stop_1km_pct": -3.8,
+      "co2_red_stop_iz400_pct": -6.92
+    }
+  },
+  "actuated_platoon_780vph": {
+    "no_eco": {
+      "total_co2_kg": 58.304,
+      "arrived": 367,
+      "total_departures": 367,
+      "max_halting_veh": 9,
+      "collisions": 0,
+      "detector_telemetry": {
+        "n_green_phases": 43,
+        "n_actuated_green_phases": 43,
+        "mean_green_dur_s": 16.744,
+        "mean_qx_exits": 7.837,
+        "gap_out_frac": 0.7209,
+        "min_out_frac": 0.2791,
+        "max_out_frac": 0.0,
+        "early_term_frac": 1.0,
+        "mean_term_headway_s": 3.608,
+        "mean_approach_occ": 0.066,
+        "counts": {
+          "GAP_OUT": 31,
+          "MIN_OUT": 12,
+          "MAX_OUT": 0
+        }
+      },
+      "co2_pct_vs_no_eco": 0.0
+    },
+    "glosa_std": {
+      "total_co2_kg": 57.463,
+      "arrived": 367,
+      "total_departures": 367,
+      "max_halting_veh": 5,
+      "collisions": 0,
+      "detector_telemetry": {
+        "n_green_phases": 43,
+        "n_actuated_green_phases": 43,
+        "mean_green_dur_s": 16.744,
+        "mean_qx_exits": 7.721,
+        "gap_out_frac": 0.7442,
+        "min_out_frac": 0.2558,
+        "max_out_frac": 0.0,
+        "early_term_frac": 1.0,
+        "mean_term_headway_s": 3.174,
+        "mean_approach_occ": 0.067,
+        "counts": {
+          "GAP_OUT": 32,
+          "MIN_OUT": 11,
+          "MAX_OUT": 0
+        }
+      },
+      "co2_pct_vs_no_eco": -1.44
+    },
+    "glosa_di": {
+      "total_co2_kg": 57.396,
+      "arrived": 367,
+      "total_departures": 367,
+      "max_halting_veh": 7,
+      "collisions": 0,
+      "detector_telemetry": {
+        "n_green_phases": 43,
+        "n_actuated_green_phases": 43,
+        "mean_green_dur_s": 16.744,
+        "mean_qx_exits": 7.791,
+        "gap_out_frac": 0.7442,
+        "min_out_frac": 0.2558,
+        "max_out_frac": 0.0,
+        "early_term_frac": 1.0,
+        "mean_term_headway_s": 3.426,
+        "mean_approach_occ": 0.066,
+        "counts": {
+          "GAP_OUT": 32,
+          "MIN_OUT": 11,
+          "MAX_OUT": 0
+        }
+      },
+      "co2_pct_vs_no_eco": -1.56
+    },
+    "glidepath_ead": {
+      "total_co2_kg": 57.703,
+      "arrived": 367,
+      "total_departures": 367,
+      "max_halting_veh": 8,
+      "collisions": 0,
+      "detector_telemetry": {
+        "n_green_phases": 43,
+        "n_actuated_green_phases": 43,
+        "mean_green_dur_s": 16.767,
+        "mean_qx_exits": 7.837,
+        "gap_out_frac": 0.7209,
+        "min_out_frac": 0.2791,
+        "max_out_frac": 0.0,
+        "early_term_frac": 1.0,
+        "mean_term_headway_s": 3.397,
+        "mean_approach_occ": 0.0674,
+        "counts": {
+          "GAP_OUT": 31,
+          "MIN_OUT": 12,
+          "MAX_OUT": 0
+        }
+      },
+      "co2_pct_vs_no_eco": -1.03
+    },
+    "glidepath_di": {
+      "total_co2_kg": 56.903,
+      "arrived": 367,
+      "total_departures": 367,
+      "max_halting_veh": 8,
+      "collisions": 0,
+      "detector_telemetry": {
+        "n_green_phases": 43,
+        "n_actuated_green_phases": 43,
+        "mean_green_dur_s": 16.744,
+        "mean_qx_exits": 7.837,
+        "gap_out_frac": 0.7442,
+        "min_out_frac": 0.2558,
+        "max_out_frac": 0.0,
+        "early_term_frac": 1.0,
+        "mean_term_headway_s": 3.49,
+        "mean_approach_occ": 0.0658,
+        "counts": {
+          "GAP_OUT": 32,
+          "MIN_OUT": 11,
+          "MAX_OUT": 0
+        }
+      },
+      "co2_pct_vs_no_eco": -2.4
+    },
+    "queue_ead": {
+      "total_co2_kg": 57.509,
+      "arrived": 367,
+      "total_departures": 367,
+      "max_halting_veh": 7,
+      "collisions": 0,
+      "detector_telemetry": {
+        "n_green_phases": 43,
+        "n_actuated_green_phases": 43,
+        "mean_green_dur_s": 16.744,
+        "mean_qx_exits": 7.814,
+        "gap_out_frac": 0.7209,
+        "min_out_frac": 0.2791,
+        "max_out_frac": 0.0,
+        "early_term_frac": 1.0,
+        "mean_term_headway_s": 3.051,
+        "mean_approach_occ": 0.0674,
+        "counts": {
+          "GAP_OUT": 31,
+          "MIN_OUT": 12,
+          "MAX_OUT": 0
+        }
+      },
+      "co2_pct_vs_no_eco": -1.36
+    },
+    "queue_di": {
+      "total_co2_kg": 57.567,
+      "arrived": 367,
+      "total_departures": 367,
+      "max_halting_veh": 7,
+      "collisions": 0,
+      "detector_telemetry": {
+        "n_green_phases": 43,
+        "n_actuated_green_phases": 43,
+        "mean_green_dur_s": 16.744,
+        "mean_qx_exits": 7.791,
+        "gap_out_frac": 0.7209,
+        "min_out_frac": 0.2791,
+        "max_out_frac": 0.0,
+        "early_term_frac": 1.0,
+        "mean_term_headway_s": 3.397,
+        "mean_approach_occ": 0.0663,
+        "counts": {
+          "GAP_OUT": 31,
+          "MIN_OUT": 12,
+          "MAX_OUT": 0
+        }
+      },
+      "co2_pct_vs_no_eco": -1.26
+    },
+    "eco_mpc_opt": {
+      "total_co2_kg": 63.355,
+      "arrived": 367,
+      "total_departures": 367,
+      "max_halting_veh": 8,
+      "collisions": 0,
+      "detector_telemetry": {
+        "n_green_phases": 39,
+        "n_actuated_green_phases": 39,
+        "mean_green_dur_s": 20.103,
+        "mean_qx_exits": 8.615,
+        "gap_out_frac": 0.8718,
+        "min_out_frac": 0.1282,
+        "max_out_frac": 0.0,
+        "early_term_frac": 1.0,
+        "mean_term_headway_s": 8.972,
+        "mean_approach_occ": 0.0926,
+        "counts": {
+          "GAP_OUT": 34,
+          "MIN_OUT": 5,
+          "MAX_OUT": 0
+        }
+      },
+      "co2_pct_vs_no_eco": 8.66
+    },
+    "eco_mpc_di": {
+      "total_co2_kg": 55.97,
+      "arrived": 367,
+      "total_departures": 367,
+      "max_halting_veh": 5,
+      "collisions": 0,
+      "detector_telemetry": {
+        "n_green_phases": 43,
+        "n_actuated_green_phases": 43,
+        "mean_green_dur_s": 16.744,
+        "mean_qx_exits": 7.488,
+        "gap_out_frac": 0.7442,
+        "min_out_frac": 0.2558,
+        "max_out_frac": 0.0,
+        "early_term_frac": 1.0,
+        "mean_term_headway_s": 3.644,
+        "mean_approach_occ": 0.066,
+        "counts": {
+          "GAP_OUT": 32,
+          "MIN_OUT": 11,
+          "MAX_OUT": 0
+        }
+      },
+      "co2_pct_vs_no_eco": -4.0
+    }
+  },
+  "actuated_platoon_1050vph": {
+    "no_eco": {
+      "total_co2_kg": 75.201,
+      "arrived": 474,
+      "total_departures": 474,
+      "max_halting_veh": 9,
+      "collisions": 0,
+      "detector_telemetry": {
+        "n_green_phases": 38,
+        "n_actuated_green_phases": 38,
+        "mean_green_dur_s": 22.026,
+        "mean_qx_exits": 11.368,
+        "gap_out_frac": 0.8947,
+        "min_out_frac": 0.1053,
+        "max_out_frac": 0.0,
+        "early_term_frac": 1.0,
+        "mean_term_headway_s": 3.602,
+        "mean_approach_occ": 0.0832,
+        "counts": {
+          "GAP_OUT": 34,
+          "MIN_OUT": 4,
+          "MAX_OUT": 0
+        }
+      },
+      "co2_pct_vs_no_eco": 0.0
+    },
+    "glosa_std": {
+      "total_co2_kg": 76.029,
+      "arrived": 474,
+      "total_departures": 474,
+      "max_halting_veh": 4,
+      "collisions": 0,
+      "detector_telemetry": {
+        "n_green_phases": 38,
+        "n_actuated_green_phases": 38,
+        "mean_green_dur_s": 21.947,
+        "mean_qx_exits": 11.342,
+        "gap_out_frac": 0.8421,
+        "min_out_frac": 0.1316,
+        "max_out_frac": 0.0263,
+        "early_term_frac": 0.9737,
+        "mean_term_headway_s": 2.966,
+        "mean_approach_occ": 0.0868,
+        "counts": {
+          "GAP_OUT": 32,
+          "MAX_OUT": 1,
+          "MIN_OUT": 5
+        }
+      },
+      "co2_pct_vs_no_eco": 1.1
+    },
+    "glosa_di": {
+      "total_co2_kg": 74.188,
+      "arrived": 474,
+      "total_departures": 474,
+      "max_halting_veh": 6,
+      "collisions": 0,
+      "detector_telemetry": {
+        "n_green_phases": 38,
+        "n_actuated_green_phases": 38,
+        "mean_green_dur_s": 22.026,
+        "mean_qx_exits": 11.316,
+        "gap_out_frac": 0.8421,
+        "min_out_frac": 0.1579,
+        "max_out_frac": 0.0,
+        "early_term_frac": 1.0,
+        "mean_term_headway_s": 3.466,
+        "mean_approach_occ": 0.0839,
+        "counts": {
+          "GAP_OUT": 32,
+          "MIN_OUT": 6,
+          "MAX_OUT": 0
+        }
+      },
+      "co2_pct_vs_no_eco": -1.35
+    },
+    "glidepath_ead": {
+      "total_co2_kg": 72.81,
+      "arrived": 474,
+      "total_departures": 474,
+      "max_halting_veh": 7,
+      "collisions": 0,
+      "detector_telemetry": {
+        "n_green_phases": 37,
+        "n_actuated_green_phases": 37,
+        "mean_green_dur_s": 23.378,
+        "mean_qx_exits": 11.676,
+        "gap_out_frac": 0.8919,
+        "min_out_frac": 0.1081,
+        "max_out_frac": 0.0,
+        "early_term_frac": 1.0,
+        "mean_term_headway_s": 3.512,
+        "mean_approach_occ": 0.0808,
+        "counts": {
+          "GAP_OUT": 33,
+          "MIN_OUT": 4,
+          "MAX_OUT": 0
+        }
+      },
+      "co2_pct_vs_no_eco": -3.18
+    },
+    "glidepath_di": {
+      "total_co2_kg": 73.688,
+      "arrived": 474,
+      "total_departures": 474,
+      "max_halting_veh": 8,
+      "collisions": 0,
+      "detector_telemetry": {
+        "n_green_phases": 38,
+        "n_actuated_green_phases": 38,
+        "mean_green_dur_s": 22.026,
+        "mean_qx_exits": 11.368,
+        "gap_out_frac": 0.8421,
+        "min_out_frac": 0.1579,
+        "max_out_frac": 0.0,
+        "early_term_frac": 1.0,
+        "mean_term_headway_s": 3.271,
+        "mean_approach_occ": 0.0834,
+        "counts": {
+          "GAP_OUT": 32,
+          "MIN_OUT": 6,
+          "MAX_OUT": 0
+        }
+      },
+      "co2_pct_vs_no_eco": -2.01
+    },
+    "queue_ead": {
+      "total_co2_kg": 73.635,
+      "arrived": 474,
+      "total_departures": 474,
+      "max_halting_veh": 5,
+      "collisions": 0,
+      "detector_telemetry": {
+        "n_green_phases": 37,
+        "n_actuated_green_phases": 37,
+        "mean_green_dur_s": 23.216,
+        "mean_qx_exits": 11.568,
+        "gap_out_frac": 0.8378,
+        "min_out_frac": 0.1351,
+        "max_out_frac": 0.027,
+        "early_term_frac": 0.973,
+        "mean_term_headway_s": 3.243,
+        "mean_approach_occ": 0.0811,
+        "counts": {
+          "GAP_OUT": 31,
+          "MIN_OUT": 5,
+          "MAX_OUT": 1
+        }
+      },
+      "co2_pct_vs_no_eco": -2.08
+    },
+    "queue_di": {
+      "total_co2_kg": 74.2,
+      "arrived": 474,
+      "total_departures": 474,
+      "max_halting_veh": 7,
+      "collisions": 0,
+      "detector_telemetry": {
+        "n_green_phases": 38,
+        "n_actuated_green_phases": 38,
+        "mean_green_dur_s": 22.026,
+        "mean_qx_exits": 11.263,
+        "gap_out_frac": 0.8947,
+        "min_out_frac": 0.1053,
+        "max_out_frac": 0.0,
+        "early_term_frac": 1.0,
+        "mean_term_headway_s": 3.392,
+        "mean_approach_occ": 0.0837,
+        "counts": {
+          "GAP_OUT": 34,
+          "MIN_OUT": 4,
+          "MAX_OUT": 0
+        }
+      },
+      "co2_pct_vs_no_eco": -1.33
+    },
+    "eco_mpc_opt": {
+      "total_co2_kg": 85.829,
+      "arrived": 474,
+      "total_departures": 474,
+      "max_halting_veh": 14,
+      "collisions": 0,
+      "detector_telemetry": {
+        "n_green_phases": 33,
+        "n_actuated_green_phases": 33,
+        "mean_green_dur_s": 30.545,
+        "mean_qx_exits": 13.727,
+        "gap_out_frac": 0.7879,
+        "min_out_frac": 0.0606,
+        "max_out_frac": 0.1515,
+        "early_term_frac": 0.8485,
+        "mean_term_headway_s": 8.166,
+        "mean_approach_occ": 0.1372,
+        "counts": {
+          "GAP_OUT": 26,
+          "MAX_OUT": 5,
+          "MIN_OUT": 2
+        }
+      },
+      "co2_pct_vs_no_eco": 14.13
+    },
+    "eco_mpc_di": {
+      "total_co2_kg": 72.16,
+      "arrived": 474,
+      "total_departures": 474,
+      "max_halting_veh": 3,
+      "collisions": 0,
+      "detector_telemetry": {
+        "n_green_phases": 37,
+        "n_actuated_green_phases": 37,
+        "mean_green_dur_s": 22.054,
+        "mean_qx_exits": 11.405,
+        "gap_out_frac": 0.9459,
+        "min_out_frac": 0.0541,
+        "max_out_frac": 0.0,
+        "early_term_frac": 1.0,
+        "mean_term_headway_s": 3.963,
+        "mean_approach_occ": 0.0859,
+        "counts": {
+          "GAP_OUT": 35,
+          "MIN_OUT": 2,
+          "MAX_OUT": 0
+        }
+      },
+      "co2_pct_vs_no_eco": -4.04
+    }
+  }
+}

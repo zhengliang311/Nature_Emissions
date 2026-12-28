@@ -1,0 +1,292 @@
+{
+  "status": "closed_actual_source_execution_unit_common_human_pending",
+  "unit": "phase7_actual_source_execution_20261017",
+  "scheduler_task": "t7326",
+  "child_tasks": {
+    "t7277": 0,
+    "t7279": 0,
+    "t7281": 0,
+    "t7282": 0,
+    "t7289": 0,
+    "t7290": 0,
+    "t7303": 0,
+    "t7305": 1,
+    "t7307": 1,
+    "t7308": 0,
+    "t7312": 0,
+    "t7313": 0,
+    "t7314": 1,
+    "t7315": 0,
+    "t7316": 0,
+    "t7317": 0,
+    "t7318": 1,
+    "t7320": 0,
+    "t7321": 0,
+    "t7323": 1,
+    "t7325": 1
+  },
+  "child_zero_exit_count": 15,
+  "child_scheduler_done_count": 14,
+  "child_scheduler_failed_count": 7,
+  "failed_children_preserved": {
+    "t7305": "R missing source ride access binding; corrected same-class source binding and separate R attempt accepted.",
+    "t7307": "Bus input import name collision before preparation; original source retained and t7315 accepted.",
+    "t7314": "Native M proposal exited0, PT-presence checker failed after both PT trips changed mode; existing native output accepted by t7316 without another M draw.",
+    "t7318": "Sole SUMO invocation stopped at first version handshake, zero commanded traffic steps; no retry.",
+    "t7320": "Analysis process exited0 and wrote terminal record; quoted predecessor failure matched scheduler err_pattern, so scheduler failed state is preserved.",
+    "t7323": "First parent merger stopped before reading results on a misplaced indentation; source saved and exact code corrected for separate merge attempt2; no scientific task repeated.",
+    "t7325": "Second parent merge rejected first XML plan instead of selected=yes plan; original source retained and selection corrected. Native outputs unchanged, no R/M draw repeated."
+  },
+  "scientific_seeds": 0,
+  "source_population_unchanged": true,
+  "candidate_scope": {
+    "persons": 49006,
+    "legs": 452773
+  },
+  "reference_profiles": {
+    "task": "t7281",
+    "physical_bodies": 56912,
+    "body_role_bindings": 90749,
+    "physical_weight": 1,
+    "cases": [
+      "all_source_type_categories_have_explicit_reference_or_uncovered_status",
+      "new_serialized_profiles_preserve_source_geometry_and_declared_ignition",
+      "all_distinct_new_profiles_accepted_by_native_formula_tool_with_full_vtype_xml",
+      "every_retained_body_has_one_source_consistent_binding_with_source_and_terminal_roles_separate",
+      "new_profile_bound_private_keys_exactly_match_retained_whole_chain_source_scope"
+    ],
+    "empirical_joint_fleet": false,
+    "native_profile_binding_available": true
+  },
+  "native": {
+    "status": "incomplete_native_execution_retained",
+    "native_task": "t7318",
+    "native_status": "failed_bounded_actual_source_no_retry",
+    "native_engines": 1,
+    "original_exception": "Traceback (most recent call last):\n  File \"/home/zhengliang/Nature_Emissions_Central/repo/Nature_Emissions/05_experiment_runs/phase7_actual_source_execution_20261017/native/run.py\", line 89, in main\n    result[\"native_version\"] = connection.getVersion()\n                               ^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/zhengliang/Nature_Emissions_Central/runtime/analysis_20261015/lib/python3.12/site-packages/traci/connection.py\", line 383, in getVersion\n    result = self._sendCmd(command, None, None)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/zhengliang/Nature_Emissions_Central/runtime/analysis_20261015/lib/python3.12/site-packages/traci/connection.py\", line 232, in _sendCmd\n    return self._sendExact()\n           ^^^^^^^^^^^^^^^^^\n  File \"/home/zhengliang/Nature_Emissions_Central/runtime/analysis_20261015/lib/python3.12/site-packages/traci/connection.py\", line 137, in _sendExact\n    raise FatalTraCIError(\"Connection closed by SUMO.\")\ntraci.exceptions.FatalTraCIError: Connection closed by SUMO.\n",
+    "partial_private": null,
+    "bus": null
+  },
+  "bus_input": {
+    "task": "t7315",
+    "full_route_edges": 67,
+    "full_stop_occurrences": 21,
+    "physical_access_walk_s": 1.5017773974121291,
+    "physical_egress_walk_s": 1.736974519311171,
+    "original_prior_service_case_retained": true,
+    "full_passenger_day_executed": false
+  },
+  "adaptation": {
+    "unit": "phase7_actual_source_execution_20261017",
+    "branch": "adaptation",
+    "status": "closed_native_R_M_wholeplans_and_prospective_cost_provider_ready_actual_A_pending",
+    "owned_directory": "05_experiment_runs/phase7_actual_source_execution_20261017/adaptation",
+    "result": "analysis/final/attempt_1/RESULT.json",
+    "remaining_tasks": [],
+    "tasks": [
+      {
+        "id": "t7277",
+        "attempt": 1,
+        "role": "bounded native API/schema lookup",
+        "actual_exit_code": 0
+      },
+      {
+        "id": "t7279",
+        "attempt": 2,
+        "role": "exact subtour/RAPTOR API lookup",
+        "actual_exit_code": 0
+      },
+      {
+        "id": "t7290",
+        "attempt": 1,
+        "role": "common prospective graph and accepted service preparation",
+        "actual_exit_code": 0
+      },
+      {
+        "id": "t7303",
+        "attempt": 1,
+        "role": "compile new native provider",
+        "actual_exit_code": 0
+      },
+      {
+        "id": "t7305",
+        "attempt": 1,
+        "role": "original R stopped on missing ride access binding",
+        "actual_exit_code": 1,
+        "closed_no_rerun": true
+      },
+      {
+        "id": "t7312",
+        "attempt": 2,
+        "role": "same-activity directed-road passenger-class car-to-ride anchor reuse only",
+        "actual_exit_code": 0
+      },
+      {
+        "id": "t7313",
+        "attempt": 2,
+        "role": "actual native R wholeplan and new-clock prospective PT bindings",
+        "actual_exit_code": 0
+      },
+      {
+        "id": "t7314",
+        "attempt": 1,
+        "role": "one actual native M draw/routes succeeded; PT-presence checker failed",
+        "actual_exit_code": 1,
+        "native_exit_code": 0,
+        "closed_no_rerun": true
+      },
+      {
+        "id": "t7316",
+        "attempt": 1,
+        "role": "existing-output reduction and corrected service-window API check",
+        "actual_exit_code": 0
+      }
+    ],
+    "source": {
+      "person": "bb_01554db8",
+      "selection": "previously fixed input-only real person, unchanged",
+      "native_source_plan": "phase7_common_reference_execution_resolution_20261017/adaptation/analysis/attempt_1/native/source_roundtrip.xml",
+      "source_D_rerun": 0,
+      "physical_weight": 1
+    },
+    "accepted_native_outputs": {
+      "R": {
+        "task": "t7313",
+        "attempt": 2,
+        "wholeplan": "analysis/R/attempt_2/native/R.xml",
+        "requests": "analysis/R/attempt_2/execution_requests.json",
+        "trips": 9,
+        "legs": 29,
+        "actual_road_path_changes": 4,
+        "PT_legs": 5
+      },
+      "M": {
+        "task": "t7314",
+        "attempt": 1,
+        "native_exit_code": 0,
+        "wholeplan": "analysis/M/attempt_1/native/M.xml",
+        "requests": "analysis/final/attempt_1/M_execution_requests.json",
+        "trips": 9,
+        "legs": 23,
+        "mode_changes": [
+          {
+            "trip": 4,
+            "from": "pt",
+            "to": "ride"
+          },
+          {
+            "trip": 5,
+            "from": "pt",
+            "to": "ride"
+          }
+        ],
+        "native_draws": 1,
+        "implementation_seed": 0,
+        "scientific_seeds": 0
+      }
+    },
+    "provider": {
+      "interface": "INTERFACE.json",
+      "python": "common_cost.py:CommonCostProvider.select_departure(...) and road_cost(...)",
+      "native": "CommonNativeChoices.java native Dijkstra, SwissRailRaptor and ChooseRandomLegModeForSubtour",
+      "source_choice_config_unchanged": true,
+      "timing_policy": "original initialEndTime-centered policy retained; no new D draw",
+      "road": "unchanged SUMO external-road directed class-turn graph/default speed; signal/internal-lane/queue cost unknown",
+      "PT": "fixed8956 accepted reference service routes/source-coordinate pedestrian costs/new native request clock; five same-departure stop windows verified",
+      "clock_fields": [
+        "scheduled_access_arrival_s",
+        "scheduled_earliest_boarding_s",
+        "scheduled_departure_s",
+        "scheduled_alighting_s",
+        "actual_boarding_s=null",
+        "actual_alighting_s=null"
+      ],
+      "native_boarding_departure_differences_s": [
+        0,
+        6,
+        30
+      ]
+    },
+    "new_evidence": {
+      "same_class_binding_cases": 2,
+      "R_cases": 7,
+      "M_original_valid_cases": 6,
+      "final_service_and_predicate_cases": 3,
+      "total_distinct_new_cases_passed": 18,
+      "old_accepted_cases_rerun": 0
+    },
+    "failure_preservation": [
+      "analysis/R/attempt_1/ and inputs/attempt_1/ unchanged",
+      "analysis/M/attempt_1/RESULT.json keeps failed PT-presence predicate; failed runner saved beside it",
+      "analysis/R/attempt_2/common_cost.departure_as_boarding.py preserves prior misleading prospective clock field name",
+      "No native replay for checker or service-window correction"
+    ],
+    "remaining_dependencies": [
+      "Future-mode actual vehicle/operator initialization, especially ride representation, fleet and parking continuity",
+      "Physical access/egress must use parent actual pose/stop callbacks, not these prospective source walking costs",
+      "Register new itinerary identities/stop occurrences in parent shared-capacity service runtime and feed actual clocks back",
+      "Common feasible whole-plan universe is not yet complete; no all49006-person export"
+    ],
+    "limits": {
+      "traffic_engines": 0,
+      "city_iterations": 0,
+      "new_cohort_exclusions": 0,
+      "adapted_city_outcome_costs_used": false,
+      "shared_capacity_validated": false,
+      "A_ready": false,
+      "human_control_FRA": false
+    },
+    "next": "Parent integrate with SourceLifecycle and NativeBusAdapter/StopOccurrenceExecutor after its sole native case; no more R/M draws or this branch replay.",
+    "all_owned_tasks_actually_finished": true,
+    "accepted_attempts": {
+      "graph_and_timetable": {
+        "task": "t7290",
+        "attempt": 1
+      },
+      "same_class_access": {
+        "task": "t7312",
+        "attempt": 2
+      },
+      "compile": {
+        "task": "t7303",
+        "attempt": 1
+      },
+      "R": {
+        "task": "t7313",
+        "attempt": 2
+      },
+      "M_native": {
+        "task": "t7314",
+        "attempt": 1,
+        "native_exit_code": 0,
+        "original_scheduler_failure_preserved": true,
+        "accepted_existing_output_reduction": "t7316"
+      },
+      "final": {
+        "task": "t7316",
+        "attempt": 1
+      }
+    },
+    "failures_preserved": true,
+    "scientific_readiness": {
+      "common_human": false,
+      "FRA": false,
+      "A": false,
+      "full_mode_fleet": false,
+      "experienced_costs": false
+    },
+    "final_actual_exit_sentinel": {
+      "task": "t7316",
+      "path": "/tmp/scheduleurm_exit_t7316_d9f63ad521b14cc1aa76f126.status",
+      "observed_exit_code": 0,
+      "queue_probe_may_lag_actual_terminal": true
+    }
+  },
+  "human_ready": false,
+  "two_local_controls_traffic_validated": false,
+  "T115_FRA_started": false,
+  "new_R1_effects": false,
+  "new_R2_predictions": false,
+  "new_R3_results": false,
+  "limitations": "Bounded conditional source implementation, not calibrated Berlin traffic or whole-city net emissions. Preparation/unknown and nonroad/ride operator activity are not imputed zero. Independent and external validation remain required."
+}

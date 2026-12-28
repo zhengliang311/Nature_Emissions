@@ -1,0 +1,6113 @@
+{
+  "movestar_vs_hbefa42_summary.json": {
+    "stage": "movestar_vs_hbefa42_cross_model_validation",
+    "elapsed_s": 293.36,
+    "analytical": {
+      "accel_sweep": [
+        {
+          "accel_mps2": 0.8,
+          "duration_s": 28,
+          "dist_m": 262.4,
+          "hbefa42_co2_g": 74.76,
+          "movestar_co2_g": 96.09
+        },
+        {
+          "accel_mps2": 1.0,
+          "duration_s": 26,
+          "dist_m": 259.0,
+          "hbefa42_co2_g": 72.25,
+          "movestar_co2_g": 94.01
+        },
+        {
+          "accel_mps2": 1.2,
+          "duration_s": 25,
+          "dist_m": 261.2,
+          "hbefa42_co2_g": 71.26,
+          "movestar_co2_g": 91.13
+        },
+        {
+          "accel_mps2": 1.5,
+          "duration_s": 24,
+          "dist_m": 263.5,
+          "hbefa42_co2_g": 70.39,
+          "movestar_co2_g": 90.04
+        },
+        {
+          "accel_mps2": 2.0,
+          "duration_s": 22,
+          "dist_m": 252.0,
+          "hbefa42_co2_g": 67.83,
+          "movestar_co2_g": 84.85
+        },
+        {
+          "accel_mps2": 2.5,
+          "duration_s": 22,
+          "dist_m": 261.5,
+          "hbefa42_co2_g": 68.71,
+          "movestar_co2_g": 84.19
+        },
+        {
+          "accel_mps2": 3.0,
+          "duration_s": 21,
+          "dist_m": 254.0,
+          "hbefa42_co2_g": 67.55,
+          "movestar_co2_g": 81.21
+        }
+      ],
+      "greenwave_sweep": [
+        {
+          "mode": "full_stop_and_go",
+          "vg_mps": 0.0,
+          "hbefa42_co2_g": 90.94,
+          "movestar_co2_g": 120.04,
+          "h4_pct": 0.0,
+          "ms_pct": 0.0
+        },
+        {
+          "mode": "greenwave_vg_6.0",
+          "vg_mps": 6.0,
+          "hbefa42_co2_g": 84.14,
+          "movestar_co2_g": 128.61,
+          "h4_pct": -7.49,
+          "ms_pct": 7.14
+        },
+        {
+          "mode": "greenwave_vg_7.5",
+          "vg_mps": 7.5,
+          "hbefa42_co2_g": 73.29,
+          "movestar_co2_g": 110.38,
+          "h4_pct": -19.41,
+          "ms_pct": -8.05
+        },
+        {
+          "mode": "greenwave_vg_9.0",
+          "vg_mps": 9.0,
+          "hbefa42_co2_g": 66.99,
+          "movestar_co2_g": 98.45,
+          "h4_pct": -26.34,
+          "ms_pct": -17.99
+        },
+        {
+          "mode": "greenwave_vg_10.5",
+          "vg_mps": 10.5,
+          "hbefa42_co2_g": 60.08,
+          "movestar_co2_g": 87.37,
+          "h4_pct": -33.94,
+          "ms_pct": -27.22
+        },
+        {
+          "mode": "greenwave_vg_12.0",
+          "vg_mps": 12.0,
+          "hbefa42_co2_g": 54.13,
+          "movestar_co2_g": 79.85,
+          "h4_pct": -40.48,
+          "ms_pct": -33.48
+        }
+      ]
+    },
+    "berlin_c01_live": {
+      "strategies": {
+        "no_eco": {
+          "n_passenger_trajs": 4421,
+          "total_veh_seconds": 1491190,
+          "hbefa42_whole_kg": 2425.2634,
+          "movestar_whole_kg": 2768.2934
+        },
+        "eco_ead": {
+          "n_passenger_trajs": 4436,
+          "total_veh_seconds": 1481538,
+          "hbefa42_whole_kg": 2416.7894,
+          "movestar_whole_kg": 2761.1701
+        },
+        "eco_3ch_protected": {
+          "n_passenger_trajs": 4624,
+          "total_veh_seconds": 857559,
+          "hbefa42_whole_kg": 1565.2706,
+          "movestar_whole_kg": 2316.1406
+        }
+      },
+      "paired_vs_no_eco": {
+        "eco_ead": {
+          "hbefa42_d_kg": -8.474,
+          "hbefa42_d_pct": -0.349,
+          "movestar_d_kg": -7.1233,
+          "movestar_d_pct": -0.257,
+          "sign_agreement": true
+        },
+        "eco_3ch_protected": {
+          "hbefa42_d_kg": -859.9928,
+          "hbefa42_d_pct": -35.46,
+          "movestar_d_kg": -452.1528,
+          "movestar_d_pct": -16.333,
+          "sign_agreement": true
+        }
+      }
+    }
+  },
+  "berlin_mitte_corridor_registry.json": {
+    "stage": "stage1_0_berlin_mitte_corridor_registry",
+    "timestamp_utc": "2026-12-04T07:03:28Z",
+    "total_elapsed_s": 226.91,
+    "split_method": "Outcome-independent stratification by baseline max_rho0 (zero treatment data observed)",
+    "n_total_corridors": 14,
+    "n_development": 7,
+    "n_held_out_independent": 7,
+    "stage1_sentinels": {
+      "dev_sat": {
+        "corridor_id": "berlin_mitte_c01",
+        "street_names": [],
+        "evidence_role": "development",
+        "status": "verified",
+        "buffer_m": 750.0,
+        "extract_total_s": 64.87,
+        "preflight_sim_wall_s": 10.94,
+        "has_bus": true,
+        "sumocfg": "/home/zhengliang/Nature_Emissions_Central/repo/Nature_Emissions/04_simulation_assets/sumo/berlin_mitte_corridors_100pct/berlin_mitte_c01/berlin_mitte_c01.sumocfg",
+        "controlled_edges": [
+          "53357390#1",
+          "32976592#2",
+          "53357058",
+          "195332157",
+          "188865508#0",
+          "188865509",
+          "188866874#1",
+          "-33231769#1",
+          "-328426240#0",
+          "-206807723#0",
+          "-206807724"
+        ],
+        "all_controlled_edges_present": true,
+        "n_cut_edges": 927,
+        "n_cut_tls": 49,
+        "preflight_stats": {
+          "vehicles": {
+            "loaded": "6354",
+            "inserted": "6107",
+            "running": "879",
+            "waiting": "206"
+          },
+          "teleports": {
+            "total": "0",
+            "jam": "0",
+            "yield": "0",
+            "wrongLane": "0"
+          },
+          "safety": {
+            "collisions": "0",
+            "emergencyStops": "0",
+            "emergencyBraking": "10"
+          },
+          "vehicleTripStatistics": {
+            "count": "6107",
+            "routeLength": "1502.19",
+            "speed": "8.08",
+            "duration": "310.69",
+            "waitingTime": "154.72",
+            "timeLoss": "180.95",
+            "departDelay": "0.25",
+            "departDelayWaiting": "560.98",
+            "totalTravelTime": "1897371.50",
+            "totalDepartDelay": "118795.63"
+          }
+        },
+        "collisions": 0,
+        "teleports": 0,
+        "waiting_end": 206,
+        "inserted": 6107,
+        "loaded": 6354
+      },
+      "dev_mod": {
+        "corridor_id": "berlin_mitte_c03",
+        "street_names": [],
+        "evidence_role": "development",
+        "status": "verified",
+        "buffer_m": 750.0,
+        "extract_total_s": 78.14,
+        "preflight_sim_wall_s": 17.8,
+        "has_bus": true,
+        "sumocfg": "/home/zhengliang/Nature_Emissions_Central/repo/Nature_Emissions/04_simulation_assets/sumo/berlin_mitte_corridors_100pct/berlin_mitte_c03/berlin_mitte_c03.sumocfg",
+        "controlled_edges": [
+          "160130945#1",
+          "335479897#0",
+          "4782523#1",
+          "4782523#2",
+          "4782523#3",
+          "4782523#6",
+          "4782523#10",
+          "4782523#11",
+          "147646826",
+          "188283090#0",
+          "188283090#2",
+          "4790838#1",
+          "187091991"
+        ],
+        "all_controlled_edges_present": true,
+        "n_cut_edges": 1179,
+        "n_cut_tls": 68,
+        "preflight_stats": {
+          "vehicles": {
+            "loaded": "10237",
+            "inserted": "10210",
+            "running": "477",
+            "waiting": "0"
+          },
+          "teleports": {
+            "total": "0",
+            "jam": "0",
+            "yield": "0",
+            "wrongLane": "0"
+          },
+          "safety": {
+            "collisions": "0",
+            "emergencyStops": "0",
+            "emergencyBraking": "10"
+          },
+          "vehicleTripStatistics": {
+            "count": "10210",
+            "routeLength": "2056.51",
+            "speed": "9.18",
+            "duration": "225.53",
+            "waitingTime": "25.95",
+            "timeLoss": "61.24",
+            "departDelay": "0.27",
+            "departDelayWaiting": "0.32",
+            "totalTravelTime": "2302670.50",
+            "totalDepartDelay": "2776.88"
+          }
+        },
+        "collisions": 0,
+        "teleports": 0,
+        "waiting_end": 0,
+        "inserted": 10210,
+        "loaded": 10237
+      },
+      "dev_actuated": {
+        "corridor_id": "berlin_mitte_c05",
+        "street_names": [],
+        "evidence_role": "development",
+        "status": "verified",
+        "buffer_m": 750.0,
+        "extract_total_s": 73.22,
+        "preflight_sim_wall_s": 14.24,
+        "has_bus": true,
+        "sumocfg": "/home/zhengliang/Nature_Emissions_Central/repo/Nature_Emissions/04_simulation_assets/sumo/berlin_mitte_corridors_100pct/berlin_mitte_c05/berlin_mitte_c05.sumocfg",
+        "controlled_edges": [
+          "4484427#1",
+          "24968394#0",
+          "24968394#1",
+          "24968394#4",
+          "24968394#5",
+          "24968394#6",
+          "24968394#9",
+          "24968394#13",
+          "24968394#14",
+          "24968394#15",
+          "457462500#0",
+          "457462500#1"
+        ],
+        "all_controlled_edges_present": true,
+        "n_cut_edges": 901,
+        "n_cut_tls": 52,
+        "preflight_stats": {
+          "vehicles": {
+            "loaded": "9276",
+            "inserted": "9239",
+            "running": "377",
+            "waiting": "0"
+          },
+          "teleports": {
+            "total": "0",
+            "jam": "0",
+            "yield": "0",
+            "wrongLane": "0"
+          },
+          "safety": {
+            "collisions": "0",
+            "emergencyStops": "0",
+            "emergencyBraking": "13"
+          },
+          "vehicleTripStatistics": {
+            "count": "9239",
+            "routeLength": "1836.18",
+            "speed": "9.29",
+            "duration": "202.80",
+            "waitingTime": "23.50",
+            "timeLoss": "53.41",
+            "departDelay": "0.25",
+            "departDelayWaiting": "0.22",
+            "totalTravelTime": "1873705.00",
+            "totalDepartDelay": "2288.66"
+          }
+        },
+        "collisions": 0,
+        "teleports": 0,
+        "waiting_end": 0,
+        "inserted": 9239,
+        "loaded": 9276
+      }
+    },
+    "corridors": [
+      {
+        "street_names": [],
+        "edges": [
+          "53357390#1",
+          "32976592#2",
+          "53357058",
+          "195332157",
+          "188865508#0",
+          "188865509",
+          "188866874#1",
+          "-33231769#1",
+          "-328426240#0",
+          "-206807723#0",
+          "-206807724"
+        ],
+        "sig_edges": [
+          "53357390#1",
+          "188866874#1",
+          "-33231769#1",
+          "-328426240#0"
+        ],
+        "tls_ids": [
+          "cluster_3243910627_3255591861_3255591862_3255591864_5727178258_5727178261_5727178262",
+          "joinedS_258",
+          "cluster_29787479_4775505185"
+        ],
+        "tls_types": [
+          "actuated"
+        ],
+        "n_edges": 11,
+        "n_tls": 3,
+        "total_length_m": 1636.5,
+        "mean_flow_veh_h": 440.2,
+        "max_flow_veh_h": 479.0,
+        "mean_gc": 0.43,
+        "mean_rho0": 0.494,
+        "max_rho0": 0.915,
+        "mean_speed_kmh": 34.74,
+        "free_speed_kmh": 50.0,
+        "speed_ratio": 0.695,
+        "total_timeloss_veh_s": 21972.5,
+        "total_waiting_veh_s": 9776.6,
+        "centroid_xy": [
+          21727.93,
+          13304.1
+        ],
+        "centroid_lonlat": [
+          13.439605,
+          52.502068
+        ],
+        "bbox_xy": [
+          20940.4,
+          12757.3,
+          22340.4,
+          13925.4
+        ],
+        "corridor_id": "berlin_mitte_c01",
+        "evidence_role": "development"
+      },
+      {
+        "street_names": [],
+        "edges": [
+          "62276476",
+          "32976452#0",
+          "53357062#2",
+          "195344059#0",
+          "24579669#2",
+          "159155869",
+          "148359939",
+          "4892701#0",
+          "4892701#3",
+          "4892701#4",
+          "4612858#0",
+          "4612858#1",
+          "4526406#0",
+          "4526406#1",
+          "562077314#0",
+          "169738742#1",
+          "169738742#2"
+        ],
+        "sig_edges": [
+          "32976452#0",
+          "195344059#0",
+          "4892701#4",
+          "562077314#0",
+          "169738742#2"
+        ],
+        "tls_ids": [
+          "cluster_29218326_7473379293_7473379294_7473379295_7473379296_7473379297_7473379298_7473379299_7473379300",
+          "cluster_29217317_5960176652_5960176653_5960176654_5960176655_5960176656_5960176657_5960176658_5960176659",
+          "cluster_29218287_29218288_3900136262_3900136271_471376392_471376509",
+          "cluster_29216569_29216576_5904427920_5904427921_5904427922_5904427923_5904427924_5904427925_5904427926_5904427927_5904427928_730936571",
+          "cluster_29210909_357384481_5904416215_5904416216_5904416217_5904416218_5904416219_5904416220_5904416221_5904416222_5904416223_5904416224"
+        ],
+        "tls_types": [
+          "actuated"
+        ],
+        "n_edges": 17,
+        "n_tls": 5,
+        "total_length_m": 1762.5,
+        "mean_flow_veh_h": 359.0,
+        "max_flow_veh_h": 406.5,
+        "mean_gc": 0.462,
+        "mean_rho0": 0.311,
+        "max_rho0": 0.484,
+        "mean_speed_kmh": 34.86,
+        "free_speed_kmh": 46.47,
+        "speed_ratio": 0.75,
+        "total_timeloss_veh_s": 19913.4,
+        "total_waiting_veh_s": 6803.0,
+        "centroid_xy": [
+          20083.52,
+          13121.93
+        ],
+        "centroid_lonlat": [
+          13.415447,
+          52.500109
+        ],
+        "bbox_xy": [
+          19014.4,
+          12951.4,
+          20554.0,
+          13702.4
+        ],
+        "corridor_id": "berlin_mitte_c02",
+        "evidence_role": "held_out_independent"
+      },
+      {
+        "street_names": [],
+        "edges": [
+          "160130945#1",
+          "335479897#0",
+          "4782523#1",
+          "4782523#2",
+          "4782523#3",
+          "4782523#6",
+          "4782523#10",
+          "4782523#11",
+          "147646826",
+          "188283090#0",
+          "188283090#2",
+          "4790838#1",
+          "187091991"
+        ],
+        "sig_edges": [
+          "335479897#0",
+          "4782523#3",
+          "4782523#6",
+          "188283090#0",
+          "188283090#2",
+          "187091991"
+        ],
+        "tls_ids": [
+          "cluster_1898322483_1898322506_29266244_29266245_29266247_3836936271_3836936272_3836936273_3836936274_3836936275_3836936276_3836936278_3836936279_3836936280_3836936281_621219394",
+          "cluster_29266238_6436462132_984623696",
+          "cluster_29266155_29266156_6206154884_6206155585_6206155586_6206155587_6206155588_6206155589_6206155590_6206155591_6206155592_6206155593",
+          "joinedS_325",
+          "cluster_1862786410_1862786411_1862786436_1862786453_1862786464_1862786476_1862786491_1862786497_21432798_29123438_29221602_29221603_3168036672_3168036673_3168036674_3168036675"
+        ],
+        "tls_types": [
+          "actuated"
+        ],
+        "n_edges": 13,
+        "n_tls": 5,
+        "total_length_m": 1714.1,
+        "mean_flow_veh_h": 596.5,
+        "max_flow_veh_h": 728.0,
+        "mean_gc": 0.544,
+        "mean_rho0": 0.217,
+        "max_rho0": 0.324,
+        "mean_speed_kmh": 36.38,
+        "free_speed_kmh": 50.0,
+        "speed_ratio": 0.727,
+        "total_timeloss_veh_s": 27837.3,
+        "total_waiting_veh_s": 11775.5,
+        "centroid_xy": [
+          21029.55,
+          16680.63
+        ],
+        "centroid_lonlat": [
+          13.428237,
+          52.532276
+        ],
+        "bbox_xy": [
+          20451.0,
+          15940.4,
+          21633.2,
+          17488.9
+        ],
+        "corridor_id": "berlin_mitte_c03",
+        "evidence_role": "development"
+      },
+      {
+        "street_names": [],
+        "edges": [
+          "54048863",
+          "15971197#0",
+          "15971197#1",
+          "169195795#0",
+          "169195795#3",
+          "169195795#4",
+          "169195795#5",
+          "340498988#0",
+          "188386313#1"
+        ],
+        "sig_edges": [
+          "169195795#0",
+          "169195795#5",
+          "340498988#0",
+          "188386313#1"
+        ],
+        "tls_ids": [
+          "cluster_25665636_3378459427_3378459431_4489578366_4489578367_538795142",
+          "joinedS_335",
+          "joinedS_328",
+          "joinedS_334"
+        ],
+        "tls_types": [
+          "actuated"
+        ],
+        "n_edges": 9,
+        "n_tls": 4,
+        "total_length_m": 801.0,
+        "mean_flow_veh_h": 419.5,
+        "max_flow_veh_h": 458.0,
+        "mean_gc": 0.408,
+        "mean_rho0": 0.218,
+        "max_rho0": 0.305,
+        "mean_speed_kmh": 34.67,
+        "free_speed_kmh": 47.78,
+        "speed_ratio": 0.726,
+        "total_timeloss_veh_s": 14360.3,
+        "total_waiting_veh_s": 5953.5,
+        "centroid_xy": [
+          18658.15,
+          15079.74
+        ],
+        "centroid_lonlat": [
+          13.393817,
+          52.51742
+        ],
+        "bbox_xy": [
+          18127.8,
+          15042.6,
+          19028.6,
+          15107.7
+        ],
+        "corridor_id": "berlin_mitte_c04",
+        "evidence_role": "held_out_independent"
+      },
+      {
+        "street_names": [],
+        "edges": [
+          "4484427#1",
+          "24968394#0",
+          "24968394#1",
+          "24968394#4",
+          "24968394#5",
+          "24968394#6",
+          "24968394#9",
+          "24968394#13",
+          "24968394#14",
+          "24968394#15",
+          "457462500#0",
+          "457462500#1"
+        ],
+        "sig_edges": [
+          "4484427#1",
+          "24968394#0",
+          "24968394#1",
+          "24968394#6",
+          "24968394#9",
+          "457462500#1"
+        ],
+        "tls_ids": [
+          "joinedS_41",
+          "cluster_1840260315_1840260332_27484560_27484562_466408295_5698234243_5698234245_5698234246_5698234247_5698234248",
+          "cluster_1611149601_1840254119_5698237053",
+          "cluster_1840238875_1840238879_1840238882_1840238911_27484533_27484546_5698226641_5698226642_5698226643_5698226644_5698226645_5698226646",
+          "cluster_1599952651_1599952656_1840190536_1840190543_1840190551_1840190574_281814186_29123397_4536054914"
+        ],
+        "tls_types": [
+          "actuated"
+        ],
+        "n_edges": 12,
+        "n_tls": 5,
+        "total_length_m": 1243.7,
+        "mean_flow_veh_h": 329.1,
+        "max_flow_veh_h": 497.0,
+        "mean_gc": 0.622,
+        "mean_rho0": 0.157,
+        "max_rho0": 0.296,
+        "mean_speed_kmh": 39.09,
+        "free_speed_kmh": 50.0,
+        "speed_ratio": 0.782,
+        "total_timeloss_veh_s": 11703.6,
+        "total_waiting_veh_s": 4890.5,
+        "centroid_xy": [
+          20494.88,
+          16752.23
+        ],
+        "centroid_lonlat": [
+          13.420335,
+          52.532815
+        ],
+        "bbox_xy": [
+          20195.6,
+          16138.4,
+          20774.2,
+          17431.6
+        ],
+        "corridor_id": "berlin_mitte_c05",
+        "evidence_role": "development"
+      },
+      {
+        "street_names": [],
+        "edges": [
+          "37294340",
+          "335487067#0",
+          "335487071#1",
+          "299056719",
+          "335487070#0",
+          "335487070#1",
+          "32937789",
+          "335487069#0",
+          "34057952#1",
+          "34057952#2",
+          "34057952#3"
+        ],
+        "sig_edges": [
+          "335487067#0",
+          "335487071#1",
+          "335487070#0",
+          "335487070#1",
+          "335487069#0",
+          "34057952#3"
+        ],
+        "tls_ids": [
+          "cluster_175654742_26746242_26870782_4182868845_4182868847_4182868848_4182868849",
+          "cluster_2020514343_2480652035_26746764_6804960519_6804960520",
+          "joinedS_262",
+          "cluster_116798377_26746678_6170546219_6170546220_6170546221_6170546222_6170546223",
+          "26913881"
+        ],
+        "tls_types": [
+          "actuated"
+        ],
+        "n_edges": 11,
+        "n_tls": 5,
+        "total_length_m": 957.4,
+        "mean_flow_veh_h": 491.8,
+        "max_flow_veh_h": 569.0,
+        "mean_gc": 0.525,
+        "mean_rho0": 0.21,
+        "max_rho0": 0.287,
+        "mean_speed_kmh": 32.65,
+        "free_speed_kmh": 50.0,
+        "speed_ratio": 0.653,
+        "total_timeloss_veh_s": 18790.4,
+        "total_waiting_veh_s": 6789.0,
+        "centroid_xy": [
+          17332.93,
+          13415.86
+        ],
+        "centroid_lonlat": [
+          13.374846,
+          52.502201
+        ],
+        "bbox_xy": [
+          16937.8,
+          13024.2,
+          17682.4,
+          13819.1
+        ],
+        "corridor_id": "berlin_mitte_c06",
+        "evidence_role": "held_out_independent"
+      },
+      {
+        "street_names": [],
+        "edges": [
+          "288749954#1",
+          "24914141#1",
+          "24914141#5",
+          "318282850#2",
+          "112128419#1",
+          "415280722",
+          "24913519#1"
+        ],
+        "sig_edges": [
+          "288749954#1",
+          "24914141#1",
+          "24914141#5",
+          "318282850#2",
+          "415280722",
+          "24913519#1"
+        ],
+        "tls_ids": [
+          "joinedS_161",
+          "cluster_29123692_506357662_5857122194",
+          "joinedS_315",
+          "cluster_1827996421_1827996431_1827996455_2121324874_21487210_29221504_29221506_341340973_3792411146_3792418589_3792418616_3792418617_3792418629_3792418630_3792418640_3792418641_3792418791",
+          "joinedS_299"
+        ],
+        "tls_types": [
+          "actuated"
+        ],
+        "n_edges": 7,
+        "n_tls": 5,
+        "total_length_m": 1190.5,
+        "mean_flow_veh_h": 475.4,
+        "max_flow_veh_h": 522.0,
+        "mean_gc": 0.639,
+        "mean_rho0": 0.161,
+        "max_rho0": 0.285,
+        "mean_speed_kmh": 30.55,
+        "free_speed_kmh": 50.0,
+        "speed_ratio": 0.611,
+        "total_timeloss_veh_s": 17904.1,
+        "total_waiting_veh_s": 7360.5,
+        "centroid_xy": [
+          19707.5,
+          15632.88
+        ],
+        "centroid_lonlat": [
+          13.409095,
+          52.5226
+        ],
+        "bbox_xy": [
+          19154.2,
+          15172.8,
+          20179.5,
+          16153.7
+        ],
+        "corridor_id": "berlin_mitte_c07",
+        "evidence_role": "development"
+      },
+      {
+        "street_names": [],
+        "edges": [
+          "28299346#1",
+          "288762497#0",
+          "53365281#1",
+          "288762496#0",
+          "4615457#1",
+          "345816100",
+          "345816101#1",
+          "345817373",
+          "351704739#0"
+        ],
+        "sig_edges": [
+          "288762497#0",
+          "288762496#0",
+          "345816100",
+          "345816101#1",
+          "351704739#0"
+        ],
+        "tls_ids": [
+          "cluster_1860618835_1860618840_1860618845_1860618847_29784556_29784557",
+          "cluster_12614600_1860618754_1860618762_1860618778_1860618795_1860618797_1860618805_1860618824_1860618825_29270276_29270294_29270295_3649758678_3651880147_3657149480_3657636381",
+          "cluster_29270293_301689536_3350710689_3350710691_3478511835_3478511836_3478511837_3478511845",
+          "cluster_1860618597_29270278_3548929695",
+          "cluster_1860777058_1860777081_244129883_29271682_3350710685_3350710688_3477972191_3477972192_3477972293_3498358462"
+        ],
+        "tls_types": [
+          "actuated"
+        ],
+        "n_edges": 9,
+        "n_tls": 5,
+        "total_length_m": 1168.3,
+        "mean_flow_veh_h": 699.2,
+        "max_flow_veh_h": 791.5,
+        "mean_gc": 0.607,
+        "mean_rho0": 0.216,
+        "max_rho0": 0.245,
+        "mean_speed_kmh": 33.46,
+        "free_speed_kmh": 50.0,
+        "speed_ratio": 0.669,
+        "total_timeloss_veh_s": 27217.4,
+        "total_waiting_veh_s": 9568.0,
+        "centroid_xy": [
+          22276.49,
+          15972.27
+        ],
+        "centroid_lonlat": [
+          13.446837,
+          52.526153
+        ],
+        "bbox_xy": [
+          21780.9,
+          15752.5,
+          22995.8,
+          16270.0
+        ],
+        "corridor_id": "berlin_mitte_c08",
+        "evidence_role": "held_out_independent"
+      },
+      {
+        "street_names": [],
+        "edges": [
+          "66071390#2",
+          "-71143837",
+          "-335462871",
+          "-4611785#2",
+          "4611784#2",
+          "335462887",
+          "32253794#0",
+          "32253794#1",
+          "188308881#0",
+          "188308863",
+          "217797951#0",
+          "217797951#4",
+          "386659464#0",
+          "4619361"
+        ],
+        "sig_edges": [
+          "-4611785#2",
+          "188308881#0",
+          "217797951#0",
+          "386659464#0",
+          "4619361"
+        ],
+        "tls_ids": [
+          "cluster_1480405464_5724538672_5724538673_5724538674_5724538677_5724538678_5724538679_6171409036_6171409038",
+          "cluster_29208262_7599799476",
+          "cluster_26960766_29208264_5724533871_5724533872_5724533873_5724533874_5724533875_5724533876_5724533877_5724533878",
+          "cluster_26936200_26936201_3368196436_3368196437_3368196438_3368196439_3368196440_3368196441_587633586",
+          "cluster_26747435_26747436_290112813_29210893_3368196431_3368196432_3368196434_3368196435_339578157_3790687279"
+        ],
+        "tls_types": [
+          "actuated"
+        ],
+        "n_edges": 14,
+        "n_tls": 5,
+        "total_length_m": 1139.3,
+        "mean_flow_veh_h": 432.9,
+        "max_flow_veh_h": 576.0,
+        "mean_gc": 0.714,
+        "mean_rho0": 0.15,
+        "max_rho0": 0.204,
+        "mean_speed_kmh": 33.07,
+        "free_speed_kmh": 47.14,
+        "speed_ratio": 0.702,
+        "total_timeloss_veh_s": 18648.1,
+        "total_waiting_veh_s": 7667.5,
+        "centroid_xy": [
+          18776.21,
+          13507.55
+        ],
+        "centroid_lonlat": [
+          13.39607,
+          52.503315
+        ],
+        "bbox_xy": [
+          18646.2,
+          12923.0,
+          19031.8,
+          14140.7
+        ],
+        "corridor_id": "berlin_mitte_c09",
+        "evidence_role": "development"
+      },
+      {
+        "street_names": [],
+        "edges": [
+          "288767318#1",
+          "823635970",
+          "4782481",
+          "440061668#0",
+          "4616572#1",
+          "37287190#1",
+          "102773668#1"
+        ],
+        "sig_edges": [
+          "4782481",
+          "440061668#0",
+          "4616572#1",
+          "37287190#1",
+          "102773668#1"
+        ],
+        "tls_ids": [
+          "cluster_282771047_2992788271",
+          "joinedS_283",
+          "cluster_1408373503_1822635086_1822635098_2993678604_2993678605_2993678606_2993678607_2993678608_2993678609_4377620177_469462965_469462966_469462967",
+          "joinedS_191",
+          "cluster_1822646868_295240665_4377620175"
+        ],
+        "tls_types": [
+          "actuated"
+        ],
+        "n_edges": 7,
+        "n_tls": 5,
+        "total_length_m": 940.8,
+        "mean_flow_veh_h": 348.3,
+        "max_flow_veh_h": 436.5,
+        "mean_gc": 0.649,
+        "mean_rho0": 0.132,
+        "max_rho0": 0.201,
+        "mean_speed_kmh": 36.88,
+        "free_speed_kmh": 50.0,
+        "speed_ratio": 0.738,
+        "total_timeloss_veh_s": 11669.7,
+        "total_waiting_veh_s": 5529.5,
+        "centroid_xy": [
+          22645.09,
+          14680.56
+        ],
+        "centroid_lonlat": [
+          13.452677,
+          52.514616
+        ],
+        "bbox_xy": [
+          22511.7,
+          14082.1,
+          22721.7,
+          15095.1
+        ],
+        "corridor_id": "berlin_mitte_c10",
+        "evidence_role": "held_out_independent"
+      },
+      {
+        "street_names": [],
+        "edges": [
+          "47157399",
+          "24704435#1",
+          "416679372#0",
+          "4068045#1"
+        ],
+        "sig_edges": [
+          "47157399",
+          "416679372#0",
+          "4068045#1"
+        ],
+        "tls_ids": [
+          "cluster_1419320449_26747640_270441311_28096068_287820954_3828072433_4164984257_4164984258_4164984259",
+          "cluster_26747601_26747602_28096060_28096063_3828062925_3828062929_3828062935_3828062936_3828062946_3828062950_3828063074_3828063082_3828063088_3828063102_3828063103_3828063109",
+          "cluster_21487272_2246102642_26952503_27539563_27539568_3785021987_3785021990_3785021992_3785021993"
+        ],
+        "tls_types": [
+          "actuated"
+        ],
+        "n_edges": 4,
+        "n_tls": 3,
+        "total_length_m": 487.7,
+        "mean_flow_veh_h": 389.0,
+        "max_flow_veh_h": 443.5,
+        "mean_gc": 0.457,
+        "mean_rho0": 0.143,
+        "max_rho0": 0.179,
+        "mean_speed_kmh": 28.88,
+        "free_speed_kmh": 50.0,
+        "speed_ratio": 0.578,
+        "total_timeloss_veh_s": 8957.3,
+        "total_waiting_veh_s": 4736.5,
+        "centroid_xy": [
+          18274.53,
+          12649.65
+        ],
+        "centroid_lonlat": [
+          13.388964,
+          52.495505
+        ],
+        "bbox_xy": [
+          18182.5,
+          12386.1,
+          18306.5,
+          12920.4
+        ],
+        "corridor_id": "berlin_mitte_c11",
+        "evidence_role": "development"
+      },
+      {
+        "street_names": [],
+        "edges": [
+          "4782480#1",
+          "316869458#0",
+          "316869461#1",
+          "316869461#4",
+          "316869459#0",
+          "76865763#1",
+          "284757120#1",
+          "284757122"
+        ],
+        "sig_edges": [
+          "316869458#0",
+          "316869461#1",
+          "316869459#0",
+          "76865763#1",
+          "284757120#1",
+          "284757122"
+        ],
+        "tls_ids": [
+          "cluster_28373650_2845478659_2845478660_29271390_29271391_29271392_2992789021_2992789030_2992789031_2992789633_2992789634_2992789635_2992789636_2992789639",
+          "cluster_2992789644_2992789645_739806073",
+          "joinedS_261",
+          "joinedS_46"
+        ],
+        "tls_types": [
+          "actuated"
+        ],
+        "n_edges": 8,
+        "n_tls": 4,
+        "total_length_m": 1601.2,
+        "mean_flow_veh_h": 418.2,
+        "max_flow_veh_h": 588.0,
+        "mean_gc": 0.644,
+        "mean_rho0": 0.12,
+        "max_rho0": 0.175,
+        "mean_speed_kmh": 29.59,
+        "free_speed_kmh": 50.0,
+        "speed_ratio": 0.592,
+        "total_timeloss_veh_s": 23071.5,
+        "total_waiting_veh_s": 11958.0,
+        "centroid_xy": [
+          21698.0,
+          15021.28
+        ],
+        "centroid_lonlat": [
+          13.438617,
+          52.517494
+        ],
+        "bbox_xy": [
+          21005.0,
+          14824.6,
+          22705.9,
+          15194.0
+        ],
+        "corridor_id": "berlin_mitte_c12",
+        "evidence_role": "held_out_independent"
+      },
+      {
+        "street_names": [],
+        "edges": [
+          "100405009#1",
+          "301733776",
+          "29177662#1",
+          "103360642#2",
+          "280669754",
+          "281750887#1",
+          "4615594#0",
+          "284760972",
+          "284761029#0",
+          "284761029#1",
+          "370617124#0",
+          "189037368#2"
+        ],
+        "sig_edges": [
+          "301733776",
+          "29177662#1",
+          "280669754",
+          "281750887#1",
+          "370617124#0"
+        ],
+        "tls_ids": [
+          "cluster_21432799_21432802_29221583_29221586_2951410200_2951793511_2951795004_3155751072_3155751073_3157297150_3157297151_392182854_52151282_961807409_961807418_961807421",
+          "cluster_1750793012_26999095_3411531077",
+          "joinedS_88",
+          "cluster_26960758_29271261_29273060_29273080_3411530667_3411530669_3411530671_3411530679_3411530682_3411530690_3411530692_3411532494_687636457_6900306516"
+        ],
+        "tls_types": [
+          "actuated"
+        ],
+        "n_edges": 12,
+        "n_tls": 4,
+        "total_length_m": 1970.8,
+        "mean_flow_veh_h": 323.6,
+        "max_flow_veh_h": 532.0,
+        "mean_gc": 0.662,
+        "mean_rho0": 0.097,
+        "max_rho0": 0.166,
+        "mean_speed_kmh": 33.94,
+        "free_speed_kmh": 50.0,
+        "speed_ratio": 0.679,
+        "total_timeloss_veh_s": 18060.1,
+        "total_waiting_veh_s": 8807.0,
+        "centroid_xy": [
+          20569.68,
+          15166.43
+        ],
+        "centroid_lonlat": [
+          13.421948,
+          52.518579
+        ],
+        "bbox_xy": [
+          19930.2,
+          14240.1,
+          20966.7,
+          15768.6
+        ],
+        "corridor_id": "berlin_mitte_c13",
+        "evidence_role": "development"
+      },
+      {
+        "street_names": [],
+        "edges": [
+          "312357351",
+          "309479676",
+          "4611726",
+          "82649618",
+          "81112790#1",
+          "23851930",
+          "625843712",
+          "753730627#0",
+          "4773463#1",
+          "120359703",
+          "4611722#0"
+        ],
+        "sig_edges": [
+          "82649618",
+          "625843712",
+          "4611722#0"
+        ],
+        "tls_ids": [
+          "cluster_1876468338_1876468340_1876468341_1876468344_25665883_262469634_29219439_29219441_5747234980_961875299_961875301_961875308_961875311_961984568_961984577_961984592_961984606",
+          "gneJ7",
+          "cluster_2659182533_2659182536_2659182537_2659182538_2659182539_2659182540_283038323_283038325_283038326_283045466_283045467_3180244140_4451098200"
+        ],
+        "tls_types": [
+          "actuated"
+        ],
+        "n_edges": 11,
+        "n_tls": 3,
+        "total_length_m": 919.6,
+        "mean_flow_veh_h": 628.5,
+        "max_flow_veh_h": 654.5,
+        "mean_gc": 0.622,
+        "mean_rho0": 0.124,
+        "max_rho0": 0.141,
+        "mean_speed_kmh": 30.01,
+        "free_speed_kmh": 44.55,
+        "speed_ratio": 0.674,
+        "total_timeloss_veh_s": 24888.7,
+        "total_waiting_veh_s": 9562.0,
+        "centroid_xy": [
+          19523.57,
+          14801.44
+        ],
+        "centroid_lonlat": [
+          13.406656,
+          52.515092
+        ],
+        "bbox_xy": [
+          19173.2,
+          14404.3,
+          19847.0,
+          15209.4
+        ],
+        "corridor_id": "berlin_mitte_c14",
+        "evidence_role": "held_out_independent"
+      }
+    ]
+  },
+  "stage0_5_gate0_validation_and_lookup_summary.json": {
+    "stage": "stage0_5_gate0_validation_and_lookup",
+    "timestamp_utc": "2026-12-04T06:54:12Z",
+    "total_elapsed_s": 221.09,
+    "fleet_profiles_saved": "/home/zhengliang/Nature_Emissions_Central/repo/Nature_Emissions/04_simulation_assets/emissions/berlin_open_fleet/berlin_kba_2022_hbefa42_fleet_mix.json",
+    "hbefa42_lookup": {
+      "out_path": "/home/zhengliang/Nature_Emissions_Central/repo/Nature_Emissions/04_simulation_assets/emissions/hbefa42_outside_lookup_table.json",
+      "n_classes_ok": 16,
+      "n_classes_total": 16,
+      "sample_summary": {
+        "HBEFA4/PC_petrol_Euro-4": {
+          "idle_co2_gps": 1.86855,
+          "cruise_14mps_co2_gpkm": 262.8464,
+          "regen_12mps_m2_whps": 0.0
+        },
+        "HBEFA4/PC_petrol_Euro-5": {
+          "idle_co2_gps": 1.7394,
+          "cruise_14mps_co2_gpkm": 244.5193,
+          "regen_12mps_m2_whps": 0.0
+        },
+        "HBEFA4/PC_petrol_Euro-6ab": {
+          "idle_co2_gps": 1.84915,
+          "cruise_14mps_co2_gpkm": 245.7414,
+          "regen_12mps_m2_whps": 0.0
+        },
+        "HBEFA4/PC_petrol_Euro-6d": {
+          "idle_co2_gps": 1.66505,
+          "cruise_14mps_co2_gpkm": 244.0836,
+          "regen_12mps_m2_whps": 0.0
+        },
+        "HBEFA4/PC_diesel_Euro-4": {
+          "idle_co2_gps": 1.8365,
+          "cruise_14mps_co2_gpkm": 300.9764,
+          "regen_12mps_m2_whps": 0.0
+        },
+        "HBEFA4/PC_diesel_Euro-5": {
+          "idle_co2_gps": 1.69695,
+          "cruise_14mps_co2_gpkm": 284.8257,
+          "regen_12mps_m2_whps": 0.0
+        },
+        "HBEFA4/PC_diesel_Euro-6ab": {
+          "idle_co2_gps": 1.6775,
+          "cruise_14mps_co2_gpkm": 289.5821,
+          "regen_12mps_m2_whps": 0.0
+        },
+        "HBEFA4/PC_diesel_Euro-6d": {
+          "idle_co2_gps": 1.73225,
+          "cruise_14mps_co2_gpkm": 310.4986,
+          "regen_12mps_m2_whps": 0.0
+        },
+        "HBEFA4/PC_BEV": {
+          "idle_co2_gps": 0.0,
+          "cruise_14mps_co2_gpkm": 0.0,
+          "regen_12mps_m2_whps": -2.49902
+        },
+        "HBEFA4/LCV_diesel_N1-II_Euro-6ab": {
+          "idle_co2_gps": 1.5465,
+          "cruise_14mps_co2_gpkm": 300.0714,
+          "regen_12mps_m2_whps": 0.0
+        },
+        "HBEFA4/LCV_diesel_N1-III_Euro-6ab": {
+          "idle_co2_gps": 2.2788,
+          "cruise_14mps_co2_gpkm": 415.5564,
+          "regen_12mps_m2_whps": 0.0
+        },
+        "HBEFA4/RT_le7.5t_Euro-VI_A-C": {
+          "idle_co2_gps": 1.936,
+          "cruise_14mps_co2_gpkm": 726.2429,
+          "regen_12mps_m2_whps": 0.0
+        },
+        "HBEFA4/RT_gt14-20t_Euro-VI_A-C": {
+          "idle_co2_gps": 0.6377,
+          "cruise_14mps_co2_gpkm": 1562.95,
+          "regen_12mps_m2_whps": 0.0
+        },
+        "HBEFA4/TT_AT_gt34-40t_Euro-VI_A-C": {
+          "idle_co2_gps": 16.899,
+          "cruise_14mps_co2_gpkm": 2801.9714,
+          "regen_12mps_m2_whps": 0.0
+        },
+        "HBEFA4/UBus_Std_gt15-18t_Euro-VI_A-C": {
+          "idle_co2_gps": 4.0965,
+          "cruise_14mps_co2_gpkm": 1757.1071,
+          "regen_12mps_m2_whps": 0.0
+        },
+        "HBEFA4/UBus_Artic_gt18t_Euro-VI_A-C": {
+          "idle_co2_gps": 8.2825,
+          "cruise_14mps_co2_gpkm": 2379.3071,
+          "regen_12mps_m2_whps": 0.0
+        }
+      }
+    },
+    "berlin_mitte_baseline": {
+      "status": "ok",
+      "rc": 0,
+      "wall_s": 167.84,
+      "stats": {
+        "vehicles": {
+          "loaded": "22987",
+          "inserted": "22934",
+          "running": "1948",
+          "waiting": "0"
+        },
+        "teleports": {
+          "total": "0",
+          "jam": "0",
+          "yield": "0",
+          "wrongLane": "0"
+        },
+        "safety": {
+          "collisions": "0",
+          "emergencyStops": "0",
+          "emergencyBraking": "32"
+        }
+      },
+      "stderr_tail": ""
+    },
+    "berlin_mitte_edgedata_traffic": "/home/zhengliang/Nature_Emissions_Central/repo/Nature_Emissions/05_experiment_runs/stage0_breakthrough_20261204/berlin_mitte_baseline_0630_0800/edgedata_traffic_0700_0800.xml",
+    "berlin_mitte_edgedata_emissions": "/home/zhengliang/Nature_Emissions_Central/repo/Nature_Emissions/05_experiment_runs/stage0_breakthrough_20261204/berlin_mitte_baseline_0630_0800/edgedata_emissions_0700_0800.xml",
+    "teu_independent_validation": {
+      "n_stammdaten_mq": 292,
+      "n_obs_2019_peak": 266,
+      "n_obs_2023_peak": 224,
+      "n_active_mitte_edges": 1761,
+      "validation_2019_peak_0700_0800": {
+        "year": "2019_May_Oct",
+        "n_matched": 67,
+        "flow_pearson_r": 0.2587,
+        "flow_mae_veh_h": 503.23,
+        "flow_median_abs_pct_err": 64.31,
+        "geh_median": 19.312,
+        "geh_lt5_frac": 0.0746,
+        "geh_lt10_frac": 0.2239,
+        "speed_obs_mean_kmh": 40.19,
+        "speed_sim_mean_kmh": 36.69,
+        "speed_rmse_kmh": 11.0,
+        "speed_mae_kmh": 8.95,
+        "speed_pearson_r": 0.2152
+      },
+      "validation_2023_peak_0700_0800": {
+        "year": "2023_May_Oct",
+        "n_matched": 54,
+        "flow_pearson_r": 0.5106,
+        "flow_mae_veh_h": 375.47,
+        "flow_median_abs_pct_err": 57.32,
+        "geh_median": 14.714,
+        "geh_lt5_frac": 0.1111,
+        "geh_lt10_frac": 0.2778,
+        "speed_obs_mean_kmh": 37.28,
+        "speed_sim_mean_kmh": 36.47,
+        "speed_rmse_kmh": 10.45,
+        "speed_mae_kmh": 8.62,
+        "speed_pearson_r": 0.2732
+      }
+    }
+  },
+  "berlin_full_sat_corridor_registry.json": {
+    "stage": "stage7_w2_1_full_berlin_sat_discovery",
+    "source_mode": "full_berlin",
+    "min_rho0": 0.6,
+    "split_method": "Outcome-independent alternating stratification by baseline max_rho0 (ZERO treatment info)",
+    "holdout_extracted": false,
+    "n_total": 12,
+    "n_sat_dev": 6,
+    "n_sat_holdout": 6,
+    "source_routes": {
+      "full_berlin": {
+        "rou": "/home/zhengliang/Nature_Emissions_Central/repo/Nature_Emissions/04_simulation_assets/sumo/berlin_best_full/berlin.rou.gz",
+        "bus": "/home/zhengliang/Nature_Emissions_Central/repo/Nature_Emissions/04_simulation_assets/sumo/berlin_best_full/berlin_bus.rou.xml"
+      }
+    },
+    "corridors": [
+      {
+        "source_district": "full_berlin",
+        "seed_edge": "151355403#0",
+        "controlled_edges": [
+          "-436445308#4",
+          "-436445308#3",
+          "-436445308#0",
+          "-62312775#11",
+          "-62312775#10",
+          "-62312775#5",
+          "-62312775#4",
+          "-62312775#0",
+          "-482983238#0",
+          "-480268555",
+          "-4662762#1",
+          "151355403#0",
+          "435717650#0",
+          "435717650#2",
+          "182944199#0",
+          "182944199#1",
+          "30244893",
+          "354645894#0"
+        ],
+        "n_edges": 18,
+        "n_tls": 6,
+        "n_actuated_tls": 6,
+        "tls_ids": [
+          "cluster_1629974564_27556167_5750550485_5750550486_5750550487_5750550488_5750550489_5750550490",
+          "cluster_2285125499_2285125511_29683687_29683698_29683703_5750530814",
+          "cluster_235637250_26876405_3166519757_3166519861_6154261669_6154261670_6154261671_6154261672_6154261673_6154261674_6154261675_6154261676",
+          "cluster_27556159_6697813603_6697813604_6697813605_6697813606_6697813607_6697813608_6697813609_6697813610",
+          "cluster_27556406_6697813602",
+          "joinedS_7"
+        ],
+        "length_m": 1728.2,
+        "max_rho0": 1.7127,
+        "mean_rho0": 0.7436,
+        "mean_flow_veh_h": 530.9,
+        "total_wait_veh_s": 16089.0,
+        "center_xy": [
+          17387.5,
+          8025.2
+        ],
+        "bbox": [
+          17274.7,
+          7059.0,
+          17507.7,
+          9039.0
+        ],
+        "street_names": [],
+        "corridor_id": "berlin_sat_c01",
+        "split": "sat_dev",
+        "extraction": {
+          "status": "verified",
+          "corridor_id": "berlin_sat_c01",
+          "buffer_m": 1000.0,
+          "sumocfg": "/home/zhengliang/Nature_Emissions_Central/repo/Nature_Emissions/04_simulation_assets/sumo/berlin_sat_corridors_100pct/berlin_sat_c01/berlin_sat_c01.sumocfg",
+          "controlled_edges": [
+            "-436445308#4",
+            "-436445308#3",
+            "-436445308#0",
+            "-62312775#11",
+            "-62312775#10",
+            "-62312775#5",
+            "-62312775#4",
+            "-62312775#0",
+            "-482983238#0",
+            "-480268555",
+            "-4662762#1",
+            "151355403#0",
+            "435717650#0",
+            "435717650#2",
+            "182944199#0",
+            "182944199#1",
+            "30244893",
+            "354645894#0"
+          ],
+          "baseline_inserted": 19102,
+          "baseline_waiting_end": 0,
+          "baseline_collisions": 0,
+          "baseline_teleports": 0
+        }
+      },
+      {
+        "source_district": "full_berlin",
+        "seed_edge": "4413752#7",
+        "controlled_edges": [
+          "409524987",
+          "37878080#0",
+          "4389588#2",
+          "368209183#0",
+          "4413752#1",
+          "4413752#2",
+          "4413752#3",
+          "4413752#7",
+          "25199270#1",
+          "4413754#0",
+          "4413754#1",
+          "4413754#2",
+          "593476355#2",
+          "593476355#3"
+        ],
+        "n_edges": 14,
+        "n_tls": 6,
+        "n_actuated_tls": 6,
+        "tls_ids": [
+          "cluster_26627377_26744211_26744440_5074020152_5074020153_5074020154_5074020155_5074020157_5074020158",
+          "cluster_26642107_26642108_26731191_26731192_26744436_5074020141_5074020142_5074020143_5074020144_5074020145_5074020146_5074020147_5074020148_5074020149_5074020150_5074020151",
+          "cluster_26662431_26731190_275725057_275725058_275725074_275725075_5074020159_5074020160_5074020161_5074020162_5074020163_5074020164",
+          "cluster_26731291_443628676_5661563616_5661563617_5661563618_5661563619_5661563620_5661564421_5661564422",
+          "cluster_26734490_5496911302_5496911303_5496911304_5496911305_5496911306_5496911307_5496911308_5496911309",
+          "joinedS_90"
+        ],
+        "length_m": 1203.8,
+        "max_rho0": 1.4367,
+        "mean_rho0": 0.4669,
+        "mean_flow_veh_h": 470.3,
+        "total_wait_veh_s": 21355.0,
+        "center_xy": [
+          12877.3,
+          12362.5
+        ],
+        "bbox": [
+          12752.9,
+          11771.8,
+          13100.2,
+          13167.6
+        ],
+        "street_names": [],
+        "corridor_id": "berlin_sat_c02",
+        "split": "sat_holdout",
+        "extraction": {
+          "status": "verified",
+          "corridor_id": "berlin_sat_c02",
+          "buffer_m": 1300.0,
+          "sumocfg": "/home/zhengliang/Nature_Emissions_Central/repo/Nature_Emissions/04_simulation_assets/sumo/berlin_sat_corridors_100pct/berlin_sat_c02/berlin_sat_c02.sumocfg",
+          "controlled_edges": [
+            "409524987",
+            "37878080#0",
+            "4389588#2",
+            "368209183#0",
+            "4413752#1",
+            "4413752#2",
+            "4413752#3",
+            "4413752#7",
+            "25199270#1",
+            "4413754#0",
+            "4413754#1",
+            "4413754#2",
+            "593476355#2",
+            "593476355#3"
+          ],
+          "baseline_inserted": 26345,
+          "baseline_waiting_end": 31,
+          "baseline_collisions": 0,
+          "baseline_teleports": 0
+        }
+      },
+      {
+        "source_district": "full_berlin",
+        "seed_edge": "13637215#0",
+        "controlled_edges": [
+          "4525719#8",
+          "4525719#9",
+          "150542057#0",
+          "150542057#1",
+          "150542057#3",
+          "454109662#0",
+          "454109662#1",
+          "153150625#0",
+          "4525902#0",
+          "23108811#1",
+          "-176621908",
+          "13637218#0",
+          "13637215#0"
+        ],
+        "n_edges": 13,
+        "n_tls": 6,
+        "n_actuated_tls": 6,
+        "tls_ids": [
+          "cluster_1516844985_1516844988_1516845006_1634398200_26867704_26867757_4682876563_4682876577_5140365110_5140365111_5156529342",
+          "cluster_21487267_26867474_26867475_26867476_4507314214_4507314215_4507314216_4507314217",
+          "cluster_26867694_26867698_26867953_26867954_4507313804_4507313805_4507313806_4682876554_4682876555_4682876556_4682876557",
+          "cluster_26867699_4682876573_4682876574_4682876575_4682876576",
+          "cluster_26867700_26867701_4477822353_4477822354",
+          "cluster_26867843_26867844_5140365102_5140365103_5140365104_5140365105"
+        ],
+        "length_m": 915.5,
+        "max_rho0": 0.8259,
+        "mean_rho0": 0.2854,
+        "mean_flow_veh_h": 459.5,
+        "total_wait_veh_s": 12561.0,
+        "center_xy": [
+          15261.9,
+          11584.0
+        ],
+        "bbox": [
+          15244.5,
+          11100.4,
+          15276.9,
+          12233.8
+        ],
+        "street_names": [],
+        "corridor_id": "berlin_sat_c03",
+        "split": "sat_dev",
+        "extraction": {
+          "status": "verified",
+          "corridor_id": "berlin_sat_c03",
+          "buffer_m": 1300.0,
+          "sumocfg": "/home/zhengliang/Nature_Emissions_Central/repo/Nature_Emissions/04_simulation_assets/sumo/berlin_sat_corridors_100pct/berlin_sat_c03/berlin_sat_c03.sumocfg",
+          "controlled_edges": [
+            "4525719#8",
+            "4525719#9",
+            "150542057#0",
+            "150542057#1",
+            "150542057#3",
+            "454109662#0",
+            "454109662#1",
+            "153150625#0",
+            "4525902#0",
+            "23108811#1",
+            "-176621908",
+            "13637218#0",
+            "13637215#0"
+          ],
+          "baseline_inserted": 23582,
+          "baseline_waiting_end": 6,
+          "baseline_collisions": 0,
+          "baseline_teleports": 0
+        }
+      },
+      {
+        "source_district": "full_berlin",
+        "seed_edge": "450189360",
+        "controlled_edges": [
+          "4068090#1",
+          "450189360",
+          "25204786#2",
+          "25204786#3",
+          "181088809#0",
+          "181088809#2",
+          "181088809#3",
+          "181088809#4",
+          "332306826#0",
+          "4515867#2",
+          "4515867#3",
+          "4515867#4",
+          "4515867#5",
+          "4515867#6",
+          "4515867#7",
+          "4515867#8"
+        ],
+        "n_edges": 16,
+        "n_tls": 5,
+        "n_actuated_tls": 5,
+        "tls_ids": [
+          "cluster_26785775_6157149081_6157149082_6157149083_6157149084_6157149485_6157149486_6157149487_821083318",
+          "cluster_269843729_27559811_27560039_3817030586_6238304457_6238304458_6238304460_6238304461_6238304462_6238304463_6238304464_6238304465_6238304466",
+          "cluster_27559635_27559636_3959807547_3959807548_3959807549_3959807550_3959807551_3959807552",
+          "cluster_27559639_27559640_6238297002_6238297003",
+          "joinedS_110"
+        ],
+        "length_m": 1689.5,
+        "max_rho0": 0.7833,
+        "mean_rho0": 0.4813,
+        "mean_flow_veh_h": 496.0,
+        "total_wait_veh_s": 8291.0,
+        "center_xy": [
+          9724.1,
+          15194.0
+        ],
+        "bbox": [
+          9134.6,
+          14726.6,
+          10684.8,
+          15723.8
+        ],
+        "street_names": [],
+        "corridor_id": "berlin_sat_c04",
+        "split": "sat_holdout",
+        "extraction": {
+          "status": "verified",
+          "corridor_id": "berlin_sat_c04",
+          "buffer_m": 1300.0,
+          "sumocfg": "/home/zhengliang/Nature_Emissions_Central/repo/Nature_Emissions/04_simulation_assets/sumo/berlin_sat_corridors_100pct/berlin_sat_c04/berlin_sat_c04.sumocfg",
+          "controlled_edges": [
+            "4068090#1",
+            "450189360",
+            "25204786#2",
+            "25204786#3",
+            "181088809#0",
+            "181088809#2",
+            "181088809#3",
+            "181088809#4",
+            "332306826#0",
+            "4515867#2",
+            "4515867#3",
+            "4515867#4",
+            "4515867#5",
+            "4515867#6",
+            "4515867#7",
+            "4515867#8"
+          ],
+          "baseline_inserted": 22319,
+          "baseline_waiting_end": 1138,
+          "baseline_collisions": 0,
+          "baseline_teleports": 0
+        }
+      },
+      {
+        "source_district": "full_berlin",
+        "seed_edge": "-862863163",
+        "controlled_edges": [
+          "-437054298",
+          "-862863163",
+          "-777314182#0",
+          "-810785389",
+          "137623802",
+          "137623804#0",
+          "438031673#2",
+          "155594952",
+          "137623807#0",
+          "858527787",
+          "858527788",
+          "37184618#0",
+          "297058655#2",
+          "72153152",
+          "47508581#1",
+          "47508581#6"
+        ],
+        "n_edges": 16,
+        "n_tls": 5,
+        "n_actuated_tls": 5,
+        "tls_ids": [
+          "cluster_1445646183_27554952_4616408508_4616408515_4616408522_5478409305_5478409306_5478409307_5478409308",
+          "cluster_1509404644_1762962583_3329891220_3329891221",
+          "cluster_1679931187_2739101251_2926665150_3865616140_3865616142_3865616148_5478409310_5478409311_5478409312_5478409313",
+          "cluster_2280087800_27554990_6320136949_6320136950_6320136951_6320136952_6331736880_6331736881_6331736882_6331736883",
+          "joinedS_233"
+        ],
+        "length_m": 1093.2,
+        "max_rho0": 0.7651,
+        "mean_rho0": 0.3141,
+        "mean_flow_veh_h": 338.3,
+        "total_wait_veh_s": 8705.0,
+        "center_xy": [
+          21743.9,
+          9944.7
+        ],
+        "bbox": [
+          21607.7,
+          9236.2,
+          21835.3,
+          10558.6
+        ],
+        "street_names": [],
+        "corridor_id": "berlin_sat_c05",
+        "split": "sat_dev",
+        "extraction": {
+          "status": "verified",
+          "corridor_id": "berlin_sat_c05",
+          "buffer_m": 1000.0,
+          "sumocfg": "/home/zhengliang/Nature_Emissions_Central/repo/Nature_Emissions/04_simulation_assets/sumo/berlin_sat_corridors_100pct/berlin_sat_c05/berlin_sat_c05.sumocfg",
+          "controlled_edges": [
+            "-437054298",
+            "-862863163",
+            "-777314182#0",
+            "-810785389",
+            "137623802",
+            "137623804#0",
+            "438031673#2",
+            "155594952",
+            "137623807#0",
+            "858527787",
+            "858527788",
+            "37184618#0",
+            "297058655#2",
+            "72153152",
+            "47508581#1",
+            "47508581#6"
+          ],
+          "baseline_inserted": 15013,
+          "baseline_waiting_end": 0,
+          "baseline_collisions": 0,
+          "baseline_teleports": 0
+        }
+      },
+      {
+        "source_district": "full_berlin",
+        "seed_edge": "30243680#2",
+        "controlled_edges": [
+          "28819512#9",
+          "30243680#2",
+          "30243680#3",
+          "-177146159#0",
+          "-177146163#4",
+          "-177146163#3",
+          "-177146163#1",
+          "-177146163#0",
+          "-148074488#3",
+          "-148074488#2",
+          "-148074488#1",
+          "-148074488#0",
+          "-110149634#2"
+        ],
+        "n_edges": 13,
+        "n_tls": 6,
+        "n_actuated_tls": 6,
+        "tls_ids": [
+          "27452681",
+          "31386830",
+          "cluster_1611862650_4788070186",
+          "cluster_27452628_27452629_3662985863_5395369045_5969956365_5969956366_5969956367_5969956368_5969956369_5969956370_5969956371_5969956372",
+          "cluster_27452692_6036513674_6036513675_6036513676_6036513677_6036513678_6036513679_6036513680_6036513681_98136461",
+          "joinedS_115"
+        ],
+        "length_m": 1962.3,
+        "max_rho0": 0.7417,
+        "mean_rho0": 0.4531,
+        "mean_flow_veh_h": 299.9,
+        "total_wait_veh_s": 8543.0,
+        "center_xy": [
+          11495.7,
+          5794.9
+        ],
+        "bbox": [
+          10447.0,
+          5706.0,
+          12558.9,
+          5854.8
+        ],
+        "street_names": [],
+        "corridor_id": "berlin_sat_c06",
+        "split": "sat_holdout",
+        "extraction": {
+          "status": "verified",
+          "corridor_id": "berlin_sat_c06",
+          "buffer_m": 1000.0,
+          "sumocfg": "/home/zhengliang/Nature_Emissions_Central/repo/Nature_Emissions/04_simulation_assets/sumo/berlin_sat_corridors_100pct/berlin_sat_c06/berlin_sat_c06.sumocfg",
+          "controlled_edges": [
+            "28819512#9",
+            "30243680#2",
+            "30243680#3",
+            "-177146159#0",
+            "-177146163#4",
+            "-177146163#3",
+            "-177146163#1",
+            "-177146163#0",
+            "-148074488#3",
+            "-148074488#2",
+            "-148074488#1",
+            "-148074488#0",
+            "-110149634#2"
+          ],
+          "baseline_inserted": 8053,
+          "baseline_waiting_end": 0,
+          "baseline_collisions": 0,
+          "baseline_teleports": 0
+        }
+      },
+      {
+        "source_district": "full_berlin",
+        "seed_edge": "4536948#1",
+        "controlled_edges": [
+          "310958978#0",
+          "4536948#1",
+          "4536948#4",
+          "307059068#1",
+          "307059068#2",
+          "307059068#3",
+          "307059068#4",
+          "307059068#5",
+          "354907561#0",
+          "30190074#0",
+          "30190074#4"
+        ],
+        "n_edges": 11,
+        "n_tls": 6,
+        "n_actuated_tls": 6,
+        "tls_ids": [
+          "cluster_1618815958_1618815963_27433445_31350553_443546709_443546710_4489578350_4489578351",
+          "cluster_26908554_26908555_6167432395_6167432398_6167432404_6167432405_6167432406_6167432407_6167432408",
+          "cluster_26908556_26908557_6167432396_6167432397_6167432399_6167432400_6167432401_6167432402_6167432403",
+          "cluster_26908558_26908559_3989333426_6162865795_6162865796_6162865797_6162865798_6162865799_6162865800_6162865801_6162865802_6162865803",
+          "cluster_27433690_27433691_27433692_27433693",
+          "cluster_27433700_4489578352"
+        ],
+        "length_m": 2127.2,
+        "max_rho0": 0.7395,
+        "mean_rho0": 0.3837,
+        "mean_flow_veh_h": 507.7,
+        "total_wait_veh_s": 18627.0,
+        "center_xy": [
+          15414.6,
+          9009.3
+        ],
+        "bbox": [
+          15375.3,
+          7824.6,
+          15447.0,
+          10085.3
+        ],
+        "street_names": [],
+        "corridor_id": "berlin_sat_c07",
+        "split": "sat_dev",
+        "extraction": {
+          "status": "verified",
+          "corridor_id": "berlin_sat_c07",
+          "buffer_m": 1300.0,
+          "sumocfg": "/home/zhengliang/Nature_Emissions_Central/repo/Nature_Emissions/04_simulation_assets/sumo/berlin_sat_corridors_100pct/berlin_sat_c07/berlin_sat_c07.sumocfg",
+          "controlled_edges": [
+            "310958978#0",
+            "4536948#1",
+            "4536948#4",
+            "307059068#1",
+            "307059068#2",
+            "307059068#3",
+            "307059068#4",
+            "307059068#5",
+            "354907561#0",
+            "30190074#0",
+            "30190074#4"
+          ],
+          "baseline_inserted": 25144,
+          "baseline_waiting_end": 0,
+          "baseline_collisions": 0,
+          "baseline_teleports": 0
+        }
+      },
+      {
+        "source_district": "full_berlin",
+        "seed_edge": "-148312434#4",
+        "controlled_edges": [
+          "-4724991#0",
+          "148327543#0",
+          "30700685#2",
+          "-309202979#3",
+          "-309202979#2",
+          "-309202979#1",
+          "-309202979#0",
+          "-148312434#4",
+          "-148312434#0",
+          "-148312433#2"
+        ],
+        "n_edges": 10,
+        "n_tls": 4,
+        "n_actuated_tls": 4,
+        "tls_ids": [
+          "5755489760",
+          "6958030860",
+          "cluster_26729615_30099363_30099376_30099377_5857090077_5857090078_5857090079_5857090080_5857090081_5857090082_5857090083_5857090084_5857090785_5857090786_5857090787_5857090788",
+          "joinedS_166"
+        ],
+        "length_m": 732.7,
+        "max_rho0": 0.6889,
+        "mean_rho0": 0.3295,
+        "mean_flow_veh_h": 401.8,
+        "total_wait_veh_s": 6132.0,
+        "center_xy": [
+          13497.8,
+          5418.3
+        ],
+        "bbox": [
+          13085.5,
+          5219.1,
+          13838.1,
+          5561.2
+        ],
+        "street_names": [],
+        "corridor_id": "berlin_sat_c08",
+        "split": "sat_holdout",
+        "extraction": {
+          "status": "verified",
+          "corridor_id": "berlin_sat_c08",
+          "buffer_m": 1000.0,
+          "sumocfg": "/home/zhengliang/Nature_Emissions_Central/repo/Nature_Emissions/04_simulation_assets/sumo/berlin_sat_corridors_100pct/berlin_sat_c08/berlin_sat_c08.sumocfg",
+          "controlled_edges": [
+            "-4724991#0",
+            "148327543#0",
+            "30700685#2",
+            "-309202979#3",
+            "-309202979#2",
+            "-309202979#1",
+            "-309202979#0",
+            "-148312434#4",
+            "-148312434#0",
+            "-148312433#2"
+          ],
+          "baseline_inserted": 6668,
+          "baseline_waiting_end": 0,
+          "baseline_collisions": 0,
+          "baseline_teleports": 0
+        }
+      },
+      {
+        "source_district": "full_berlin",
+        "seed_edge": "136814977#1",
+        "controlled_edges": [
+          "241770479",
+          "4484042#0",
+          "442725348#1",
+          "442725348#3",
+          "4484043",
+          "136814977#1",
+          "437325053#1",
+          "437325053#2",
+          "437325052#0",
+          "25219768#1",
+          "25219768#2",
+          "-4495193#1",
+          "-4495193#0"
+        ],
+        "n_edges": 13,
+        "n_tls": 6,
+        "n_actuated_tls": 6,
+        "tls_ids": [
+          "cluster_130093532_130093533_133310416_26750460_26750515",
+          "cluster_150996044_1516808167_1516808171_21487103_5503222921_5503222922_5503222924_5503222925",
+          "cluster_26750462_30736688_5503222799_5503222800_5503222801_5503222802_5503222803_5503222804",
+          "cluster_26750488_30736687_5503222805_5503222806_5503222807_5503222808_5503222809_5503222810_5503222811_5503222812",
+          "cluster_26750490_26750495_5503222813_5503222814_5503222815_5503222816_5503222817_5503222818_5503222819_5503222820",
+          "joinedS_11"
+        ],
+        "length_m": 1207.2,
+        "max_rho0": 0.6857,
+        "mean_rho0": 0.3009,
+        "mean_flow_veh_h": 481.2,
+        "total_wait_veh_s": 3820.0,
+        "center_xy": [
+          12072.0,
+          16495.7
+        ],
+        "bbox": [
+          11883.0,
+          15806.6,
+          12322.7,
+          17097.8
+        ],
+        "street_names": [],
+        "corridor_id": "berlin_sat_c09",
+        "split": "sat_dev",
+        "extraction": {
+          "status": "verified",
+          "corridor_id": "berlin_sat_c09",
+          "buffer_m": 1300.0,
+          "sumocfg": "/home/zhengliang/Nature_Emissions_Central/repo/Nature_Emissions/04_simulation_assets/sumo/berlin_sat_corridors_100pct/berlin_sat_c09/berlin_sat_c09.sumocfg",
+          "controlled_edges": [
+            "241770479",
+            "4484042#0",
+            "442725348#1",
+            "442725348#3",
+            "4484043",
+            "136814977#1",
+            "437325053#1",
+            "437325053#2",
+            "437325052#0",
+            "25219768#1",
+            "25219768#2",
+            "-4495193#1",
+            "-4495193#0"
+          ],
+          "baseline_inserted": 21423,
+          "baseline_waiting_end": 0,
+          "baseline_collisions": 0,
+          "baseline_teleports": 0
+        }
+      },
+      {
+        "source_district": "full_berlin",
+        "seed_edge": "193875628#0",
+        "controlled_edges": [
+          "283006414",
+          "193875628#0",
+          "31091036#1",
+          "31091036#2",
+          "31091036#3",
+          "31091036#4",
+          "31091036#5",
+          "75252111#0",
+          "75252111#1",
+          "173640273#0",
+          "173640273#1",
+          "173640273#2",
+          "329106565",
+          "151237814",
+          "148614165#0"
+        ],
+        "n_edges": 15,
+        "n_tls": 4,
+        "n_actuated_tls": 4,
+        "tls_ids": [
+          "cluster_1616941672_2402709489_2770436523_2770436547_349046370_6634379923_6634379924_6634379925",
+          "cluster_1906477863_4418011670_4418011671",
+          "cluster_2770436531_2770436538_2770436541_2770436553_2770436580_2770436593_2770436610_297481137_3367067430_75138126_86030007",
+          "gneJ3"
+        ],
+        "length_m": 2034.3,
+        "max_rho0": 0.6821,
+        "mean_rho0": 0.3445,
+        "mean_flow_veh_h": 664.2,
+        "total_wait_veh_s": 6263.0,
+        "center_xy": [
+          32939.5,
+          7671.1
+        ],
+        "bbox": [
+          32073.1,
+          7495.0,
+          34153.9,
+          8008.9
+        ],
+        "street_names": [],
+        "corridor_id": "berlin_sat_c10",
+        "split": "sat_holdout",
+        "extraction": {
+          "status": "verified",
+          "corridor_id": "berlin_sat_c10",
+          "buffer_m": 1000.0,
+          "sumocfg": "/home/zhengliang/Nature_Emissions_Central/repo/Nature_Emissions/04_simulation_assets/sumo/berlin_sat_corridors_100pct/berlin_sat_c10/berlin_sat_c10.sumocfg",
+          "controlled_edges": [
+            "283006414",
+            "193875628#0",
+            "31091036#1",
+            "31091036#2",
+            "31091036#3",
+            "31091036#4",
+            "31091036#5",
+            "75252111#0",
+            "75252111#1",
+            "173640273#0",
+            "173640273#1",
+            "173640273#2",
+            "329106565",
+            "151237814",
+            "148614165#0"
+          ],
+          "baseline_inserted": 4503,
+          "baseline_waiting_end": 0,
+          "baseline_collisions": 0,
+          "baseline_teleports": 0
+        }
+      },
+      {
+        "source_district": "full_berlin",
+        "seed_edge": "40158597#2",
+        "controlled_edges": [
+          "604008284",
+          "37837031#1",
+          "37837031#2",
+          "51218397",
+          "235047941",
+          "4684925#0",
+          "30135002#2",
+          "174392986",
+          "432205822#0",
+          "-37837030#0",
+          "30861448#0",
+          "30861448#1",
+          "30861447#0",
+          "40158597#2",
+          "94131360#1"
+        ],
+        "n_edges": 15,
+        "n_tls": 5,
+        "n_actuated_tls": 5,
+        "tls_ids": [
+          "5169562754",
+          "cluster_29778886_3708360129_3708360130_3708360132_3708360133_6300449240_6300449241_6300449242_6300449243",
+          "cluster_29779124_3708355921_3708355922_3708355923_3708355924_3708360125_3708360126_3708360127_3708360128",
+          "cluster_3116349935_3708372051_5973001869_5973001870_5973001871_5973001872_5973001873",
+          "joinedS_149"
+        ],
+        "length_m": 1693.6,
+        "max_rho0": 0.6815,
+        "mean_rho0": 0.4088,
+        "mean_flow_veh_h": 365.7,
+        "total_wait_veh_s": 9900.0,
+        "center_xy": [
+          22880.0,
+          19932.1
+        ],
+        "bbox": [
+          22071.5,
+          19386.6,
+          23674.8,
+          20353.5
+        ],
+        "street_names": [],
+        "corridor_id": "berlin_sat_c11",
+        "split": "sat_dev",
+        "extraction": {
+          "status": "verified",
+          "corridor_id": "berlin_sat_c11",
+          "buffer_m": 1000.0,
+          "sumocfg": "/home/zhengliang/Nature_Emissions_Central/repo/Nature_Emissions/04_simulation_assets/sumo/berlin_sat_corridors_100pct/berlin_sat_c11/berlin_sat_c11.sumocfg",
+          "controlled_edges": [
+            "604008284",
+            "37837031#1",
+            "37837031#2",
+            "51218397",
+            "235047941",
+            "4684925#0",
+            "30135002#2",
+            "174392986",
+            "432205822#0",
+            "-37837030#0",
+            "30861448#0",
+            "30861448#1",
+            "30861447#0",
+            "40158597#2",
+            "94131360#1"
+          ],
+          "baseline_inserted": 10250,
+          "baseline_waiting_end": 0,
+          "baseline_collisions": 0,
+          "baseline_teleports": 0
+        }
+      },
+      {
+        "source_district": "full_berlin",
+        "seed_edge": "30803243#0",
+        "controlled_edges": [
+          "10699438#0",
+          "26708284",
+          "44956230#1",
+          "283006418#0",
+          "852412214#1",
+          "326259851",
+          "511575454",
+          "511575454.8",
+          "511575454.268",
+          "38703162",
+          "176031307",
+          "44824013",
+          "144184843",
+          "722090385",
+          "30803243#0",
+          "26708309#0",
+          "180797806",
+          "180797802#0",
+          "180797802#1",
+          "237122662#0"
+        ],
+        "n_edges": 20,
+        "n_tls": 6,
+        "n_actuated_tls": 6,
+        "tls_ids": [
+          "cluster_150731280_1543145111_1543145115_1543145142_1543145146_2855739050_2855739053_2855739058_2855739072_6017306911_8068545704_94947120",
+          "cluster_1530398900_2384572972_3522290025_3522290028_94946360",
+          "cluster_1530398925_1866311404_276528980_6017306925",
+          "cluster_297091393_297091812",
+          "joinedS_281",
+          "joinedS_322"
+        ],
+        "length_m": 1639.0,
+        "max_rho0": 0.6437,
+        "mean_rho0": 0.2797,
+        "mean_flow_veh_h": 508.9,
+        "total_wait_veh_s": 21090.0,
+        "center_xy": [
+          30793.3,
+          6645.3
+        ],
+        "bbox": [
+          29974.0,
+          6200.3,
+          31708.0,
+          6892.0
+        ],
+        "street_names": [],
+        "corridor_id": "berlin_sat_c12",
+        "split": "sat_holdout",
+        "extraction": {
+          "status": "verified",
+          "corridor_id": "berlin_sat_c12",
+          "buffer_m": 1000.0,
+          "sumocfg": "/home/zhengliang/Nature_Emissions_Central/repo/Nature_Emissions/04_simulation_assets/sumo/berlin_sat_corridors_100pct/berlin_sat_c12/berlin_sat_c12.sumocfg",
+          "controlled_edges": [
+            "10699438#0",
+            "26708284",
+            "44956230#1",
+            "283006418#0",
+            "852412214#1",
+            "326259851",
+            "511575454",
+            "511575454.8",
+            "511575454.268",
+            "38703162",
+            "176031307",
+            "44824013",
+            "144184843",
+            "722090385",
+            "30803243#0",
+            "26708309#0",
+            "180797806",
+            "180797802#0",
+            "180797802#1",
+            "237122662#0"
+          ],
+          "baseline_inserted": 7670,
+          "baseline_waiting_end": 0,
+          "baseline_collisions": 0,
+          "baseline_teleports": 0
+        }
+      }
+    ]
+  },
+  "wsg_empirical_calibration_summary.json": {
+    "stage": "stage7_w1_5b_wsg_empirical_calibration",
+    "city": "Ingolstadt_InTAS_100pct",
+    "window_s": [
+      25200,
+      28800
+    ],
+    "seed": 1001,
+    "n_active_links": 3958,
+    "total_vkt_km": 77585.54,
+    "total_true_co2_kg": 20261.554,
+    "models_5fold_cv": [
+      {
+        "model": "pure_cruise_w0",
+        "r2": 0.5786,
+        "mae_kg": 1.3941,
+        "rmse_kg": 12.7658,
+        "vkt_weighted_mae_gpkm": 71.12,
+        "total_pred_kg": 16286.53,
+        "total_true_kg": 20261.55,
+        "total_mass_bias_pct": -19.62
+      },
+      {
+        "model": "legacy_heuristic_blend_0.15_0.65c",
+        "r2": 0.62298,
+        "mae_kg": 1.3437,
+        "rmse_kg": 12.0749,
+        "vkt_weighted_mae_gpkm": 68.55,
+        "total_pred_kg": 16997.2,
+        "total_true_kg": 20261.55,
+        "total_mass_bias_pct": -16.11
+      },
+      {
+        "model": "exact_stage2_1_const_speed",
+        "r2": 0.57874,
+        "mae_kg": 1.3878,
+        "rmse_kg": 12.7637,
+        "vkt_weighted_mae_gpkm": 70.8,
+        "total_pred_kg": 16328.57,
+        "total_true_kg": 20261.55,
+        "total_mass_bias_pct": -19.41
+      },
+      {
+        "model": "exact_stage2_1_state_dep",
+        "r2": 0.56192,
+        "mae_kg": 1.401,
+        "rmse_kg": 13.016,
+        "vkt_weighted_mae_gpkm": 71.47,
+        "total_pred_kg": 16472.14,
+        "total_true_kg": 20261.55,
+        "total_mass_bias_pct": -18.7
+      },
+      {
+        "model": "cv_global_linear_wsg",
+        "r2": 0.66927,
+        "mae_kg": 1.3486,
+        "rmse_kg": 11.3094,
+        "vkt_weighted_mae_gpkm": 68.8,
+        "total_pred_kg": 17882.44,
+        "total_true_kg": 20261.55,
+        "total_mass_bias_pct": -11.74
+      },
+      {
+        "model": "cv_roadclass_bounded_wsg",
+        "r2": 0.66982,
+        "mae_kg": 1.2971,
+        "rmse_kg": 11.3,
+        "vkt_weighted_mae_gpkm": 66.17,
+        "total_pred_kg": 17640.92,
+        "total_true_kg": 20261.55,
+        "total_mass_bias_pct": -12.93
+      },
+      {
+        "model": "cv_global_bounded_wsg",
+        "r2": 0.66929,
+        "mae_kg": 1.3497,
+        "rmse_kg": 11.3091,
+        "vkt_weighted_mae_gpkm": 68.86,
+        "total_pred_kg": 17893.97,
+        "total_true_kg": 20261.55,
+        "total_mass_bias_pct": -11.69
+      }
+    ],
+    "fitted_global_linear": {
+      "a": -0.02396,
+      "b": 3.94323
+    },
+    "fitted_global_bounded": {
+      "a": 0.04413,
+      "b": 3.5,
+      "bounds": [
+        [
+          0.0,
+          0.8
+        ],
+        [
+          0.0,
+          3.5
+        ]
+      ]
+    },
+    "fitted_roadclass_linear": {
+      "local_le_36kmh": {
+        "n_links": 888,
+        "a": 0.0,
+        "b": 0.0
+      },
+      "arterial_36_58kmh": {
+        "n_links": 2567,
+        "a": 0.2904,
+        "b": 0.1037
+      },
+      "highway_gt_58kmh": {
+        "n_links": 503,
+        "a": 0.2832,
+        "b": 3.5
+      }
+    },
+    "fold_global_params": [
+      [
+        0.08641690529216889,
+        2.7092130389945916
+      ],
+      [
+        -0.006331201584100993,
+        4.02895130175971
+      ],
+      [
+        -0.01393345045570065,
+        4.059388424273685
+      ],
+      [
+        -0.08982959752856493,
+        4.337457928939223
+      ],
+      [
+        0.1324456761746869,
+        2.572715470835961
+      ]
+    ]
+  },
+  "micro_audit_summary.json": {
+    "stage": "stage7_w4_3_micro_audit_checks",
+    "checks": {
+      "A_single_signal": {
+        "n_red_phases": 8,
+        "red_phase_indices": [
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "strategies": {
+          "no_eco": {
+            "mean_co2_g_all18": 162.982,
+            "mean_stops_all18": 0.444,
+            "mean_tt_s_all18": 82.44,
+            "per_vehicle": [
+              {
+                "k": 0,
+                "offset_s": 0.0,
+                "co2_g": 139.208,
+                "moves_co2_g": null,
+                "stops": 0,
+                "tt_s": 72.0
+              },
+              {
+                "k": 1,
+                "offset_s": 5.0,
+                "co2_g": 139.208,
+                "moves_co2_g": null,
+                "stops": 0,
+                "tt_s": 72.0
+              },
+              {
+                "k": 2,
+                "offset_s": 10.0,
+                "co2_g": 139.208,
+                "moves_co2_g": null,
+                "stops": 0,
+                "tt_s": 72.0
+              },
+              {
+                "k": 3,
+                "offset_s": 15.0,
+                "co2_g": 217.195,
+                "moves_co2_g": null,
+                "stops": 1,
+                "tt_s": 113.0
+              },
+              {
+                "k": 4,
+                "offset_s": 20.0,
+                "co2_g": 210.12,
+                "moves_co2_g": null,
+                "stops": 1,
+                "tt_s": 108.0
+              },
+              {
+                "k": 5,
+                "offset_s": 25.0,
+                "co2_g": 203.045,
+                "moves_co2_g": null,
+                "stops": 1,
+                "tt_s": 103.0
+              },
+              {
+                "k": 6,
+                "offset_s": 30.0,
+                "co2_g": 195.97,
+                "moves_co2_g": null,
+                "stops": 1,
+                "tt_s": 98.0
+              },
+              {
+                "k": 7,
+                "offset_s": 35.0,
+                "co2_g": 188.895,
+                "moves_co2_g": null,
+                "stops": 1,
+                "tt_s": 93.0
+              },
+              {
+                "k": 8,
+                "offset_s": 40.0,
+                "co2_g": 181.82,
+                "moves_co2_g": null,
+                "stops": 1,
+                "tt_s": 88.0
+              },
+              {
+                "k": 9,
+                "offset_s": 45.0,
+                "co2_g": 174.745,
+                "moves_co2_g": null,
+                "stops": 1,
+                "tt_s": 83.0
+              },
+              {
+                "k": 10,
+                "offset_s": 50.0,
+                "co2_g": 167.67,
+                "moves_co2_g": null,
+                "stops": 1,
+                "tt_s": 78.0
+              },
+              {
+                "k": 11,
+                "offset_s": 55.0,
+                "co2_g": 141.337,
+                "moves_co2_g": null,
+                "stops": 0,
+                "tt_s": 72.0
+              },
+              {
+                "k": 12,
+                "offset_s": 60.0,
+                "co2_g": 139.208,
+                "moves_co2_g": null,
+                "stops": 0,
+                "tt_s": 72.0
+              },
+              {
+                "k": 13,
+                "offset_s": 65.0,
+                "co2_g": 139.208,
+                "moves_co2_g": null,
+                "stops": 0,
+                "tt_s": 72.0
+              },
+              {
+                "k": 14,
+                "offset_s": 70.0,
+                "co2_g": 139.208,
+                "moves_co2_g": null,
+                "stops": 0,
+                "tt_s": 72.0
+              },
+              {
+                "k": 15,
+                "offset_s": 75.0,
+                "co2_g": 139.208,
+                "moves_co2_g": null,
+                "stops": 0,
+                "tt_s": 72.0
+              },
+              {
+                "k": 16,
+                "offset_s": 80.0,
+                "co2_g": 139.208,
+                "moves_co2_g": null,
+                "stops": 0,
+                "tt_s": 72.0
+              },
+              {
+                "k": 17,
+                "offset_s": 85.0,
+                "co2_g": 139.208,
+                "moves_co2_g": null,
+                "stops": 0,
+                "tt_s": 72.0
+              }
+            ],
+            "mean_co2_g_red_arrivals": 192.433,
+            "mean_stops_red_arrivals": 1.0,
+            "pct_vs_no_eco_all18": 0.0,
+            "pct_vs_no_eco_red": 0.0
+          },
+          "eco_ead": {
+            "mean_co2_g_all18": 169.461,
+            "mean_stops_all18": 0.333,
+            "mean_tt_s_all18": 84.92,
+            "per_vehicle": [
+              {
+                "k": 0,
+                "offset_s": 0.0,
+                "co2_g": 139.208,
+                "moves_co2_g": null,
+                "stops": 0,
+                "tt_s": 72.0
+              },
+              {
+                "k": 1,
+                "offset_s": 5.0,
+                "co2_g": 139.208,
+                "moves_co2_g": null,
+                "stops": 0,
+                "tt_s": 72.0
+              },
+              {
+                "k": 2,
+                "offset_s": 10.0,
+                "co2_g": 232.235,
+                "moves_co2_g": null,
+                "stops": 1,
+                "tt_s": 118.5
+              },
+              {
+                "k": 3,
+                "offset_s": 15.0,
+                "co2_g": 227.953,
+                "moves_co2_g": null,
+                "stops": 1,
+                "tt_s": 113.5
+              },
+              {
+                "k": 4,
+                "offset_s": 20.0,
+                "co2_g": 224.824,
+                "moves_co2_g": null,
+                "stops": 1,
+                "tt_s": 108.5
+              },
+              {
+                "k": 5,
+                "offset_s": 25.0,
+                "co2_g": 218.425,
+                "moves_co2_g": null,
+                "stops": 1,
+                "tt_s": 103.5
+              },
+              {
+                "k": 6,
+                "offset_s": 30.0,
+                "co2_g": 211.35,
+                "moves_co2_g": null,
+                "stops": 1,
+                "tt_s": 98.5
+              },
+              {
+                "k": 7,
+                "offset_s": 35.0,
+                "co2_g": 204.275,
+                "moves_co2_g": null,
+                "stops": 1,
+                "tt_s": 93.5
+              },
+              {
+                "k": 8,
+                "offset_s": 40.0,
+                "co2_g": 169.186,
+                "moves_co2_g": null,
+                "stops": 0,
+                "tt_s": 86.5
+              },
+              {
+                "k": 9,
+                "offset_s": 45.0,
+                "co2_g": 158.628,
+                "moves_co2_g": null,
+                "stops": 0,
+                "tt_s": 81.5
+              },
+              {
+                "k": 10,
+                "offset_s": 50.0,
+                "co2_g": 148.414,
+                "moves_co2_g": null,
+                "stops": 0,
+                "tt_s": 76.5
+              },
+              {
+                "k": 11,
+                "offset_s": 55.0,
+                "co2_g": 141.337,
+                "moves_co2_g": null,
+                "stops": 0,
+                "tt_s": 72.0
+              },
+              {
+                "k": 12,
+                "offset_s": 60.0,
+                "co2_g": 139.208,
+                "moves_co2_g": null,
+                "stops": 0,
+                "tt_s": 72.0
+              },
+              {
+                "k": 13,
+                "offset_s": 65.0,
+                "co2_g": 139.208,
+                "moves_co2_g": null,
+                "stops": 0,
+                "tt_s": 72.0
+              },
+              {
+                "k": 14,
+                "offset_s": 70.0,
+                "co2_g": 139.208,
+                "moves_co2_g": null,
+                "stops": 0,
+                "tt_s": 72.0
+              },
+              {
+                "k": 15,
+                "offset_s": 75.0,
+                "co2_g": 139.208,
+                "moves_co2_g": null,
+                "stops": 0,
+                "tt_s": 72.0
+              },
+              {
+                "k": 16,
+                "offset_s": 80.0,
+                "co2_g": 139.208,
+                "moves_co2_g": null,
+                "stops": 0,
+                "tt_s": 72.0
+              },
+              {
+                "k": 17,
+                "offset_s": 85.0,
+                "co2_g": 139.208,
+                "moves_co2_g": null,
+                "stops": 0,
+                "tt_s": 72.0
+              }
+            ],
+            "mean_co2_g_red_arrivals": 195.382,
+            "mean_stops_red_arrivals": 0.625,
+            "pct_vs_no_eco_all18": 3.98,
+            "pct_vs_no_eco_red": 1.53
+          },
+          "eco_2ch_only": {
+            "mean_co2_g_all18": 167.895,
+            "mean_stops_all18": 0.389,
+            "mean_tt_s_all18": 84.83,
+            "per_vehicle": [
+              {
+                "k": 0,
+                "offset_s": 0.0,
+                "co2_g": 139.208,
+                "moves_co2_g": null,
+                "stops": 0,
+                "tt_s": 72.0
+              },
+              {
+                "k": 1,
+                "offset_s": 5.0,
+                "co2_g": 139.208,
+                "moves_co2_g": null,
+                "stops": 0,
+                "tt_s": 72.0
+              },
+              {
+                "k": 2,
+                "offset_s": 10.0,
+                "co2_g": 240.928,
+                "moves_co2_g": null,
+                "stops": 1,
+                "tt_s": 118.0
+              },
+              {
+                "k": 3,
+                "offset_s": 15.0,
+                "co2_g": 230.888,
+                "moves_co2_g": null,
+                "stops": 1,
+                "tt_s": 113.0
+              },
+              {
+                "k": 4,
+                "offset_s": 20.0,
+                "co2_g": 218.13,
+                "moves_co2_g": null,
+                "stops": 1,
+                "tt_s": 108.0
+              },
+              {
+                "k": 5,
+                "offset_s": 25.0,
+                "co2_g": 206.55,
+                "moves_co2_g": null,
+                "stops": 1,
+                "tt_s": 103.0
+              },
+              {
+                "k": 6,
+                "offset_s": 30.0,
+                "co2_g": 194.873,
+                "moves_co2_g": null,
+                "stops": 1,
+                "tt_s": 98.0
+              },
+              {
+                "k": 7,
+                "offset_s": 35.0,
+                "co2_g": 187.798,
+                "moves_co2_g": null,
+                "stops": 1,
+                "tt_s": 93.0
+              },
+              {
+                "k": 8,
+                "offset_s": 40.0,
+                "co2_g": 180.723,
+                "moves_co2_g": null,
+                "stops": 1,
+                "tt_s": 88.0
+              },
+              {
+                "k": 9,
+                "offset_s": 45.0,
+                "co2_g": 158.741,
+                "moves_co2_g": null,
+                "stops": 0,
+                "tt_s": 81.5
+              },
+              {
+                "k": 10,
+                "offset_s": 50.0,
+                "co2_g": 148.469,
+                "moves_co2_g": null,
+                "stops": 0,
+                "tt_s": 76.5
+              },
+              {
+                "k": 11,
+                "offset_s": 55.0,
+                "co2_g": 141.337,
+                "moves_co2_g": null,
+                "stops": 0,
+                "tt_s": 72.0
+              },
+              {
+                "k": 12,
+                "offset_s": 60.0,
+                "co2_g": 139.208,
+                "moves_co2_g": null,
+                "stops": 0,
+                "tt_s": 72.0
+              },
+              {
+                "k": 13,
+                "offset_s": 65.0,
+                "co2_g": 139.208,
+                "moves_co2_g": null,
+                "stops": 0,
+                "tt_s": 72.0
+              },
+              {
+                "k": 14,
+                "offset_s": 70.0,
+                "co2_g": 139.208,
+                "moves_co2_g": null,
+                "stops": 0,
+                "tt_s": 72.0
+              },
+              {
+                "k": 15,
+                "offset_s": 75.0,
+                "co2_g": 139.208,
+                "moves_co2_g": null,
+                "stops": 0,
+                "tt_s": 72.0
+              },
+              {
+                "k": 16,
+                "offset_s": 80.0,
+                "co2_g": 139.208,
+                "moves_co2_g": null,
+                "stops": 0,
+                "tt_s": 72.0
+              },
+              {
+                "k": 17,
+                "offset_s": 85.0,
+                "co2_g": 139.208,
+                "moves_co2_g": null,
+                "stops": 0,
+                "tt_s": 72.0
+              }
+            ],
+            "mean_co2_g_red_arrivals": 190.772,
+            "mean_stops_red_arrivals": 0.75,
+            "pct_vs_no_eco_all18": 3.01,
+            "pct_vs_no_eco_red": -0.86
+          },
+          "eco_2ch_pure_red": {
+            "mean_co2_g_all18": 160.66,
+            "mean_stops_all18": 0.333,
+            "mean_tt_s_all18": 82.28,
+            "per_vehicle": [
+              {
+                "k": 0,
+                "offset_s": 0.0,
+                "co2_g": 139.208,
+                "moves_co2_g": null,
+                "stops": 0,
+                "tt_s": 72.0
+              },
+              {
+                "k": 1,
+                "offset_s": 5.0,
+                "co2_g": 139.208,
+                "moves_co2_g": null,
+                "stops": 0,
+                "tt_s": 72.0
+              },
+              {
+                "k": 2,
+                "offset_s": 10.0,
+                "co2_g": 139.208,
+                "moves_co2_g": null,
+                "stops": 0,
+                "tt_s": 72.0
+              },
+              {
+                "k": 3,
+                "offset_s": 15.0,
+                "co2_g": 216.098,
+                "moves_co2_g": null,
+                "stops": 1,
+                "tt_s": 113.0
+              },
+              {
+                "k": 4,
+                "offset_s": 20.0,
+                "co2_g": 209.023,
+                "moves_co2_g": null,
+                "stops": 1,
+                "tt_s": 108.0
+              },
+              {
+                "k": 5,
+                "offset_s": 25.0,
+                "co2_g": 201.948,
+                "moves_co2_g": null,
+                "stops": 1,
+                "tt_s": 103.0
+              },
+              {
+                "k": 6,
+                "offset_s": 30.0,
+                "co2_g": 194.873,
+                "moves_co2_g": null,
+                "stops": 1,
+                "tt_s": 98.0
+              },
+              {
+                "k": 7,
+                "offset_s": 35.0,
+                "co2_g": 187.798,
+                "moves_co2_g": null,
+                "stops": 1,
+                "tt_s": 93.0
+              },
+              {
+                "k": 8,
+                "offset_s": 40.0,
+                "co2_g": 180.723,
+                "moves_co2_g": null,
+                "stops": 1,
+                "tt_s": 88.0
+              },
+              {
+                "k": 9,
+                "offset_s": 45.0,
+                "co2_g": 158.741,
+                "moves_co2_g": null,
+                "stops": 0,
+                "tt_s": 81.5
+              },
+              {
+                "k": 10,
+                "offset_s": 50.0,
+                "co2_g": 148.469,
+                "moves_co2_g": null,
+                "stops": 0,
+                "tt_s": 76.5
+              },
+              {
+                "k": 11,
+                "offset_s": 55.0,
+                "co2_g": 141.337,
+                "moves_co2_g": null,
+                "stops": 0,
+                "tt_s": 72.0
+              },
+              {
+                "k": 12,
+                "offset_s": 60.0,
+                "co2_g": 139.208,
+                "moves_co2_g": null,
+                "stops": 0,
+                "tt_s": 72.0
+              },
+              {
+                "k": 13,
+                "offset_s": 65.0,
+                "co2_g": 139.208,
+                "moves_co2_g": null,
+                "stops": 0,
+                "tt_s": 72.0
+              },
+              {
+                "k": 14,
+                "offset_s": 70.0,
+                "co2_g": 139.208,
+                "moves_co2_g": null,
+                "stops": 0,
+                "tt_s": 72.0
+              },
+              {
+                "k": 15,
+                "offset_s": 75.0,
+                "co2_g": 139.208,
+                "moves_co2_g": null,
+                "stops": 0,
+                "tt_s": 72.0
+              },
+              {
+                "k": 16,
+                "offset_s": 80.0,
+                "co2_g": 139.208,
+                "moves_co2_g": null,
+                "stops": 0,
+                "tt_s": 72.0
+              },
+              {
+                "k": 17,
+                "offset_s": 85.0,
+                "co2_g": 139.208,
+                "moves_co2_g": null,
+                "stops": 0,
+                "tt_s": 72.0
+              }
+            ],
+            "mean_co2_g_red_arrivals": 187.209,
+            "mean_stops_red_arrivals": 0.75,
+            "pct_vs_no_eco_all18": -1.42,
+            "pct_vs_no_eco_red": -2.71
+          },
+          "eco_3ch_protected": {
+            "mean_co2_g_all18": 162.338,
+            "mean_stops_all18": 0.333,
+            "mean_tt_s_all18": 82.31,
+            "per_vehicle": [
+              {
+                "k": 0,
+                "offset_s": 0.0,
+                "co2_g": 139.208,
+                "moves_co2_g": null,
+                "stops": 0,
+                "tt_s": 72.0
+              },
+              {
+                "k": 1,
+                "offset_s": 5.0,
+                "co2_g": 139.208,
+                "moves_co2_g": null,
+                "stops": 0,
+                "tt_s": 72.0
+              },
+              {
+                "k": 2,
+                "offset_s": 10.0,
+                "co2_g": 139.208,
+                "moves_co2_g": null,
+                "stops": 0,
+                "tt_s": 72.0
+              },
+              {
+                "k": 3,
+                "offset_s": 15.0,
+                "co2_g": 216.098,
+                "moves_co2_g": null,
+                "stops": 1,
+                "tt_s": 113.0
+              },
+              {
+                "k": 4,
+                "offset_s": 20.0,
+                "co2_g": 209.023,
+                "moves_co2_g": null,
+                "stops": 1,
+                "tt_s": 108.0
+              },
+              {
+                "k": 5,
+                "offset_s": 25.0,
+                "co2_g": 201.948,
+                "moves_co2_g": null,
+                "stops": 1,
+                "tt_s": 103.0
+              },
+              {
+                "k": 6,
+                "offset_s": 30.0,
+                "co2_g": 194.873,
+                "moves_co2_g": null,
+                "stops": 1,
+                "tt_s": 98.0
+              },
+              {
+                "k": 7,
+                "offset_s": 35.0,
+                "co2_g": 187.798,
+                "moves_co2_g": null,
+                "stops": 1,
+                "tt_s": 93.0
+              },
+              {
+                "k": 8,
+                "offset_s": 40.0,
+                "co2_g": 180.723,
+                "moves_co2_g": null,
+                "stops": 1,
+                "tt_s": 88.0
+              },
+              {
+                "k": 9,
+                "offset_s": 45.0,
+                "co2_g": 175.151,
+                "moves_co2_g": null,
+                "stops": 0,
+                "tt_s": 82.0
+              },
+              {
+                "k": 10,
+                "offset_s": 50.0,
+                "co2_g": 162.263,
+                "moves_co2_g": null,
+                "stops": 0,
+                "tt_s": 76.5
+              },
+              {
+                "k": 11,
+                "offset_s": 55.0,
+                "co2_g": 141.337,
+                "moves_co2_g": null,
+                "stops": 0,
+                "tt_s": 72.0
+              },
+              {
+                "k": 12,
+                "offset_s": 60.0,
+                "co2_g": 139.208,
+                "moves_co2_g": null,
+                "stops": 0,
+                "tt_s": 72.0
+              },
+              {
+                "k": 13,
+                "offset_s": 65.0,
+                "co2_g": 139.208,
+                "moves_co2_g": null,
+                "stops": 0,
+                "tt_s": 72.0
+              },
+              {
+                "k": 14,
+                "offset_s": 70.0,
+                "co2_g": 139.208,
+                "moves_co2_g": null,
+                "stops": 0,
+                "tt_s": 72.0
+              },
+              {
+                "k": 15,
+                "offset_s": 75.0,
+                "co2_g": 139.208,
+                "moves_co2_g": null,
+                "stops": 0,
+                "tt_s": 72.0
+              },
+              {
+                "k": 16,
+                "offset_s": 80.0,
+                "co2_g": 139.208,
+                "moves_co2_g": null,
+                "stops": 0,
+                "tt_s": 72.0
+              },
+              {
+                "k": 17,
+                "offset_s": 85.0,
+                "co2_g": 139.208,
+                "moves_co2_g": null,
+                "stops": 0,
+                "tt_s": 72.0
+              }
+            ],
+            "mean_co2_g_red_arrivals": 190.985,
+            "mean_stops_red_arrivals": 0.75,
+            "pct_vs_no_eco_all18": -0.4,
+            "pct_vs_no_eco_red": -0.75
+          },
+          "eco_glosa_opt": {
+            "mean_co2_g_all18": 164.302,
+            "mean_stops_all18": 0.056,
+            "mean_tt_s_all18": 84.56,
+            "per_vehicle": [
+              {
+                "k": 0,
+                "offset_s": 0.0,
+                "co2_g": 139.208,
+                "moves_co2_g": null,
+                "stops": 0,
+                "tt_s": 72.0
+              },
+              {
+                "k": 1,
+                "offset_s": 5.0,
+                "co2_g": 139.208,
+                "moves_co2_g": null,
+                "stops": 0,
+                "tt_s": 72.0
+              },
+              {
+                "k": 2,
+                "offset_s": 10.0,
+                "co2_g": 237.526,
+                "moves_co2_g": null,
+                "stops": 1,
+                "tt_s": 118.0
+              },
+              {
+                "k": 3,
+                "offset_s": 15.0,
+                "co2_g": 218.511,
+                "moves_co2_g": null,
+                "stops": 0,
+                "tt_s": 113.0
+              },
+              {
+                "k": 4,
+                "offset_s": 20.0,
+                "co2_g": 206.854,
+                "moves_co2_g": null,
+                "stops": 0,
+                "tt_s": 107.5
+              },
+              {
+                "k": 5,
+                "offset_s": 25.0,
+                "co2_g": 195.239,
+                "moves_co2_g": null,
+                "stops": 0,
+                "tt_s": 102.0
+              },
+              {
+                "k": 6,
+                "offset_s": 30.0,
+                "co2_g": 185.957,
+                "moves_co2_g": null,
+                "stops": 0,
+                "tt_s": 97.0
+              },
+              {
+                "k": 7,
+                "offset_s": 35.0,
+                "co2_g": 178.939,
+                "moves_co2_g": null,
+                "stops": 0,
+                "tt_s": 92.0
+              },
+              {
+                "k": 8,
+                "offset_s": 40.0,
+                "co2_g": 167.928,
+                "moves_co2_g": null,
+                "stops": 0,
+                "tt_s": 86.5
+              },
+              {
+                "k": 9,
+                "offset_s": 45.0,
+                "co2_g": 159.451,
+                "moves_co2_g": null,
+                "stops": 0,
+                "tt_s": 81.5
+              },
+              {
+                "k": 10,
+                "offset_s": 50.0,
+                "co2_g": 152.024,
+                "moves_co2_g": null,
+                "stops": 0,
+                "tt_s": 76.5
+              },
+              {
+                "k": 11,
+                "offset_s": 55.0,
+                "co2_g": 141.337,
+                "moves_co2_g": null,
+                "stops": 0,
+                "tt_s": 72.0
+              },
+              {
+                "k": 12,
+                "offset_s": 60.0,
+                "co2_g": 139.208,
+                "moves_co2_g": null,
+                "stops": 0,
+                "tt_s": 72.0
+              },
+              {
+                "k": 13,
+                "offset_s": 65.0,
+                "co2_g": 139.208,
+                "moves_co2_g": null,
+                "stops": 0,
+                "tt_s": 72.0
+              },
+              {
+                "k": 14,
+                "offset_s": 70.0,
+                "co2_g": 139.208,
+                "moves_co2_g": null,
+                "stops": 0,
+                "tt_s": 72.0
+              },
+              {
+                "k": 15,
+                "offset_s": 75.0,
+                "co2_g": 139.208,
+                "moves_co2_g": null,
+                "stops": 0,
+                "tt_s": 72.0
+              },
+              {
+                "k": 16,
+                "offset_s": 80.0,
+                "co2_g": 139.208,
+                "moves_co2_g": null,
+                "stops": 0,
+                "tt_s": 72.0
+              },
+              {
+                "k": 17,
+                "offset_s": 85.0,
+                "co2_g": 139.208,
+                "moves_co2_g": null,
+                "stops": 0,
+                "tt_s": 72.0
+              }
+            ],
+            "mean_co2_g_red_arrivals": 183.113,
+            "mean_stops_red_arrivals": 0.0,
+            "pct_vs_no_eco_all18": 0.81,
+            "pct_vs_no_eco_red": -4.84
+          },
+          "eco_glosa_75_unprot": {
+            "mean_co2_g_all18": 164.422,
+            "mean_stops_all18": 0.278,
+            "mean_tt_s_all18": 84.69,
+            "per_vehicle": [
+              {
+                "k": 0,
+                "offset_s": 0.0,
+                "co2_g": 139.208,
+                "moves_co2_g": null,
+                "stops": 0,
+                "tt_s": 72.0
+              },
+              {
+                "k": 1,
+                "offset_s": 5.0,
+                "co2_g": 139.208,
+                "moves_co2_g": null,
+                "stops": 0,
+                "tt_s": 72.0
+              },
+              {
+                "k": 2,
+                "offset_s": 10.0,
+                "co2_g": 224.304,
+                "moves_co2_g": null,
+                "stops": 1,
+                "tt_s": 118.0
+              },
+              {
+                "k": 3,
+                "offset_s": 15.0,
+                "co2_g": 216.098,
+                "moves_co2_g": null,
+                "stops": 1,
+                "tt_s": 113.0
+              },
+              {
+                "k": 4,
+                "offset_s": 20.0,
+                "co2_g": 209.023,
+                "moves_co2_g": null,
+                "stops": 1,
+                "tt_s": 108.0
+              },
+              {
+                "k": 5,
+                "offset_s": 25.0,
+                "co2_g": 201.948,
+                "moves_co2_g": null,
+                "stops": 1,
+                "tt_s": 103.0
+              },
+              {
+                "k": 6,
+                "offset_s": 30.0,
+                "co2_g": 194.873,
+                "moves_co2_g": null,
+                "stops": 1,
+                "tt_s": 98.0
+              },
+              {
+                "k": 7,
+                "offset_s": 35.0,
+                "co2_g": 178.939,
+                "moves_co2_g": null,
+                "stops": 0,
+                "tt_s": 92.0
+              },
+              {
+                "k": 8,
+                "offset_s": 40.0,
+                "co2_g": 167.928,
+                "moves_co2_g": null,
+                "stops": 0,
+                "tt_s": 86.5
+              },
+              {
+                "k": 9,
+                "offset_s": 45.0,
+                "co2_g": 159.451,
+                "moves_co2_g": null,
+                "stops": 0,
+                "tt_s": 81.5
+              },
+              {
+                "k": 10,
+                "offset_s": 50.0,
+                "co2_g": 152.024,
+                "moves_co2_g": null,
+                "stops": 0,
+                "tt_s": 76.5
+              },
+              {
+                "k": 11,
+                "offset_s": 55.0,
+                "co2_g": 141.337,
+                "moves_co2_g": null,
+                "stops": 0,
+                "tt_s": 72.0
+              },
+              {
+                "k": 12,
+                "offset_s": 60.0,
+                "co2_g": 139.208,
+                "moves_co2_g": null,
+                "stops": 0,
+                "tt_s": 72.0
+              },
+              {
+                "k": 13,
+                "offset_s": 65.0,
+                "co2_g": 139.208,
+                "moves_co2_g": null,
+                "stops": 0,
+                "tt_s": 72.0
+              },
+              {
+                "k": 14,
+                "offset_s": 70.0,
+                "co2_g": 139.208,
+                "moves_co2_g": null,
+                "stops": 0,
+                "tt_s": 72.0
+              },
+              {
+                "k": 15,
+                "offset_s": 75.0,
+                "co2_g": 139.208,
+                "moves_co2_g": null,
+                "stops": 0,
+                "tt_s": 72.0
+              },
+              {
+                "k": 16,
+                "offset_s": 80.0,
+                "co2_g": 139.208,
+                "moves_co2_g": null,
+                "stops": 0,
+                "tt_s": 72.0
+              },
+              {
+                "k": 17,
+                "offset_s": 85.0,
+                "co2_g": 139.208,
+                "moves_co2_g": null,
+                "stops": 0,
+                "tt_s": 72.0
+              }
+            ],
+            "mean_co2_g_red_arrivals": 185.036,
+            "mean_stops_red_arrivals": 0.5,
+            "pct_vs_no_eco_all18": 0.88,
+            "pct_vs_no_eco_red": -3.84
+          },
+          "eco_glosa_opt_3ch": {
+            "mean_co2_g_all18": 162.402,
+            "mean_stops_all18": 0.222,
+            "mean_tt_s_all18": 82.25,
+            "per_vehicle": [
+              {
+                "k": 0,
+                "offset_s": 0.0,
+                "co2_g": 139.208,
+                "moves_co2_g": null,
+                "stops": 0,
+                "tt_s": 72.0
+              },
+              {
+                "k": 1,
+                "offset_s": 5.0,
+                "co2_g": 139.208,
+                "moves_co2_g": null,
+                "stops": 0,
+                "tt_s": 72.0
+              },
+              {
+                "k": 2,
+                "offset_s": 10.0,
+                "co2_g": 139.208,
+                "moves_co2_g": null,
+                "stops": 0,
+                "tt_s": 72.0
+              },
+              {
+                "k": 3,
+                "offset_s": 15.0,
+                "co2_g": 216.098,
+                "moves_co2_g": null,
+                "stops": 1,
+                "tt_s": 113.0
+              },
+              {
+                "k": 4,
+                "offset_s": 20.0,
+                "co2_g": 209.023,
+                "moves_co2_g": null,
+                "stops": 1,
+                "tt_s": 108.0
+              },
+              {
+                "k": 5,
+                "offset_s": 25.0,
+                "co2_g": 201.948,
+                "moves_co2_g": null,
+                "stops": 1,
+                "tt_s": 103.0
+              },
+              {
+                "k": 6,
+                "offset_s": 30.0,
+                "co2_g": 194.873,
+                "moves_co2_g": null,
+                "stops": 1,
+                "tt_s": 98.0
+              },
+              {
+                "k": 7,
+                "offset_s": 35.0,
+                "co2_g": 189.728,
+                "moves_co2_g": null,
+                "stops": 0,
+                "tt_s": 92.5
+              },
+              {
+                "k": 8,
+                "offset_s": 40.0,
+                "co2_g": 183.709,
+                "moves_co2_g": null,
+                "stops": 0,
+                "tt_s": 87.5
+              },
+              {
+                "k": 9,
+                "offset_s": 45.0,
+                "co2_g": 173.135,
+                "moves_co2_g": null,
+                "stops": 0,
+                "tt_s": 82.0
+              },
+              {
+                "k": 10,
+                "offset_s": 50.0,
+                "co2_g": 160.52,
+                "moves_co2_g": null,
+                "stops": 0,
+                "tt_s": 76.5
+              },
+              {
+                "k": 11,
+                "offset_s": 55.0,
+                "co2_g": 141.337,
+                "moves_co2_g": null,
+                "stops": 0,
+                "tt_s": 72.0
+              },
+              {
+                "k": 12,
+                "offset_s": 60.0,
+                "co2_g": 139.208,
+                "moves_co2_g": null,
+                "stops": 0,
+                "tt_s": 72.0
+              },
+              {
+                "k": 13,
+                "offset_s": 65.0,
+                "co2_g": 139.208,
+                "moves_co2_g": null,
+                "stops": 0,
+                "tt_s": 72.0
+              },
+              {
+                "k": 14,
+                "offset_s": 70.0,
+                "co2_g": 139.208,
+                "moves_co2_g": null,
+                "stops": 0,
+                "tt_s": 72.0
+              },
+              {
+                "k": 15,
+                "offset_s": 75.0,
+                "co2_g": 139.208,
+                "moves_co2_g": null,
+                "stops": 0,
+                "tt_s": 72.0
+              },
+              {
+                "k": 16,
+                "offset_s": 80.0,
+                "co2_g": 139.208,
+                "moves_co2_g": null,
+                "stops": 0,
+                "tt_s": 72.0
+              },
+              {
+                "k": 17,
+                "offset_s": 85.0,
+                "co2_g": 139.208,
+                "moves_co2_g": null,
+                "stops": 0,
+                "tt_s": 72.0
+              }
+            ],
+            "mean_co2_g_red_arrivals": 191.129,
+            "mean_stops_red_arrivals": 0.5,
+            "pct_vs_no_eco_all18": -0.36,
+            "pct_vs_no_eco_red": -0.68
+          },
+          "eco_mpc_kamal": {
+            "mean_co2_g_all18": 154.322,
+            "mean_stops_all18": 0.278,
+            "mean_tt_s_all18": 83.22,
+            "per_vehicle": [
+              {
+                "k": 0,
+                "offset_s": 0.0,
+                "co2_g": 139.202,
+                "moves_co2_g": null,
+                "stops": 0,
+                "tt_s": 72.0
+              },
+              {
+                "k": 1,
+                "offset_s": 5.0,
+                "co2_g": 139.202,
+                "moves_co2_g": null,
+                "stops": 0,
+                "tt_s": 72.0
+              },
+              {
+                "k": 2,
+                "offset_s": 10.0,
+                "co2_g": 139.202,
+                "moves_co2_g": null,
+                "stops": 0,
+                "tt_s": 72.0
+              },
+              {
+                "k": 3,
+                "offset_s": 15.0,
+                "co2_g": 199.537,
+                "moves_co2_g": null,
+                "stops": 1,
+                "tt_s": 114.0
+              },
+              {
+                "k": 4,
+                "offset_s": 20.0,
+                "co2_g": 185.851,
+                "moves_co2_g": null,
+                "stops": 1,
+                "tt_s": 109.0
+              },
+              {
+                "k": 5,
+                "offset_s": 25.0,
+                "co2_g": 178.776,
+                "moves_co2_g": null,
+                "stops": 1,
+                "tt_s": 104.0
+              },
+              {
+                "k": 6,
+                "offset_s": 30.0,
+                "co2_g": 171.701,
+                "moves_co2_g": null,
+                "stops": 1,
+                "tt_s": 99.0
+              },
+              {
+                "k": 7,
+                "offset_s": 35.0,
+                "co2_g": 164.626,
+                "moves_co2_g": null,
+                "stops": 1,
+                "tt_s": 94.0
+              },
+              {
+                "k": 8,
+                "offset_s": 40.0,
+                "co2_g": 159.987,
+                "moves_co2_g": null,
+                "stops": 0,
+                "tt_s": 89.0
+              },
+              {
+                "k": 9,
+                "offset_s": 45.0,
+                "co2_g": 155.274,
+                "moves_co2_g": null,
+                "stops": 0,
+                "tt_s": 84.5
+              },
+              {
+                "k": 10,
+                "offset_s": 50.0,
+                "co2_g": 153.94,
+                "moves_co2_g": null,
+                "stops": 0,
+                "tt_s": 80.0
+              },
+              {
+                "k": 11,
+                "offset_s": 55.0,
+                "co2_g": 151.195,
+                "moves_co2_g": null,
+                "stops": 0,
+                "tt_s": 76.0
+              },
+              {
+                "k": 12,
+                "offset_s": 60.0,
+                "co2_g": 143.29,
+                "moves_co2_g": null,
+                "stops": 0,
+                "tt_s": 72.5
+              },
+              {
+                "k": 13,
+                "offset_s": 65.0,
+                "co2_g": 139.202,
+                "moves_co2_g": null,
+                "stops": 0,
+                "tt_s": 72.0
+              },
+              {
+                "k": 14,
+                "offset_s": 70.0,
+                "co2_g": 139.202,
+                "moves_co2_g": null,
+                "stops": 0,
+                "tt_s": 72.0
+              },
+              {
+                "k": 15,
+                "offset_s": 75.0,
+                "co2_g": 139.202,
+                "moves_co2_g": null,
+                "stops": 0,
+                "tt_s": 72.0
+              },
+              {
+                "k": 16,
+                "offset_s": 80.0,
+                "co2_g": 139.202,
+                "moves_co2_g": null,
+                "stops": 0,
+                "tt_s": 72.0
+              },
+              {
+                "k": 17,
+                "offset_s": 85.0,
+                "co2_g": 139.202,
+                "moves_co2_g": null,
+                "stops": 0,
+                "tt_s": 72.0
+              }
+            ],
+            "mean_co2_g_red_arrivals": 171.212,
+            "mean_stops_red_arrivals": 0.625,
+            "pct_vs_no_eco_all18": -5.31,
+            "pct_vs_no_eco_red": -11.03
+          },
+          "eco_mpc_kamal_green": {
+            "mean_co2_g_all18": 154.194,
+            "mean_stops_all18": 0.278,
+            "mean_tt_s_all18": 82.89,
+            "per_vehicle": [
+              {
+                "k": 0,
+                "offset_s": 0.0,
+                "co2_g": 139.208,
+                "moves_co2_g": null,
+                "stops": 0,
+                "tt_s": 72.0
+              },
+              {
+                "k": 1,
+                "offset_s": 5.0,
+                "co2_g": 139.208,
+                "moves_co2_g": null,
+                "stops": 0,
+                "tt_s": 72.0
+              },
+              {
+                "k": 2,
+                "offset_s": 10.0,
+                "co2_g": 139.208,
+                "moves_co2_g": null,
+                "stops": 0,
+                "tt_s": 72.0
+              },
+              {
+                "k": 3,
+                "offset_s": 15.0,
+                "co2_g": 199.273,
+                "moves_co2_g": null,
+                "stops": 1,
+                "tt_s": 113.5
+              },
+              {
+                "k": 4,
+                "offset_s": 20.0,
+                "co2_g": 186.034,
+                "moves_co2_g": null,
+                "stops": 1,
+                "tt_s": 108.5
+              },
+              {
+                "k": 5,
+                "offset_s": 25.0,
+                "co2_g": 178.959,
+                "moves_co2_g": null,
+                "stops": 1,
+                "tt_s": 103.5
+              },
+              {
+                "k": 6,
+                "offset_s": 30.0,
+                "co2_g": 171.884,
+                "moves_co2_g": null,
+                "stops": 1,
+                "tt_s": 98.5
+              },
+              {
+                "k": 7,
+                "offset_s": 35.0,
+                "co2_g": 164.809,
+                "moves_co2_g": null,
+                "stops": 1,
+                "tt_s": 93.5
+              },
+              {
+                "k": 8,
+                "offset_s": 40.0,
+                "co2_g": 159.749,
+                "moves_co2_g": null,
+                "stops": 0,
+                "tt_s": 88.5
+              },
+              {
+                "k": 9,
+                "offset_s": 45.0,
+                "co2_g": 154.813,
+                "moves_co2_g": null,
+                "stops": 0,
+                "tt_s": 84.0
+              },
+              {
+                "k": 10,
+                "offset_s": 50.0,
+                "co2_g": 152.735,
+                "moves_co2_g": null,
+                "stops": 0,
+                "tt_s": 79.0
+              },
+              {
+                "k": 11,
+                "offset_s": 55.0,
+                "co2_g": 150.467,
+                "moves_co2_g": null,
+                "stops": 0,
+                "tt_s": 75.0
+              },
+              {
+                "k": 12,
+                "offset_s": 60.0,
+                "co2_g": 143.097,
+                "moves_co2_g": null,
+                "stops": 0,
+                "tt_s": 72.0
+              },
+              {
+                "k": 13,
+                "offset_s": 65.0,
+                "co2_g": 139.208,
+                "moves_co2_g": null,
+                "stops": 0,
+                "tt_s": 72.0
+              },
+              {
+                "k": 14,
+                "offset_s": 70.0,
+                "co2_g": 139.208,
+                "moves_co2_g": null,
+                "stops": 0,
+                "tt_s": 72.0
+              },
+              {
+                "k": 15,
+                "offset_s": 75.0,
+                "co2_g": 139.208,
+                "moves_co2_g": null,
+                "stops": 0,
+                "tt_s": 72.0
+              },
+              {
+                "k": 16,
+                "offset_s": 80.0,
+                "co2_g": 139.208,
+                "moves_co2_g": null,
+                "stops": 0,
+                "tt_s": 72.0
+              },
+              {
+                "k": 17,
+                "offset_s": 85.0,
+                "co2_g": 139.208,
+                "moves_co2_g": null,
+                "stops": 0,
+                "tt_s": 72.0
+              }
+            ],
+            "mean_co2_g_red_arrivals": 171.032,
+            "mean_stops_red_arrivals": 0.625,
+            "pct_vs_no_eco_all18": -5.39,
+            "pct_vs_no_eco_red": -11.12
+          },
+          "eco_mpc_kamal_3ch": {
+            "mean_co2_g_all18": 155.339,
+            "mean_stops_all18": 0.389,
+            "mean_tt_s_all18": 82.39,
+            "per_vehicle": [
+              {
+                "k": 0,
+                "offset_s": 0.0,
+                "co2_g": 139.208,
+                "moves_co2_g": null,
+                "stops": 0,
+                "tt_s": 72.0
+              },
+              {
+                "k": 1,
+                "offset_s": 5.0,
+                "co2_g": 139.208,
+                "moves_co2_g": null,
+                "stops": 0,
+                "tt_s": 72.0
+              },
+              {
+                "k": 2,
+                "offset_s": 10.0,
+                "co2_g": 139.208,
+                "moves_co2_g": null,
+                "stops": 0,
+                "tt_s": 72.0
+              },
+              {
+                "k": 3,
+                "offset_s": 15.0,
+                "co2_g": 198.565,
+                "moves_co2_g": null,
+                "stops": 1,
+                "tt_s": 113.0
+              },
+              {
+                "k": 4,
+                "offset_s": 20.0,
+                "co2_g": 185.326,
+                "moves_co2_g": null,
+                "stops": 1,
+                "tt_s": 108.0
+              },
+              {
+                "k": 5,
+                "offset_s": 25.0,
+                "co2_g": 178.251,
+                "moves_co2_g": null,
+                "stops": 1,
+                "tt_s": 103.0
+              },
+              {
+                "k": 6,
+                "offset_s": 30.0,
+                "co2_g": 171.176,
+                "moves_co2_g": null,
+                "stops": 1,
+                "tt_s": 98.0
+              },
+              {
+                "k": 7,
+                "offset_s": 35.0,
+                "co2_g": 168.534,
+                "moves_co2_g": null,
+                "stops": 1,
+                "tt_s": 93.0
+              },
+              {
+                "k": 8,
+                "offset_s": 40.0,
+                "co2_g": 164.717,
+                "moves_co2_g": null,
+                "stops": 1,
+                "tt_s": 88.0
+              },
+              {
+                "k": 9,
+                "offset_s": 45.0,
+                "co2_g": 166.016,
+                "moves_co2_g": null,
+                "stops": 1,
+                "tt_s": 83.0
+              },
+              {
+                "k": 10,
+                "offset_s": 50.0,
+                "co2_g": 167.552,
+                "moves_co2_g": null,
+                "stops": 0,
+                "tt_s": 77.0
+              },
+              {
+                "k": 11,
+                "offset_s": 55.0,
+                "co2_g": 143.095,
+                "moves_co2_g": null,
+                "stops": 0,
+                "tt_s": 72.0
+              },
+              {
+                "k": 12,
+                "offset_s": 60.0,
+                "co2_g": 139.208,
+                "moves_co2_g": null,
+                "stops": 0,
+                "tt_s": 72.0
+              },
+              {
+                "k": 13,
+                "offset_s": 65.0,
+                "co2_g": 139.208,
+                "moves_co2_g": null,
+                "stops": 0,
+                "tt_s": 72.0
+              },
+              {
+                "k": 14,
+                "offset_s": 70.0,
+                "co2_g": 139.208,
+                "moves_co2_g": null,
+                "stops": 0,
+                "tt_s": 72.0
+              },
+              {
+                "k": 15,
+                "offset_s": 75.0,
+                "co2_g": 139.208,
+                "moves_co2_g": null,
+                "stops": 0,
+                "tt_s": 72.0
+              },
+              {
+                "k": 16,
+                "offset_s": 80.0,
+                "co2_g": 139.208,
+                "moves_co2_g": null,
+                "stops": 0,
+                "tt_s": 72.0
+              },
+              {
+                "k": 17,
+                "offset_s": 85.0,
+                "co2_g": 139.208,
+                "moves_co2_g": null,
+                "stops": 0,
+                "tt_s": 72.0
+              }
+            ],
+            "mean_co2_g_red_arrivals": 175.017,
+            "mean_stops_red_arrivals": 0.875,
+            "pct_vs_no_eco_all18": -4.69,
+            "pct_vs_no_eco_red": -9.05
+          }
+        }
+      },
+      "B_internal_lane_elec": {
+        "edgeData_default_kwh": 15.9078,
+        "edgeData_withInternal_kwh": 21.3397,
+        "edgeData_withInternal_normal_kwh": 15.9078,
+        "edgeData_withInternal_internal_kwh": 5.4319,
+        "traci_sub_all_raw_div1000": 21.3022,
+        "traci_sub_normal_raw_div1000": 15.9823,
+        "traci_sub_internal_raw_div1000": 5.32,
+        "edgeData_default_co2_kg": 1429.012,
+        "edgeData_withInternal_co2_kg": 1764.635,
+        "traci_sub_all_co2_kg": 1761.986,
+        "traci_sub_normal_co2_kg": 1430.888,
+        "traci_sub_internal_co2_kg": 331.098
+      }
+    }
+  },
+  "gate_w1_0_summary.json": {
+    "__missing__": "05_experiment_runs/stage7_ns_hardcore_20261208/gate_w1_0_smoke/gate_w1_0_summary.json"
+  },
+  "stage4_2_blind_r2_r3_summary.json": {
+    "stage": "stage4_2_blind_r2_r3_and_shapley_scoring",
+    "freeze_sha256_verified": "5f017b33c5c8e156e24b73b41d532fcd6d7bd05381547c97df62a89922f27abc",
+    "r2_blind_prediction_scores": {
+      "Model_P_Physics_3Ch": {
+        "n": 14,
+        "mae_kg": 38.01,
+        "rmse_kg": 49.936,
+        "sign_accuracy": 0.2143,
+        "spearman_rho": -0.5648
+      },
+      "Model_P0_PreSim_Structural": {
+        "n": 14,
+        "mae_kg": 16.294,
+        "rmse_kg": 26.517,
+        "sign_accuracy": 0.5714,
+        "spearman_rho": 0.0022
+      },
+      "Baseline1_Linear_Micro": {
+        "n": 14,
+        "mae_kg": 150.547,
+        "rmse_kg": 169.299,
+        "sign_accuracy": 0.0714,
+        "spearman_rho": -0.9385
+      },
+      "Baseline2_Ridge_NoPhysics": {
+        "n": 14,
+        "mae_kg": 64.668,
+        "rmse_kg": 91.487,
+        "sign_accuracy": 0.4286,
+        "spearman_rho": -0.3495
+      },
+      "prereg_90pi_coverage": 0.7857
+    },
+    "r2_per_corridor_predictions": [
+      {
+        "corridor_id": "berlin_mitte_c02",
+        "strategy": "eco_ead",
+        "max_rho0": 0.484,
+        "ell_obs": 0.058,
+        "obs_dE_micro_kg": 12.1164,
+        "obs_dE_whole_kg": 9.4505,
+        "pred_pre_sim_structural_kg": 96.146,
+        "pred_physics_3ch_kg": 68.983,
+        "pred_baseline_linear_micro_kg": -142.296,
+        "pred_baseline_ridge_nophysics_kg": 70.585,
+        "in_prereg_90pi": false
+      },
+      {
+        "corridor_id": "berlin_mitte_c02",
+        "strategy": "eco_3ch_protected",
+        "max_rho0": 0.484,
+        "ell_obs": 0.0895,
+        "obs_dE_micro_kg": 0.0339,
+        "obs_dE_whole_kg": -0.809,
+        "pred_pre_sim_structural_kg": -16.221,
+        "pred_physics_3ch_kg": -14.81,
+        "pred_baseline_linear_micro_kg": 122.418,
+        "pred_baseline_ridge_nophysics_kg": 90.439,
+        "in_prereg_90pi": true
+      },
+      {
+        "corridor_id": "berlin_mitte_c04",
+        "strategy": "eco_ead",
+        "max_rho0": 0.305,
+        "ell_obs": -0.2,
+        "obs_dE_micro_kg": 7.6237,
+        "obs_dE_whole_kg": 9.0574,
+        "pred_pre_sim_structural_kg": 26.028,
+        "pred_physics_3ch_kg": 37.759,
+        "pred_baseline_linear_micro_kg": -43.866,
+        "pred_baseline_ridge_nophysics_kg": 24.824,
+        "in_prereg_90pi": true
+      },
+      {
+        "corridor_id": "berlin_mitte_c04",
+        "strategy": "eco_3ch_protected",
+        "max_rho0": 0.305,
+        "ell_obs": -0.2,
+        "obs_dE_micro_kg": -0.6822,
+        "obs_dE_whole_kg": -1.8681,
+        "pred_pre_sim_structural_kg": -3.068,
+        "pred_physics_3ch_kg": 19.43,
+        "pred_baseline_linear_micro_kg": 138.107,
+        "pred_baseline_ridge_nophysics_kg": -20.642,
+        "in_prereg_90pi": true
+      },
+      {
+        "corridor_id": "berlin_mitte_c06",
+        "strategy": "eco_ead",
+        "max_rho0": 0.287,
+        "ell_obs": 0.1667,
+        "obs_dE_micro_kg": 0.7533,
+        "obs_dE_whole_kg": -1.5536,
+        "pred_pre_sim_structural_kg": 20.926,
+        "pred_physics_3ch_kg": 53.024,
+        "pred_baseline_linear_micro_kg": 106.657,
+        "pred_baseline_ridge_nophysics_kg": 136.837,
+        "in_prereg_90pi": false
+      },
+      {
+        "corridor_id": "berlin_mitte_c06",
+        "strategy": "eco_3ch_protected",
+        "max_rho0": 0.287,
+        "ell_obs": 0.1389,
+        "obs_dE_micro_kg": -2.1488,
+        "obs_dE_whole_kg": -1.7747,
+        "pred_pre_sim_structural_kg": -2.111,
+        "pred_physics_3ch_kg": 5.194,
+        "pred_baseline_linear_micro_kg": 170.239,
+        "pred_baseline_ridge_nophysics_kg": -2.094,
+        "in_prereg_90pi": true
+      },
+      {
+        "corridor_id": "berlin_mitte_c08",
+        "strategy": "eco_ead",
+        "max_rho0": 0.245,
+        "ell_obs": 0.0476,
+        "obs_dE_micro_kg": 22.6966,
+        "obs_dE_whole_kg": 23.4108,
+        "pred_pre_sim_structural_kg": 9.965,
+        "pred_physics_3ch_kg": -104.898,
+        "pred_baseline_linear_micro_kg": -374.098,
+        "pred_baseline_ridge_nophysics_kg": -235.797,
+        "in_prereg_90pi": true
+      },
+      {
+        "corridor_id": "berlin_mitte_c08",
+        "strategy": "eco_3ch_protected",
+        "max_rho0": 0.245,
+        "ell_obs": -0.0736,
+        "obs_dE_micro_kg": -3.8593,
+        "obs_dE_whole_kg": -6.2423,
+        "pred_pre_sim_structural_kg": -0.055,
+        "pred_physics_3ch_kg": 30.722,
+        "pred_baseline_linear_micro_kg": 207.714,
+        "pred_baseline_ridge_nophysics_kg": 34.39,
+        "in_prereg_90pi": true
+      },
+      {
+        "corridor_id": "berlin_mitte_c10",
+        "strategy": "eco_ead",
+        "max_rho0": 0.201,
+        "ell_obs": 0.0,
+        "obs_dE_micro_kg": 9.9031,
+        "obs_dE_whole_kg": 9.92,
+        "pred_pre_sim_structural_kg": -0.281,
+        "pred_physics_3ch_kg": -25.65,
+        "pred_baseline_linear_micro_kg": -93.804,
+        "pred_baseline_ridge_nophysics_kg": -47.94,
+        "in_prereg_90pi": true
+      },
+      {
+        "corridor_id": "berlin_mitte_c10",
+        "strategy": "eco_3ch_protected",
+        "max_rho0": 0.201,
+        "ell_obs": 0.0,
+        "obs_dE_micro_kg": -0.6396,
+        "obs_dE_whole_kg": -1.8698,
+        "pred_pre_sim_structural_kg": 1.867,
+        "pred_physics_3ch_kg": 4.184,
+        "pred_baseline_linear_micro_kg": 137.176,
+        "pred_baseline_ridge_nophysics_kg": -54.718,
+        "in_prereg_90pi": true
+      },
+      {
+        "corridor_id": "berlin_mitte_c12",
+        "strategy": "eco_ead",
+        "max_rho0": 0.175,
+        "ell_obs": 0.1389,
+        "obs_dE_micro_kg": 10.5138,
+        "obs_dE_whole_kg": 11.6431,
+        "pred_pre_sim_structural_kg": -5.822,
+        "pred_physics_3ch_kg": -41.8,
+        "pred_baseline_linear_micro_kg": -107.185,
+        "pred_baseline_ridge_nophysics_kg": 9.554,
+        "in_prereg_90pi": true
+      },
+      {
+        "corridor_id": "berlin_mitte_c12",
+        "strategy": "eco_3ch_protected",
+        "max_rho0": 0.175,
+        "ell_obs": 0.1111,
+        "obs_dE_micro_kg": -1.4184,
+        "obs_dE_whole_kg": -2.3401,
+        "pred_pre_sim_structural_kg": 2.907,
+        "pred_physics_3ch_kg": 5.605,
+        "pred_baseline_linear_micro_kg": 154.238,
+        "pred_baseline_ridge_nophysics_kg": 26.81,
+        "in_prereg_90pi": true
+      },
+      {
+        "corridor_id": "berlin_mitte_c14",
+        "strategy": "eco_ead",
+        "max_rho0": 0.141,
+        "ell_obs": 0.2929,
+        "obs_dE_micro_kg": 10.9721,
+        "obs_dE_whole_kg": 12.1353,
+        "pred_pre_sim_structural_kg": -12.561,
+        "pred_physics_3ch_kg": -56.513,
+        "pred_baseline_linear_micro_kg": -117.226,
+        "pred_baseline_ridge_nophysics_kg": -54.287,
+        "in_prereg_90pi": false
+      },
+      {
+        "corridor_id": "berlin_mitte_c14",
+        "strategy": "eco_3ch_protected",
+        "max_rho0": 0.141,
+        "ell_obs": 0.0912,
+        "obs_dE_micro_kg": 1.026,
+        "obs_dE_whole_kg": 0.1311,
+        "pred_pre_sim_structural_kg": 4.171,
+        "pred_physics_3ch_kg": -9.991,
+        "pred_baseline_linear_micro_kg": 100.684,
+        "pred_baseline_ridge_nophysics_kg": -71.383,
+        "in_prereg_90pi": true
+      }
+    ],
+    "r3_independent_contrasts": {
+      "sumo_whole_district_heldout7": {
+        "I_improvement_over_e_kg": {
+          "n": 7,
+          "mean": 12.6909,
+          "median": 11.7898,
+          "sd": 8.7101,
+          "ci95_lo": 7.0523,
+          "ci95_hi": 19.4168,
+          "n_positive": 7,
+          "wilcoxon_p": 0.01562
+        },
+        "N_net_benefit_over_0_kg": {
+          "n": 7,
+          "mean": 2.1104,
+          "median": 1.8681,
+          "sd": 2.003,
+          "ci95_lo": 0.9279,
+          "ci95_hi": 3.6591,
+          "n_positive": 6,
+          "wilcoxon_p": 0.03125
+        },
+        "per_corridor": [
+          {
+            "corridor_id": "berlin_mitte_c02",
+            "I_sumo_whole_kg_Ee_minus_Em": 10.2595,
+            "N_sumo_whole_kg_E0_minus_Em": 0.809,
+            "d_wait_e_vs_m_s": -726.2
+          },
+          {
+            "corridor_id": "berlin_mitte_c04",
+            "I_sumo_whole_kg_Ee_minus_Em": 10.9255,
+            "N_sumo_whole_kg_E0_minus_Em": 1.8681,
+            "d_wait_e_vs_m_s": 1148.7
+          },
+          {
+            "corridor_id": "berlin_mitte_c06",
+            "I_sumo_whole_kg_Ee_minus_Em": 0.2211,
+            "N_sumo_whole_kg_E0_minus_Em": 1.7747,
+            "d_wait_e_vs_m_s": -1445.6
+          },
+          {
+            "corridor_id": "berlin_mitte_c08",
+            "I_sumo_whole_kg_Ee_minus_Em": 29.6531,
+            "N_sumo_whole_kg_E0_minus_Em": 6.2423,
+            "d_wait_e_vs_m_s": 2487.8
+          },
+          {
+            "corridor_id": "berlin_mitte_c10",
+            "I_sumo_whole_kg_Ee_minus_Em": 11.7898,
+            "N_sumo_whole_kg_E0_minus_Em": 1.8698,
+            "d_wait_e_vs_m_s": -144.2
+          },
+          {
+            "corridor_id": "berlin_mitte_c12",
+            "I_sumo_whole_kg_Ee_minus_Em": 13.9832,
+            "N_sumo_whole_kg_E0_minus_Em": 2.3401,
+            "d_wait_e_vs_m_s": -99.2
+          },
+          {
+            "corridor_id": "berlin_mitte_c14",
+            "I_sumo_whole_kg_Ee_minus_Em": 12.0043,
+            "N_sumo_whole_kg_E0_minus_Em": -0.1311,
+            "d_wait_e_vs_m_s": 800.5
+          }
+        ]
+      }
+    },
+    "shapley_8combo_attribution": {
+      "berlin_mitte_c01": {
+        "eco_ead": {
+          "catchment_3km_peak": {
+            "total_adaptation_A_minus_F": -2055.0621,
+            "shapley": {
+              "R": -467.8892,
+              "D": -979.9769,
+              "M": -607.196
+            },
+            "shapley_sum_check": -2055.0621,
+            "mobius": {
+              "main_R": -3373.9981,
+              "main_D": 669.8464,
+              "main_M": 1291.3281,
+              "inter_RD": 2064.7412,
+              "inter_RM": 1567.3395,
+              "inter_DM": -7544.5248,
+              "inter_RDM": 3270.2056
+            }
+          },
+          "whole_city_peak": {
+            "total_adaptation_A_minus_F": 3935.2105,
+            "shapley": {
+              "R": -2476.8608,
+              "D": 2561.8544,
+              "M": 3850.2169
+            },
+            "shapley_sum_check": 3935.2105,
+            "mobius": {
+              "main_R": -8426.4834,
+              "main_D": 13604.1217,
+              "main_M": 6898.6717,
+              "inter_RD": -9871.0956,
+              "inter_RM": 6116.5294,
+              "inter_DM": -27867.2504,
+              "inter_RDM": 23480.7171
+            }
+          },
+          "whole_city_24h": {
+            "total_adaptation_A_minus_F": -35812.6438,
+            "shapley": {
+              "R": 10700.1014,
+              "D": -14681.2784,
+              "M": -31831.4668
+            },
+            "shapley_sum_check": -35812.6438,
+            "mobius": {
+              "main_R": 42062.7088,
+              "main_D": 21371.6409,
+              "main_M": -11276.5708,
+              "inter_RD": -19534.3539,
+              "inter_RM": 11461.6925,
+              "inter_DM": 2081.0688,
+              "inter_RDM": -81978.8301
+            }
+          }
+        },
+        "eco_3ch_protected": {
+          "catchment_3km_peak": {
+            "total_adaptation_A_minus_F": -316.4319,
+            "shapley": {
+              "R": -1568.4565,
+              "D": 81.6149,
+              "M": 1170.4097
+            },
+            "shapley_sum_check": -316.4319,
+            "mobius": {
+              "main_R": -3660.1109,
+              "main_D": -1412.5361,
+              "main_M": 2444.8609,
+              "inter_RD": 4432.417,
+              "inter_RM": -1104.7874,
+              "inter_DM": -2299.7943,
+              "inter_RDM": 1283.5189
+            }
+          },
+          "whole_city_peak": {
+            "total_adaptation_A_minus_F": 849.4423,
+            "shapley": {
+              "R": -5174.8865,
+              "D": 587.9399,
+              "M": 5436.3889
+            },
+            "shapley_sum_check": 849.4423,
+            "mobius": {
+              "main_R": -4049.5664,
+              "main_D": -6308.246,
+              "main_M": -4281.7836,
+              "inter_RD": -3939.3138,
+              "inter_RM": 1704.6593,
+              "inter_DM": 17747.6714,
+              "inter_RDM": -23.9786
+            }
+          },
+          "whole_city_24h": {
+            "total_adaptation_A_minus_F": 26542.7795,
+            "shapley": {
+              "R": 24712.2004,
+              "D": 9192.7221,
+              "M": -7362.143
+            },
+            "shapley_sum_check": 26542.7795,
+            "mobius": {
+              "main_R": 52111.2981,
+              "main_D": -16463.3918,
+              "main_M": -59583.3925,
+              "inter_RD": -47156.4011,
+              "inter_RM": 5973.8701,
+              "inter_DM": 112084.2932,
+              "inter_RDM": -20423.4965
+            }
+          }
+        }
+      },
+      "berlin_mitte_c03": {
+        "eco_ead": {
+          "catchment_3km_peak": {
+            "total_adaptation_A_minus_F": -622.1255,
+            "shapley": {
+              "R": 3689.913,
+              "D": -5783.4152,
+              "M": 1471.3768
+            },
+            "shapley_sum_check": -622.1254,
+            "mobius": {
+              "main_R": 2645.3194,
+              "main_D": -4139.0032,
+              "main_M": -60.8375,
+              "inter_RD": -2509.2885,
+              "inter_RM": 3843.9641,
+              "inter_DM": -1534.0471,
+              "inter_RDM": 1131.7673
+            }
+          },
+          "whole_city_peak": {
+            "total_adaptation_A_minus_F": 4766.5561,
+            "shapley": {
+              "R": -74.9667,
+              "D": 1318.7869,
+              "M": 3522.7359
+            },
+            "shapley_sum_check": 4766.5561,
+            "mobius": {
+              "main_R": 1935.5714,
+              "main_D": -6551.2347,
+              "main_M": 17.423,
+              "inter_RD": 1755.4345,
+              "inter_RM": -6973.9829,
+              "inter_DM": 12787.1366,
+              "inter_RDM": 1796.2082
+            }
+          },
+          "whole_city_24h": {
+            "total_adaptation_A_minus_F": -3690.9045,
+            "shapley": {
+              "R": 4994.8097,
+              "D": -28444.8865,
+              "M": 19759.1723
+            },
+            "shapley_sum_check": -3690.9045,
+            "mobius": {
+              "main_R": 40694.6351,
+              "main_D": -6700.2656,
+              "main_M": 32937.1895,
+              "inter_RD": -45108.3549,
+              "inter_RM": -27975.1476,
+              "inter_DM": -64.7385,
+              "inter_RDM": 2525.7775
+            }
+          }
+        },
+        "eco_3ch_protected": {
+          "catchment_3km_peak": {
+            "total_adaptation_A_minus_F": -626.3466,
+            "shapley": {
+              "R": 1926.9008,
+              "D": -4843.0361,
+              "M": 2289.7887
+            },
+            "shapley_sum_check": -626.3466,
+            "mobius": {
+              "main_R": -3136.9071,
+              "main_D": -4152.9783,
+              "main_M": -1342.0181,
+              "inter_RD": 2251.98,
+              "inter_RM": 10895.7092,
+              "inter_DM": -612.0222,
+              "inter_RDM": -4530.1101
+            }
+          },
+          "whole_city_peak": {
+            "total_adaptation_A_minus_F": 4762.335,
+            "shapley": {
+              "R": -542.2808,
+              "D": 1931.1045,
+              "M": 3373.5113
+            },
+            "shapley_sum_check": 4762.335,
+            "mobius": {
+              "main_R": -10429.1819,
+              "main_D": -6565.2098,
+              "main_M": -2571.8148,
+              "inter_RD": 13070.3227,
+              "inter_RM": 7968.3462,
+              "inter_DM": 5187.1727,
+              "inter_RDM": -1897.3001
+            }
+          },
+          "whole_city_24h": {
+            "total_adaptation_A_minus_F": -3695.1256,
+            "shapley": {
+              "R": 20934.3651,
+              "D": -11432.3904,
+              "M": -13197.1003
+            },
+            "shapley_sum_check": -3695.1256,
+            "mobius": {
+              "main_R": 34619.7736,
+              "main_D": -6714.2407,
+              "main_M": -31478.1962,
+              "inter_RD": -3495.0536,
+              "inter_RM": 42503.4376,
+              "inter_DM": 60437.9553,
+              "inter_RDM": -99568.8016
+            }
+          }
+        }
+      }
+    }
+  },
+  "gate_w1_0__gate_w1_0_smoke_summary.json": {
+    "frozen_sha256": "86509c486368dcc805b92964ee0f497b3fa8bae9c9c66a551ea6aa76737049d3",
+    "isolated_6signal": {
+      "no_eco": {
+        "hbefa_co2_g_mean": 454.698,
+        "moves_co2_g_mean": 602.495,
+        "stops_mean": 1.0,
+        "travel_time_s_mean": 204.14,
+        "hbefa_pct": 0.0,
+        "moves_pct": 0.0
+      },
+      "eco_ead": {
+        "hbefa_co2_g_mean": 558.954,
+        "moves_co2_g_mean": 770.269,
+        "stops_mean": 0.11,
+        "travel_time_s_mean": 263.58,
+        "hbefa_pct": 22.93,
+        "moves_pct": 27.85
+      },
+      "eco_2ch_only": {
+        "hbefa_co2_g_mean": 513.732,
+        "moves_co2_g_mean": 674.202,
+        "stops_mean": 0.06,
+        "travel_time_s_mean": 223.53,
+        "hbefa_pct": 12.98,
+        "moves_pct": 11.9
+      },
+      "eco_2ch_pure_red": {
+        "hbefa_co2_g_mean": 459.682,
+        "moves_co2_g_mean": 613.165,
+        "stops_mean": 0.33,
+        "travel_time_s_mean": 212.53,
+        "hbefa_pct": 1.1,
+        "moves_pct": 1.77
+      },
+      "eco_3ch_protected": {
+        "hbefa_co2_g_mean": 470.166,
+        "moves_co2_g_mean": 620.862,
+        "stops_mean": 0.56,
+        "travel_time_s_mean": 212.89,
+        "hbefa_pct": 3.4,
+        "moves_pct": 3.05
+      },
+      "eco_glosa_opt": {
+        "hbefa_co2_g_mean": 530.426,
+        "moves_co2_g_mean": 712.559,
+        "stops_mean": 0.0,
+        "travel_time_s_mean": 269.67,
+        "hbefa_pct": 16.65,
+        "moves_pct": 18.27
+      },
+      "eco_glosa_75_unprot": {
+        "hbefa_co2_g_mean": 503.372,
+        "moves_co2_g_mean": 674.575,
+        "stops_mean": 0.11,
+        "travel_time_s_mean": 253.0,
+        "hbefa_pct": 10.7,
+        "moves_pct": 11.96
+      },
+      "eco_glosa_opt_3ch": {
+        "hbefa_co2_g_mean": 535.922,
+        "moves_co2_g_mean": 709.404,
+        "stops_mean": 0.17,
+        "travel_time_s_mean": 250.17,
+        "hbefa_pct": 17.86,
+        "moves_pct": 17.74
+      },
+      "eco_mpc_kamal": {
+        "hbefa_co2_g_mean": 491.52,
+        "moves_co2_g_mean": 745.876,
+        "stops_mean": 0.28,
+        "travel_time_s_mean": 268.08,
+        "hbefa_pct": 8.1,
+        "moves_pct": 23.8
+      },
+      "eco_mpc_kamal_green": {
+        "hbefa_co2_g_mean": 490.764,
+        "moves_co2_g_mean": 743.25,
+        "stops_mean": 0.28,
+        "travel_time_s_mean": 267.83,
+        "hbefa_pct": 7.93,
+        "moves_pct": 23.36
+      },
+      "eco_mpc_kamal_3ch": {
+        "hbefa_co2_g_mean": 510.843,
+        "moves_co2_g_mean": 728.02,
+        "stops_mean": 1.39,
+        "travel_time_s_mean": 265.89,
+        "hbefa_pct": 12.35,
+        "moves_pct": 20.83
+      }
+    },
+    "c08_smoke": [
+      {
+        "stage7_schema": 1,
+        "frozen_stage1_2_sha256": "86509c486368dcc805b92964ee0f497b3fa8bae9c9c66a551ea6aa76737049d3",
+        "corridor_id": "berlin_mitte_c08",
+        "sentinel": "berlin_mitte_c08",
+        "demand_scale": 1.0,
+        "fleet_profile": "berlin_2022_official",
+        "strategy": "no_eco",
+        "seed": 1001,
+        "penetration": 1.0,
+        "compliance": 1.0,
+        "react_lag_s": 0.0,
+        "speed_noise_sd": 0.0,
+        "wall_s": 99.13,
+        "leakage": 0,
+        "equipped_seen": 0,
+        "complied_seen": 0,
+        "collisions": 0,
+        "teleports": 0,
+        "loaded": 7521,
+        "inserted": 7489,
+        "running_end": 232,
+        "waiting_end": 0,
+        "mode_counts": {},
+        "partition": {
+          "co2_micro_kg": 161.918317,
+          "co2_outside_kg": 1267.093378,
+          "co2_whole_kg": 1429.011694,
+          "elec_micro_kwh": 1.56253,
+          "elec_outside_kwh": 14.34526,
+          "elec_whole_kwh": 15.90779,
+          "nox_whole_g": 1278.4033,
+          "vkt_micro_km": 851.2634,
+          "vkt_whole_km": 7363.9399,
+          "wait_micro_veh_s": 9500.5,
+          "wait_whole_veh_s": 81151.5,
+          "timeloss_micro_veh_s": 27081.38,
+          "timeloss_whole_veh_s": 190392.82,
+          "micro_left_veh": 6155,
+          "nox_micro_g": 149.9961,
+          "nox_outside_g": 1128.4073,
+          "pmx_whole_g": 179.9532
+        },
+        "by_vclass": {
+          "passenger": {
+            "n_unique": 5519,
+            "veh_s": 846547.5,
+            "vkt_km": 7997.7847,
+            "co2_kg": 1725.58131,
+            "nox_g": 1518.4315,
+            "elec_kwh": 21.302242
+          },
+          "bus": {
+            "n_unique": 13,
+            "veh_s": 5261.0,
+            "vkt_km": 22.1079,
+            "co2_kg": 36.404946,
+            "nox_g": 13.1474,
+            "elec_kwh": 0.0
+          }
+        },
+        "grid_power_kw": {
+          "mean_kw": 21.299,
+          "p95_kw": 60.192,
+          "max_kw": 107.467,
+          "peak_5min_kw": 37.992,
+          "positive_mean_kw": 24.013,
+          "regen_kwh": 2.7138,
+          "net_kwh_from_kw": 21.3022
+        },
+        "movestar_1hz": {
+          "n_pc_scored": 5513,
+          "n_veh_s_1hz": 846905,
+          "co_g": 2492.6967,
+          "hc_g": 15.5288,
+          "nox_g": 112.2988,
+          "pm25_ele_g": 0.68642,
+          "pm25_org_g": 9.408,
+          "energy_mj": 34053.4911,
+          "co2_kg": 2422.837784,
+          "hbefa_pc_co2_live_kg": 1725.58131,
+          "score_wall_s": 5.51
+        },
+        "trips": {
+          "n_finished": 7257,
+          "n_unfinished": 232,
+          "co2_kg": 2447.0723,
+          "elec_kwh": 28.5,
+          "duration_veh_s": 1179965.5,
+          "waiting_veh_s": 113815.0,
+          "depart_delay_veh_s": 1798.74,
+          "timeloss_veh_s": 301784.59,
+          "pc_trips": 7471,
+          "pc_duration_s": 1172468.5,
+          "pc_timeloss_s": 300214.16,
+          "bus_trips": 18,
+          "bus_duration_s": 7497.0,
+          "bus_timeloss_s": 1570.43
+        },
+        "three_channel": {
+          "n_eps": 2204,
+          "n_queued_open": 11,
+          "G_s": 17.0,
+          "t4_s": 11.4444,
+          "h_late_s": null,
+          "L4_s": null,
+          "Qx": 6.0909,
+          "Allx": 1.3988
+        }
+      },
+      {
+        "stage7_schema": 1,
+        "frozen_stage1_2_sha256": "86509c486368dcc805b92964ee0f497b3fa8bae9c9c66a551ea6aa76737049d3",
+        "corridor_id": "berlin_mitte_c08",
+        "sentinel": "berlin_mitte_c08",
+        "demand_scale": 1.0,
+        "fleet_profile": "berlin_2022_official",
+        "strategy": "eco_ead",
+        "seed": 1001,
+        "penetration": 1.0,
+        "compliance": 1.0,
+        "react_lag_s": 0.0,
+        "speed_noise_sd": 0.0,
+        "wall_s": 181.39,
+        "leakage": 0,
+        "equipped_seen": 1377,
+        "complied_seen": 1377,
+        "collisions": 0,
+        "teleports": 0,
+        "loaded": 7521,
+        "inserted": 7489,
+        "running_end": 244,
+        "waiting_end": 0,
+        "mode_counts": {
+          "free_native": 27000,
+          "free_eco_accel": 13550,
+          "red_fast_native": 40811,
+          "green_ead_tail_glide": 63163,
+          "green_ead_eco_departure": 20830,
+          "red_upstream_native": 27639,
+          "red_early_cruise_trim": 9168,
+          "red_fuelcut_coast_stop": 6323,
+          "red_close_or_queue_native": 45154,
+          "green_tail_close_native": 9840,
+          "red_greenwave_fuelcut": 2557,
+          "red_greenwave_hold": 6546,
+          "red_greenwave_native_catchup": 3381
+        },
+        "partition": {
+          "co2_micro_kg": 184.054676,
+          "co2_outside_kg": 1270.945754,
+          "co2_whole_kg": 1455.00043,
+          "elec_micro_kwh": 1.65752,
+          "elec_outside_kwh": 14.45727,
+          "elec_whole_kwh": 16.11479,
+          "nox_whole_g": 1301.385,
+          "vkt_micro_km": 851.3034,
+          "vkt_whole_km": 7358.065,
+          "wait_micro_veh_s": 9674.5,
+          "wait_whole_veh_s": 82766.0,
+          "timeloss_micro_veh_s": 42323.5,
+          "timeloss_whole_veh_s": 207812.66,
+          "micro_left_veh": 6171,
+          "nox_micro_g": 163.4066,
+          "nox_outside_g": 1137.9784,
+          "pmx_whole_g": 178.4359
+        },
+        "by_vclass": {
+          "passenger": {
+            "n_unique": 5524,
+            "veh_s": 864567.0,
+            "vkt_km": 7990.6807,
+            "co2_kg": 1761.169554,
+            "nox_g": 1550.3367,
+            "elec_kwh": 21.303659
+          },
+          "bus": {
+            "n_unique": 13,
+            "veh_s": 5324.0,
+            "vkt_km": 22.1164,
+            "co2_kg": 36.64579,
+            "nox_g": 13.2826,
+            "elec_kwh": 0.0
+          }
+        },
+        "grid_power_kw": {
+          "mean_kw": 21.301,
+          "p95_kw": 59.694,
+          "max_kw": 134.59,
+          "peak_5min_kw": 37.729,
+          "positive_mean_kw": 23.886,
+          "regen_kwh": 2.5857,
+          "net_kwh_from_kw": 21.3037
+        },
+        "movestar_1hz": {
+          "n_pc_scored": 5520,
+          "n_veh_s_1hz": 864950,
+          "co_g": 2497.7013,
+          "hc_g": 15.6497,
+          "nox_g": 113.0327,
+          "pm25_ele_g": 0.69837,
+          "pm25_org_g": 9.5718,
+          "energy_mj": 34537.7565,
+          "co2_kg": 2457.292301,
+          "hbefa_pc_co2_live_kg": 1761.169554,
+          "score_wall_s": 5.79
+        },
+        "trips": {
+          "n_finished": 7245,
+          "n_unfinished": 244,
+          "co2_kg": 2496.4628,
+          "elec_kwh": 28.6303,
+          "duration_veh_s": 1204115.5,
+          "waiting_veh_s": 115822.0,
+          "depart_delay_veh_s": 1768.24,
+          "timeloss_veh_s": 326503.57,
+          "pc_trips": 7471,
+          "pc_duration_s": 1196559.0,
+          "pc_timeloss_s": 324914.2,
+          "bus_trips": 18,
+          "bus_duration_s": 7556.5,
+          "bus_timeloss_s": 1589.37
+        },
+        "three_channel": {
+          "n_eps": 2224,
+          "n_queued_open": 14,
+          "G_s": 15.4286,
+          "t4_s": 11.2692,
+          "h_late_s": null,
+          "L4_s": null,
+          "Qx": 6.0,
+          "Allx": 1.3907
+        }
+      },
+      {
+        "stage7_schema": 1,
+        "frozen_stage1_2_sha256": "86509c486368dcc805b92964ee0f497b3fa8bae9c9c66a551ea6aa76737049d3",
+        "corridor_id": "berlin_mitte_c08",
+        "sentinel": "berlin_mitte_c08",
+        "demand_scale": 1.0,
+        "fleet_profile": "berlin_2022_official",
+        "strategy": "eco_2ch_only",
+        "seed": 1001,
+        "penetration": 1.0,
+        "compliance": 1.0,
+        "react_lag_s": 0.0,
+        "speed_noise_sd": 0.0,
+        "wall_s": 167.14,
+        "leakage": 0,
+        "equipped_seen": 1377,
+        "complied_seen": 1377,
+        "collisions": 0,
+        "teleports": 0,
+        "loaded": 7521,
+        "inserted": 7489,
+        "running_end": 243,
+        "waiting_end": 0,
+        "mode_counts": {
+          "free_native": 40569,
+          "red_fast_native": 37100,
+          "green_upstream_tail_glide": 16795,
+          "green_ch12_only_native": 67091,
+          "red_upstream_native": 27589,
+          "red_fuelcut_coast_stop": 8996,
+          "red_greenwave_fuelcut": 2502,
+          "red_close_or_queue_native": 39164,
+          "red_greenwave_hold": 5129,
+          "red_greenwave_native_catchup": 2667,
+          "green_upstream_eco_accel": 284
+        },
+        "partition": {
+          "co2_micro_kg": 174.381782,
+          "co2_outside_kg": 1265.123548,
+          "co2_whole_kg": 1439.50533,
+          "elec_micro_kwh": 1.62975,
+          "elec_outside_kwh": 14.18,
+          "elec_whole_kwh": 15.80975,
+          "nox_whole_g": 1287.459,
+          "vkt_micro_km": 851.0027,
+          "vkt_whole_km": 7355.0262,
+          "wait_micro_veh_s": 8201.0,
+          "wait_whole_veh_s": 79751.0,
+          "timeloss_micro_veh_s": 31074.1,
+          "timeloss_whole_veh_s": 194104.37,
+          "micro_left_veh": 6161,
+          "nox_micro_g": 157.6122,
+          "nox_outside_g": 1129.8468,
+          "pmx_whole_g": 178.6118
+        },
+        "by_vclass": {
+          "passenger": {
+            "n_unique": 5522,
+            "veh_s": 849656.0,
+            "vkt_km": 7988.3985,
+            "co2_kg": 1736.814286,
+            "nox_g": 1529.4639,
+            "elec_kwh": 21.052085
+          },
+          "bus": {
+            "n_unique": 13,
+            "veh_s": 5289.0,
+            "vkt_km": 22.1168,
+            "co2_kg": 35.688874,
+            "nox_g": 12.957,
+            "elec_kwh": 0.0
+          }
+        },
+        "grid_power_kw": {
+          "mean_kw": 21.049,
+          "p95_kw": 59.413,
+          "max_kw": 132.972,
+          "peak_5min_kw": 38.488,
+          "positive_mean_kw": 23.587,
+          "regen_kwh": 2.5382,
+          "net_kwh_from_kw": 21.0521
+        },
+        "movestar_1hz": {
+          "n_pc_scored": 5518,
+          "n_veh_s_1hz": 850020,
+          "co_g": 2495.4641,
+          "hc_g": 15.6135,
+          "nox_g": 112.8478,
+          "pm25_ele_g": 0.69199,
+          "pm25_org_g": 9.48426,
+          "energy_mj": 34166.4707,
+          "co2_kg": 2430.876058,
+          "hbefa_pc_co2_live_kg": 1736.814286,
+          "score_wall_s": 5.89
+        },
+        "trips": {
+          "n_finished": 7246,
+          "n_unfinished": 243,
+          "co2_kg": 2462.3243,
+          "elec_kwh": 28.3548,
+          "duration_veh_s": 1184103.0,
+          "waiting_veh_s": 111460.5,
+          "depart_delay_veh_s": 1803.74,
+          "timeloss_veh_s": 306589.62,
+          "pc_trips": 7471,
+          "pc_duration_s": 1176539.5,
+          "pc_timeloss_s": 304971.13,
+          "bus_trips": 18,
+          "bus_duration_s": 7563.5,
+          "bus_timeloss_s": 1618.49
+        },
+        "three_channel": {
+          "n_eps": 2206,
+          "n_queued_open": 6,
+          "G_s": 18.3333,
+          "t4_s": 11.3,
+          "h_late_s": null,
+          "L4_s": null,
+          "Qx": 7.1667,
+          "Allx": 1.4016
+        }
+      },
+      {
+        "stage7_schema": 1,
+        "frozen_stage1_2_sha256": "86509c486368dcc805b92964ee0f497b3fa8bae9c9c66a551ea6aa76737049d3",
+        "corridor_id": "berlin_mitte_c08",
+        "sentinel": "berlin_mitte_c08",
+        "demand_scale": 1.0,
+        "fleet_profile": "berlin_2022_official",
+        "strategy": "eco_2ch_pure_red",
+        "seed": 1001,
+        "penetration": 1.0,
+        "compliance": 1.0,
+        "react_lag_s": 0.0,
+        "speed_noise_sd": 0.0,
+        "wall_s": 164.34,
+        "leakage": 0,
+        "equipped_seen": 1376,
+        "complied_seen": 1376,
+        "collisions": 0,
+        "teleports": 0,
+        "loaded": 7521,
+        "inserted": 7489,
+        "running_end": 227,
+        "waiting_end": 0,
+        "mode_counts": {
+          "free_native": 40474,
+          "red_fast_native": 32838,
+          "green_pure_full_native": 78505,
+          "red_upstream_native": 25147,
+          "red_fuelcut_coast_stop": 9112,
+          "red_close_or_queue_native": 41831,
+          "red_greenwave_fuelcut": 2546,
+          "red_greenwave_hold": 4279,
+          "red_greenwave_native_catchup": 2262
+        },
+        "partition": {
+          "co2_micro_kg": 155.666614,
+          "co2_outside_kg": 1262.924956,
+          "co2_whole_kg": 1418.591569,
+          "elec_micro_kwh": 1.53918,
+          "elec_outside_kwh": 14.45519,
+          "elec_whole_kwh": 15.99437,
+          "nox_whole_g": 1273.1384,
+          "vkt_micro_km": 850.8237,
+          "vkt_whole_km": 7359.2254,
+          "wait_micro_veh_s": 8600.0,
+          "wait_whole_veh_s": 79695.5,
+          "timeloss_micro_veh_s": 26357.21,
+          "timeloss_whole_veh_s": 188155.04,
+          "micro_left_veh": 6153,
+          "nox_micro_g": 144.4051,
+          "nox_outside_g": 1128.7333,
+          "pmx_whole_g": 178.9449
+        },
+        "by_vclass": {
+          "passenger": {
+            "n_unique": 5526,
+            "veh_s": 843669.5,
+            "vkt_km": 7992.3985,
+            "co2_kg": 1713.799812,
+            "nox_g": 1513.3746,
+            "elec_kwh": 21.20355
+          },
+          "bus": {
+            "n_unique": 13,
+            "veh_s": 5320.5,
+            "vkt_km": 22.1168,
+            "co2_kg": 36.464283,
+            "nox_g": 13.1865,
+            "elec_kwh": 0.0
+          }
+        },
+        "grid_power_kw": {
+          "mean_kw": 21.201,
+          "p95_kw": 60.245,
+          "max_kw": 120.177,
+          "peak_5min_kw": 37.812,
+          "positive_mean_kw": 23.881,
+          "regen_kwh": 2.6807,
+          "net_kwh_from_kw": 21.2036
+        },
+        "movestar_1hz": {
+          "n_pc_scored": 5523,
+          "n_veh_s_1hz": 844045,
+          "co_g": 2479.5961,
+          "hc_g": 15.5579,
+          "nox_g": 111.5379,
+          "pm25_ele_g": 0.68305,
+          "pm25_org_g": 9.36176,
+          "energy_mj": 33864.1311,
+          "co2_kg": 2409.365201,
+          "hbefa_pc_co2_live_kg": 1713.799812,
+          "score_wall_s": 5.55
+        },
+        "trips": {
+          "n_finished": 7262,
+          "n_unfinished": 227,
+          "co2_kg": 2437.1368,
+          "elec_kwh": 28.4512,
+          "duration_veh_s": 1178434.5,
+          "waiting_veh_s": 112820.5,
+          "depart_delay_veh_s": 1770.74,
+          "timeloss_veh_s": 300665.93,
+          "pc_trips": 7471,
+          "pc_duration_s": 1170871.5,
+          "pc_timeloss_s": 299060.84,
+          "bus_trips": 18,
+          "bus_duration_s": 7563.0,
+          "bus_timeloss_s": 1605.09
+        },
+        "three_channel": {
+          "n_eps": 2205,
+          "n_queued_open": 11,
+          "G_s": 16.9091,
+          "t4_s": 11.3636,
+          "h_late_s": 1.75,
+          "L4_s": 4.5,
+          "Qx": 6.3636,
+          "Allx": 1.4005
+        }
+      },
+      {
+        "stage7_schema": 1,
+        "frozen_stage1_2_sha256": "86509c486368dcc805b92964ee0f497b3fa8bae9c9c66a551ea6aa76737049d3",
+        "corridor_id": "berlin_mitte_c08",
+        "sentinel": "berlin_mitte_c08",
+        "demand_scale": 1.0,
+        "fleet_profile": "berlin_2022_official",
+        "strategy": "eco_3ch_protected",
+        "seed": 1001,
+        "penetration": 1.0,
+        "compliance": 1.0,
+        "react_lag_s": 0.0,
+        "speed_noise_sd": 0.0,
+        "wall_s": 162.6,
+        "leakage": 0,
+        "equipped_seen": 1377,
+        "complied_seen": 1377,
+        "collisions": 0,
+        "teleports": 0,
+        "loaded": 7521,
+        "inserted": 7489,
+        "running_end": 232,
+        "waiting_end": 0,
+        "mode_counts": {
+          "free_native": 40475,
+          "red_fast_native": 19686,
+          "green_3ch_full_native": 79853,
+          "red_upstream_native": 24240,
+          "red_fuelcut_coast_stop": 8256,
+          "red_close_or_queue_native": 20489,
+          "red_greenwave_fuelcut": 1235,
+          "red_greenwave_hold": 1090,
+          "red_ch3_pregreen_close_native": 36857,
+          "red_greenwave_native_catchup": 1076,
+          "red_ch3_platoon_cohesion_native": 1359
+        },
+        "partition": {
+          "co2_micro_kg": 157.924993,
+          "co2_outside_kg": 1261.965146,
+          "co2_whole_kg": 1419.890139,
+          "elec_micro_kwh": 1.66098,
+          "elec_outside_kwh": 14.38053,
+          "elec_whole_kwh": 16.04151,
+          "nox_whole_g": 1270.1015,
+          "vkt_micro_km": 850.5961,
+          "vkt_whole_km": 7360.1366,
+          "wait_micro_veh_s": 8449.0,
+          "wait_whole_veh_s": 78877.0,
+          "timeloss_micro_veh_s": 26104.64,
+          "timeloss_whole_veh_s": 187062.44,
+          "micro_left_veh": 6151,
+          "nox_micro_g": 145.1212,
+          "nox_outside_g": 1124.9803,
+          "pmx_whole_g": 179.3291
+        },
+        "by_vclass": {
+          "passenger": {
+            "n_unique": 5518,
+            "veh_s": 842524.5,
+            "vkt_km": 7993.1791,
+            "co2_kg": 1714.417635,
+            "nox_g": 1508.8543,
+            "elec_kwh": 21.109353
+          },
+          "bus": {
+            "n_unique": 13,
+            "veh_s": 5296.0,
+            "vkt_km": 22.1298,
+            "co2_kg": 36.005765,
+            "nox_g": 12.9203,
+            "elec_kwh": 0.0
+          }
+        },
+        "grid_power_kw": {
+          "mean_kw": 21.106,
+          "p95_kw": 59.767,
+          "max_kw": 112.493,
+          "peak_5min_kw": 36.672,
+          "positive_mean_kw": 23.799,
+          "regen_kwh": 2.6927,
+          "net_kwh_from_kw": 21.1094
+        },
+        "movestar_1hz": {
+          "n_pc_scored": 5515,
+          "n_veh_s_1hz": 842894,
+          "co_g": 2477.3047,
+          "hc_g": 15.5121,
+          "nox_g": 111.4499,
+          "pm25_ele_g": 0.68176,
+          "pm25_org_g": 9.34412,
+          "energy_mj": 33846.3055,
+          "co2_kg": 2408.096943,
+          "hbefa_pc_co2_live_kg": 1714.417635,
+          "score_wall_s": 5.66
+        },
+        "trips": {
+          "n_finished": 7257,
+          "n_unfinished": 232,
+          "co2_kg": 2435.4887,
+          "elec_kwh": 28.5304,
+          "duration_veh_s": 1176555.5,
+          "waiting_veh_s": 111909.5,
+          "depart_delay_veh_s": 1767.74,
+          "timeloss_veh_s": 298724.82,
+          "pc_trips": 7471,
+          "pc_duration_s": 1169001.0,
+          "pc_timeloss_s": 297171.17,
+          "bus_trips": 18,
+          "bus_duration_s": 7554.5,
+          "bus_timeloss_s": 1553.65
+        },
+        "three_channel": {
+          "n_eps": 2203,
+          "n_queued_open": 11,
+          "G_s": 18.2727,
+          "t4_s": 11.3125,
+          "h_late_s": 1.8333,
+          "L4_s": 4.1667,
+          "Qx": 7.0909,
+          "Allx": 1.3954
+        }
+      },
+      {
+        "stage7_schema": 1,
+        "frozen_stage1_2_sha256": "86509c486368dcc805b92964ee0f497b3fa8bae9c9c66a551ea6aa76737049d3",
+        "corridor_id": "berlin_mitte_c08",
+        "sentinel": "berlin_mitte_c08",
+        "demand_scale": 1.0,
+        "fleet_profile": "berlin_2022_official",
+        "strategy": "eco_glosa_opt",
+        "seed": 1001,
+        "penetration": 1.0,
+        "compliance": 1.0,
+        "react_lag_s": 0.0,
+        "speed_noise_sd": 0.0,
+        "wall_s": 177.04,
+        "leakage": 0,
+        "equipped_seen": 1377,
+        "complied_seen": 1377,
+        "collisions": 0,
+        "teleports": 0,
+        "loaded": 7521,
+        "inserted": 7489,
+        "running_end": 242,
+        "waiting_end": 0,
+        "mode_counts": {
+          "free_native": 20538,
+          "glosa_red_coast": 8962,
+          "glosa_red_hold": 15344,
+          "glosa_red_fast_native": 47564,
+          "glosa_green_tail_native": 50993,
+          "glosa_green_tail_nextgreen": 13617,
+          "glosa_green_clear_native": 32051,
+          "glosa_red_upstream_native": 17611,
+          "glosa_green_tail_stop_coast": 6027,
+          "glosa_stop_coast": 7905,
+          "red_close_or_queue_native": 46924,
+          "glosa_red_native_catchup": 3228
+        },
+        "partition": {
+          "co2_micro_kg": 186.861057,
+          "co2_outside_kg": 1271.860366,
+          "co2_whole_kg": 1458.721423,
+          "elec_micro_kwh": 1.71839,
+          "elec_outside_kwh": 14.43415,
+          "elec_whole_kwh": 16.15254,
+          "nox_whole_g": 1300.3704,
+          "vkt_micro_km": 850.7563,
+          "vkt_whole_km": 7356.0234,
+          "wait_micro_veh_s": 10558.0,
+          "wait_whole_veh_s": 85958.5,
+          "timeloss_micro_veh_s": 40167.95,
+          "timeloss_whole_veh_s": 207266.78,
+          "micro_left_veh": 6151,
+          "nox_micro_g": 165.869,
+          "nox_outside_g": 1134.5014,
+          "pmx_whole_g": 178.2674
+        },
+        "by_vclass": {
+          "passenger": {
+            "n_unique": 5522,
+            "veh_s": 863073.5,
+            "vkt_km": 7989.1559,
+            "co2_kg": 1759.083086,
+            "nox_g": 1545.3297,
+            "elec_kwh": 21.196617
+          },
+          "bus": {
+            "n_unique": 13,
+            "veh_s": 5284.0,
+            "vkt_km": 22.1136,
+            "co2_kg": 35.352165,
+            "nox_g": 12.6501,
+            "elec_kwh": 0.0
+          }
+        },
+        "grid_power_kw": {
+          "mean_kw": 21.194,
+          "p95_kw": 58.864,
+          "max_kw": 104.84,
+          "peak_5min_kw": 38.121,
+          "positive_mean_kw": 23.698,
+          "regen_kwh": 2.5047,
+          "net_kwh_from_kw": 21.1966
+        },
+        "movestar_1hz": {
+          "n_pc_scored": 5519,
+          "n_veh_s_1hz": 863478,
+          "co_g": 2533.0115,
+          "hc_g": 16.016,
+          "nox_g": 114.7636,
+          "pm25_ele_g": 0.70705,
+          "pm25_org_g": 9.69075,
+          "energy_mj": 34584.7766,
+          "co2_kg": 2460.637683,
+          "hbefa_pc_co2_live_kg": 1759.083086,
+          "score_wall_s": 5.6
+        },
+        "trips": {
+          "n_finished": 7247,
+          "n_unfinished": 242,
+          "co2_kg": 2493.9338,
+          "elec_kwh": 28.6823,
+          "duration_veh_s": 1203112.5,
+          "waiting_veh_s": 120232.5,
+          "depart_delay_veh_s": 1782.24,
+          "timeloss_veh_s": 325616.28,
+          "pc_trips": 7471,
+          "pc_duration_s": 1195592.5,
+          "pc_timeloss_s": 324191.35,
+          "bus_trips": 18,
+          "bus_duration_s": 7520.0,
+          "bus_timeloss_s": 1424.93
+        },
+        "three_channel": {
+          "n_eps": 2184,
+          "n_queued_open": 18,
+          "G_s": 17.8889,
+          "t4_s": 11.5,
+          "h_late_s": 2.0,
+          "L4_s": 3.5,
+          "Qx": 6.3333,
+          "Allx": 1.4052
+        }
+      },
+      {
+        "stage7_schema": 1,
+        "frozen_stage1_2_sha256": "86509c486368dcc805b92964ee0f497b3fa8bae9c9c66a551ea6aa76737049d3",
+        "corridor_id": "berlin_mitte_c08",
+        "sentinel": "berlin_mitte_c08",
+        "demand_scale": 1.0,
+        "fleet_profile": "berlin_2022_official",
+        "strategy": "eco_glosa_75_unprot",
+        "seed": 1001,
+        "penetration": 1.0,
+        "compliance": 1.0,
+        "react_lag_s": 0.0,
+        "speed_noise_sd": 0.0,
+        "wall_s": 156.02,
+        "leakage": 0,
+        "equipped_seen": 1375,
+        "complied_seen": 1375,
+        "collisions": 0,
+        "teleports": 0,
+        "loaded": 7521,
+        "inserted": 7489,
+        "running_end": 241,
+        "waiting_end": 0,
+        "mode_counts": {
+          "free_native": 20501,
+          "glosa_red_coast": 3407,
+          "glosa_red_hold": 4518,
+          "glosa_red_fast_native": 40800,
+          "glosa_green_tail_native": 50355,
+          "glosa_green_clear_native": 30496,
+          "glosa_red_upstream_native": 30022,
+          "glosa_green_tail_stop_coast": 6350,
+          "glosa_stop_coast": 9337,
+          "red_close_or_queue_native": 42962,
+          "glosa_red_native_catchup": 2409,
+          "glosa_green_tail_nextgreen": 2732
+        },
+        "partition": {
+          "co2_micro_kg": 165.420027,
+          "co2_outside_kg": 1266.07843,
+          "co2_whole_kg": 1431.498456,
+          "elec_micro_kwh": 1.62717,
+          "elec_outside_kwh": 14.38299,
+          "elec_whole_kwh": 16.01016,
+          "nox_whole_g": 1280.2998,
+          "vkt_micro_km": 849.7178,
+          "vkt_whole_km": 7352.6163,
+          "wait_micro_veh_s": 8976.0,
+          "wait_whole_veh_s": 81343.0,
+          "timeloss_micro_veh_s": 29503.31,
+          "timeloss_whole_veh_s": 193410.84,
+          "micro_left_veh": 6148,
+          "nox_micro_g": 150.1723,
+          "nox_outside_g": 1130.1275,
+          "pmx_whole_g": 178.4898
+        },
+        "by_vclass": {
+          "passenger": {
+            "n_unique": 5514,
+            "veh_s": 848563.0,
+            "vkt_km": 7986.0938,
+            "co2_kg": 1731.566501,
+            "nox_g": 1524.2252,
+            "elec_kwh": 21.006436
+          },
+          "bus": {
+            "n_unique": 13,
+            "veh_s": 5289.0,
+            "vkt_km": 22.1117,
+            "co2_kg": 35.761948,
+            "nox_g": 12.9034,
+            "elec_kwh": 0.0
+          }
+        },
+        "grid_power_kw": {
+          "mean_kw": 21.004,
+          "p95_kw": 58.924,
+          "max_kw": 118.345,
+          "peak_5min_kw": 37.527,
+          "positive_mean_kw": 23.473,
+          "regen_kwh": 2.4701,
+          "net_kwh_from_kw": 21.0064
+        },
+        "movestar_1hz": {
+          "n_pc_scored": 5511,
+          "n_veh_s_1hz": 848954,
+          "co_g": 2497.8392,
+          "hc_g": 15.6995,
+          "nox_g": 112.8553,
+          "pm25_ele_g": 0.69199,
+          "pm25_org_g": 9.48438,
+          "energy_mj": 34093.2462,
+          "co2_kg": 2425.666281,
+          "hbefa_pc_co2_live_kg": 1731.566501,
+          "score_wall_s": 5.71
+        },
+        "trips": {
+          "n_finished": 7248,
+          "n_unfinished": 241,
+          "co2_kg": 2457.9622,
+          "elec_kwh": 28.451,
+          "duration_veh_s": 1184703.5,
+          "waiting_veh_s": 114490.0,
+          "depart_delay_veh_s": 1748.74,
+          "timeloss_veh_s": 307119.79,
+          "pc_trips": 7471,
+          "pc_duration_s": 1177164.5,
+          "pc_timeloss_s": 305583.09,
+          "bus_trips": 18,
+          "bus_duration_s": 7539.0,
+          "bus_timeloss_s": 1536.7
+        },
+        "three_channel": {
+          "n_eps": 2184,
+          "n_queued_open": 8,
+          "G_s": 15.5,
+          "t4_s": 11.5714,
+          "h_late_s": 1.8541,
+          "L4_s": 4.0833,
+          "Qx": 6.5,
+          "Allx": 1.408
+        }
+      },
+      {
+        "stage7_schema": 1,
+        "frozen_stage1_2_sha256": "86509c486368dcc805b92964ee0f497b3fa8bae9c9c66a551ea6aa76737049d3",
+        "corridor_id": "berlin_mitte_c08",
+        "sentinel": "berlin_mitte_c08",
+        "demand_scale": 1.0,
+        "fleet_profile": "berlin_2022_official",
+        "strategy": "eco_glosa_opt_3ch",
+        "seed": 1001,
+        "penetration": 1.0,
+        "compliance": 1.0,
+        "react_lag_s": 0.0,
+        "speed_noise_sd": 0.0,
+        "wall_s": 138.58,
+        "leakage": 0,
+        "equipped_seen": 1377,
+        "complied_seen": 1377,
+        "collisions": 0,
+        "teleports": 0,
+        "loaded": 7521,
+        "inserted": 7489,
+        "running_end": 236,
+        "waiting_end": 0,
+        "mode_counts": {
+          "free_native": 20490,
+          "glosa_red_coast": 2331,
+          "glosa_red_hold": 1512,
+          "glosa_red_fast_native": 25288,
+          "glosa_green_3ch_native": 87771,
+          "glosa_red_upstream_native": 29191,
+          "glosa_stop_coast": 8060,
+          "red_close_or_queue_native": 18520,
+          "red_ch3_pregreen_native": 37404,
+          "red_ch3_gap_native": 1549,
+          "glosa_red_native_catchup": 1492
+        },
+        "partition": {
+          "co2_micro_kg": 156.913053,
+          "co2_outside_kg": 1267.470308,
+          "co2_whole_kg": 1424.383361,
+          "elec_micro_kwh": 1.52458,
+          "elec_outside_kwh": 14.32035,
+          "elec_whole_kwh": 15.84493,
+          "nox_whole_g": 1276.4031,
+          "vkt_micro_km": 851.1957,
+          "vkt_whole_km": 7360.658,
+          "wait_micro_veh_s": 6992.5,
+          "wait_whole_veh_s": 78340.5,
+          "timeloss_micro_veh_s": 24649.98,
+          "timeloss_whole_veh_s": 188308.48,
+          "micro_left_veh": 6164,
+          "nox_micro_g": 144.5788,
+          "nox_outside_g": 1131.8243,
+          "pmx_whole_g": 178.9963
+        },
+        "by_vclass": {
+          "passenger": {
+            "n_unique": 5521,
+            "veh_s": 844352.0,
+            "vkt_km": 7994.4494,
+            "co2_kg": 1721.514959,
+            "nox_g": 1518.177,
+            "elec_kwh": 20.87834
+          },
+          "bus": {
+            "n_unique": 13,
+            "veh_s": 5308.5,
+            "vkt_km": 22.1198,
+            "co2_kg": 36.519651,
+            "nox_g": 13.2025,
+            "elec_kwh": 0.0
+          }
+        },
+        "grid_power_kw": {
+          "mean_kw": 20.875,
+          "p95_kw": 57.608,
+          "max_kw": 111.74,
+          "peak_5min_kw": 38.081,
+          "positive_mean_kw": 23.258,
+          "regen_kwh": 2.3827,
+          "net_kwh_from_kw": 20.8783
+        },
+        "movestar_1hz": {
+          "n_pc_scored": 5516,
+          "n_veh_s_1hz": 844732,
+          "co_g": 2484.7293,
+          "hc_g": 15.5396,
+          "nox_g": 112.0641,
+          "pm25_ele_g": 0.68531,
+          "pm25_org_g": 9.39273,
+          "energy_mj": 33972.9868,
+          "co2_kg": 2417.110063,
+          "hbefa_pc_co2_live_kg": 1721.514959,
+          "score_wall_s": 5.39
+        },
+        "trips": {
+          "n_finished": 7253,
+          "n_unfinished": 236,
+          "co2_kg": 2445.0947,
+          "elec_kwh": 28.1774,
+          "duration_veh_s": 1178921.0,
+          "waiting_veh_s": 111614.5,
+          "depart_delay_veh_s": 1743.24,
+          "timeloss_veh_s": 300924.9,
+          "pc_trips": 7471,
+          "pc_duration_s": 1171367.0,
+          "pc_timeloss_s": 299406.8,
+          "bus_trips": 18,
+          "bus_duration_s": 7554.0,
+          "bus_timeloss_s": 1518.1
+        },
+        "three_channel": {
+          "n_eps": 2191,
+          "n_queued_open": 4,
+          "G_s": 17.5,
+          "t4_s": 11.5,
+          "h_late_s": null,
+          "L4_s": null,
+          "Qx": 6.5,
+          "Allx": 1.4121
+        }
+      },
+      {
+        "stage7_schema": 1,
+        "frozen_stage1_2_sha256": "86509c486368dcc805b92964ee0f497b3fa8bae9c9c66a551ea6aa76737049d3",
+        "corridor_id": "berlin_mitte_c08",
+        "sentinel": "berlin_mitte_c08",
+        "demand_scale": 1.0,
+        "fleet_profile": "berlin_2022_official",
+        "strategy": "eco_mpc_kamal",
+        "seed": 1001,
+        "penetration": 1.0,
+        "compliance": 1.0,
+        "react_lag_s": 0.0,
+        "speed_noise_sd": 0.0,
+        "wall_s": 635.12,
+        "leakage": 0,
+        "equipped_seen": 948,
+        "complied_seen": 948,
+        "collisions": 0,
+        "teleports": 0,
+        "loaded": 7521,
+        "inserted": 7155,
+        "running_end": 596,
+        "waiting_end": 334,
+        "mode_counts": {
+          "mpc_solved_advice": 63661,
+          "mpc_cached_advice": 158636,
+          "mpc_native_yield": 116,
+          "mpc_stopped_queue_native": 994420,
+          "mpc_solver_failure_native": 7
+        },
+        "partition": {
+          "co2_micro_kg": 766.482029,
+          "co2_outside_kg": 1296.523201,
+          "co2_whole_kg": 2063.00523,
+          "elec_micro_kwh": 7.83303,
+          "elec_outside_kwh": 13.91577,
+          "elec_whole_kwh": 21.7488,
+          "nox_whole_g": 1906.9338,
+          "vkt_micro_km": 308.73,
+          "vkt_whole_km": 6170.1235,
+          "wait_micro_veh_s": 535723.03,
+          "wait_whole_veh_s": 711277.03,
+          "timeloss_micro_veh_s": 552107.36,
+          "timeloss_whole_veh_s": 815924.28,
+          "micro_left_veh": 1841,
+          "nox_micro_g": 706.559,
+          "nox_outside_g": 1200.3748,
+          "pmx_whole_g": 165.5011
+        },
+        "by_vclass": {
+          "passenger": {
+            "n_unique": 5199,
+            "veh_s": 1376405.5,
+            "vkt_km": 6694.288,
+            "co2_kg": 2336.476164,
+            "nox_g": 2130.949,
+            "elec_kwh": 27.715811
+          },
+          "bus": {
+            "n_unique": 13,
+            "veh_s": 5330.5,
+            "vkt_km": 22.1274,
+            "co2_kg": 36.707005,
+            "nox_g": 13.2936,
+            "elec_kwh": 0.0
+          }
+        },
+        "grid_power_kw": {
+          "mean_kw": 27.712,
+          "p95_kw": 64.3,
+          "max_kw": 121.371,
+          "peak_5min_kw": 45.48,
+          "positive_mean_kw": 29.401,
+          "regen_kwh": 1.689,
+          "net_kwh_from_kw": 27.7158
+        },
+        "movestar_1hz": {
+          "n_pc_scored": 5196,
+          "n_veh_s_1hz": 1376870,
+          "co_g": 2813.4263,
+          "hc_g": 13.0375,
+          "nox_g": 94.8067,
+          "pm25_ele_g": 0.77157,
+          "pm25_org_g": 10.57498,
+          "energy_mj": 39091.5964,
+          "co2_kg": 2781.288898,
+          "hbefa_pc_co2_live_kg": 2336.476164,
+          "score_wall_s": 5.37
+        },
+        "trips": {
+          "n_finished": 6559,
+          "n_unfinished": 596,
+          "co2_kg": 3060.8787,
+          "elec_kwh": 34.9915,
+          "duration_veh_s": 1720705.5,
+          "waiting_veh_s": 756774.5,
+          "depart_delay_veh_s": 1673.48,
+          "timeloss_veh_s": 943733.93,
+          "pc_trips": 7137,
+          "pc_duration_s": 1713140.0,
+          "pc_timeloss_s": 942149.72,
+          "bus_trips": 18,
+          "bus_duration_s": 7565.5,
+          "bus_timeloss_s": 1584.21
+        },
+        "three_channel": {
+          "n_eps": 1391,
+          "n_queued_open": 176,
+          "G_s": 56.4801,
+          "t4_s": 15.375,
+          "h_late_s": null,
+          "L4_s": null,
+          "Qx": 0.1534,
+          "Allx": 0.683
+        },
+        "mpc_stats": {
+          "n_solves": 63784,
+          "n_cache_hits": 158636,
+          "n_failures": 7,
+          "n_native_yield": 116
+        }
+      },
+      {
+        "stage7_schema": 1,
+        "frozen_stage1_2_sha256": "86509c486368dcc805b92964ee0f497b3fa8bae9c9c66a551ea6aa76737049d3",
+        "corridor_id": "berlin_mitte_c08",
+        "sentinel": "berlin_mitte_c08",
+        "demand_scale": 1.0,
+        "fleet_profile": "berlin_2022_official",
+        "strategy": "eco_mpc_kamal_green",
+        "seed": 1001,
+        "penetration": 1.0,
+        "compliance": 1.0,
+        "react_lag_s": 0.0,
+        "speed_noise_sd": 0.0,
+        "wall_s": 294.38,
+        "leakage": 0,
+        "equipped_seen": 1377,
+        "complied_seen": 1377,
+        "collisions": 0,
+        "teleports": 0,
+        "loaded": 7521,
+        "inserted": 7489,
+        "running_end": 237,
+        "waiting_end": 0,
+        "mode_counts": {
+          "mpc_no_signal_native": 114383,
+          "mpc_green_native": 60033,
+          "mpc_solved_advice": 22158,
+          "mpc_cached_advice": 46821,
+          "mpc_native_yield": 242,
+          "mpc_stopped_queue_native": 2320,
+          "mpc_solver_failure_native": 31
+        },
+        "partition": {
+          "co2_micro_kg": 148.240643,
+          "co2_outside_kg": 1266.735513,
+          "co2_whole_kg": 1414.976156,
+          "elec_micro_kwh": 1.69498,
+          "elec_outside_kwh": 14.25541,
+          "elec_whole_kwh": 15.95039,
+          "nox_whole_g": 1264.2214,
+          "vkt_micro_km": 850.1454,
+          "vkt_whole_km": 7357.7349,
+          "wait_micro_veh_s": 3023.0,
+          "wait_whole_veh_s": 75108.5,
+          "timeloss_micro_veh_s": 30186.85,
+          "timeloss_whole_veh_s": 194404.43,
+          "micro_left_veh": 6148,
+          "nox_micro_g": 134.7101,
+          "nox_outside_g": 1129.5113,
+          "pmx_whole_g": 177.6293
+        },
+        "by_vclass": {
+          "passenger": {
+            "n_unique": 5524,
+            "veh_s": 849563.5,
+            "vkt_km": 7990.5346,
+            "co2_kg": 1710.234433,
+            "nox_g": 1504.9943,
+            "elec_kwh": 20.951665
+          },
+          "bus": {
+            "n_unique": 13,
+            "veh_s": 5316.0,
+            "vkt_km": 22.1172,
+            "co2_kg": 35.591039,
+            "nox_g": 12.6228,
+            "elec_kwh": 0.0
+          }
+        },
+        "grid_power_kw": {
+          "mean_kw": 20.949,
+          "p95_kw": 57.647,
+          "max_kw": 107.3,
+          "peak_5min_kw": 38.357,
+          "positive_mean_kw": 23.452,
+          "regen_kwh": 2.5035,
+          "net_kwh_from_kw": 20.9517
+        },
+        "movestar_1hz": {
+          "n_pc_scored": 5519,
+          "n_veh_s_1hz": 849924,
+          "co_g": 2488.4078,
+          "hc_g": 15.6705,
+          "nox_g": 112.287,
+          "pm25_ele_g": 0.68869,
+          "pm25_org_g": 9.43916,
+          "energy_mj": 34106.4522,
+          "co2_kg": 2426.605864,
+          "hbefa_pc_co2_live_kg": 1710.234433,
+          "score_wall_s": 5.46
+        },
+        "trips": {
+          "n_finished": 7252,
+          "n_unfinished": 237,
+          "co2_kg": 2426.1365,
+          "elec_kwh": 28.3368,
+          "duration_veh_s": 1184310.5,
+          "waiting_veh_s": 105349.0,
+          "depart_delay_veh_s": 1770.24,
+          "timeloss_veh_s": 306541.43,
+          "pc_trips": 7471,
+          "pc_duration_s": 1176751.5,
+          "pc_timeloss_s": 305065.62,
+          "bus_trips": 18,
+          "bus_duration_s": 7559.0,
+          "bus_timeloss_s": 1475.81
+        },
+        "three_channel": {
+          "n_eps": 2133,
+          "n_queued_open": 12,
+          "G_s": 14.0,
+          "t4_s": 9.9091,
+          "h_late_s": 2.0,
+          "L4_s": 2.0,
+          "Qx": 5.3333,
+          "Allx": 1.4332
+        },
+        "mpc_stats": {
+          "n_solves": 22431,
+          "n_cache_hits": 46821,
+          "n_failures": 31,
+          "n_native_yield": 242
+        }
+      },
+      {
+        "stage7_schema": 1,
+        "frozen_stage1_2_sha256": "86509c486368dcc805b92964ee0f497b3fa8bae9c9c66a551ea6aa76737049d3",
+        "corridor_id": "berlin_mitte_c08",
+        "sentinel": "berlin_mitte_c08",
+        "demand_scale": 1.0,
+        "fleet_profile": "berlin_2022_official",
+        "strategy": "eco_mpc_kamal_3ch",
+        "seed": 1001,
+        "penetration": 1.0,
+        "compliance": 1.0,
+        "react_lag_s": 0.0,
+        "speed_noise_sd": 0.0,
+        "wall_s": 193.43,
+        "leakage": 0,
+        "equipped_seen": 1376,
+        "complied_seen": 1376,
+        "collisions": 0,
+        "teleports": 0,
+        "loaded": 7521,
+        "inserted": 7489,
+        "running_end": 240,
+        "waiting_end": 0,
+        "mode_counts": {
+          "mpc_no_signal_native": 114385,
+          "mpc_green_native": 47643,
+          "mpc_solved_advice": 8929,
+          "mpc_cached_advice": 12658,
+          "mpc_ch3_gap_native": 17577,
+          "mpc_ch3_pregreen_native": 32397,
+          "mpc_native_yield": 237,
+          "mpc_stopped_queue_native": 2097,
+          "mpc_solver_failure_native": 2
+        },
+        "partition": {
+          "co2_micro_kg": 156.947866,
+          "co2_outside_kg": 1268.465553,
+          "co2_whole_kg": 1425.413419,
+          "elec_micro_kwh": 1.55967,
+          "elec_outside_kwh": 14.42887,
+          "elec_whole_kwh": 15.98854,
+          "nox_whole_g": 1272.1992,
+          "vkt_micro_km": 850.7107,
+          "vkt_whole_km": 7355.2934,
+          "wait_micro_veh_s": 7460.5,
+          "wait_whole_veh_s": 79980.0,
+          "timeloss_micro_veh_s": 26939.32,
+          "timeloss_whole_veh_s": 191703.86,
+          "micro_left_veh": 6148,
+          "nox_micro_g": 143.3598,
+          "nox_outside_g": 1128.8394,
+          "pmx_whole_g": 178.9404
+        },
+        "by_vclass": {
+          "passenger": {
+            "n_unique": 5521,
+            "veh_s": 847270.5,
+            "vkt_km": 7987.6378,
+            "co2_kg": 1722.749448,
+            "nox_g": 1510.6062,
+            "elec_kwh": 21.163367
+          },
+          "bus": {
+            "n_unique": 13,
+            "veh_s": 5299.5,
+            "vkt_km": 22.1167,
+            "co2_kg": 36.114742,
+            "nox_g": 12.9732,
+            "elec_kwh": 0.0
+          }
+        },
+        "grid_power_kw": {
+          "mean_kw": 21.16,
+          "p95_kw": 59.498,
+          "max_kw": 130.777,
+          "peak_5min_kw": 38.168,
+          "positive_mean_kw": 23.775,
+          "regen_kwh": 2.6153,
+          "net_kwh_from_kw": 21.1634
+        },
+        "movestar_1hz": {
+          "n_pc_scored": 5517,
+          "n_veh_s_1hz": 847661,
+          "co_g": 2488.6817,
+          "hc_g": 15.5673,
+          "nox_g": 112.2008,
+          "pm25_ele_g": 0.68681,
+          "pm25_org_g": 9.41338,
+          "energy_mj": 34037.8179,
+          "co2_kg": 2421.722669,
+          "hbefa_pc_co2_live_kg": 1722.749448,
+          "score_wall_s": 5.51
+        },
+        "trips": {
+          "n_finished": 7249,
+          "n_unfinished": 240,
+          "co2_kg": 2443.9273,
+          "elec_kwh": 28.3172,
+          "duration_veh_s": 1180396.5,
+          "waiting_veh_s": 112078.0,
+          "depart_delay_veh_s": 1745.74,
+          "timeloss_veh_s": 302819.63,
+          "pc_trips": 7471,
+          "pc_duration_s": 1172822.0,
+          "pc_timeloss_s": 301226.62,
+          "bus_trips": 18,
+          "bus_duration_s": 7574.5,
+          "bus_timeloss_s": 1593.01
+        },
+        "three_channel": {
+          "n_eps": 2206,
+          "n_queued_open": 10,
+          "G_s": 19.3,
+          "t4_s": 12.0556,
+          "h_late_s": null,
+          "L4_s": null,
+          "Qx": 6.8,
+          "Allx": 1.3976
+        },
+        "mpc_stats": {
+          "n_solves": 9168,
+          "n_cache_hits": 12658,
+          "n_failures": 2,
+          "n_native_yield": 237
+        }
+      }
+    ]
+  }
+}

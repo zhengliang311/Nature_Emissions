@@ -1,0 +1,803 @@
+{
+  "generated_at": "2026-07-03T12:31:55+0800",
+  "host": "<REDACTED_INTERNAL_SSH_HOST>",
+  "port": 24856,
+  "user": "zhengliang",
+  "central_root": "/home/zhengliang/Nature_Emissions_Central",
+  "all_match": true,
+  "rows": [
+    {
+      "experiment_dir": "phase2_matsim_open_berlin_smoke",
+      "status": "match",
+      "local": {
+        "files": 419,
+        "bytes": 2095254990
+      },
+      "remote": {
+        "files": 419,
+        "bytes": 2095254990
+      },
+      "remote_path": "/home/zhengliang/Nature_Emissions_Central/raw_archive/local/05_experiment_runs/phase2_matsim_open_berlin_smoke"
+    },
+    {
+      "experiment_dir": "phase2_matsim_synthetic_behavior_ablation",
+      "status": "match",
+      "local": {
+        "files": 338,
+        "bytes": 10722036
+      },
+      "remote": {
+        "files": 338,
+        "bytes": 10722036
+      },
+      "remote_path": "/home/zhengliang/Nature_Emissions_Central/raw_archive/local/05_experiment_runs/phase2_matsim_synthetic_behavior_ablation"
+    },
+    {
+      "experiment_dir": "phase2_matsim_synthetic_smoke",
+      "status": "match",
+      "local": {
+        "files": 193,
+        "bytes": 8860624
+      },
+      "remote": {
+        "files": 193,
+        "bytes": 8860624
+      },
+      "remote_path": "/home/zhengliang/Nature_Emissions_Central/raw_archive/local/05_experiment_runs/phase2_matsim_synthetic_smoke"
+    },
+    {
+      "experiment_dir": "phase3_open_berlin_multibottleneck_panel_expansion_v1",
+      "status": "match",
+      "local": {
+        "files": 70,
+        "bytes": 471535113
+      },
+      "remote": {
+        "files": 70,
+        "bytes": 471535113
+      },
+      "remote_path": "/home/zhengliang/Nature_Emissions_Central/raw_archive/local/05_experiment_runs/phase3_open_berlin_multibottleneck_panel_expansion_v1"
+    },
+    {
+      "experiment_dir": "phase3_open_berlin_multibottleneck_weighted_panel_strategy_gate_v1",
+      "status": "match",
+      "local": {
+        "files": 323,
+        "bytes": 2625005242
+      },
+      "remote": {
+        "files": 323,
+        "bytes": 2625005242
+      },
+      "remote_path": "/home/zhengliang/Nature_Emissions_Central/raw_archive/local/05_experiment_runs/phase3_open_berlin_multibottleneck_weighted_panel_strategy_gate_v1"
+    },
+    {
+      "experiment_dir": "phase3_open_berlin_outside_mitte_cutout_1079247911_v1",
+      "status": "match",
+      "local": {
+        "files": 14,
+        "bytes": 2967381
+      },
+      "remote": {
+        "files": 14,
+        "bytes": 2967381
+      },
+      "remote_path": "/home/zhengliang/Nature_Emissions_Central/raw_archive/local/05_experiment_runs/phase3_open_berlin_outside_mitte_cutout_1079247911_v1"
+    },
+    {
+      "experiment_dir": "phase3_open_berlin_outside_mitte_cutout_226972815_v1",
+      "status": "match",
+      "local": {
+        "files": 28,
+        "bytes": 16954566
+      },
+      "remote": {
+        "files": 28,
+        "bytes": 16954566
+      },
+      "remote_path": "/home/zhengliang/Nature_Emissions_Central/raw_archive/local/05_experiment_runs/phase3_open_berlin_outside_mitte_cutout_226972815_v1"
+    },
+    {
+      "experiment_dir": "phase3_open_berlin_outside_mitte_cutout_322543975_v1",
+      "status": "match",
+      "local": {
+        "files": 28,
+        "bytes": 22727923
+      },
+      "remote": {
+        "files": 28,
+        "bytes": 22727923
+      },
+      "remote_path": "/home/zhengliang/Nature_Emissions_Central/raw_archive/local/05_experiment_runs/phase3_open_berlin_outside_mitte_cutout_322543975_v1"
+    },
+    {
+      "experiment_dir": "phase3_open_berlin_outside_mitte_cutout_330951949_v1",
+      "status": "match",
+      "local": {
+        "files": 31,
+        "bytes": 20628156
+      },
+      "remote": {
+        "files": 31,
+        "bytes": 20628156
+      },
+      "remote_path": "/home/zhengliang/Nature_Emissions_Central/raw_archive/local/05_experiment_runs/phase3_open_berlin_outside_mitte_cutout_330951949_v1"
+    },
+    {
+      "experiment_dir": "phase3_open_berlin_outside_mitte_cutout_462969550_0_v1",
+      "status": "match",
+      "local": {
+        "files": 37,
+        "bytes": 8925310
+      },
+      "remote": {
+        "files": 37,
+        "bytes": 8925310
+      },
+      "remote_path": "/home/zhengliang/Nature_Emissions_Central/raw_archive/local/05_experiment_runs/phase3_open_berlin_outside_mitte_cutout_462969550_0_v1"
+    },
+    {
+      "experiment_dir": "phase3_open_berlin_outside_mitte_osm_cutout_1079247911_v1",
+      "status": "match",
+      "local": {
+        "files": 27,
+        "bytes": 7157018
+      },
+      "remote": {
+        "files": 27,
+        "bytes": 7157018
+      },
+      "remote_path": "/home/zhengliang/Nature_Emissions_Central/raw_archive/local/05_experiment_runs/phase3_open_berlin_outside_mitte_osm_cutout_1079247911_v1"
+    },
+    {
+      "experiment_dir": "phase3_open_berlin_outside_mitte_osm_cutout_226972815_v1",
+      "status": "match",
+      "local": {
+        "files": 42,
+        "bytes": 10589859
+      },
+      "remote": {
+        "files": 42,
+        "bytes": 10589859
+      },
+      "remote_path": "/home/zhengliang/Nature_Emissions_Central/raw_archive/local/05_experiment_runs/phase3_open_berlin_outside_mitte_osm_cutout_226972815_v1"
+    },
+    {
+      "experiment_dir": "phase3_open_berlin_outside_mitte_osm_cutout_322543975_v1",
+      "status": "match",
+      "local": {
+        "files": 36,
+        "bytes": 14305227
+      },
+      "remote": {
+        "files": 36,
+        "bytes": 14305227
+      },
+      "remote_path": "/home/zhengliang/Nature_Emissions_Central/raw_archive/local/05_experiment_runs/phase3_open_berlin_outside_mitte_osm_cutout_322543975_v1"
+    },
+    {
+      "experiment_dir": "phase3_open_berlin_outside_mitte_osm_cutout_330951949_v1",
+      "status": "match",
+      "local": {
+        "files": 50,
+        "bytes": 59954108
+      },
+      "remote": {
+        "files": 50,
+        "bytes": 59954108
+      },
+      "remote_path": "/home/zhengliang/Nature_Emissions_Central/raw_archive/local/05_experiment_runs/phase3_open_berlin_outside_mitte_osm_cutout_330951949_v1"
+    },
+    {
+      "experiment_dir": "phase3_open_berlin_outside_mitte_osm_cutout_462969550_0_v1",
+      "status": "match",
+      "local": {
+        "files": 45,
+        "bytes": 8716488
+      },
+      "remote": {
+        "files": 45,
+        "bytes": 8716488
+      },
+      "remote_path": "/home/zhengliang/Nature_Emissions_Central/raw_archive/local/05_experiment_runs/phase3_open_berlin_outside_mitte_osm_cutout_462969550_0_v1"
+    },
+    {
+      "experiment_dir": "phase3_open_berlin_outside_mitte_osm_strategy_gate_1079247911_v1",
+      "status": "match",
+      "local": {
+        "files": 64,
+        "bytes": 21778350
+      },
+      "remote": {
+        "files": 64,
+        "bytes": 21778350
+      },
+      "remote_path": "/home/zhengliang/Nature_Emissions_Central/raw_archive/local/05_experiment_runs/phase3_open_berlin_outside_mitte_osm_strategy_gate_1079247911_v1"
+    },
+    {
+      "experiment_dir": "phase3_open_berlin_outside_mitte_osm_strategy_gate_226972815_v1",
+      "status": "match",
+      "local": {
+        "files": 64,
+        "bytes": 19077811
+      },
+      "remote": {
+        "files": 64,
+        "bytes": 19077811
+      },
+      "remote_path": "/home/zhengliang/Nature_Emissions_Central/raw_archive/local/05_experiment_runs/phase3_open_berlin_outside_mitte_osm_strategy_gate_226972815_v1"
+    },
+    {
+      "experiment_dir": "phase3_open_berlin_outside_mitte_osm_strategy_gate_322543975_v1",
+      "status": "match",
+      "local": {
+        "files": 64,
+        "bytes": 28289177
+      },
+      "remote": {
+        "files": 64,
+        "bytes": 28289177
+      },
+      "remote_path": "/home/zhengliang/Nature_Emissions_Central/raw_archive/local/05_experiment_runs/phase3_open_berlin_outside_mitte_osm_strategy_gate_322543975_v1"
+    },
+    {
+      "experiment_dir": "phase3_open_berlin_outside_mitte_osm_strategy_gate_330951949_v1",
+      "status": "match",
+      "local": {
+        "files": 64,
+        "bytes": 37355638
+      },
+      "remote": {
+        "files": 64,
+        "bytes": 37355638
+      },
+      "remote_path": "/home/zhengliang/Nature_Emissions_Central/raw_archive/local/05_experiment_runs/phase3_open_berlin_outside_mitte_osm_strategy_gate_330951949_v1"
+    },
+    {
+      "experiment_dir": "phase3_open_berlin_outside_mitte_osm_strategy_gate_462969550_0_v1",
+      "status": "match",
+      "local": {
+        "files": 64,
+        "bytes": 21581714
+      },
+      "remote": {
+        "files": 64,
+        "bytes": 21581714
+      },
+      "remote_path": "/home/zhengliang/Nature_Emissions_Central/raw_archive/local/05_experiment_runs/phase3_open_berlin_outside_mitte_osm_strategy_gate_462969550_0_v1"
+    },
+    {
+      "experiment_dir": "phase3_open_berlin_panel_gpu1_b3_20it_v1",
+      "status": "match",
+      "local": {
+        "files": 22,
+        "bytes": 15417607
+      },
+      "remote": {
+        "files": 22,
+        "bytes": 15417607
+      },
+      "remote_path": "/home/zhengliang/Nature_Emissions_Central/raw_archive/local/05_experiment_runs/phase3_open_berlin_panel_gpu1_b3_20it_v1"
+    },
+    {
+      "experiment_dir": "phase3_open_berlin_panel_stage2_input_v1",
+      "status": "match",
+      "local": {
+        "files": 16,
+        "bytes": 3576587
+      },
+      "remote": {
+        "files": 16,
+        "bytes": 3576587
+      },
+      "remote_path": "/home/zhengliang/Nature_Emissions_Central/raw_archive/local/05_experiment_runs/phase3_open_berlin_panel_stage2_input_v1"
+    },
+    {
+      "experiment_dir": "phase3_open_berlin_panel_stage2_input_v5",
+      "status": "match",
+      "local": {
+        "files": 13,
+        "bytes": 4728527
+      },
+      "remote": {
+        "files": 13,
+        "bytes": 4728527
+      },
+      "remote_path": "/home/zhengliang/Nature_Emissions_Central/raw_archive/local/05_experiment_runs/phase3_open_berlin_panel_stage2_input_v5"
+    },
+    {
+      "experiment_dir": "phase3_open_berlin_panel_stage2_input_v5_p025",
+      "status": "match",
+      "local": {
+        "files": 13,
+        "bytes": 4738247
+      },
+      "remote": {
+        "files": 13,
+        "bytes": 4738247
+      },
+      "remote_path": "/home/zhengliang/Nature_Emissions_Central/raw_archive/local/05_experiment_runs/phase3_open_berlin_panel_stage2_input_v5_p025"
+    },
+    {
+      "experiment_dir": "phase3_open_berlin_panel_stage2a_micro_only_v1",
+      "status": "match",
+      "local": {
+        "files": 119,
+        "bytes": 372696786
+      },
+      "remote": {
+        "files": 119,
+        "bytes": 372696786
+      },
+      "remote_path": "/home/zhengliang/Nature_Emissions_Central/raw_archive/local/05_experiment_runs/phase3_open_berlin_panel_stage2a_micro_only_v1"
+    },
+    {
+      "experiment_dir": "phase3_open_berlin_tier3a_matsim_cutout_192497995_0_v1",
+      "status": "match",
+      "local": {
+        "files": 14,
+        "bytes": 4210540
+      },
+      "remote": {
+        "files": 14,
+        "bytes": 4210540
+      },
+      "remote_path": "/home/zhengliang/Nature_Emissions_Central/raw_archive/local/05_experiment_runs/phase3_open_berlin_tier3a_matsim_cutout_192497995_0_v1"
+    },
+    {
+      "experiment_dir": "phase3_open_berlin_tier3a_matsim_cutout_463150094_v1",
+      "status": "match",
+      "local": {
+        "files": 14,
+        "bytes": 3053206
+      },
+      "remote": {
+        "files": 14,
+        "bytes": 3053206
+      },
+      "remote_path": "/home/zhengliang/Nature_Emissions_Central/raw_archive/local/05_experiment_runs/phase3_open_berlin_tier3a_matsim_cutout_463150094_v1"
+    },
+    {
+      "experiment_dir": "phase3_open_berlin_tier3a_matsim_cutout_4764111_v1",
+      "status": "match",
+      "local": {
+        "files": 14,
+        "bytes": 5953189
+      },
+      "remote": {
+        "files": 14,
+        "bytes": 5953189
+      },
+      "remote_path": "/home/zhengliang/Nature_Emissions_Central/raw_archive/local/05_experiment_runs/phase3_open_berlin_tier3a_matsim_cutout_4764111_v1"
+    },
+    {
+      "experiment_dir": "phase3_open_berlin_tier3a_matsim_cutout_m4906395_0_v1",
+      "status": "match",
+      "local": {
+        "files": 14,
+        "bytes": 2174214
+      },
+      "remote": {
+        "files": 14,
+        "bytes": 2174214
+      },
+      "remote_path": "/home/zhengliang/Nature_Emissions_Central/raw_archive/local/05_experiment_runs/phase3_open_berlin_tier3a_matsim_cutout_m4906395_0_v1"
+    },
+    {
+      "experiment_dir": "phase3_open_berlin_tier3a_osm_cutout_192497995_0_v1",
+      "status": "match",
+      "local": {
+        "files": 35,
+        "bytes": 28427276
+      },
+      "remote": {
+        "files": 35,
+        "bytes": 28427276
+      },
+      "remote_path": "/home/zhengliang/Nature_Emissions_Central/raw_archive/local/05_experiment_runs/phase3_open_berlin_tier3a_osm_cutout_192497995_0_v1"
+    },
+    {
+      "experiment_dir": "phase3_open_berlin_tier3a_osm_cutout_463150094_v1",
+      "status": "match",
+      "local": {
+        "files": 43,
+        "bytes": 6986573
+      },
+      "remote": {
+        "files": 43,
+        "bytes": 6986573
+      },
+      "remote_path": "/home/zhengliang/Nature_Emissions_Central/raw_archive/local/05_experiment_runs/phase3_open_berlin_tier3a_osm_cutout_463150094_v1"
+    },
+    {
+      "experiment_dir": "phase3_open_berlin_tier3a_osm_cutout_4764111_v1",
+      "status": "match",
+      "local": {
+        "files": 35,
+        "bytes": 24282731
+      },
+      "remote": {
+        "files": 35,
+        "bytes": 24282731
+      },
+      "remote_path": "/home/zhengliang/Nature_Emissions_Central/raw_archive/local/05_experiment_runs/phase3_open_berlin_tier3a_osm_cutout_4764111_v1"
+    },
+    {
+      "experiment_dir": "phase3_open_berlin_tier3a_osm_cutout_m4906395_0_v1",
+      "status": "match",
+      "local": {
+        "files": 35,
+        "bytes": 10827747
+      },
+      "remote": {
+        "files": 35,
+        "bytes": 10827747
+      },
+      "remote_path": "/home/zhengliang/Nature_Emissions_Central/raw_archive/local/05_experiment_runs/phase3_open_berlin_tier3a_osm_cutout_m4906395_0_v1"
+    },
+    {
+      "experiment_dir": "phase3_open_berlin_tier3a_osm_strategy_gate_192497995_0_v1",
+      "status": "match",
+      "local": {
+        "files": 65,
+        "bytes": 81264155
+      },
+      "remote": {
+        "files": 65,
+        "bytes": 81264155
+      },
+      "remote_path": "/home/zhengliang/Nature_Emissions_Central/raw_archive/local/05_experiment_runs/phase3_open_berlin_tier3a_osm_strategy_gate_192497995_0_v1"
+    },
+    {
+      "experiment_dir": "phase3_open_berlin_tier3a_osm_strategy_gate_463150094_v1",
+      "status": "match",
+      "local": {
+        "files": 65,
+        "bytes": 21430128
+      },
+      "remote": {
+        "files": 65,
+        "bytes": 21430128
+      },
+      "remote_path": "/home/zhengliang/Nature_Emissions_Central/raw_archive/local/05_experiment_runs/phase3_open_berlin_tier3a_osm_strategy_gate_463150094_v1"
+    },
+    {
+      "experiment_dir": "phase3_open_berlin_tier3a_osm_strategy_gate_4764111_v1",
+      "status": "match",
+      "local": {
+        "files": 65,
+        "bytes": 29416133
+      },
+      "remote": {
+        "files": 65,
+        "bytes": 29416133
+      },
+      "remote_path": "/home/zhengliang/Nature_Emissions_Central/raw_archive/local/05_experiment_runs/phase3_open_berlin_tier3a_osm_strategy_gate_4764111_v1"
+    },
+    {
+      "experiment_dir": "phase3_open_berlin_tier3a_osm_strategy_gate_m4906395_0_v1",
+      "status": "match",
+      "local": {
+        "files": 65,
+        "bytes": 22191706
+      },
+      "remote": {
+        "files": 65,
+        "bytes": 22191706
+      },
+      "remote_path": "/home/zhengliang/Nature_Emissions_Central/raw_archive/local/05_experiment_runs/phase3_open_berlin_tier3a_osm_strategy_gate_m4906395_0_v1"
+    },
+    {
+      "experiment_dir": "phase3_outer_loop_feedback_mvp",
+      "status": "match",
+      "local": {
+        "files": 25457,
+        "bytes": 2814643838
+      },
+      "remote": {
+        "files": 25457,
+        "bytes": 2814643838
+      },
+      "remote_path": "/home/zhengliang/Nature_Emissions_Central/raw_archive/local/05_experiment_runs/phase3_outer_loop_feedback_mvp"
+    },
+    {
+      "experiment_dir": "phase3_real_road_actual_demand_sumo_replacement_v2",
+      "status": "match",
+      "local": {
+        "files": 119,
+        "bytes": 14165855
+      },
+      "remote": {
+        "files": 119,
+        "bytes": 14165855
+      },
+      "remote_path": "/home/zhengliang/Nature_Emissions_Central/raw_archive/local/05_experiment_runs/phase3_real_road_actual_demand_sumo_replacement_v2"
+    },
+    {
+      "experiment_dir": "phase3_real_road_b1b2b3_amf_input_v1",
+      "status": "match",
+      "local": {
+        "files": 8,
+        "bytes": 1483173
+      },
+      "remote": {
+        "files": 8,
+        "bytes": 1483173
+      },
+      "remote_path": "/home/zhengliang/Nature_Emissions_Central/raw_archive/local/05_experiment_runs/phase3_real_road_b1b2b3_amf_input_v1"
+    },
+    {
+      "experiment_dir": "phase3_real_road_canonical_bottleneck_60333313_v1",
+      "status": "match",
+      "local": {
+        "files": 62,
+        "bytes": 564349019
+      },
+      "remote": {
+        "files": 62,
+        "bytes": 564349019
+      },
+      "remote_path": "/home/zhengliang/Nature_Emissions_Central/raw_archive/local/05_experiment_runs/phase3_real_road_canonical_bottleneck_60333313_v1"
+    },
+    {
+      "experiment_dir": "phase3_real_road_hybrid_stage2_input_v1",
+      "status": "match",
+      "local": {
+        "files": 10,
+        "bytes": 1512369
+      },
+      "remote": {
+        "files": 10,
+        "bytes": 1512369
+      },
+      "remote_path": "/home/zhengliang/Nature_Emissions_Central/raw_archive/local/05_experiment_runs/phase3_real_road_hybrid_stage2_input_v1"
+    },
+    {
+      "experiment_dir": "phase3_real_road_hybrid_stage2a_micro_only_v1",
+      "status": "match",
+      "local": {
+        "files": 623,
+        "bytes": 2753465030
+      },
+      "remote": {
+        "files": 623,
+        "bytes": 2753465030
+      },
+      "remote_path": "/home/zhengliang/Nature_Emissions_Central/raw_archive/local/05_experiment_runs/phase3_real_road_hybrid_stage2a_micro_only_v1"
+    },
+    {
+      "experiment_dir": "phase3_real_road_literature_eco_controllers_gate_v1",
+      "status": "match",
+      "local": {
+        "files": 41,
+        "bytes": 720775465
+      },
+      "remote": {
+        "files": 41,
+        "bytes": 720775465
+      },
+      "remote_path": "/home/zhengliang/Nature_Emissions_Central/raw_archive/local/05_experiment_runs/phase3_real_road_literature_eco_controllers_gate_v1"
+    },
+    {
+      "experiment_dir": "phase3_real_road_literature_eco_controllers_gate_v2",
+      "status": "match",
+      "local": {
+        "files": 51,
+        "bytes": 991716693
+      },
+      "remote": {
+        "files": 51,
+        "bytes": 991716693
+      },
+      "remote_path": "/home/zhengliang/Nature_Emissions_Central/raw_archive/local/05_experiment_runs/phase3_real_road_literature_eco_controllers_gate_v2"
+    },
+    {
+      "experiment_dir": "phase3_real_road_literature_eco_controllers_queue_refine_intensity_p025_close80_v1",
+      "status": "match",
+      "local": {
+        "files": 29,
+        "bytes": 505400595
+      },
+      "remote": {
+        "files": 29,
+        "bytes": 505400595
+      },
+      "remote_path": "/home/zhengliang/Nature_Emissions_Central/raw_archive/local/05_experiment_runs/phase3_real_road_literature_eco_controllers_queue_refine_intensity_p025_close80_v1"
+    },
+    {
+      "experiment_dir": "phase3_real_road_literature_eco_controllers_queue_refine_intensity_p025_drop025_hold20_v1",
+      "status": "match",
+      "local": {
+        "files": 29,
+        "bytes": 505192336
+      },
+      "remote": {
+        "files": 29,
+        "bytes": 505192336
+      },
+      "remote_path": "/home/zhengliang/Nature_Emissions_Central/raw_archive/local/05_experiment_runs/phase3_real_road_literature_eco_controllers_queue_refine_intensity_p025_drop025_hold20_v1"
+    },
+    {
+      "experiment_dir": "phase3_real_road_literature_eco_controllers_queue_refine_intensity_p025_drop050_hold10_v1",
+      "status": "match",
+      "local": {
+        "files": 29,
+        "bytes": 505759526
+      },
+      "remote": {
+        "files": 29,
+        "bytes": 505759526
+      },
+      "remote_path": "/home/zhengliang/Nature_Emissions_Central/raw_archive/local/05_experiment_runs/phase3_real_road_literature_eco_controllers_queue_refine_intensity_p025_drop050_hold10_v1"
+    },
+    {
+      "experiment_dir": "phase3_real_road_literature_eco_controllers_queue_refine_intensity_p025_guardup_v1",
+      "status": "match",
+      "local": {
+        "files": 29,
+        "bytes": 504796750
+      },
+      "remote": {
+        "files": 29,
+        "bytes": 504796750
+      },
+      "remote_path": "/home/zhengliang/Nature_Emissions_Central/raw_archive/local/05_experiment_runs/phase3_real_road_literature_eco_controllers_queue_refine_intensity_p025_guardup_v1"
+    },
+    {
+      "experiment_dir": "phase3_real_road_literature_eco_controllers_queue_refine_penetration_p010_v1",
+      "status": "match",
+      "local": {
+        "files": 29,
+        "bytes": 506006108
+      },
+      "remote": {
+        "files": 29,
+        "bytes": 506006108
+      },
+      "remote_path": "/home/zhengliang/Nature_Emissions_Central/raw_archive/local/05_experiment_runs/phase3_real_road_literature_eco_controllers_queue_refine_penetration_p010_v1"
+    },
+    {
+      "experiment_dir": "phase3_real_road_literature_eco_controllers_queue_refine_penetration_p025_v1",
+      "status": "match",
+      "local": {
+        "files": 38,
+        "bytes": 508529307
+      },
+      "remote": {
+        "files": 38,
+        "bytes": 508529307
+      },
+      "remote_path": "/home/zhengliang/Nature_Emissions_Central/raw_archive/local/05_experiment_runs/phase3_real_road_literature_eco_controllers_queue_refine_penetration_p025_v1"
+    },
+    {
+      "experiment_dir": "phase3_real_road_literature_eco_controllers_queue_refine_penetration_p050_v1",
+      "status": "match",
+      "local": {
+        "files": 29,
+        "bytes": 504378525
+      },
+      "remote": {
+        "files": 29,
+        "bytes": 504378525
+      },
+      "remote_path": "/home/zhengliang/Nature_Emissions_Central/raw_archive/local/05_experiment_runs/phase3_real_road_literature_eco_controllers_queue_refine_penetration_p050_v1"
+    },
+    {
+      "experiment_dir": "phase3_real_road_literature_eco_controllers_queue_refine_penetration_p075_v1",
+      "status": "match",
+      "local": {
+        "files": 29,
+        "bytes": 504845067
+      },
+      "remote": {
+        "files": 29,
+        "bytes": 504845067
+      },
+      "remote_path": "/home/zhengliang/Nature_Emissions_Central/raw_archive/local/05_experiment_runs/phase3_real_road_literature_eco_controllers_queue_refine_penetration_p075_v1"
+    },
+    {
+      "experiment_dir": "phase3_real_road_literature_eco_controllers_queue_refine_pilot_v1",
+      "status": "match",
+      "local": {
+        "files": 29,
+        "bytes": 502889127
+      },
+      "remote": {
+        "files": 29,
+        "bytes": 502889127
+      },
+      "remote_path": "/home/zhengliang/Nature_Emissions_Central/raw_archive/local/05_experiment_runs/phase3_real_road_literature_eco_controllers_queue_refine_pilot_v1"
+    },
+    {
+      "experiment_dir": "phase3_real_road_literature_eco_controllers_queue_refine_pilot_v2",
+      "status": "match",
+      "local": {
+        "files": 40,
+        "bytes": 505333191
+      },
+      "remote": {
+        "files": 40,
+        "bytes": 505333191
+      },
+      "remote_path": "/home/zhengliang/Nature_Emissions_Central/raw_archive/local/05_experiment_runs/phase3_real_road_literature_eco_controllers_queue_refine_pilot_v2"
+    },
+    {
+      "experiment_dir": "phase3_real_road_literature_eco_controllers_runtime_check_v1",
+      "status": "match",
+      "local": {
+        "files": 29,
+        "bytes": 2271504
+      },
+      "remote": {
+        "files": 29,
+        "bytes": 2271504
+      },
+      "remote_path": "/home/zhengliang/Nature_Emissions_Central/raw_archive/local/05_experiment_runs/phase3_real_road_literature_eco_controllers_runtime_check_v1"
+    },
+    {
+      "experiment_dir": "phase3_real_road_literature_eco_controllers_v1",
+      "status": "match",
+      "local": {
+        "files": 35,
+        "bytes": 611245151
+      },
+      "remote": {
+        "files": 35,
+        "bytes": 611245151
+      },
+      "remote_path": "/home/zhengliang/Nature_Emissions_Central/raw_archive/local/05_experiment_runs/phase3_real_road_literature_eco_controllers_v1"
+    },
+    {
+      "experiment_dir": "phase3_real_road_literature_eco_controllers_v2_dry_run",
+      "status": "match",
+      "local": {
+        "files": 19,
+        "bytes": 2741658
+      },
+      "remote": {
+        "files": 19,
+        "bytes": 2741658
+      },
+      "remote_path": "/home/zhengliang/Nature_Emissions_Central/raw_archive/local/05_experiment_runs/phase3_real_road_literature_eco_controllers_v2_dry_run"
+    },
+    {
+      "experiment_dir": "phase3_real_road_mitte_spine",
+      "status": "match",
+      "local": {
+        "files": 27,
+        "bytes": 272190909
+      },
+      "remote": {
+        "files": 27,
+        "bytes": 272190909
+      },
+      "remote_path": "/home/zhengliang/Nature_Emissions_Central/raw_archive/local/05_experiment_runs/phase3_real_road_mitte_spine"
+    },
+    {
+      "experiment_dir": "phase3_real_road_multi_bottleneck_smoke_v1",
+      "status": "match",
+      "local": {
+        "files": 160,
+        "bytes": 431798752
+      },
+      "remote": {
+        "files": 160,
+        "bytes": 431798752
+      },
+      "remote_path": "/home/zhengliang/Nature_Emissions_Central/raw_archive/local/05_experiment_runs/phase3_real_road_multi_bottleneck_smoke_v1"
+    },
+    {
+      "experiment_dir": "phase3_remote_gpu1_stage2c_routeguard050_v1",
+      "status": "match",
+      "local": {
+        "files": 40,
+        "bytes": 17204774
+      },
+      "remote": {
+        "files": 40,
+        "bytes": 17204774
+      },
+      "remote_path": "/home/zhengliang/Nature_Emissions_Central/raw_archive/local/05_experiment_runs/phase3_remote_gpu1_stage2c_routeguard050_v1"
+    }
+  ]
+}

@@ -1,0 +1,74 @@
+{
+  "schema": "v7_0_ngsim_signalized_empirical_v1",
+  "source": "U.S. DOT ITS JPO NGSIM Open Data (data.transportation.gov/resource/8ect-6jqj.csv)",
+  "arterials": {
+    "lankershim": {
+      "location": "lankershim",
+      "frames_parsed": 249205,
+      "n_unique_vehicles_raw": 232,
+      "n_valid_trajectories": 178,
+      "n_stopping_trajectories": 147,
+      "n_rolling_trajectories": 31,
+      "stop_fraction": 0.8258,
+      "median_speed_mps": 4.826,
+      "p95_accel_mps2": 3.516,
+      "median_accel_mps2": 1.05,
+      "p05_decel_mps2": -3.833,
+      "stopping_co2_median_gpkm": 324.78,
+      "rolling_co2_median_gpkm": 260.57,
+      "stopping_co2_iqr_gpkm": [
+        283.56,
+        374.64
+      ],
+      "rolling_co2_iqr_gpkm": [
+        245.45,
+        274.02
+      ],
+      "empirical_stop_penalty_pct": 24.64,
+      "theoretical_stop_avoidance_saving_pct": 19.77,
+      "n_discharge_headway_samples": 2701,
+      "discharge_headway_median_s": 1.99,
+      "discharge_headway_iqr_s": [
+        1.52,
+        2.74
+      ],
+      "discharge_headway_p90_s": 3.95,
+      "frac_headway_in_2p0_to_3p0_knife_edge": 0.2929,
+      "frac_headway_gt_3p0_s": 0.2003
+    },
+    "peachtree": {
+      "location": "peachtree",
+      "frames_parsed": 120233,
+      "n_unique_vehicles_raw": 210,
+      "n_valid_trajectories": 92,
+      "n_stopping_trajectories": 76,
+      "n_rolling_trajectories": 16,
+      "stop_fraction": 0.8261,
+      "median_speed_mps": 3.162,
+      "p95_accel_mps2": 3.875,
+      "median_accel_mps2": 1.075,
+      "p05_decel_mps2": -3.837,
+      "stopping_co2_median_gpkm": 338.74,
+      "rolling_co2_median_gpkm": 259.18,
+      "stopping_co2_iqr_gpkm": [
+        297.25,
+        380.91
+      ],
+      "rolling_co2_iqr_gpkm": [
+        242.06,
+        275.24
+      ],
+      "empirical_stop_penalty_pct": 30.7,
+      "theoretical_stop_avoidance_saving_pct": 23.49,
+      "n_discharge_headway_samples": 12,
+      "discharge_headway_median_s": 3.555,
+      "discharge_headway_iqr_s": [
+        2.84,
+        4.23
+      ],
+      "discharge_headway_p90_s": 5.145,
+      "frac_headway_in_2p0_to_3p0_knife_edge": 0.3333,
+      "frac_headway_gt_3p0_s": 0.6667
+    }
+  }
+}

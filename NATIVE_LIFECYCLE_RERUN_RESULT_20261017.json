@@ -1,0 +1,143 @@
+{
+  "status": "complete_authorized_rerun_analysis_lifecycle_pass_common_mass_pending",
+  "scheduler_task": "t7134",
+  "native_task": "t7133",
+  "failed_predecessor": "t6697",
+  "already_recovered_input": {
+    "failed": "t6836",
+    "successful": "t6851",
+    "rerun_again": false
+  },
+  "native_invocations": 1,
+  "scientific_seeds": 0,
+  "fixture_physics_changed": false,
+  "new_cases_passed": 4,
+  "completed_person_legs": 4,
+  "retained_final_bodies": [
+    "persistent-v0",
+    "persistent-v1"
+  ],
+  "native_terminal_s": 167,
+  "collision_teleport_events": 0,
+  "body_readd_remove_calls": 0,
+  "exact_merge": {
+    "durable_steps": 307,
+    "serialized_body_intervals": 614,
+    "expected_body_intervals": 614,
+    "missing": 0,
+    "duplicate": 0,
+    "road_reentry_events": 4,
+    "destination_parking_events": 4
+  },
+  "source_queue_vehicle_s": 4.5,
+  "destination_access_wait_vehicle_s": 11.5,
+  "unavailable_getter_vehicle_s": 2.5,
+  "actual_invalid_observations": [
+    {
+      "vehicle": "persistent-v1",
+      "start_s": 14.5,
+      "end_s": 15,
+      "raw_rate": -1073741824,
+      "visible": false,
+      "loaded": true,
+      "lane": "",
+      "raw_speed": -1073741824,
+      "raw_position": -1073741824,
+      "occupancy": {
+        "A": [],
+        "B": []
+      },
+      "phase_at_start": "source"
+    },
+    {
+      "vehicle": "persistent-v1",
+      "start_s": 15,
+      "end_s": 15.5,
+      "raw_rate": -1073741824,
+      "visible": false,
+      "loaded": true,
+      "lane": "",
+      "raw_speed": -1073741824,
+      "raw_position": -1073741824,
+      "occupancy": {
+        "A": [],
+        "B": []
+      },
+      "phase_at_start": "source"
+    },
+    {
+      "vehicle": "persistent-v1",
+      "start_s": 15.5,
+      "end_s": 16,
+      "raw_rate": -1073741824,
+      "visible": false,
+      "loaded": true,
+      "lane": "",
+      "raw_speed": -1073741824,
+      "raw_position": -1073741824,
+      "occupancy": {
+        "A": [],
+        "B": []
+      },
+      "phase_at_start": "source"
+    },
+    {
+      "vehicle": "persistent-v1",
+      "start_s": 16,
+      "end_s": 16.5,
+      "raw_rate": -1073741824,
+      "visible": false,
+      "loaded": true,
+      "lane": "",
+      "raw_speed": -1073741824,
+      "raw_position": -1073741824,
+      "occupancy": {
+        "A": [],
+        "B": []
+      },
+      "phase_at_start": "source"
+    },
+    {
+      "vehicle": "persistent-v1",
+      "start_s": 16.5,
+      "end_s": 17,
+      "raw_rate": -1073741824,
+      "visible": false,
+      "loaded": true,
+      "lane": "",
+      "raw_speed": -1073741824,
+      "raw_position": -1073741824,
+      "occupancy": {
+        "A": [],
+        "B": []
+      },
+      "phase_at_start": "source"
+    }
+  ],
+  "mass": {
+    "native_export_hot_co2_g": 2.624722222,
+    "native_lifetime_hot_co2_g": 3.024155556,
+    "lifetime_minus_export_g": 0.399433334,
+    "export_serialized_rounding_g": 1.31e-7,
+    "known_getter_hot_co2_g": 2.624722222222222,
+    "overlap_rows": 519,
+    "overlap_mismatches": 0,
+    "unavailable_lifecycle_getter_intervals": 5,
+    "unavailable_getter_intervals_with_native_export": 5,
+    "native_export_mass_at_those_intervals_g": 0,
+    "unavailable_getter_intervals_without_native_export": 0,
+    "common_epoch_getter_known_hot_co2_g": 0,
+    "moving_observation_rows": 451,
+    "moving_rows_with_known_zero_rate": 451,
+    "complete_common_mass": false,
+    "unknown_filled_with_zero": false,
+    "interpretation": "Lifecycle continuation is valid as an artificial implementation check. All observed moving-body rates after initial parking are zero; ignition/profile semantics and the separate lifetime/rate discrepancy remain unresolved. Zero observed rates are not eco-driving savings."
+  },
+  "lifecycle_implementation_complete": true,
+  "whole_source_execution_complete": false,
+  "human_ready": false,
+  "FRA_ready": false,
+  "new_R1_R2_R3": false,
+  "archive": "All source/native outputs remain on311linux; old attempts unchanged.",
+  "next": "Resolve engine/emission-profile behavior after parking and consistent native mass coverage; define native-compatible activity access and feasible whole-plan alternatives before common human and controller/FRA tasks."
+}

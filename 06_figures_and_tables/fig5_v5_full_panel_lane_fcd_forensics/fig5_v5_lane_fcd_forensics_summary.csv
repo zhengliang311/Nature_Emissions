@@ -1,0 +1,8 @@
+metric,value,interpretation
+lane_fcd_candidate_count,9.0,V5 full-panel candidates with complete human and strategy lane/FCD outputs.
+candidate_count_with_lane_queue_front,4.0,Lane-level delta queue proxy exceeds 30 s.
+candidate_count_with_patient_zero_vehicle,9.0,Vehicle trajectory found on the lane/time where queue-front evidence appears.
+max_lane_delta_queue_proxy_s,226.99,"Strongest lane queue-front increase: candidate 60333313, lane 82654055#0_2, role downstream."
+weighted_cluster_high_vsp_delta_pp,-8.458796535600241,Weighted strategy-minus-human change in cluster high-VSP share.
+weighted_cluster_idle_delta_pp,0.08051019270692236,Weighted strategy-minus-human change in cluster low-speed/idle share.
+weighted_cluster_speed_delta_m_s,1.1669363089919635,Weighted strategy-minus-human change in cluster FCD mean speed.

@@ -1,0 +1,706 @@
+ARTICLE
+Received 11 Aug 2015 | Accepted 21 Jan 2016 | Published 15 Mar 2016                      DOI: 10.1038/ncomms10793           OPEN
+
+Understanding congested travel in urban areas
+Serdar Çolak1, Antonio Lima1,2 & Marta C. González1,3
+
+
+
+Rapid urbanization and increasing demand for transportation burdens urban road
+infrastructures. The interplay of number of vehicles and available road capacity on their
+routes determines the level of congestion. Although approaches to modify demand and
+capacity exist, the possible limits of congestion alleviation by only modifying route choices
+have not been systematically studied. Here we couple the road networks of ﬁve diverse cities
+with the travel demand proﬁles in the morning peak hour obtained from billions of mobile
+phone traces to comprehensively analyse urban trafﬁc. We present that a dimensionless ratio
+of the road supply to the travel demand explains the percentage of time lost in congestion.
+Finally, we examine congestion relief under a centralized routing scheme with varying levels
+of awareness of social good and quantify the beneﬁts to show that moderate levels are
+enough to achieve signiﬁcant collective travel time savings.
+
+
+
+
+1 Department of Civil and Environmental Engineering, MIT, Cambridge, Massachusetts 02139, USA. 2 School of Computer Science, University of Birmingham,
+
+Edgbaston B15 2TT, UK. 3 Engineering Systems Division, MIT, Cambridge, Massachusetts 02139, USA. Correspondence and requests for materials should be
+addressed to M.C.G. (email: martag@mit.edu).
+
+NATURE COMMUNICATIONS | 7:10793 | DOI: 10.1038/ncomms10793 | www.nature.com/naturecommunications                                                    1
+ARTICLE                                                                              NATURE COMMUNICATIONS | DOI: 10.1038/ncomms10793
+
+
+
+
+C
+        ities have a long-standing history cultivating technological    also test solutions to urban problems such as congestion or
+        innovations that allow citizens to efﬁciently access goods      pollution.
+        and opportunities. However, the ease of access has been            In this work, we address this issue by coupling travel demand
+increasingly difﬁcult to maintain under rapid urbanization1–7. As       proﬁles and travel time estimates to analyse how efﬁciently people
+growing population densities create excessive demand for cities’        move across cities. We begin by modelling the supply by parsing
+infrastructure, the increasing penetration and advancement of           publicly available OpenStreetMap data to obtain road networks.
+technology generates massive amounts of multidimensional data           To model travel demand, we mine massive mobile phone data
+that can be used to study and mitigate this demand. Speciﬁcally,        sets, also referred to as call detail records (CDRs)43. This
+the availability of mobile phone data has led researchers               procedure requires home and work location detection for millions
+to quantify fundamental spatiotemporal patterns to better               of users, mining of their location shifts, and the proper sampling
+understand human mobility in urban areas8–12. With the                  procedures to represent accurately the trip tables for the whole
+continuous increase in the volume and accuracy of new data              city (see Supplementary Notes 1–3). Using this information of the
+sources, new methods that process and distill mobile phone data         trip distribution within the city, we estimate morning peak
+are consistently reﬁned, and traditional models of mobility such        vehicular volumes from origins to destinations and compare the
+as the gravity-, radiation- or activity-based models are being          inferred travel times based on demand with the estimates of an
+updated in tandem13–18. In the context of travel demand                 online map provider in the respective routes and hour of the day.
+estimation, previous efforts focused on developing models that          We then explore the relationship between travel distance and
+combine household travel surveys with census and land-use               travel time across many cities. We show that the time lost due to
+information19,20. Despite the robust methodology and meticulous         congestion in each city can be accounted by a dimensionless
+implementation of these models, the high costs associated with          parameter G that measures the ratio between the vehicular travel
+obtaining the infrequent and small data have proven to be the           demand and the road infrastructure supply for the city. To a
+bottleneck. To supplement these approaches, trafﬁc simulations          lesser extent, the differences in congestion levels depend on the
+and demand estimation models have begun incorporating                   population density and the spatial distribution of population.
+big data sources into their forecasts, building portable data           Next, we calculate the detrimental effects of selﬁsh routing by
+pipelines to create data-driven decision-making tools for policy        comparing obtained travel times to those that would be observed
+makers21–23.                                                            if the routes were selected to attain the social optimum. We then
+   Understanding of the complex interplay of road infrastructure        explore the bounds of the beneﬁts of leveraging information
+and travel patterns to model travel times and congestion in not a       technologies to inﬂuence route choices in ways that would help
+single city but many at once has been a particular challenge in this    create a more optimal system conﬁguration for vehicular travel.
+line of research24–26. Road networks, the circulatory system            To do so, we implement a generalized selﬁsh routing model that
+sustaining a city’s accessibility and cultivating its economic          generates expected travel times for varying levels of consideration
+prosperity27–29 are seized with congestion in most large                of overall social good, or l. We analyse the system gains of
+metropolitan areas. In their 2013 report, TomTom, a leading             socially aware driver behaviour, as well as exploring the
+GPS company, states that in cities such as Moscow, Istanbul, Rio        distributions of beneﬁts and losses at the individual level. We
+de Janeiro, Mexico City and Beijing, people on average spend            present our ﬁndings for ;ﬁve major cities around the world:
+475% extra time travelling due to trafﬁc. The resulting loss of         Boston and San Francisco Bay Area in the United States, Rio de
+time, money and energy are borne by the city’s citizens and             Janeiro in Brazil, and Lisbon and Porto in Portugal.
+travellers. Municipalities continually invest in road infrastructure
+construction and maintenance to increase supply, although               Results
+controversies on whether more roads alleviate congestion                Approach. We formalize the trafﬁc problem by modelling route
+persist30. Other efforts to reduce congestion aim to decrease           choice as follows: every driver i makes a choice of the route p to
+driving demand by promoting alternative travel modes, high-             theirPdestination. This choice depends on a personal utility
+occupancy driving lanes, carpooling, congestion pricing and, in         ui ¼ e2p ce ðxe Þ, expressed as the sum of the costs c of every road
+extreme cases, road space rationing. Even with all these measures,      segment e along the chosen route. For simplicity, we assume that
+congestion remains inherent and drivers are increasingly                the cost of a road segment for driver i is equal to the travel time,
+leveraging real-time information through GPS devices and                ce ðxe Þ¼te ðxe Þ, where te(xe) represents the travel time t observed
+online routing tools to move faster. With everyone having easy          on road e for vehicle ﬂow xP     e. We can then deﬁne the total cost
+access to trafﬁc information, drivers make decisions without            incurred by all users as C¼ e2E xe te ðxe Þ. The ﬂow conﬁguration
+coordination based on near-perfect information, resulting in            that results in the optimal cost is referred to as the socially
+suboptimal system conﬁguration. This general trend of using raw         optimal ﬂows obtained by a typical minimum cost network ﬂow
+real-time information in decision-making has signiﬁcant                 programme44:
+implications, as it might be also used as a tool to guide drivers
+to make choices for the beneﬁt of the city, thus creating a more                          Minimize      C
+                                                                                             xe 8e2E    P st
+optimal trafﬁc conﬁguration. The extent of the global inefﬁciency                         subject to       fp ¼ f st
+has been of great interest31–34 in many contexts, ranging from                                           p
+                                                                                                             P P P st st                        ð1Þ
+wireless networks to transportation35–40. Theoretical approaches                                        xe ¼         fp d ðp; eÞ;
+to bring the system to optimality generally converge to marginal                                               s   t   p
+cost taxation, which essentially forms the basis of congestion                                          xe  0; fpst  0:
+pricing schemes today41,42. Despite the abundance of research on
+optimal ﬂow conﬁgurations and their implications in the                 where xe refers to the ﬂow on road e, fpst is the ﬂow between the
+transportation, urban planning and economics literature, there          source s and target t on route p, and dst(p, e) ¼ 1 when road e lies on
+is a shortage of works that use big data sources to understand the      route p.
+role of travel demand and actual travel times in metropolitan             As drivers make selﬁsh choices, the system settles into a
+regions when comparing cities. This highlights a need to build a        suboptimal state. Although driver i only experiences and
+framework that can be replicated to systematically generate             considers his/her own travel time, the cost the whole system
+meaningful travel times to not only understand cities better but        incurs also includes the marginal cost driver i imposes on all
+
+2                                                   NATURE COMMUNICATIONS | 7:10793 | DOI: 10.1038/ncomms10793 | www.nature.com/naturecommunications
+NATURE COMMUNICATIONS | DOI: 10.1038/ncomms10793                                                                                                                                             ARTICLE
+
+                             a                                                           b
+                                                             B                                                 3.75                                           100
+
+
+
+
+                                                                                                                                                                    % of potential savings
+                                                                                         Average cost (min)
+                                           x                                                                   3.70                                           80
+                                     1+                             2
+                                          100
+                                                                               D                               3.65                                           60
+                                                                                                               3.60                                           40
+                                                 0.25
+                                                                                                               3.55                                           20
+                                 A
+                                                                          x                                    3.50                                           0
+                                          2                         1+
+                                                                         100
+                                                                                                                      0.0   0.2   0.4       0.6   0.8   1.0
+                                                C                                                                                       
+
+Figure 1 | Illustration of routing equilibrium. (a) In this small network, 100 drivers are going from A to D. The road labels represent the costs of travel as a
+function of vehicle ﬂows. User equilibrium allocates the ﬂows between paths as fABD ¼ fACD ¼ 25 and fABCD ¼ 50, and the average travel time is 3.75 min for
+all drivers. Socially optimal ﬂows decrease total travel time to 3.5 by fABD ¼ fACD ¼ 50 and fABCD ¼ 0, with road BC remaining unused. (b) Achieved
+percentage of potential savings for increasing values of social good weight l: 10 and 20% social good weight results in 40 and 60% of potential savings,
+respectively.
+
+
+other drivers on the road segments he/she takes. The set of ﬂows                                              system optimum, meaning solely by adjusting routing behaviour
+that occur when every driver minimizes their own travel time is                                               to l ¼ 1, a beneﬁt of 0.25 min can be achieved per driver.
+referred to as the user equilibrium ﬂows. Theoretically, in the                                               Figure 1b shows that for l ¼ 0.1, when the drivers begin valuing
+resulting system state, no driver can beneﬁt from deviating from                                              social good as well, the average cost drops to B3.65 and almost
+their route. This idea, essentially describing a Nash equilibrium in                                          40% of potential savings are realized. In fact, the social optimum
+roads, is captured in Wardrop’s principles in transportation36: the                                           is achieved at l ¼ 0.5.
+journey times on all the used routes for an origin–destination
+(OD) pair are equal and are less than those that would be                                                     Travel times. To understand the relationship between travel
+experienced by a single vehicle on any unused route. This R x routing                                         demand and driving travel times, we begin by comparing our ﬁve
+game is solved through a potential function fe ðxe Þ¼ 0e te ðxÞdx                                             cities during estimated morning peak period trafﬁc conditions.
+such that f0e ðxe Þ¼te ðxe Þ(ref. 45). The convex programme for the                                           The areas of analysis are signiﬁcantly diverse: Rio is very highly
+user equilibrium problem has been formulated46 as follows:                                                    populated over its large extensions, whereas Porto’s population
+                                  P        P Rxe                                                              density considerably decreases after r420 km from the most
+                   minimize           fe ¼       te ðxÞdx                                                     dense location. Rio de Janeiro, the Bay Area and Lisbon extend
+                     xe 8e2E      e2E      e2E 0                  ð2Þ
+                   subject to constraints in Eq: 1:                                                           across Guanabara Bay, the Bay and Tagus, respectively, and have
+                                                                                                              many inhabitants commuting on few bridges (see Supplementary
+Figure 1a depicts an example that captures solutions for                                                      Fig. 3 and Supplementary Table 1 for more details). As a con-
+equilibrium and optimal ﬂows for a widely used toy network.                                                   sequence of their differences, cities demonstrate varying trafﬁc
+For the demand of dAD ¼ 100, the user equilibrium ﬂows allocate                                               conditions, as shown in Fig. 2. The volume-over-capacity ratio
+50 drivers on path ABCD and 25 drivers on paths ABD and ACD                                                   (VOC) measures how successfully a road segment is able to cope
+each, resulting in a travel time from A to D of 3.75, regardless of                                           with the assigned volume of vehicles, with high VOC values
+the path chosen. The socially optimal conﬁguration avoids                                                     indicating more congestion. High VOCs are generally observed
+allocating too much ﬂow on the path ABCD, as its marginal                                                     on highways, as they provide faster means of travel due to their
+cost is higher than those of paths ABD and ACD. By minimizing                                                 wider roads, increased number of lanes and higher speed limits.
+the marginal cost, path ABCD receives no ﬂow and the average                                                  In addition, bridges and roads that lie central in the network
+cost is minimized at 3.5.                                                                                     topology are typically congested due to a lack of alternative
+   To assess the beneﬁts of different scenarios based on travel                                               routes.
+demand information, we make use of the formulation proposed                                                      We begin by analysing the efﬁciency of urban mobility for the
+in ref. 47. We reconﬁgure the utility function of a driver as a                                               ﬁve regions to understand the mechanisms underlying observed
+linear combination of the cost he/she will incur and the total                                                travel times. The main determinant of congestion is travel
+marginal cost his/her choice imposes on everyone else:                                                        demand, which is heavily tied to commuting trip distances during
+                                                                                                              weekday peak travel times. In Fig. 3a, we demonstrate that the
+                                                        te ðxe Þ
+                    cle ðxe Þ ¼ ð1  lÞte ðxe Þ þ l d½xedx e
+                                                                                   ð3Þ                        straight-line (Euclidean) commuting distances, d, follow a
+                                               e ðx e Þ
+                            ¼ te ðxe Þ þ lxe dtdx e
+                                                                                                                                                                    2   2
+                                                                                                              lognormal distribution, f ðd Þ¼ pﬃﬃﬃ1ﬃ e  ðlnðdÞ  mÞ =2s with means
+                                                                                                                                                         2psdb
+l deﬁnes the weight towards social good; it is a parameter ranging                                            ranging from 5 to 8 km (m ¼ 1.6–2.1) and s.d. ranging from 2 to
+between 0 and 1. A driver with l ¼ 1 chooses routes with respect                                              4 km (s ¼ 0.7–1.2) (see Supplementary Fig. 7). It can be observed
+to the marginal costs, thus moving the system closer to the system                                            that majority of trips span relatively short distances and trips over
+optimum. Conversely, a user with l ¼ 0 only considers the cost of                                             25 km are uncommon. However, what makes a city more
+his route and potentially moves the system away from optimality.                                              traversable are the speeds at which drivers can span these
+The resulting convex programme for the socially aware routing                                                 distances. In Fig. 3b we investigate the effective speeds in both
+problem is as follows:                                                                                        free and congested trafﬁc conditions. It can be observed that cities
+                               P Rxe l                                                                        exhibit similar free travel-speed distributions, normally distrib-
+                  minimize           ce ðxe Þ  xe dxe                                                        uted with m ﬂuctuating around 50 km h  1 with mean values
+                     xe 8e2E   e2E 0                            ð4Þ
+                                                                                                                  P in the legend. The differences in road network supply
+                                                                                                              reported
+                  subject to constraints in Eq: 1:                                                            S¼ xe 40;e2E le Ce (km vehicles per hour), where le and Ce are the
+For the city depicted in Fig. 1a, the user equilibrium conﬁguration                                           length (km) and the ﬂow capacity (vehicles per hour) of a road
+results in an average cost of 3.75 min per driver versus 3.5 min the                                          segment e, explains the slight differences in free ﬂow speeds, as
+
+NATURE COMMUNICATIONS | 7:10793 | DOI: 10.1038/ncomms10793 | www.nature.com/naturecommunications                                                                                                   3
+ARTICLE                                                                                                                                                                  NATURE COMMUNICATIONS | DOI: 10.1038/ncomms10793
+
+
+
+                                      a                                                                         b                                                                c                                                 d
+
+
+
+
+                                                                                                                                                                                 e
+
+
+
+
+                                      2x                                                                                                                                                                                        © Mapbox, © OpenStreetMap
+
+
+                                       Volume over capacity (VOC)                   0.00 - 0.25                           0.25 - 0.75          0.75 - 1.25                  > 1.25                                      10                      10 km
+
+Figure 2 | The maps of VOCs (volume over capacity) of the roads in the user equilibrium conﬁguration. The depicted cities are (a) Boston, USA, (b) San
+Francisco Bay Area, USA, (c) Lisbon, Portugal, (d) Porto, Portugal, and (e) Rio de Janeiro, Brazil. Higher VOCs are generally observed in highways, as they
+provide faster means of travel. (Boston is 2x the distance scale.) Maps under r OpenStreetMap contributors BY-SA.
+
+
+
+
+    a                                                                                   b                                                                                             c 100
+                                                                                                                      rio, 48
+                                                                                                         0.06         bay, 55                                                                                      rio : 1.9dr + 2.77,  =2.5
+                                                                                        f (f )
+
+
+
+
+                   10–1                                                                                               bos, 47                                                                            80        bay : 1.8dr – 0.4,  =2.6
+                                                                                                         0.04                                                                                                      bos : 1.5dr + 2.51,  =1.3
+                                                                                                                      lis, 49
+                                                                                                         0.02         por, 53                                                                                      lis : 1.5dr + 2.68,  =1.9
+                                                                                                                                                                                                         60
+
+
+
+
+                                                                                                                                                                                      t (min)
+                                                                                                                                                                                                                   por : 1.3dr + 1.15,  =1.5
+    f(d )
+
+
+
+
+                                      rio:  =1.6,  =1.2, KS =0.049                                        0
+                     –2                                                                                               rio, 32
+                   10                 bay:  =2.1,  =0.9, KS =0.023                                     0.06         bay, 35                                                                            40
+                                                                                        f (t )
+
+
+
+
+                                      bos:  =1.7,  =1.1, KS =0.028                                                  bos, 33                                                                                                                                              
+                                                                                                         0.04
+                                      lis:  =2.0,  =0.9, KS =0.021                                                  lis, 40                                                                            20                                         t (dr ) = dr
+                                                                                                                                                                                                                                                                   (1+Γ)
+                                                                                                                                                                                                                                                                               +
+                                      por:  =1.6,  =0.7, KS =0.018                                     0.02         por, 43                                                                                                                                        f
+                   10–3                                                                                     0                                                                                             0
+                       100                                   101                                                0         10      20   30    40      50             60    70     80                            0         10            20             30                  40
+                                                       d (km)                                                                          f , t (km h–1)                                                                                   dr (km)
+
+    d 100                                                                               e                120
+                                                                                                                                                                                      f
+                                 2
+                                R =0.32                                                                             rio          bay   bos     lis        por
+                                                                                                         100                                                                                             104
+                                                                                                                                                                                        (People km–2)
+
+                    80
+                                                                                          % Congestion
+    % Congestion
+
+
+
+
+                                                                                                          80
+                    60
+                                                                                                          60
+                    40                                                                                                                                                                                   103
+                                                                                                          40
+                    20                                                                                    20                                                    2
+                                rio       bay   bos   lis   por    SF&SJ   TomTom                                                                          R =0.758, P =0.003
+                        0                                                                                  0                                                                                             102
+                            0          2,000      4,000       6,000    8,000   10,000                                     0.10               0.15                         0.20                                 0        10           20            30               40              50
+                                                   (People km–2)                                                                              Γ                                                                                          r (km)
+
+Figure 3 | Comparisons of cities and their congested travel. (a) Distributions of commuting trip distances, d, in the morning peak period with parameters
+of the ﬁtted lognormal distribution depicted in the legend (see Supplementary Fig. 7 and Supplementary Table 2 for more detail). (b) Distribution of trip free
+ﬂow speeds, vf, and in trafﬁc conditions, vt. (c) Commuting travel times versus route distances of commuters, dr. (d) Estimates of overall mean % of time
+lost in congestion versus population density p for TomTom Trafﬁc Index estimates and our analysis. (e) Relationship of overall mean % congestion to the
+demand to supply ratio, G, for the ﬁve subject cities, with error bars specifying the s.d. (see Supplementary Fig. 8). (f) Average population density r as a
+function of distance from the most dense area in the region, r.
+
+seen in Table 1. These differences are signiﬁcantly more apparent                                                                            demand-to-supply ratio of a city as
+in speed distributions under real trafﬁc conditions: the effective                                                                                                           P
+OD travel speeds in Rio, the Bay Area and Boston decay                                                                                                                           le x e
+                                                                                                                                                                             e2E
+considerably compared with those in free trafﬁc conditions,                                                                                                         G¼ P                   :                                                                                        ð5Þ
+                                                                                                                                                                                     le Ce
+whereas the speeds in Porto and Lisbon change less. We explore                                                                                                                                                     xe 40;e2E
+further these two different responses given the demand proﬁles of
+each city.                                                                                                                                   This dimensionless measure is a simple ratio of the total distance
+   To that end, we analyse the experienced travel times                                                                                      travelled by all vehicles to the upper bound of the total vehicle
+per distances travelled in Fig. 3c. We observe a strong yet very                                                                             kilometres the road network can support per hour, thus capturing
+simple relationship that pronounces the differences between the                                                                              the load on the road infrastructure by bringing together trip
+subject cities: Rio de Janeiro is the slowest city and is followed                                                                           distances, trip magnitudes, road capacities and the distances they
+next by the Bay Area, and Porto is the fastest. All cities exhibit                                                                           span as shown in Table 1. Using this measure along with vf, the
+a linear relationship, with the exception of long-distance                                                                                   average free travel speed of each city, we are able to better explain
+trips in Porto and Lisbon where a different regime appears for                                                                               the linear relationship between travel time and distance by
+longer distances. To explain this observation, we model travel
+                                                                                                                                                                                                                     ð1 þ GÞa
+times by city-speciﬁc parameters describing the demand, the                                                                                                                            t ðdr Þ ¼ dr                           þ b;                                                  ð6Þ
+capacity and observed free trafﬁc speeds. In doing so, we deﬁne                                                                                                                                                         vf
+
+4                                                                                                          NATURE COMMUNICATIONS | 7:10793 | DOI: 10.1038/ncomms10793 | www.nature.com/naturecommunications
+NATURE COMMUNICATIONS | DOI: 10.1038/ncomms10793                                                                                                        ARTICLE
+
+ Table 1 | A comparison of general properties of the subject                                        chosen administrative level. The results show different spatial
+ cities.                                                                                            distributions in the population density of the ﬁve cities. First, it
+                                                                                                    veriﬁes the expected effect of higher population densities in
+                                                                                                    increasing congestion. It also highlights the importance of the
+                                                                    City
+                                                                                                    spatial distribution around the highest density point. Lisbon and
+                                             Rio SF Bay Boston Lisbon Porto                         Porto present densities of population below 500 people per km2
+ Population (millions)                      12.6   7.15  4.5     2.8   1.7                          for distances of r420 km, whereas the other three cities stabilize
+ Area (1,000 km2)                            4.6  18.1   4.6     2.9   2.0                          in values 41,000 people per km2. These differences can explain
+ Demand (vehicle km h  1)                   3.1   9.1   5.4     2.9   1.1
+                                                                                                    the two types of responses in the effective travel speeds presented
+ Supply (vehicle km h  1)                  17.6  43.0  39.7   25.5   11.7
+ Demand-to-supply (G)                        0.18  0.21  0.14    0.11 0.09
+                                                                                                    in Fig. 3b, where Lisbon and Porto belong to a city type of lower
+ Expansion factor                            890   100    32     96    164                          density. Taking these results together, we observe that congestion
+ Vehicle usage (vehicle per                  0.25  0.67  0.67    0.56 0.62                          increases with G and appears to be inﬂuenced by the spatial
+ person)                                                                                            distribution of population density and its gradient.
+
+
+                                                                                                    Selﬁsh routing. In this section, we compare the travel times for
+ Table 2 | Comparison of cost ﬁndings in the subject cities for                                     commuters in free ﬂow, socially optimal and user equilibrium
+ the morning peak hour.                                                                             ﬂow conﬁgurations. Our ﬁndings in the ﬁve subject cities are
+                                                                                                    outlined in Table 2. Although the estimated free travel time
+                                                                                                    averages are similar, congestion plays a signiﬁcant role: Lisbon
+                                                       City
+                                                                                                    commuters lose 2.1 min on average by selﬁsh routing preferences.
+ (min)               Rio           SF Bay            Boston            Lisbon           Porto       Rio de Janeiro exhibits an average loss of 2.6 min on average
+ FTT                 20.6           21.1              19.3              22.4             15.3       incurred by selﬁsh routing. The results show that on average 15–
+ Loss                14.1           12.5              8.2                8.0             4.0        30% of total minutes lost in congestion is caused solely by selﬁsh
+ UE                  34.7           33.6              27.5              30.4             19.3
+                                                                                                    routing.
+ Beneﬁt               2.6           2.6                1.3               2.1              1.1
+ SO                  32.1           31.0              26.2              28.3             18.2
+                                                                                                       Although a more nuanced methodology incorporating sto-
+ %S                   18             21                16                27               28        chastic trafﬁc assignment and probabilistic OD matrices would
+                                                                                                    probably improve validation, our formulation and central
+ FTT, free travel time; SO, social optimum; UE, user equilibrium; % S, percentage of total          ﬁndings would remain robust, as they are based on aggregate
+ congestion attributed to selﬁsh routing, deﬁned as S ¼ 100*Beneﬁt/Loss.
+ Bold rows indicate the loss of travel times from free travel times to socially optimal ﬂows, and   and endogenous, albeit simpliﬁed, behaviour of our system.
+ from socially optimal ﬂows to user equilibrium ﬂows for commuters, respectively.                   Furthermore, a principled and singular validation source does not
+                                                                                                    exist for our cities; we instead use an online map provider as a
+                                                                                                    validation benchmark. Although the validation data are also the
+where a-values vary between 1.3 and 2.5, essentially describing                                     product of internal models and estimations, it is of value as they
+the sensitivity of the city to the stress imposed by travel demand                                  are obtained from an independent data source to ours. In Fig. 4a,
+on its road infrastructure.                                                                         we compare the distributions of obtained travel times with those
+   To untangle the particular ordering of cities in terms of speed                                  obtained from the map provider in the morning peak hour
+and understand why some cities are more congested than others,                                      between 7:30 and 8:30 h for 2,000 OD pairs with the highest
+we investigate a typical relationship in Fig. 3d, to test the common                                commuting ﬂows (see Supplementary Table 3 for statistics related
+conception that cities with higher population densities tend to                                     to the regressions). There is an overall overestimation of travel
+exhibit more heterogeneity in their demand proﬁles, and                                             times, which strengthens the notion that route choice in reality
+therefore tend to be more congested. For this purpose, we                                           might not be a perfect user equilibrium or a social optimum, but
+measure the ratio of the time lost in trafﬁc to the travel time                                     somewhere in between. Neither the provider’s nor our ﬁndings
+under free ﬂow conditions, known as the trafﬁc index, along with                                    are expected to have accurate travel time variability, as these
+those measured for many other urban areas by TomTom, a                                              comparisons are estimates of typical travel times for the given OD
+leading GPS company. We consider the percentage of congestion,                                      pairs and they act as a ﬁrst step towards the validation of our
+deﬁned as the percentage of additional travel time due to trafﬁc                                    estimated travel times based on the assigned trafﬁc ﬂows obtained
+compared with free ﬂow conditions, for different population                                         from the phone data.
+densities in these various cities. We observe that Boston, Lisbon
+and Porto fall on the ﬁt model, whereas the Bay Area and Rio
+demonstrates a signiﬁcantly higher level of congestion. The                                         Weight of social good. In assessing the effects of socially aware
+outlier appearance of the Bay Area is a consequence of the                                          routing behaviour for the subject cities, we calculate the average
+arbitrary deﬁnitions of urban areas and its inﬂuence in                                             commuting time for various levels of l. The inset of Fig. 4b
+population density as pointed out in ref. 4. To account for this,                                   depicts the decrease in average commuting travel times for
+we plot the subdivisions of San Francisco and San Jose, which                                       increasing l in all ﬁve cities, ranging from an average of 1–3 min.
+support the relationship, as they lie closer to the ﬁt. Interestingly,                              More importantly, the shape of the curves indicate that even
+the dimensionless demand-to-supply ratio G lacks this problem                                       modest social consideration weights can realize a signiﬁcant
+and presents a better linear trend with congestion for the ﬁve                                      portion of the potential savings. Figure 4b collapses these curves
+analysed urban areas as depicted in Fig. 3e, despite the broad                                      to represent realized potential savings as a percentage to exhibit a
+behaviour of the trafﬁc response. The two most congested cities                                     striking similarity between the ﬁve cities in terms of response to
+have the highest ratios, the Bay Area closely followed by Rio de                                    socially aware routing. To assess the economies of such routing
+Janeiro, whereas Porto and Lisbon, the two least congested cities,                                  behaviour, we measure the Gini index of the obtained curves; by
+have lower ratios.                                                                                  deﬁnition, higher values of G indicate higher savings for smaller
+   To ﬁnalize our analysis, in Fig. 3f we measure how population                                    levels of social good weight. Our ﬁndings show that G ranges
+densities are spatially distributed from the most densely                                           from 30–40%: Grio ¼ 41%, Gbay ¼ 42%, Gbos ¼ 33%, Glis ¼ 30%
+populated region in each of the subject cities based on the                                         and Gpor ¼ 34%. These ﬁndings indicate congested cities beneﬁt
+
+NATURE COMMUNICATIONS | 7:10793 | DOI: 10.1038/ncomms10793 | www.nature.com/naturecommunications                                                                      5
+ARTICLE                                                                                                                                                                                                                              NATURE COMMUNICATIONS | DOI: 10.1038/ncomms10793
+
+
+
+    a 60                                                                                           60                                                                                    45
+                                                                                                                                                                                                                                                     b
+                                                                                                                                                                                         40
+                      50                                                                           50                                                                                                                                                                          0
+                                                                                                                                                                                         35                                                                                                                                         40
+
+
+
+
+                                                                        User eq. (min)
+
+
+
+
+                                                                                                                                                                        User eq. (min)
+
+
+
+
+                                                                                                                                                                                                                                                                                                           Avg. trip length (min)
+                      40                                                                           40                                                                                    30
+    User eq. (min)
+
+
+
+
+                                                                                                                                                                                                                                                                                                                                    35
+                                                                                                                                                                                         25
+                      30                                                                           30                                                                                                                                                                                                                               30
+                                                                                                                                                                                         20                                                                                   20
+                      20                                                                           20                                                                                    15                                                                                                                                         25
+
+
+
+
+                                                                                                                                                                                                                                                     % of potential savings
+                                                                                                                                                                                         10
+                      10                                                                           10                                                                                                                                                                                                                               20
+                                                                                                                                                                                          5
+                       0                                                                           0                                                                                      0                                                                                    40                                                   15
+                           0     10   20   30    40     50    60                                                   0           10    20   30   40       50    60                              0 5 10 15 20 25 30 35 40 45                                                                                                             0.0 0.2 0.4 0.6 0.8 1.0
+                                                                                                                                                                                                                                                                                                                                                 
+                                   Map provider (min)                                                                           Map provider (min)                                                   Map provider (min)
+
+                                                                                                                                                                                                                                                                              60
+                      60                                                                            40                                                                                                                         google
+                                                                                                                                                                                          0.05                                 user eq.
+
+                      50
+                                                                                                    35                                                                                                                                                                                    rio
+                                                                                                                                                                                                                               google
+                                                                                                    30                                                                                    0.05
+                                                                                                                                                                                                                                                                                          bay
+    User eq. (min)
+
+
+
+
+                                                                                  User eq. (min)
+
+
+
+
+                                                                                                                                                                                                                               user eq.
+                      40
+                                                                                                    25                                                                                                                                                                         80         bos
+
+
+
+
+                                                                                                                                                                               P(t )
+                                                                                                                                                                                                                               google
+                                                                                                                                                                                          0.05
+                      30                                                                            20                                                                                                                         user eq.
+                                                                                                                                                                                                                                                                                          lis
+                      20
+                                                                                                    15                                                                                    0.05                                 google                                                     por
+                                                                                                                                                                                                                               user eq.
+                                                                                                    10                                                                                                                                                                        100
+                      10                                                                                                                                                                  0.05                                 google
+                                                                                                            5                                                                                                                  user eq.                                             0.0   0.2        0.4                                 0.6           0.8         1.0
+                       0                                                                                    0
+                                                                                                                                                                                                                                                                                                                                
+                           0     10   20   30    40     50    60                                                           0    5 10 15 20 25 30 35 40                                           0   10    20     30      40   50         60
+                                   Map provider (min)                                                                               Map provider (min)                                                          t (min)
+
+
+Figure 4 | Travel time comparisons and potential savings. (a) Comparison of travel times and their distributions between user equilibrium versus routes
+obtained from the online map provider. OD samples consist of 2,000 OD pairs with the highest commuting ﬂow magnitudes for each city. (b) The
+percentage of potential savings in average commuting times for the ﬁve cities for varying levels of social good weight of routing. (inset: the travel time
+savings represented in actual minutes).
+
+
+
+
+              a                                                                                    b                                             rio                                                 bay                                       bos                                          lis                                                    por
+                                                                                                    No. of vehicle trips
+
+
+
+
+                                            Origin
+                                                                                                                               5                               = 1.0                                        = 1.0                                                 = 1.0                           = 1.0                                                   = 1.0
+                                                                                                                           10
+                                                                                                                                                               = 0.1                                        = 0.1                                                 = 0.1                           = 0.1                                                   = 0.1
+                                                                                                                           104
+                                                                                                                           103
+                               SO Route
+                                                                                                                           102
+                                 = 1
+                                25 mins
+                                                             UE Route
+                                                               = 0
+                                                                                                                                       –5 0         5 10 15                              –5      0    5 10 15      –5 0 5 10 15           –5 0 5 10 15                                                                               –5        0   5 10 15
+                                                              20 mins                                                                                                                                  Net benefit in commuting travel time (min)
+                                      Optional Route
+                                                                                                    c                        1
+                                           = 0.1
+                                         22 mins                                                                           0.8
+                                                                                                                           0.6
+                                                                                                   
+
+
+
+
+                                                                                                                           0.4
+                                                       Destination
+                                                                                                                           0.2
+
+                     © Mapbox, © OpenStreetMap                                                                                      –20 –10         0        10 20 –20 –10                            0    10 20 –10     0      10 –30 –15                                                      0   15 30                                –10       0         10
+                                                                                                                                                                                                               % Decrease in congestion
+
+Figure 5 | Beneﬁt and congestion decrease distributions for different weights of social good. (a) A depiction of three route alternatives with the
+corresponding travel times for a trip from Union Square to San Francisco Airport for l ¼ 0, l ¼ 0.2 and l ¼ 1, respectively. (b) Counts of vehicle trips and
+observed travel time beneﬁts for l ¼ 1 and l ¼ 0.1. Negative beneﬁts refer to increase in travel times for vehicles sacriﬁcing for the social good. The spread
+of the distributions increase for higher l. (c) The response of distributions of percentage decrease in time lost to congestion to increasing values of l. The
+skewness towards positive values of congestion decrease indicate movement towards more optimal conﬁgurations. Maps under r OpenStreetMap
+contributors BY-SA.
+
+
+more from incorporating social good considerations into routing                                                                                                                                            are shown a route that corresponds to a choice, which might
+behaviour.                                                                                                                                                                                                 result in a travel time sacriﬁce.
+                                                                                                                                                                                                              Our ﬁndings, in accordance with the results of the previous
+                                                                                                                                                                                                           sections, indicate a net bias towards beneﬁts, meaning the
+Travel time beneﬁt distributions. In the previous section we                                                                                                                                               number of drivers who beneﬁt outnumber those who sacriﬁce.
+characterized the percentage of potential savings that can be                                                                                                                                              Figure 5b summarizes the beneﬁt distributions for the ﬁve cities
+obtained for increasing levels of social consideration. However,                                                                                                                                           for l ¼ 0.1 and l ¼ 1. The former exhibits a less spread
+these beneﬁts are achieved at the expense of time of drivers who                                                                                                                                           distribution than the latter but the skewness remains inherent
+adjust their commute for the beneﬁt of others. The unwillingness                                                                                                                                           to the distributions. Although the average beneﬁts described in
+to give up time is the deﬁning factor in drivers’ failure to reach an                                                                                                                                      the previous sections appear small, it should be noted that 10-min
+optimal state on their own. This highlights the importance of                                                                                                                                              beneﬁts can be observed for tens of thousands of vehicles.
+fairness of the distribution of who has to sacriﬁce versus who                                                                                                                                             Figure 5c describes in more detail how the positive skewness
+beneﬁts in terms of both the success potential of the imple-                                                                                                                                               evolves for increasing social consideration. For higher l, the %
+mentation of policies or a reward/punishment reinforcement                                                                                                                                                 decrease in congestion distributions are shifted towards positive
+schema. Figure 5a demonstrates one such schema, where drivers                                                                                                                                              values, indicating a net beneﬁt. This result demonstrates the
+
+6                                                                                                                                                        NATURE COMMUNICATIONS | 7:10793 | DOI: 10.1038/ncomms10793 | www.nature.com/naturecommunications
+NATURE COMMUNICATIONS | DOI: 10.1038/ncomms10793                                                                                                 ARTICLE
+
+potential of incentive schemes, which could compensate the few                the population and its split by income and other sociodemo-
+drivers who sacriﬁce under consideration of social good.                      graphic characteristics remains an open front.
+
+                                                                              Methods
+Discussion                                                                    Mobile phone data. Mobile phone data sets, also referred to as CDRs, used in this
+The economic and social costs of congestion are crippling. In                 study consist of at least 3 weeks of records of all mobile phone users of a particular
+                                                                              carrier across each subject city. Each individual CDR consists of a hashed user
+addition to the overall loss of time, congestion underlies many               identiﬁcation string, a timestamp and the location of the activity. The spatial
+major economic and urban issues such as increased gas                         granularity of the data varies between cell tower level, where calls are mapped to
+consumption, infrastructure deterioration and CO2 emissions.                  tower locations and distributed uniformly within the Voronoi cell that it forms,
+In this work, we use massive amounts of data to estimate peak                 and triangulated geographical coordinate pairs, where each call has a unique pair of
+hour travel demand and understand travel times. We then                       coordinates accurate to within a few hundred metres. Market shares associated
+                                                                              with the carriers that provide the data also vary (see Supplementary Figs 1 and 2,
+explore the power of information-based routing on congestion                  and Supplementary Note 1).
+alleviation.
+   Our ﬁndings suggest very interesting similarities in the                   Census and travel survey data. At the census tract (or equivalent) scale, we
+behaviour of the ﬁve subject cities to explain congestion and                 obtain the population, vehicle usage rate and median income of residents in that
+potential beneﬁts of social routing. Commuting distances follow a             area. For US cities, the American Community Survey provides this data on the level
+                                                                              of census tracts (each containing roughly 5,000 people). Census data are obtained
+lognormal distribution and free travel speeds are normally                    for Brazil through IBGE (Instituto Brasileiro de Geograﬁa e Estatı́stica) and for
+distributed. A city’s unique congestion ﬁngerprint is strongly                Portugal through the Instituto de Nacional de Estatı́stica. All cities analysed in this
+related to measurable characteristics. The population density and             work have varying spatial resolutions of the census information. Wherever possi-
+its spatial distribution together with the G parameter of demand-             ble, we obtain the most recent travel demand model or survey from the subject city
+                                                                              and compare the results with those output by our methods. We use the 2011
+to-supply ratio are the two driving factors of the observed                   Massachusetts Household Travel Survey for Boston, 2,000 Bay Area Transportation
+congestion in a diverse range of cities. Further, given the current           Survey for the Bay Area and a recent transportation model output provided by the
+state of trafﬁc, we then estimate how centralized routing schemes             local government for Rio de Janeiro. For Lisbon, the most recent estimates from the
+using the power of information would reach possible beneﬁts in                MIT-Portugal UrbanSim LUT model that uses the 1994 Lisbon transportation
+                                                                              survey as input are used. We found no recent travel survey or model for Porto (see
+travel times. Such information is important, as it allows the                 Supplementary Note 2).
+assessment of the upper bounds of routing policies; if effective in
+implementation, it would inﬂuence the trafﬁc on a city scale. In              Extraction of validated OD information. Traditional modelling approaches to
+practice, this would imply that we could have similar routing                 OD information use data obtained from travel surveys, possibly combined with
+applications that we use today with the incorporation of demand               land-use and point-of-interest information, to generate estimates of trip production
+proﬁles, to provide routes that are not necessarily the shortest but          and attraction for locations. Although new data sources such as CDRs do not
+                                                                              provide the same detailed demographic and contextual information about indivi-
+also the best for decreasing overall congestion.                              duals or trips, they do provide many high-resolution data points over a far longer
+   We ﬁnd that routing solutions that mimic socially optimal                  observation period. Mobile phones offer good, but imperfect measurements of
+conﬁgurations, that is, l ¼ 1, have a limit of decreasing time lost           geographic position due to the uncertainty of the location estimates and the non-
+in congestion by up to 30%. This is in contrast with the                      uniform sampling frequency (see Supplementary Fig. 5 and Supplementary Note 3
+                                                                              for procedures to generate OD matrices and more descriptive information). For
+effectiveness of direct and costly interventions where 1% target              further questions and inquiries about the OD data, please contact the corre-
+decrease in demand can achieve 18% decrease in travel times18.                sponding author.
+Although in both scenarios the collective beneﬁts for the whole
+city can be signiﬁcant (15–30% decrease), the observed time                   Road networks. For many cities in the United States, detailed road network data
+beneﬁts the average individual receives are marginal, ranging                 are made available by local or state transportation authorities. These data sets
+from 1 to 3 min. Furthermore, these times are below the travel                generally are well maintained; however, many properties are often incomplete or
+time variability based on events, weather conditions or trafﬁc                missing entirely. For this purpose, we infer required road characteristics to build
+                                                                              realistic and routable networks using OpenStreetMap, an open-source crowd
+lights. Our ﬁndings indicate that in the best-case scenario, time             sourced mapping tool (see Supplementary Note 4).
+savings would be imperceptible for the majority of the drivers.
+From this, it is clear that such routing solutions cannot ﬁx the              Trafﬁc ﬂow and travel time. Relating travel performance to trafﬁc conditions has
+trafﬁc problem for individual drivers but rather would contribute             been a long-standing problem in transportation. Many different characterizations
+to the city as a whole. The advantage is that in the context of the           exist, ranging from conical volume-delay functions to more complex approaches
+implied routing application, the number of vehicles sacriﬁcing                (see Supplementary Fig. 4 and Supplementary Note 5).
+their travel time is signiﬁcantly smaller than the number of those
+that beneﬁt. Lower levels of weight towards social good will also             Trafﬁc assignment. Trafﬁc assignment is a mature domain that aims to bring
+moderate the magnitude of beneﬁts and losses, consequently                    together travel demand with road infrastructure, to better understand trafﬁc, and
+                                                                              has been studied extensively by urban and transportation planners. In this work, we
+making the policies fairer and easier to implement.                           follow an efﬁcient, static, origin-based assignment algorithm that focuses on the
+   Open work in this subject contains, but is not limited to, a               equilibration of a directed acyclic graph structure emanating from every origin
+more generalized bottom-up approach to comparison of cities                   node (see Supplementary Fig. 6 and Supplementary Note 6).
+that includes various modes of transportation to demonstrate
+their similarities, differences and their consequences. As the                References
+volume, the variety and the resolution of data increase along with            1. Glaeser, E. L., Kallal, H. D., Scheinkman, J. A. & Shleifer, A. Growth in cities.
+the expected disruptions from connected self-driving cars and                    Working Paper 3787 (National Bureau of Economic Research, 1991).
+similar technologies, this front of research will become more                 2. Batty, M. The size, scale, and shape of cities. Science 319, 769–771 (2008).
+                                                                              3. Bettencourt, L. M., Lobo, J., Helbing, D., Kühnert, C. & West, G. B. Growth,
+relevant to facilitate the study and planning for the future of                  innovation, scaling, and the pace of life in cities. Proc. Natl Acad. Sci. USA 104,
+urban mobility. With more updated demand models extracted                        7301–7306 (2007).
+from communication technologies, understanding the network                    4. Arcaute, E. et al. Constructing cities, deconstructing scaling laws. J. R. Soc.
+effects on congestion will become easier to pinpoint and address.                Interface 12, 20140745 (2015).
+In addition, planning tasks on urban mobility previously difﬁcult             5. Bettencourt, L. M. A. The origins of scaling in cities. Science 340, 1438–1441
+                                                                                 (2013).
+to tackle may now be addressed at lower costs and with much                   6. Hernando, A., Hernando, R. & Plastino, A. Space-time correlations in urban
+larger samples of the population. For example, a thorough                        sprawl. J. R. Soc. Interface 11, 20130930 (2014).
+analysis of how travel time and congestion is distributed among               7. Jacobs, J. The Death and Life of Great American Cities (Vintage, 1961).
+
+NATURE COMMUNICATIONS | 7:10793 | DOI: 10.1038/ncomms10793 | www.nature.com/naturecommunications                                                                   7
+ARTICLE                                                                                                     NATURE COMMUNICATIONS | DOI: 10.1038/ncomms10793
+
+
+
+8. González, M. C., Hidalgo, C. A. & Barabasi, A. -L. Understanding individual              37. Boyce, D. E., Mahmassani, H. S. & Nagurney, A. A retrospective on Beckmann,
+    human mobility patterns. Nature 453, 779–782 (2008).                                         Mcguire and Winsten’s Studies in the economics of transportation. Pap. Reg.
+9. Brockmann, D., Hufnagel, L. & Geisel, T. The scaling laws of human travel.                    Sci. 84, 85–103 (2005).
+    Nature 439, 462–465 (2006).                                                              38. Youn, H., Gastner, M. T. & Jeong, H. Price of anarchy in transportation
+10. Song, C., Koren, T., Wang, P. & Barabási, A.-L. Modelling the scaling properties            networks: Efﬁciency and optimality control. Phys. Rev. Lett. 101, 128701
+    of human mobility. Nat. Phys. 6, 818–823 (2010).                                             (2008).
+11. Song, C., Qu, Z., Blumm, N. & Barabási, A.-L. Limits of predictability in human         39. Shefﬁ, Y. Urban Transportation Networks (Prentice-Hall, Englewood Cliffs,
+    mobility. Science 327, 1018–1021 (2010).                                                     NJ, 1985).
+12. de Montjoye, Y.-A., Hidalgo, C. A., Verleysen, M. & Blondel, V. D. Unique in             40. Correa, J. R., Schulz, A. S. & Stier-Moses, N. E. A geometric approach to the
+    the crowd: The privacy bounds of human mobility. Sci. Rep. 3, 1376 (2013).                   price of anarchy in nonatomic congestion games. Games Econ. Behav. 64,
+13. Stouffer, S. A. Intervening opportunities: a theory relating mobility and                    457–469 (2008).
+    distance. Am. Sociol. Rev. 5, 845–867 (1940).                                            41. Pigou, A. C. The Economics of Welfare (Palgrave Macmillan, 2013).
+14. Ren, Y., Ercsey-Ravasz, M., Wang, P., González, M. C. & Toroczkai, Z.                   42. Smith, M. The marginal cost taxation of a transportation network. Transport.
+    Predicting commuter ﬂows in spatial networks using a radiation model based                   Res. B Methodol. 13, 237–242 (1979).
+    on temporal ranges. Nat. Commun. 5, 5347 (2014).                                         43. Blondel, V. D., Decuyper, A. & Krings, G. A survey of results on mobile phone
+15. Simini, F., González, M. C., Maritan, A. & Barabási, A.-L. A universal model for           datasets analysis. EPJ Data Sci. 4, 10 (2015).
+    mobility and migration patterns. Nature 484, 96–100 (2012).                              44. Ahuja, R. K., Magnanti, T. L. & Orlin, J. B. Network Flows: Theory, Algorithms,
+16. Yan, X.-Y., Zhao, C., Fan, Y., Di, Z. & Wang, W.-X. Universal predictability of              and Applications 1st edn (Prentice Hall, 1993).
+    mobility patterns in cities. J. R. Soc. Interface 11, 20140834 (2014).                   45. Monderer, D. & Shapley, L. S. Potential games. Games Econ. Behav. 14,
+17. Schneider, C. M., Belik, V., Couronné, T., Smoreda, Z. & González, M. C.                   124–143 (1996).
+    Unravelling daily human mobility motifs. J. R. Soc. Interface 10, 20130246 (2013).       46. Beckmann, M., Mc Guire, C. & Weinstein, C. Studies in the Economics of
+18. Wang, P., Hunter, T., Bayen, A. M., Schechtner, K. & González, M. C.                        Transportation (Yale Univ. Press, 1956).
+    Understanding road usage patterns in urban areas. Sci. Rep. 2, 1001 (2012).              47. Chen, P.-A. & Kempe, D. in Proceedings of the 9th ACM Conference on
+19. Ortúzar, J. D. & Willumsen, L. G. Modelling Transport (John Wiley & Sons, 1994).            Electronic Commerce 140–149 (ACM, 2008).
+20. Balmer, M. et al. Agent-Based Simulation of Travel Demand: Structure and                 48. Bertaud, A. The spatial organization of cities. Deliberate Outcome or Unforeseen
+    Computational Performance of MATSim-T (ETH, Eidgenössische Technische                       Consequence, Background Paper to World Development Report (2003).
+    Hochschule Zürich, IVT Institut für Verkehrsplanung und Transportsysteme,
+    2008).
+21. Toole, J. L. et al. The path most traveled: Travel demand estimation using big           Acknowledgements
+    data resources. Transport. Res. C Emerg. Technol. 58, 162–177 (2015).                    We thank Saurabh Amin for stimulating discussions and helpful suggestions and Airsage
+22. Alexander, L., Jiang, S., Murga, M. & Gonzlez, M. C. Origin-destination trips by         for the data provided. The research was partly funded by the World Bank, Ford, the
+    purpose and time of day inferred from mobile phone data. Transport. Res. C               Department of Transportation’s grant of the New England UTC Y25, the MIT Portugal
+    Emerg. Technol. 58, Part B, 240–250 (2015).                                              Program, the MIT-Brazil seed Grants Program and the Center for Complex Engineering
+23. Çolak, S., Alexander, L. P., Alvim, B. G., Mehndiretta, S. R. & González, M. C.         Systems at KACST-MIT, and A.L. was funded by the Vest Scholarship.
+    Analyzing cell phone location data for urban travel: current methods, limitations, and
+    opportunities. Transport. Res. Rec. J. Transport. Res. Board 2526, 126–135 (2015).
+24. Louf, R. & Barthelemy, M. How congestion shapes cities: from mobility                    Author contributions
+    patterns to scaling. Sci. Rep. 4, 5561 (2014).                                           S.Ç. and A.L. processed and analysed the data. S.Ç. and M.C.G. designed the study and
+25. Noulas, A., Scellato, S., Lambiotte, R., Pontil, M. & Mascolo, C. A tale of many         wrote the manuscript. All authors read, commented and approved the ﬁnal version of the
+    cities: universal patterns in human urban mobility. PLoS ONE 7, e37027 (2012).           manuscript.
+26. Louail, T. et al. Uncovering the spatial structure of mobility networks. Nat.
+    Commun. 6, 6007 (2015).
+27. Lämmer, S., Gehlsen, B. & Helbing, D. Scaling laws in the spatial structure of          Additional information
+    urban road networks. Phys. A Stat. Mech. Appl. 363, 89–95 (2006).                        Supplementary Information accompanies this paper at http://www.nature.com/
+28. Rosvall, M., Trusina, A., Minnhagen, P. & Sneppen, K. Networks and cities: An            naturecommunications
+    information perspective. Phys. Rev. Lett. 94, 028701 (2005).
+29. Barthélemy, M. Spatial networks. Phys. Rep. 499, 1–101 (2011).                          Competing ﬁnancial interests: The authors declare no competing ﬁnancial interests.
+30. Braess, D., Nagurney, A. & Wakolbinger, T. On a paradox of trafﬁc planning.              Reprints and permission information is available online at http://npg.nature.com/
+    Transport. Sci. 39, 446–450 (2005).                                                      reprintsandpermissions/
+31. Van Huyck, J. B., Battalio, R. C. & Beil, R. O. Tacit coordination games, strategic
+    uncertainty, and coordination failure. Am. Econ. Rev. 80, 234–248 (1990).                How to cite this article: Çolak, S. et al. Understanding congested travel in urban areas.
+32. Roughgarden, T. & Tardos, É. How bad is selﬁsh routing? JACM 49, 236–259                Nat. Commun. 7:10793 doi: 10.1038/ncomms10793 (2016).
+    (2002).
+33. Roughgarden, T. Selﬁsh Routing and the Price of Anarchy (MIT Press, 2005).
+34. Roughgarden, T. & Tardos, É. Bounding the inefﬁciency of equilibria in                                    This work is licensed under a Creative Commons Attribution 4.0
+    nonatomic congestion games. Games Econ. Behav. 47, 389–403 (2004).                                         International License. The images or other third party material in this
+35. Vickrey, W. S. Congestion theory and transport investment. Am. Econ. Rev.                article are included in the article’s Creative Commons license, unless indicated otherwise
+    251–260 (1969).                                                                          in the credit line; if the material is not included under the Creative Commons license,
+36. Wardrop, J. G. in Proceedings of the Institution of Civil Engineers vol. 1,              users will need to obtain permission from the license holder to reproduce the material.
+    325–378, Part 2 (1952).                                                                  To view a copy of this license, visit http://creativecommons.org/licenses/by/4.0/
+
+
+
+
+8                                                                    NATURE COMMUNICATIONS | 7:10793 | DOI: 10.1038/ncomms10793 | www.nature.com/naturecommunications

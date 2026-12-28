@@ -1,0 +1,5 @@
+<?xml version='1.0' encoding='utf-8'?>
+<vehicles>
+  <vehicleType id="car_default" networkMode="car" description="Synthetic baseline car type; microscopic dynamics are handled by SUMO later." />
+  <vehicleType id="pt_bus_default" networkMode="pt" description="Placeholder abstract PT vehicle type; no transit schedule generated yet." />
+</vehicles>

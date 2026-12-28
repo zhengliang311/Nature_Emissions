@@ -1,0 +1,15 @@
+corridor_id,split,strategy,baseline_max_rho0,baseline_queue_stress,baseline_n_tls,baseline_length_m,pred_dE_whole_kg_point,pred_dE_whole_kg_lo90,pred_dE_whole_kg_hi90,pred_sign
+berlin_mitte_c02,heldout_independent,eco_ead,0.484,0.938,5,1762.5,96.146,77.06,115.231,adverse_increase
+berlin_mitte_c02,heldout_independent,eco_3ch_protected,0.484,0.938,5,1762.5,-16.221,-35.307,2.864,beneficial_saving
+berlin_mitte_c04,heldout_independent,eco_ead,0.305,0.4388,4,801.0,26.028,6.844,45.212,adverse_increase
+berlin_mitte_c04,heldout_independent,eco_3ch_protected,0.305,0.4388,4,801.0,-3.068,-22.252,16.116,beneficial_saving
+berlin_mitte_c06,heldout_independent,eco_ead,0.287,0.4025,5,957.4,20.926,1.733,40.119,adverse_increase
+berlin_mitte_c06,heldout_independent,eco_3ch_protected,0.287,0.4025,5,957.4,-2.111,-21.304,17.082,beneficial_saving
+berlin_mitte_c08,heldout_independent,eco_ead,0.245,0.3245,5,1168.3,9.965,-9.247,29.178,adverse_increase
+berlin_mitte_c08,heldout_independent,eco_3ch_protected,0.245,0.3245,5,1168.3,-0.055,-19.268,19.158,beneficial_saving
+berlin_mitte_c10,heldout_independent,eco_ead,0.201,0.2516,5,940.8,-0.281,-19.513,18.951,beneficial_saving
+berlin_mitte_c10,heldout_independent,eco_3ch_protected,0.201,0.2516,5,940.8,1.867,-17.365,21.1,adverse_increase
+berlin_mitte_c12,heldout_independent,eco_ead,0.175,0.2121,4,1601.2,-5.822,-25.065,13.421,beneficial_saving
+berlin_mitte_c12,heldout_independent,eco_3ch_protected,0.175,0.2121,4,1601.2,2.907,-16.336,22.15,adverse_increase
+berlin_mitte_c14,heldout_independent,eco_ead,0.141,0.1641,3,919.6,-12.561,-31.818,6.695,beneficial_saving
+berlin_mitte_c14,heldout_independent,eco_3ch_protected,0.141,0.1641,3,919.6,4.171,-15.086,23.428,adverse_increase

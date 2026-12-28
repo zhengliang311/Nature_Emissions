@@ -1,0 +1,559 @@
+{
+  "generated_at": "2026-07-02T16:18:29+0800",
+  "purpose": "Remote source inventory before pulling raw experiment outputs to 311linux.",
+  "sources": [
+    {
+      "label": "cpu1",
+      "host": "<REDACTED_INTERNAL_SSH_HOST>",
+      "port": 22945,
+      "user": "erzhu419",
+      "os_type": "windows",
+      "status": "inventoried",
+      "notes": "Traffic Building CPU1 / jtl110cpu. Old C: path is a junction; use F: migrated path to avoid double-counting.",
+      "roots": [
+        {
+          "root_path": "F:\\\\migrated_from_C\\\\Users\\\\erzhu419\\\\Nature_Emissions_cpu1_d159583_20260605_115807",
+          "exists": true,
+          "root_stats": {
+            "files": 14036,
+            "bytes": 57814113066
+          },
+          "run_dirs": [
+            {
+              "name": "phase3_open_berlin_panel_cpu1_b3_policy_cost_proxy_seed_sweep_v1",
+              "path": "F:\\migrated_from_C\\Users\\erzhu419\\Nature_Emissions_cpu1_d159583_20260605_115807\\05_experiment_runs\\phase3_open_berlin_panel_cpu1_b3_policy_cost_proxy_seed_sweep_v1",
+              "files": 3751,
+              "bytes": 17427556778
+            },
+            {
+              "name": "phase3_open_berlin_panel_cpu1_b3_20it_v5_offline_inputs",
+              "path": "F:\\migrated_from_C\\Users\\erzhu419\\Nature_Emissions_cpu1_d159583_20260605_115807\\05_experiment_runs\\phase3_open_berlin_panel_cpu1_b3_20it_v5_offline_inputs",
+              "files": 2355,
+              "bytes": 11345503049
+            },
+            {
+              "name": "phase3_open_berlin_panel_cpu1_b3_policy_cost_proxy_mvp_v1",
+              "path": "F:\\migrated_from_C\\Users\\erzhu419\\Nature_Emissions_cpu1_d159583_20260605_115807\\05_experiment_runs\\phase3_open_berlin_panel_cpu1_b3_policy_cost_proxy_mvp_v1",
+              "files": 1095,
+              "bytes": 5021577583
+            },
+            {
+              "name": "phase3_open_berlin_panel_stage2b_behavior_20it_v1",
+              "path": "F:\\migrated_from_C\\Users\\erzhu419\\Nature_Emissions_cpu1_d159583_20260605_115807\\05_experiment_runs\\phase3_open_berlin_panel_stage2b_behavior_20it_v1",
+              "files": 469,
+              "bytes": 2246612838
+            },
+            {
+              "name": "phase3_open_berlin_panel_cpu1_b3_20it_v5_partial_guard001_runtime",
+              "path": "F:\\migrated_from_C\\Users\\erzhu419\\Nature_Emissions_cpu1_d159583_20260605_115807\\05_experiment_runs\\phase3_open_berlin_panel_cpu1_b3_20it_v5_partial_guard001_runtime",
+              "files": 376,
+              "bytes": 1750549015
+            },
+            {
+              "name": "phase3_open_berlin_panel_cpu1_b3_20it_v5_partial_guard010_runtime",
+              "path": "F:\\migrated_from_C\\Users\\erzhu419\\Nature_Emissions_cpu1_d159583_20260605_115807\\05_experiment_runs\\phase3_open_berlin_panel_cpu1_b3_20it_v5_partial_guard010_runtime",
+              "files": 376,
+              "bytes": 1749876765
+            },
+            {
+              "name": "phase3_open_berlin_panel_cpu1_b3_20it_v5_caravail_only_runtime",
+              "path": "F:\\migrated_from_C\\Users\\erzhu419\\Nature_Emissions_cpu1_d159583_20260605_115807\\05_experiment_runs\\phase3_open_berlin_panel_cpu1_b3_20it_v5_caravail_only_runtime",
+              "files": 346,
+              "bytes": 1725592314
+            },
+            {
+              "name": "phase3_open_berlin_panel_cpu1_b3_20it_v5_car_demand_neutral_runtime",
+              "path": "F:\\migrated_from_C\\Users\\erzhu419\\Nature_Emissions_cpu1_d159583_20260605_115807\\05_experiment_runs\\phase3_open_berlin_panel_cpu1_b3_20it_v5_car_demand_neutral_runtime",
+              "files": 374,
+              "bytes": 1723327339
+            },
+            {
+              "name": "phase3_open_berlin_panel_cpu1_b3_20it_v5_partial_guardf00000_runtime",
+              "path": "F:\\migrated_from_C\\Users\\erzhu419\\Nature_Emissions_cpu1_d159583_20260605_115807\\05_experiment_runs\\phase3_open_berlin_panel_cpu1_b3_20it_v5_partial_guardf00000_runtime",
+              "files": 263,
+              "bytes": 1378090409
+            },
+            {
+              "name": "phase3_open_berlin_panel_cpu1_b3_20it_v5_partial_guardf00001_runtime",
+              "path": "F:\\migrated_from_C\\Users\\erzhu419\\Nature_Emissions_cpu1_d159583_20260605_115807\\05_experiment_runs\\phase3_open_berlin_panel_cpu1_b3_20it_v5_partial_guardf00001_runtime",
+              "files": 263,
+              "bytes": 1378064942
+            },
+            {
+              "name": "phase3_open_berlin_panel_cpu1_b3_20it_v5_partial_guardf0001_runtime",
+              "path": "F:\\migrated_from_C\\Users\\erzhu419\\Nature_Emissions_cpu1_d159583_20260605_115807\\05_experiment_runs\\phase3_open_berlin_panel_cpu1_b3_20it_v5_partial_guardf0001_runtime",
+              "files": 263,
+              "bytes": 1377838638
+            },
+            {
+              "name": "phase3_open_berlin_panel_cpu1_b3_20it_v5_warmstart_rawplans_control",
+              "path": "F:\\migrated_from_C\\Users\\erzhu419\\Nature_Emissions_cpu1_d159583_20260605_115807\\05_experiment_runs\\phase3_open_berlin_panel_cpu1_b3_20it_v5_warmstart_rawplans_control",
+              "files": 259,
+              "bytes": 1269116248
+            },
+            {
+              "name": "phase3_open_berlin_panel_cpu1_b3_policy_cost_proxy_narrow_v7",
+              "path": "F:\\migrated_from_C\\Users\\erzhu419\\Nature_Emissions_cpu1_d159583_20260605_115807\\05_experiment_runs\\phase3_open_berlin_panel_cpu1_b3_policy_cost_proxy_narrow_v7",
+              "files": 259,
+              "bytes": 1266160757
+            },
+            {
+              "name": "phase3_open_berlin_panel_cpu1_b3_policy_cost_proxy_narrow_v4",
+              "path": "F:\\migrated_from_C\\Users\\erzhu419\\Nature_Emissions_cpu1_d159583_20260605_115807\\05_experiment_runs\\phase3_open_berlin_panel_cpu1_b3_policy_cost_proxy_narrow_v4",
+              "files": 259,
+              "bytes": 1266115681
+            },
+            {
+              "name": "phase3_open_berlin_panel_cpu1_b3_policy_cost_proxy_narrow_v5",
+              "path": "F:\\migrated_from_C\\Users\\erzhu419\\Nature_Emissions_cpu1_d159583_20260605_115807\\05_experiment_runs\\phase3_open_berlin_panel_cpu1_b3_policy_cost_proxy_narrow_v5",
+              "files": 258,
+              "bytes": 1265977173
+            },
+            {
+              "name": "phase3_open_berlin_panel_cpu1_b3_policy_cost_proxy_narrow_v6",
+              "path": "F:\\migrated_from_C\\Users\\erzhu419\\Nature_Emissions_cpu1_d159583_20260605_115807\\05_experiment_runs\\phase3_open_berlin_panel_cpu1_b3_policy_cost_proxy_narrow_v6",
+              "files": 259,
+              "bytes": 1265971496
+            },
+            {
+              "name": "phase3_real_road_hybrid_stage2c_behavior_guard_v1",
+              "path": "F:\\migrated_from_C\\Users\\erzhu419\\Nature_Emissions_cpu1_d159583_20260605_115807\\05_experiment_runs\\phase3_real_road_hybrid_stage2c_behavior_guard_v1",
+              "files": 249,
+              "bytes": 1128953930
+            },
+            {
+              "name": "phase3_remote_cpu1_smoke_v1",
+              "path": "F:\\migrated_from_C\\Users\\erzhu419\\Nature_Emissions_cpu1_d159583_20260605_115807\\05_experiment_runs\\phase3_remote_cpu1_smoke_v1",
+              "files": 205,
+              "bytes": 720252394
+            },
+            {
+              "name": "phase3_open_berlin_panel_cpu1_b3_policy_cost_proxy_narrow_v3_smoke",
+              "path": "F:\\migrated_from_C\\Users\\erzhu419\\Nature_Emissions_cpu1_d159583_20260605_115807\\05_experiment_runs\\phase3_open_berlin_panel_cpu1_b3_policy_cost_proxy_narrow_v3_smoke",
+              "files": 131,
+              "bytes": 505327841
+            },
+            {
+              "name": "phase2_matsim_open_berlin_smoke",
+              "path": "F:\\migrated_from_C\\Users\\erzhu419\\Nature_Emissions_cpu1_d159583_20260605_115807\\05_experiment_runs\\phase2_matsim_open_berlin_smoke",
+              "files": 9,
+              "bytes": 413546530
+            },
+            {
+              "name": "phase3_open_berlin_panel_stage2a_micro_only_v1",
+              "path": "F:\\migrated_from_C\\Users\\erzhu419\\Nature_Emissions_cpu1_d159583_20260605_115807\\05_experiment_runs\\phase3_open_berlin_panel_stage2a_micro_only_v1",
+              "files": 119,
+              "bytes": 372696786
+            },
+            {
+              "name": "phase3_outer_loop_feedback_mvp",
+              "path": "F:\\migrated_from_C\\Users\\erzhu419\\Nature_Emissions_cpu1_d159583_20260605_115807\\05_experiment_runs\\phase3_outer_loop_feedback_mvp",
+              "files": 369,
+              "bytes": 27763219
+            },
+            {
+              "name": "phase3_open_berlin_outside_mitte_osm_strategy_gate_1079247911_v1",
+              "path": "F:\\migrated_from_C\\Users\\erzhu419\\Nature_Emissions_cpu1_d159583_20260605_115807\\05_experiment_runs\\phase3_open_berlin_outside_mitte_osm_strategy_gate_1079247911_v1",
+              "files": 64,
+              "bytes": 21778350
+            },
+            {
+              "name": "phase3_real_road_multi_bottleneck_smoke_v1",
+              "path": "F:\\migrated_from_C\\Users\\erzhu419\\Nature_Emissions_cpu1_d159583_20260605_115807\\05_experiment_runs\\phase3_real_road_multi_bottleneck_smoke_v1",
+              "files": 54,
+              "bytes": 11105930
+            },
+            {
+              "name": "phase3_real_road_micro_emissions_calibration_v1",
+              "path": "F:\\migrated_from_C\\Users\\erzhu419\\Nature_Emissions_cpu1_d159583_20260605_115807\\05_experiment_runs\\phase3_real_road_micro_emissions_calibration_v1",
+              "files": 97,
+              "bytes": 8999974
+            },
+            {
+              "name": "phase3_open_berlin_outside_mitte_osm_cutout_1079247911_v1",
+              "path": "F:\\migrated_from_C\\Users\\erzhu419\\Nature_Emissions_cpu1_d159583_20260605_115807\\05_experiment_runs\\phase3_open_berlin_outside_mitte_osm_cutout_1079247911_v1",
+              "files": 27,
+              "bytes": 7157018
+            },
+            {
+              "name": "phase3_open_berlin_panel_cpu1_b3_20it_v5_foreground",
+              "path": "F:\\migrated_from_C\\Users\\erzhu419\\Nature_Emissions_cpu1_d159583_20260605_115807\\05_experiment_runs\\phase3_open_berlin_panel_cpu1_b3_20it_v5_foreground",
+              "files": 15,
+              "bytes": 4757074
+            },
+            {
+              "name": "phase3_open_berlin_panel_stage2_input_v5_p025",
+              "path": "F:\\migrated_from_C\\Users\\erzhu419\\Nature_Emissions_cpu1_d159583_20260605_115807\\05_experiment_runs\\phase3_open_berlin_panel_stage2_input_v5_p025",
+              "files": 13,
+              "bytes": 4738250
+            },
+            {
+              "name": "phase3_open_berlin_panel_stage2_input_v5",
+              "path": "F:\\migrated_from_C\\Users\\erzhu419\\Nature_Emissions_cpu1_d159583_20260605_115807\\05_experiment_runs\\phase3_open_berlin_panel_stage2_input_v5",
+              "files": 13,
+              "bytes": 4728527
+            },
+            {
+              "name": "phase3_open_berlin_panel_stage2_input_v1",
+              "path": "F:\\migrated_from_C\\Users\\erzhu419\\Nature_Emissions_cpu1_d159583_20260605_115807\\05_experiment_runs\\phase3_open_berlin_panel_stage2_input_v1",
+              "files": 16,
+              "bytes": 3576587
+            },
+            {
+              "name": "phase3_real_road_literature_eco_controllers_queue_refine_pilot_v2",
+              "path": "F:\\migrated_from_C\\Users\\erzhu419\\Nature_Emissions_cpu1_d159583_20260605_115807\\05_experiment_runs\\phase3_real_road_literature_eco_controllers_queue_refine_pilot_v2",
+              "files": 18,
+              "bytes": 3144221
+            },
+            {
+              "name": "phase3_real_road_literature_eco_controllers_queue_refine_penetration_p025_v1",
+              "path": "F:\\migrated_from_C\\Users\\erzhu419\\Nature_Emissions_cpu1_d159583_20260605_115807\\05_experiment_runs\\phase3_real_road_literature_eco_controllers_queue_refine_penetration_p025_v1",
+              "files": 16,
+              "bytes": 3133414
+            },
+            {
+              "name": "phase3_open_berlin_outside_mitte_cutout_1079247911_v1",
+              "path": "F:\\migrated_from_C\\Users\\erzhu419\\Nature_Emissions_cpu1_d159583_20260605_115807\\05_experiment_runs\\phase3_open_berlin_outside_mitte_cutout_1079247911_v1",
+              "files": 14,
+              "bytes": 2967381
+            },
+            {
+              "name": "phase3_real_road_hybrid_stage2_input_v1",
+              "path": "F:\\migrated_from_C\\Users\\erzhu419\\Nature_Emissions_cpu1_d159583_20260605_115807\\05_experiment_runs\\phase3_real_road_hybrid_stage2_input_v1",
+              "files": 10,
+              "bytes": 1512369
+            },
+            {
+              "name": "phase3_real_road_b1b2b3_amf_input_v1",
+              "path": "F:\\migrated_from_C\\Users\\erzhu419\\Nature_Emissions_cpu1_d159583_20260605_115807\\05_experiment_runs\\phase3_real_road_b1b2b3_amf_input_v1",
+              "files": 8,
+              "bytes": 1483173
+            },
+            {
+              "name": "phase3_real_road_canonical_bottleneck_60333313_v1",
+              "path": "F:\\migrated_from_C\\Users\\erzhu419\\Nature_Emissions_cpu1_d159583_20260605_115807\\05_experiment_runs\\phase3_real_road_canonical_bottleneck_60333313_v1",
+              "files": 32,
+              "bytes": 1235847
+            },
+            {
+              "name": "phase3_real_road_mitte_spine",
+              "path": "F:\\migrated_from_C\\Users\\erzhu419\\Nature_Emissions_cpu1_d159583_20260605_115807\\05_experiment_runs\\phase3_real_road_mitte_spine",
+              "files": 13,
+              "bytes": 1199431
+            },
+            {
+              "name": "phase3_real_road_hybrid_strategy_gate_v1",
+              "path": "F:\\migrated_from_C\\Users\\erzhu419\\Nature_Emissions_cpu1_d159583_20260605_115807\\05_experiment_runs\\phase3_real_road_hybrid_strategy_gate_v1",
+              "files": 9,
+              "bytes": 974316
+            },
+            {
+              "name": "phase1_sumo_micro_mechanism",
+              "path": "F:\\migrated_from_C\\Users\\erzhu419\\Nature_Emissions_cpu1_d159583_20260605_115807\\05_experiment_runs\\phase1_sumo_micro_mechanism",
+              "files": 12,
+              "bytes": 595940
+            },
+            {
+              "name": "phase3_real_road_hybrid_stage2c_guard_inputs_v1",
+              "path": "F:\\migrated_from_C\\Users\\erzhu419\\Nature_Emissions_cpu1_d159583_20260605_115807\\05_experiment_runs\\phase3_real_road_hybrid_stage2c_guard_inputs_v1",
+              "files": 2,
+              "bytes": 465489
+            },
+            {
+              "name": "phase3_real_road_b123_time_windowed_feedback_v1",
+              "path": "F:\\migrated_from_C\\Users\\erzhu419\\Nature_Emissions_cpu1_d159583_20260605_115807\\05_experiment_runs\\phase3_real_road_b123_time_windowed_feedback_v1",
+              "files": 59,
+              "bytes": 329105
+            },
+            {
+              "name": "phase3_open_berlin_panel_cpu1_b3_20it_v5_summary_diag",
+              "path": "F:\\migrated_from_C\\Users\\erzhu419\\Nature_Emissions_cpu1_d159583_20260605_115807\\05_experiment_runs\\phase3_open_berlin_panel_cpu1_b3_20it_v5_summary_diag",
+              "files": 5,
+              "bytes": 213523
+            },
+            {
+              "name": "phase3_real_road_hybrid_stage2a_micro_only_v1",
+              "path": "F:\\migrated_from_C\\Users\\erzhu419\\Nature_Emissions_cpu1_d159583_20260605_115807\\05_experiment_runs\\phase3_real_road_hybrid_stage2a_micro_only_v1",
+              "files": 19,
+              "bytes": 102547
+            },
+            {
+              "name": "phase3_real_road_actual_demand_sumo_replacement_v2",
+              "path": "F:\\migrated_from_C\\Users\\erzhu419\\Nature_Emissions_cpu1_d159583_20260605_115807\\05_experiment_runs\\phase3_real_road_actual_demand_sumo_replacement_v2",
+              "files": 7,
+              "bytes": 82534
+            },
+            {
+              "name": "phase3_real_road_b123_primary_correction_v1",
+              "path": "F:\\migrated_from_C\\Users\\erzhu419\\Nature_Emissions_cpu1_d159583_20260605_115807\\05_experiment_runs\\phase3_real_road_b123_primary_correction_v1",
+              "files": 28,
+              "bytes": 57656
+            },
+            {
+              "name": "phase3_remote_cpu1_stage2a_weaker_p100_v1",
+              "path": "F:\\migrated_from_C\\Users\\erzhu419\\Nature_Emissions_cpu1_d159583_20260605_115807\\05_experiment_runs\\phase3_remote_cpu1_stage2a_weaker_p100_v1",
+              "files": 3,
+              "bytes": 32984
+            },
+            {
+              "name": "phase3_open_berlin_panel_cpu1_b3_20it_v5_demand_neutral_boundary",
+              "path": "F:\\migrated_from_C\\Users\\erzhu419\\Nature_Emissions_cpu1_d159583_20260605_115807\\05_experiment_runs\\phase3_open_berlin_panel_cpu1_b3_20it_v5_demand_neutral_boundary",
+              "files": 4,
+              "bytes": 24744
+            },
+            {
+              "name": "phase3_real_road_literature_eco_controllers_gate_v2",
+              "path": "F:\\migrated_from_C\\Users\\erzhu419\\Nature_Emissions_cpu1_d159583_20260605_115807\\05_experiment_runs\\phase3_real_road_literature_eco_controllers_gate_v2",
+              "files": 7,
+              "bytes": 21454
+            },
+            {
+              "name": "phase3_real_road_literature_eco_controllers_queue_refine_intensity_p025_close80_v1",
+              "path": "F:\\migrated_from_C\\Users\\erzhu419\\Nature_Emissions_cpu1_d159583_20260605_115807\\05_experiment_runs\\phase3_real_road_literature_eco_controllers_queue_refine_intensity_p025_close80_v1",
+              "files": 7,
+              "bytes": 14737
+            },
+            {
+              "name": "phase3_real_road_literature_eco_controllers_queue_refine_intensity_p025_drop050_hold10_v1",
+              "path": "F:\\migrated_from_C\\Users\\erzhu419\\Nature_Emissions_cpu1_d159583_20260605_115807\\05_experiment_runs\\phase3_real_road_literature_eco_controllers_queue_refine_intensity_p025_drop050_hold10_v1",
+              "files": 7,
+              "bytes": 14723
+            },
+            {
+              "name": "phase3_real_road_literature_eco_controllers_queue_refine_penetration_p050_v1",
+              "path": "F:\\migrated_from_C\\Users\\erzhu419\\Nature_Emissions_cpu1_d159583_20260605_115807\\05_experiment_runs\\phase3_real_road_literature_eco_controllers_queue_refine_penetration_p050_v1",
+              "files": 7,
+              "bytes": 14696
+            },
+            {
+              "name": "phase3_real_road_literature_eco_controllers_queue_refine_intensity_p025_drop025_hold20_v1",
+              "path": "F:\\migrated_from_C\\Users\\erzhu419\\Nature_Emissions_cpu1_d159583_20260605_115807\\05_experiment_runs\\phase3_real_road_literature_eco_controllers_queue_refine_intensity_p025_drop025_hold20_v1",
+              "files": 7,
+              "bytes": 14684
+            },
+            {
+              "name": "phase3_real_road_literature_eco_controllers_queue_refine_pilot_v1",
+              "path": "F:\\migrated_from_C\\Users\\erzhu419\\Nature_Emissions_cpu1_d159583_20260605_115807\\05_experiment_runs\\phase3_real_road_literature_eco_controllers_queue_refine_pilot_v1",
+              "files": 7,
+              "bytes": 14649
+            },
+            {
+              "name": "phase3_real_road_literature_eco_controllers_queue_refine_intensity_p025_guardup_v1",
+              "path": "F:\\migrated_from_C\\Users\\erzhu419\\Nature_Emissions_cpu1_d159583_20260605_115807\\05_experiment_runs\\phase3_real_road_literature_eco_controllers_queue_refine_intensity_p025_guardup_v1",
+              "files": 7,
+              "bytes": 14644
+            },
+            {
+              "name": "phase3_real_road_literature_eco_controllers_queue_refine_penetration_p075_v1",
+              "path": "F:\\migrated_from_C\\Users\\erzhu419\\Nature_Emissions_cpu1_d159583_20260605_115807\\05_experiment_runs\\phase3_real_road_literature_eco_controllers_queue_refine_penetration_p075_v1",
+              "files": 7,
+              "bytes": 14626
+            },
+            {
+              "name": "phase3_real_road_literature_eco_controllers_queue_refine_penetration_p010_v1",
+              "path": "F:\\migrated_from_C\\Users\\erzhu419\\Nature_Emissions_cpu1_d159583_20260605_115807\\05_experiment_runs\\phase3_real_road_literature_eco_controllers_queue_refine_penetration_p010_v1",
+              "files": 7,
+              "bytes": 14608
+            },
+            {
+              "name": "phase3_real_road_literature_eco_controllers_gate_v1",
+              "path": "F:\\migrated_from_C\\Users\\erzhu419\\Nature_Emissions_cpu1_d159583_20260605_115807\\05_experiment_runs\\phase3_real_road_literature_eco_controllers_gate_v1",
+              "files": 6,
+              "bytes": 12836
+            },
+            {
+              "name": "phase3_real_road_literature_eco_controllers_runtime_check_v1",
+              "path": "F:\\migrated_from_C\\Users\\erzhu419\\Nature_Emissions_cpu1_d159583_20260605_115807\\05_experiment_runs\\phase3_real_road_literature_eco_controllers_runtime_check_v1",
+              "files": 7,
+              "bytes": 11249
+            },
+            {
+              "name": "phase3_open_berlin_outside_mitte_cutout_queue_v1",
+              "path": "F:\\migrated_from_C\\Users\\erzhu419\\Nature_Emissions_cpu1_d159583_20260605_115807\\05_experiment_runs\\phase3_open_berlin_outside_mitte_cutout_queue_v1",
+              "files": 3,
+              "bytes": 7982
+            },
+            {
+              "name": "phase3_real_road_literature_eco_controllers_v2_dry_run",
+              "path": "F:\\migrated_from_C\\Users\\erzhu419\\Nature_Emissions_cpu1_d159583_20260605_115807\\05_experiment_runs\\phase3_real_road_literature_eco_controllers_v2_dry_run",
+              "files": 7,
+              "bytes": 7762
+            },
+            {
+              "name": "phase3_open_berlin_panel_cpu1_b3_policy_cost_proxy_narrow_v1",
+              "path": "F:\\migrated_from_C\\Users\\erzhu419\\Nature_Emissions_cpu1_d159583_20260605_115807\\05_experiment_runs\\phase3_open_berlin_panel_cpu1_b3_policy_cost_proxy_narrow_v1",
+              "files": 2,
+              "bytes": 7664
+            },
+            {
+              "name": "phase3_real_road_b123_wrapper_smoke_v1",
+              "path": "F:\\migrated_from_C\\Users\\erzhu419\\Nature_Emissions_cpu1_d159583_20260605_115807\\05_experiment_runs\\phase3_real_road_b123_wrapper_smoke_v1",
+              "files": 3,
+              "bytes": 7530
+            },
+            {
+              "name": "phase3_real_road_literature_eco_controllers_v1",
+              "path": "F:\\migrated_from_C\\Users\\erzhu419\\Nature_Emissions_cpu1_d159583_20260605_115807\\05_experiment_runs\\phase3_real_road_literature_eco_controllers_v1",
+              "files": 7,
+              "bytes": 6966
+            },
+            {
+              "name": "phase2_matsim_synthetic_smoke",
+              "path": "F:\\migrated_from_C\\Users\\erzhu419\\Nature_Emissions_cpu1_d159583_20260605_115807\\05_experiment_runs\\phase2_matsim_synthetic_smoke",
+              "files": 2,
+              "bytes": 6639
+            },
+            {
+              "name": "phase2_matsim_synthetic_behavior_ablation",
+              "path": "F:\\migrated_from_C\\Users\\erzhu419\\Nature_Emissions_cpu1_d159583_20260605_115807\\05_experiment_runs\\phase2_matsim_synthetic_behavior_ablation",
+              "files": 2,
+              "bytes": 6381
+            },
+            {
+              "name": "phase3_remote_cpu1_stage2a_launch_logs",
+              "path": "F:\\migrated_from_C\\Users\\erzhu419\\Nature_Emissions_cpu1_d159583_20260605_115807\\05_experiment_runs\\phase3_remote_cpu1_stage2a_launch_logs",
+              "files": 6,
+              "bytes": 2606
+            },
+            {
+              "name": "server_logs",
+              "path": "F:\\migrated_from_C\\Users\\erzhu419\\Nature_Emissions_cpu1_d159583_20260605_115807\\05_experiment_runs\\server_logs",
+              "files": 6,
+              "bytes": 1518
+            },
+            {
+              "name": "phase3_open_berlin_panel_cpu1_b3_policy_cost_proxy_narrow_v2",
+              "path": "F:\\migrated_from_C\\Users\\erzhu419\\Nature_Emissions_cpu1_d159583_20260605_115807\\05_experiment_runs\\phase3_open_berlin_panel_cpu1_b3_policy_cost_proxy_narrow_v2",
+              "files": 2,
+              "bytes": 1371
+            },
+            {
+              "name": "phase3_open_berlin_panel_cpu1_b3_policy_cost_proxy_narrow_v3",
+              "path": "F:\\migrated_from_C\\Users\\erzhu419\\Nature_Emissions_cpu1_d159583_20260605_115807\\05_experiment_runs\\phase3_open_berlin_panel_cpu1_b3_policy_cost_proxy_narrow_v3",
+              "files": 3,
+              "bytes": 1371
+            },
+            {
+              "name": "phase3_open_berlin_panel_cpu1_b3_20it_v5_server",
+              "path": "F:\\migrated_from_C\\Users\\erzhu419\\Nature_Emissions_cpu1_d159583_20260605_115807\\05_experiment_runs\\phase3_open_berlin_panel_cpu1_b3_20it_v5_server",
+              "files": 1,
+              "bytes": 1022
+            },
+            {
+              "name": "phase3_open_berlin_panel_cpu1_b3_20it_v5",
+              "path": "F:\\migrated_from_C\\Users\\erzhu419\\Nature_Emissions_cpu1_d159583_20260605_115807\\05_experiment_runs\\phase3_open_berlin_panel_cpu1_b3_20it_v5",
+              "files": 1,
+              "bytes": 1022
+            },
+            {
+              "name": "phase3_real_road_hybrid_stage2c_behavior_guard_v2",
+              "path": "F:\\migrated_from_C\\Users\\erzhu419\\Nature_Emissions_cpu1_d159583_20260605_115807\\05_experiment_runs\\phase3_real_road_hybrid_stage2c_behavior_guard_v2",
+              "files": 3,
+              "bytes": 11
+            }
+          ]
+        }
+      ],
+      "elapsed_sec": 3.516
+    },
+    {
+      "label": "gpu1",
+      "host": "<REDACTED_INTERNAL_SSH_HOST>",
+      "port": 22916,
+      "user": "erzhu419",
+      "os_type": "linux",
+      "status": "inventoried",
+      "notes": "Traffic Building GPU1 / jtl110gpu. Path confirmed by project logs.",
+      "roots": [
+        {
+          "root_path": "/home/erzhu419/Nature_Emissions_gpu1_balanced_p100_20260605_153448",
+          "exists": true,
+          "root_stats": {
+            "files": 1510,
+            "bytes": 7431988187
+          },
+          "run_dirs": [
+            {
+              "name": "phase3_remote_gpu1_stage2c_routeguard050_v1",
+              "path": "/home/erzhu419/Nature_Emissions_gpu1_balanced_p100_20260605_153448/05_experiment_runs/phase3_remote_gpu1_stage2c_routeguard050_v1",
+              "files": 716,
+              "bytes": 3207424906
+            },
+            {
+              "name": "phase3_open_berlin_panel_gpu1_b3_20it_v1",
+              "path": "/home/erzhu419/Nature_Emissions_gpu1_balanced_p100_20260605_153448/05_experiment_runs/phase3_open_berlin_panel_gpu1_b3_20it_v1",
+              "files": 242,
+              "bytes": 1128605793
+            },
+            {
+              "name": "phase3_remote_gpu1_stage2a_weaker_p100_v1",
+              "path": "/home/erzhu419/Nature_Emissions_gpu1_balanced_p100_20260605_153448/05_experiment_runs/phase3_remote_gpu1_stage2a_weaker_p100_v1",
+              "files": 238,
+              "bytes": 1128533491
+            },
+            {
+              "name": "phase3_remote_gpu1_stage2a_balanced_p100_v1",
+              "path": "/home/erzhu419/Nature_Emissions_gpu1_balanced_p100_20260605_153448/05_experiment_runs/phase3_remote_gpu1_stage2a_balanced_p100_v1",
+              "files": 234,
+              "bytes": 1122866176
+            },
+            {
+              "name": "phase3_real_road_b123_primary_correction_v1",
+              "path": "/home/erzhu419/Nature_Emissions_gpu1_balanced_p100_20260605_153448/05_experiment_runs/phase3_real_road_b123_primary_correction_v1",
+              "files": 2,
+              "bytes": 288851219
+            },
+            {
+              "name": "phase2_matsim_open_berlin_smoke",
+              "path": "/home/erzhu419/Nature_Emissions_gpu1_balanced_p100_20260605_153448/05_experiment_runs/phase2_matsim_open_berlin_smoke",
+              "files": 6,
+              "bytes": 138433105
+            },
+            {
+              "name": "phase3_open_berlin_panel_stage2_input_v5",
+              "path": "/home/erzhu419/Nature_Emissions_gpu1_balanced_p100_20260605_153448/05_experiment_runs/phase3_open_berlin_panel_stage2_input_v5",
+              "files": 13,
+              "bytes": 4728527
+            },
+            {
+              "name": "phase3_open_berlin_panel_stage2_input_v1",
+              "path": "/home/erzhu419/Nature_Emissions_gpu1_balanced_p100_20260605_153448/05_experiment_runs/phase3_open_berlin_panel_stage2_input_v1",
+              "files": 16,
+              "bytes": 3576587
+            },
+            {
+              "name": "phase3_real_road_hybrid_stage2_input_v1",
+              "path": "/home/erzhu419/Nature_Emissions_gpu1_balanced_p100_20260605_153448/05_experiment_runs/phase3_real_road_hybrid_stage2_input_v1",
+              "files": 10,
+              "bytes": 1512369
+            },
+            {
+              "name": "phase3_real_road_multi_bottleneck_smoke_v1",
+              "path": "/home/erzhu419/Nature_Emissions_gpu1_balanced_p100_20260605_153448/05_experiment_runs/phase3_real_road_multi_bottleneck_smoke_v1",
+              "files": 2,
+              "bytes": 671518
+            },
+            {
+              "name": "phase3_open_berlin_panel_gpu1_b3_20it_v5",
+              "path": "/home/erzhu419/Nature_Emissions_gpu1_balanced_p100_20260605_153448/05_experiment_runs/phase3_open_berlin_panel_gpu1_b3_20it_v5",
+              "files": 0,
+              "bytes": 0
+            }
+          ]
+        }
+      ],
+      "elapsed_sec": 1.048
+    }
+  ],
+  "unconfirmed_sources": [
+    "gpu2",
+    "cpu2",
+    "node001",
+    "node002",
+    "node003",
+    "node004",
+    "node005",
+    "node006",
+    "node007"
+  ]
+}

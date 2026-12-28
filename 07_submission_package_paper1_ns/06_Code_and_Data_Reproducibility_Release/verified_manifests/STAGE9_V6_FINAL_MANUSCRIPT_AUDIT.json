@@ -1,0 +1,114 @@
+{
+  "code_formula_alignment": {
+    "all_passed": true,
+    "checks": [
+      {
+        "name": "frozen_stage1_2_sha256",
+        "ok": true,
+        "detail": "86509c486368dcc805b92964ee0f497b3fa8bae9c9c66a551ea6aa76737049d3"
+      },
+      {
+        "name": "green_phase_release_contrast",
+        "ok": true,
+        "detail": "orig=(11.2, green_ead_tail_glide), protected=(None, green_3ch_full_native)"
+      },
+      {
+        "name": "pregreen_4p5s_release",
+        "ok": true,
+        "detail": "3ch=(None, red_ch3_pregreen_close_native), pure_red=(None, red_fast_native)"
+      },
+      {
+        "name": "platoon_gap_guard_2p6s",
+        "ok": true,
+        "detail": "3ch=(None, red_ch3_platoon_cohesion_native), pure_red=(11.2, red_greenwave_fuelcut)"
+      },
+      {
+        "name": "lean4_formal_proofs_no_sorry",
+        "ok": true,
+        "detail": "E:\\papers\\Nature_Emissions\\scripts\\stage8_v5_remediation\\FormalCapacityAndEmissionLaws.lean"
+      }
+    ]
+  },
+  "main_manuscript": {
+    "file": "07_submission_package_paper1_ns\\01_Main_Manuscript\\NS_Main_Manuscript_Submission.md",
+    "jargon_hits": [],
+    "code_var_hits": [],
+    "overclaim_hits": [],
+    "ns_limits": {
+      "title": "Local and network emission effects of eco-driving can diverge",
+      "title_words": 9,
+      "title_words_ok": true,
+      "title_chars": 61,
+      "title_chars_ok": true,
+      "abstract_words": 149,
+      "abstract_ok": true,
+      "main_text_words": 3233,
+      "main_text_ok": true,
+      "methods_words": 1409,
+      "n_references": 37,
+      "refs_ok": true
+    },
+    "passed": true
+  },
+  "supplementary_information": {
+    "file": "07_submission_package_paper1_ns\\02_Supplementary_Information\\NS_Supplementary_Information.md",
+    "jargon_hits": [],
+    "code_var_hits": [],
+    "overclaim_hits": [],
+    "passed": true
+  },
+  "source_data": {
+    "n_workbooks": 9,
+    "sheets_summary": {
+      "Source_Data_Extended_Data_Fig1.xlsx": {
+        "Panel_a_TEU_Validation": 5,
+        "Panel_b_XML_Live_Parity": 10,
+        "Panel_c_NearZero_SignCheck": 28
+      },
+      "Source_Data_Extended_Data_Fig2.xlsx": {
+        "Panel_a_1Sig_vs_6Sig": 8,
+        "Panel_b_Matched_EcoMPC": 59
+      },
+      "Source_Data_Extended_Data_Fig3.xlsx": {
+        "Panel_a_Phase2D_15seed": 53,
+        "Panel_b_Compliance": 39,
+        "Panel_c_BEV_Spillover": 19
+      },
+      "Source_Data_Extended_Data_Fig4.xlsx": {
+        "Panel_a_Berlin_1pct_10pctF": 22,
+        "Panel_b_10pct_40iter_Trace": 9,
+        "Panel_c_Leipzig_LA": 39
+      },
+      "Source_Data_Fig1.xlsx": {
+        "Panel_a_32_Berlin_Corridors": 35,
+        "Panel_b_M01_Veh_Exits": 108,
+        "Panel_b_M01_TLS_Link5": 41,
+        "Panel_c_M01_Nested_CO2": 5,
+        "Panel_d_M01_Service": 6
+      },
+      "Source_Data_Fig2.xlsx": {
+        "Panel_a_32Site_Divergence": 35,
+        "Panel_b_Inner14_Internal": 17
+      },
+      "Source_Data_Fig3.xlsx": {
+        "Panel_a_Berlin14_CommonSeed_DiD": 17,
+        "Panel_b_LuST8_Timing_DiD": 15,
+        "Panel_c_M01_Telemetry_ExactN": 9,
+        "Panel_d_Blind13_Ablation_MPC": 10
+      },
+      "Source_Data_Fig4.xlsx": {
+        "Panel_a_Outer6_Lock2_Forecast": 9,
+        "Panel_b_MidBand6_AllSeeds": 33
+      },
+      "Source_Data_Fig5.xlsx": {
+        "Panel_ac_32Site_I_N_J": 35,
+        "Panel_b_WinRate_vs_Mean": 7,
+        "Panel_d_CrossCity_Joint": 11
+      }
+    },
+    "empty_sheets": [],
+    "hardcoded_private_paths": [],
+    "passed": true
+  },
+  "all_passed": true
+}

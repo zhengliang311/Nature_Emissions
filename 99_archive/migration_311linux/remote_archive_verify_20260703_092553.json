@@ -1,0 +1,23 @@
+{
+  "generated_at": "2026-07-03T09:25:53+0800",
+  "host": "<REDACTED_INTERNAL_SSH_HOST>",
+  "port": 24856,
+  "user": "zhengliang",
+  "central_root": "/home/zhengliang/Nature_Emissions_Central",
+  "all_match": true,
+  "rows": [
+    {
+      "experiment_dir": "phase3_outer_loop_feedback_mvp",
+      "status": "match",
+      "local": {
+        "files": 25457,
+        "bytes": 2814643838
+      },
+      "remote": {
+        "files": 25457,
+        "bytes": 2814643838
+      },
+      "remote_path": "/home/zhengliang/Nature_Emissions_Central/raw_archive/local/05_experiment_runs/phase3_outer_loop_feedback_mvp"
+    }
+  ]
+}

@@ -1,0 +1,1234 @@
+{
+  "schema": "v7_5_citywide_matsim_unified_tvn_id1_v2",
+  "matsim_sample": "10pct",
+  "tol_raw": 0.01,
+  "baseline_methodology": "Exact code-path-matched TimeVariantNetwork identity (scaleFactor=1.00000) baseline per behavioural regime (F, R, A)",
+  "results": {
+    "F": {
+      "arterial_regime_counts": {
+        "regime_I_subcritical": 13809,
+        "regime_II_transitional": 3772,
+        "regime_III_critical": 3440
+      },
+      "no_eco_tvn_id1": {
+        "behavior_combination": "R0D0M0",
+        "iterations": 0,
+        "n_arterial_links": 21021,
+        "E_peak_kg": 1273802.9,
+        "E_day_car_kg": 15701069.26,
+        "E_day_with_pt_kg": 17991252.7,
+        "city_day_vkt_km": 87402124.41,
+        "city_day_vht_h": 2247669.46,
+        "mode_legs": {
+          "pt": 657772,
+          "car": 583511,
+          "truck": 29537,
+          "freight": 5459,
+          "ride": 124286,
+          "walk": 3414070,
+          "bike": 270227
+        },
+        "arterial_peak_co2_macro_kg": {
+          "regime_I_subcritical": 240760.11,
+          "regime_II_transitional": 74026.36,
+          "regime_III_critical": 122275.36
+        }
+      },
+      "no_eco_raw_no_tvn": {
+        "E_peak_kg": 1275658.71,
+        "E_day_car_kg": 15831870.21,
+        "E_day_with_pt_kg": 18122051.01,
+        "mode_legs": {
+          "pt": 657772,
+          "car": 583511,
+          "truck": 29537,
+          "freight": 5459,
+          "ride": 124286,
+          "walk": 3414070,
+          "bike": 270227
+        }
+      },
+      "strategies": {
+        "glosa_std": {
+          "strict_fp_converged": true,
+          "final_raw_fp_residual": 0.00734,
+          "outer_iters": 1,
+          "E_peak_kg": 1274685.79,
+          "E_day_car_macro_kg": 15728682.08,
+          "E_day_with_pt_macro_kg": 18018870.06,
+          "E_day_car_coupled_kg": 15737389.95,
+          "E_day_with_pt_coupled_kg": 18027577.93,
+          "delta_day_car_macro_vs_no_eco_t": 27.613,
+          "delta_day_pt_macro_vs_no_eco_t": 27.617,
+          "micro_peak_residual_t": 8.708,
+          "delta_day_car_coupled_vs_no_eco_t": 36.321,
+          "delta_day_pt_coupled_vs_no_eco_t": 36.325,
+          "city_day_vkt_km": 87401830.57,
+          "city_day_vht_h": 2253081.76,
+          "mode_legs": {
+            "pt": 657772,
+            "car": 583511,
+            "truck": 29537,
+            "freight": 5459,
+            "ride": 124286,
+            "walk": 3414070,
+            "bike": 270227
+          },
+          "link_delta_map_summary": {
+            "total_delta_peak_co2_kg": 882.89,
+            "total_delta_day_co2_kg": 27612.82
+          },
+          "trace": [
+            {
+              "outer_k": 0,
+              "lambda": 0.5,
+              "raw_fp_residual": 0.00734,
+              "alphas_raw": {
+                "regime_I_subcritical": 1.00157,
+                "regime_II_transitional": 1.00269,
+                "regime_III_critical": 1.00734
+              },
+              "fc_app": {
+                "regime_I_subcritical": 1.01,
+                "regime_II_transitional": 1.0056,
+                "regime_III_critical": 0.9949
+              },
+              "E_day_car_macro_kg": 15728682.08,
+              "E_day_with_pt_macro_kg": 18018870.06,
+              "micro_peak_residual_kg": 8707.87,
+              "E_day_with_pt_coupled_kg": 18027577.93
+            }
+          ],
+          "delta_vs_no_tvn_legacy": {
+            "peak_macro_kg": -972.92,
+            "day_pt_coupled_t": -94.473
+          },
+          "delta_peak_macro_t": 0.8829,
+          "delta_peak_coupled_t": 9.5909,
+          "delta_car_legs_vs_tvn_id1": 0,
+          "delta_pt_legs_vs_tvn_id1": 0
+        },
+        "glidepath_ead": {
+          "strict_fp_converged": true,
+          "final_raw_fp_residual": 0.004,
+          "outer_iters": 1,
+          "E_peak_kg": 1276640.89,
+          "E_day_car_macro_kg": 15750234.63,
+          "E_day_with_pt_macro_kg": 18040415.47,
+          "E_day_car_coupled_kg": 15752347.58,
+          "E_day_with_pt_coupled_kg": 18042528.41,
+          "delta_day_car_macro_vs_no_eco_t": 49.165,
+          "delta_day_pt_macro_vs_no_eco_t": 49.163,
+          "micro_peak_residual_t": 2.113,
+          "delta_day_car_coupled_vs_no_eco_t": 51.278,
+          "delta_day_pt_coupled_vs_no_eco_t": 51.276,
+          "city_day_vkt_km": 87402238.65,
+          "city_day_vht_h": 2257608.68,
+          "mode_legs": {
+            "pt": 657772,
+            "car": 583511,
+            "truck": 29537,
+            "freight": 5459,
+            "ride": 124286,
+            "walk": 3414070,
+            "bike": 270227
+          },
+          "link_delta_map_summary": {
+            "total_delta_peak_co2_kg": 2837.99,
+            "total_delta_day_co2_kg": 49165.37
+          },
+          "trace": [
+            {
+              "outer_k": 0,
+              "lambda": 0.5,
+              "raw_fp_residual": 0.004,
+              "alphas_raw": {
+                "regime_I_subcritical": 0.99939,
+                "regime_II_transitional": 1.00022,
+                "regime_III_critical": 1.004
+              },
+              "fc_app": {
+                "regime_I_subcritical": 1.0126,
+                "regime_II_transitional": 1.0069,
+                "regime_III_critical": 0.9757
+              },
+              "E_day_car_macro_kg": 15750234.63,
+              "E_day_with_pt_macro_kg": 18040415.47,
+              "micro_peak_residual_kg": 2112.95,
+              "E_day_with_pt_coupled_kg": 18042528.41
+            }
+          ],
+          "delta_vs_no_tvn_legacy": {
+            "peak_macro_kg": 982.19,
+            "day_pt_coupled_t": -79.523
+          },
+          "delta_peak_macro_t": 2.838,
+          "delta_peak_coupled_t": 4.951,
+          "delta_car_legs_vs_tvn_id1": 0,
+          "delta_pt_legs_vs_tvn_id1": 0
+        },
+        "queue_ead": {
+          "strict_fp_converged": true,
+          "final_raw_fp_residual": 0.00364,
+          "outer_iters": 1,
+          "E_peak_kg": 1276700.19,
+          "E_day_car_macro_kg": 15748549.55,
+          "E_day_with_pt_macro_kg": 18038728.73,
+          "E_day_car_coupled_kg": 15755630.26,
+          "E_day_with_pt_coupled_kg": 18045809.43,
+          "delta_day_car_macro_vs_no_eco_t": 47.48,
+          "delta_day_pt_macro_vs_no_eco_t": 47.476,
+          "micro_peak_residual_t": 7.081,
+          "delta_day_car_coupled_vs_no_eco_t": 54.561,
+          "delta_day_pt_coupled_vs_no_eco_t": 54.557,
+          "city_day_vkt_km": 87401926.57,
+          "city_day_vht_h": 2257271.87,
+          "mode_legs": {
+            "pt": 657772,
+            "car": 583511,
+            "truck": 29537,
+            "freight": 5459,
+            "ride": 124286,
+            "walk": 3414070,
+            "bike": 270227
+          },
+          "link_delta_map_summary": {
+            "total_delta_peak_co2_kg": 2897.29,
+            "total_delta_day_co2_kg": 47480.29
+          },
+          "trace": [
+            {
+              "outer_k": 0,
+              "lambda": 0.5,
+              "raw_fp_residual": 0.00364,
+              "alphas_raw": {
+                "regime_I_subcritical": 0.9989,
+                "regime_II_transitional": 0.9994,
+                "regime_III_critical": 1.00364
+              },
+              "fc_app": {
+                "regime_I_subcritical": 1.0072,
+                "regime_II_transitional": 1.0018,
+                "regime_III_critical": 0.9734
+              },
+              "E_day_car_macro_kg": 15748549.55,
+              "E_day_with_pt_macro_kg": 18038728.73,
+              "micro_peak_residual_kg": 7080.7,
+              "E_day_with_pt_coupled_kg": 18045809.43
+            }
+          ],
+          "delta_vs_no_tvn_legacy": {
+            "peak_macro_kg": 1041.49,
+            "day_pt_coupled_t": -76.242
+          },
+          "delta_peak_macro_t": 2.8973,
+          "delta_peak_coupled_t": 9.9783,
+          "delta_car_legs_vs_tvn_id1": 0,
+          "delta_pt_legs_vs_tvn_id1": 0
+        },
+        "glosa_di": {
+          "strict_fp_converged": true,
+          "final_raw_fp_residual": 0.00766,
+          "outer_iters": 1,
+          "E_peak_kg": 1274385.18,
+          "E_day_car_macro_kg": 15713507.87,
+          "E_day_with_pt_macro_kg": 18003683.42,
+          "E_day_car_coupled_kg": 15711453.22,
+          "E_day_with_pt_coupled_kg": 18001628.77,
+          "delta_day_car_macro_vs_no_eco_t": 12.439,
+          "delta_day_pt_macro_vs_no_eco_t": 12.431,
+          "micro_peak_residual_t": -2.055,
+          "delta_day_car_coupled_vs_no_eco_t": 10.384,
+          "delta_day_pt_coupled_vs_no_eco_t": 10.376,
+          "city_day_vkt_km": 87401877.36,
+          "city_day_vht_h": 2250114.09,
+          "mode_legs": {
+            "pt": 657772,
+            "car": 583511,
+            "truck": 29537,
+            "freight": 5459,
+            "ride": 124286,
+            "walk": 3414070,
+            "bike": 270227
+          },
+          "link_delta_map_summary": {
+            "total_delta_peak_co2_kg": 582.28,
+            "total_delta_day_co2_kg": 12438.61
+          },
+          "trace": [
+            {
+              "outer_k": 0,
+              "lambda": 0.5,
+              "raw_fp_residual": 0.00766,
+              "alphas_raw": {
+                "regime_I_subcritical": 1.00198,
+                "regime_II_transitional": 1.00318,
+                "regime_III_critical": 1.00766
+              },
+              "fc_app": {
+                "regime_I_subcritical": 1.0003,
+                "regime_II_transitional": 0.9998,
+                "regime_III_critical": 0.9944
+              },
+              "E_day_car_macro_kg": 15713507.87,
+              "E_day_with_pt_macro_kg": 18003683.42,
+              "micro_peak_residual_kg": -2054.65,
+              "E_day_with_pt_coupled_kg": 18001628.77
+            }
+          ],
+          "delta_vs_no_tvn_legacy": {
+            "peak_macro_kg": -1273.53,
+            "day_pt_coupled_t": -120.422
+          },
+          "delta_peak_macro_t": 0.5823,
+          "delta_peak_coupled_t": -1.4727,
+          "delta_car_legs_vs_tvn_id1": 0,
+          "delta_pt_legs_vs_tvn_id1": 0
+        },
+        "glidepath_di": {
+          "strict_fp_converged": true,
+          "final_raw_fp_residual": 0.00821,
+          "outer_iters": 1,
+          "E_peak_kg": 1273791.33,
+          "E_day_car_macro_kg": 15693059.66,
+          "E_day_with_pt_macro_kg": 17983239.22,
+          "E_day_car_coupled_kg": 15689278.18,
+          "E_day_with_pt_coupled_kg": 17979457.73,
+          "delta_day_car_macro_vs_no_eco_t": -8.01,
+          "delta_day_pt_macro_vs_no_eco_t": -8.013,
+          "micro_peak_residual_t": -3.781,
+          "delta_day_car_coupled_vs_no_eco_t": -11.791,
+          "delta_day_pt_coupled_vs_no_eco_t": -11.795,
+          "city_day_vkt_km": 87402182.8,
+          "city_day_vht_h": 2245929.08,
+          "mode_legs": {
+            "pt": 657772,
+            "car": 583511,
+            "truck": 29537,
+            "freight": 5459,
+            "ride": 124286,
+            "walk": 3414070,
+            "bike": 270227
+          },
+          "link_delta_map_summary": {
+            "total_delta_peak_co2_kg": -11.57,
+            "total_delta_day_co2_kg": -8009.6
+          },
+          "trace": [
+            {
+              "outer_k": 0,
+              "lambda": 0.5,
+              "raw_fp_residual": 0.00821,
+              "alphas_raw": {
+                "regime_I_subcritical": 1.00269,
+                "regime_II_transitional": 1.00382,
+                "regime_III_critical": 1.00821
+              },
+              "fc_app": {
+                "regime_I_subcritical": 0.9987,
+                "regime_II_transitional": 0.9975,
+                "regime_III_critical": 0.9999
+              },
+              "E_day_car_macro_kg": 15693059.66,
+              "E_day_with_pt_macro_kg": 17983239.22,
+              "micro_peak_residual_kg": -3781.49,
+              "E_day_with_pt_coupled_kg": 17979457.73
+            }
+          ],
+          "delta_vs_no_tvn_legacy": {
+            "peak_macro_kg": -1867.37,
+            "day_pt_coupled_t": -142.593
+          },
+          "delta_peak_macro_t": -0.0116,
+          "delta_peak_coupled_t": -3.7926,
+          "delta_car_legs_vs_tvn_id1": 0,
+          "delta_pt_legs_vs_tvn_id1": 0
+        },
+        "queue_di": {
+          "strict_fp_converged": true,
+          "final_raw_fp_residual": 0.00698,
+          "outer_iters": 1,
+          "E_peak_kg": 1274555.46,
+          "E_day_car_macro_kg": 15725227.47,
+          "E_day_with_pt_macro_kg": 18015400.33,
+          "E_day_car_coupled_kg": 15723796.25,
+          "E_day_with_pt_coupled_kg": 18013969.12,
+          "delta_day_car_macro_vs_no_eco_t": 24.158,
+          "delta_day_pt_macro_vs_no_eco_t": 24.148,
+          "micro_peak_residual_t": -1.431,
+          "delta_day_car_coupled_vs_no_eco_t": 22.727,
+          "delta_day_pt_coupled_vs_no_eco_t": 22.716,
+          "city_day_vkt_km": 87402106.2,
+          "city_day_vht_h": 2252372.06,
+          "mode_legs": {
+            "pt": 657772,
+            "car": 583511,
+            "truck": 29537,
+            "freight": 5459,
+            "ride": 124286,
+            "walk": 3414070,
+            "bike": 270227
+          },
+          "link_delta_map_summary": {
+            "total_delta_peak_co2_kg": 752.56,
+            "total_delta_day_co2_kg": 24158.21
+          },
+          "trace": [
+            {
+              "outer_k": 0,
+              "lambda": 0.5,
+              "raw_fp_residual": 0.00698,
+              "alphas_raw": {
+                "regime_I_subcritical": 1.00164,
+                "regime_II_transitional": 1.00231,
+                "regime_III_critical": 1.00698
+              },
+              "fc_app": {
+                "regime_I_subcritical": 0.9975,
+                "regime_II_transitional": 0.9983,
+                "regime_III_critical": 0.9917
+              },
+              "E_day_car_macro_kg": 15725227.47,
+              "E_day_with_pt_macro_kg": 18015400.33,
+              "micro_peak_residual_kg": -1431.21,
+              "E_day_with_pt_coupled_kg": 18013969.12
+            }
+          ],
+          "delta_vs_no_tvn_legacy": {
+            "peak_macro_kg": -1103.25,
+            "day_pt_coupled_t": -108.082
+          },
+          "delta_peak_macro_t": 0.7526,
+          "delta_peak_coupled_t": -0.6784,
+          "delta_car_legs_vs_tvn_id1": 0,
+          "delta_pt_legs_vs_tvn_id1": 0
+        }
+      },
+      "all_arms_strictly_converged": true
+    },
+    "R": {
+      "arterial_regime_counts": {
+        "regime_I_subcritical": 14733,
+        "regime_II_transitional": 4254,
+        "regime_III_critical": 3610
+      },
+      "no_eco_tvn_id1": {
+        "behavior_combination": "R1D0M0",
+        "iterations": 20,
+        "n_arterial_links": 22597,
+        "E_peak_kg": 1285496.51,
+        "E_day_car_kg": 15843441.4,
+        "E_day_with_pt_kg": 18134661.53,
+        "city_day_vkt_km": 89292524.0,
+        "city_day_vht_h": 2276438.09,
+        "mode_legs": {
+          "pt": 657824,
+          "car": 583509,
+          "truck": 29534,
+          "freight": 5459,
+          "ride": 124286,
+          "walk": 3414104,
+          "bike": 270227
+        },
+        "arterial_peak_co2_macro_kg": {
+          "regime_I_subcritical": 257314.51,
+          "regime_II_transitional": 85779.22,
+          "regime_III_critical": 98432.9
+        }
+      },
+      "no_eco_raw_no_tvn": {
+        "E_peak_kg": 1284373.16,
+        "E_day_car_kg": 15971178.74,
+        "E_day_with_pt_kg": 18262344.48,
+        "mode_legs": {
+          "pt": 657826,
+          "car": 583500,
+          "truck": 29533,
+          "freight": 5459,
+          "ride": 124286,
+          "walk": 3414077,
+          "bike": 270227
+        }
+      },
+      "strategies": {
+        "glosa_std": {
+          "strict_fp_converged": true,
+          "final_raw_fp_residual": 0.0029,
+          "outer_iters": 1,
+          "E_peak_kg": 1286611.91,
+          "E_day_car_macro_kg": 15893119.5,
+          "E_day_with_pt_macro_kg": 18184289.03,
+          "E_day_car_coupled_kg": 15902166.82,
+          "E_day_with_pt_coupled_kg": 18193336.35,
+          "delta_day_car_macro_vs_no_eco_t": 49.678,
+          "delta_day_pt_macro_vs_no_eco_t": 49.627,
+          "micro_peak_residual_t": 9.047,
+          "delta_day_car_coupled_vs_no_eco_t": 58.725,
+          "delta_day_pt_coupled_vs_no_eco_t": 58.675,
+          "city_day_vkt_km": 89292236.26,
+          "city_day_vht_h": 2286591.74,
+          "mode_legs": {
+            "pt": 657810,
+            "car": 583504,
+            "truck": 29533,
+            "freight": 5459,
+            "ride": 124286,
+            "walk": 3414068,
+            "bike": 270227
+          },
+          "link_delta_map_summary": {
+            "total_delta_peak_co2_kg": 1115.4,
+            "total_delta_day_co2_kg": 49678.1
+          },
+          "trace": [
+            {
+              "outer_k": 0,
+              "lambda": 0.5,
+              "raw_fp_residual": 0.0029,
+              "alphas_raw": {
+                "regime_I_subcritical": 0.99959,
+                "regime_II_transitional": 0.9971,
+                "regime_III_critical": 0.99976
+              },
+              "fc_app": {
+                "regime_I_subcritical": 1.01,
+                "regime_II_transitional": 1.0056,
+                "regime_III_critical": 0.9949
+              },
+              "E_day_car_macro_kg": 15893119.5,
+              "E_day_with_pt_macro_kg": 18184289.03,
+              "micro_peak_residual_kg": 9047.32,
+              "E_day_with_pt_coupled_kg": 18193336.35
+            }
+          ],
+          "delta_vs_no_tvn_legacy": {
+            "peak_macro_kg": 2238.75,
+            "day_pt_coupled_t": -69.008
+          },
+          "delta_peak_macro_t": 1.1154,
+          "delta_peak_coupled_t": 10.1624,
+          "delta_car_legs_vs_tvn_id1": -5,
+          "delta_pt_legs_vs_tvn_id1": -14
+        },
+        "glidepath_ead": {
+          "strict_fp_converged": true,
+          "final_raw_fp_residual": 0.00738,
+          "outer_iters": 1,
+          "E_peak_kg": 1285867.29,
+          "E_day_car_macro_kg": 15858917.57,
+          "E_day_with_pt_macro_kg": 18150180.84,
+          "E_day_car_coupled_kg": 15861086.89,
+          "E_day_with_pt_coupled_kg": 18152350.15,
+          "delta_day_car_macro_vs_no_eco_t": 15.476,
+          "delta_day_pt_macro_vs_no_eco_t": 15.519,
+          "micro_peak_residual_t": 2.169,
+          "delta_day_car_coupled_vs_no_eco_t": 17.645,
+          "delta_day_pt_coupled_vs_no_eco_t": 17.689,
+          "city_day_vkt_km": 89311091.34,
+          "city_day_vht_h": 2279025.89,
+          "mode_legs": {
+            "pt": 657811,
+            "car": 583508,
+            "truck": 29533,
+            "freight": 5459,
+            "ride": 124286,
+            "walk": 3414089,
+            "bike": 270227
+          },
+          "link_delta_map_summary": {
+            "total_delta_peak_co2_kg": 370.78,
+            "total_delta_day_co2_kg": 15476.17
+          },
+          "trace": [
+            {
+              "outer_k": 0,
+              "lambda": 0.5,
+              "raw_fp_residual": 0.00738,
+              "alphas_raw": {
+                "regime_I_subcritical": 0.99481,
+                "regime_II_transitional": 0.99723,
+                "regime_III_critical": 0.99262
+              },
+              "fc_app": {
+                "regime_I_subcritical": 1.0126,
+                "regime_II_transitional": 1.0069,
+                "regime_III_critical": 0.9757
+              },
+              "E_day_car_macro_kg": 15858917.57,
+              "E_day_with_pt_macro_kg": 18150180.84,
+              "micro_peak_residual_kg": 2169.32,
+              "E_day_with_pt_coupled_kg": 18152350.15
+            }
+          ],
+          "delta_vs_no_tvn_legacy": {
+            "peak_macro_kg": 1494.13,
+            "day_pt_coupled_t": -109.994
+          },
+          "delta_peak_macro_t": 0.3708,
+          "delta_peak_coupled_t": 2.5398,
+          "delta_car_legs_vs_tvn_id1": -1,
+          "delta_pt_legs_vs_tvn_id1": -13
+        },
+        "queue_ead": {
+          "strict_fp_converged": true,
+          "final_raw_fp_residual": 0.00787,
+          "outer_iters": 1,
+          "E_peak_kg": 1286695.8,
+          "E_day_car_macro_kg": 15863056.46,
+          "E_day_with_pt_macro_kg": 18154306.19,
+          "E_day_car_coupled_kg": 15870745.95,
+          "E_day_with_pt_coupled_kg": 18161995.68,
+          "delta_day_car_macro_vs_no_eco_t": 19.615,
+          "delta_day_pt_macro_vs_no_eco_t": 19.645,
+          "micro_peak_residual_t": 7.689,
+          "delta_day_car_coupled_vs_no_eco_t": 27.305,
+          "delta_day_pt_coupled_vs_no_eco_t": 27.334,
+          "city_day_vkt_km": 89324053.59,
+          "city_day_vht_h": 2280172.38,
+          "mode_legs": {
+            "pt": 657796,
+            "car": 583504,
+            "truck": 29537,
+            "freight": 5459,
+            "ride": 124286,
+            "walk": 3414067,
+            "bike": 270227
+          },
+          "link_delta_map_summary": {
+            "total_delta_peak_co2_kg": 1199.29,
+            "total_delta_day_co2_kg": 19615.06
+          },
+          "trace": [
+            {
+              "outer_k": 0,
+              "lambda": 0.5,
+              "raw_fp_residual": 0.00787,
+              "alphas_raw": {
+                "regime_I_subcritical": 0.99427,
+                "regime_II_transitional": 0.99414,
+                "regime_III_critical": 0.99213
+              },
+              "fc_app": {
+                "regime_I_subcritical": 1.0072,
+                "regime_II_transitional": 1.0018,
+                "regime_III_critical": 0.9734
+              },
+              "E_day_car_macro_kg": 15863056.46,
+              "E_day_with_pt_macro_kg": 18154306.19,
+              "micro_peak_residual_kg": 7689.49,
+              "E_day_with_pt_coupled_kg": 18161995.68
+            }
+          ],
+          "delta_vs_no_tvn_legacy": {
+            "peak_macro_kg": 2322.64,
+            "day_pt_coupled_t": -100.349
+          },
+          "delta_peak_macro_t": 1.1993,
+          "delta_peak_coupled_t": 8.8883,
+          "delta_car_legs_vs_tvn_id1": -5,
+          "delta_pt_legs_vs_tvn_id1": -28
+        },
+        "glosa_di": {
+          "strict_fp_converged": true,
+          "final_raw_fp_residual": 0.00372,
+          "outer_iters": 1,
+          "E_peak_kg": 1287047.63,
+          "E_day_car_macro_kg": 15848868.84,
+          "E_day_with_pt_macro_kg": 18140118.93,
+          "E_day_car_coupled_kg": 15846925.59,
+          "E_day_with_pt_coupled_kg": 18138175.68,
+          "delta_day_car_macro_vs_no_eco_t": 5.427,
+          "delta_day_pt_macro_vs_no_eco_t": 5.457,
+          "micro_peak_residual_t": -1.943,
+          "delta_day_car_coupled_vs_no_eco_t": 3.484,
+          "delta_day_pt_coupled_vs_no_eco_t": 3.514,
+          "city_day_vkt_km": 89340356.9,
+          "city_day_vht_h": 2277349.67,
+          "mode_legs": {
+            "pt": 657848,
+            "car": 583507,
+            "truck": 29540,
+            "freight": 5459,
+            "ride": 124286,
+            "walk": 3414130,
+            "bike": 270227
+          },
+          "link_delta_map_summary": {
+            "total_delta_peak_co2_kg": 1551.12,
+            "total_delta_day_co2_kg": 5427.44
+          },
+          "trace": [
+            {
+              "outer_k": 0,
+              "lambda": 0.5,
+              "raw_fp_residual": 0.00372,
+              "alphas_raw": {
+                "regime_I_subcritical": 0.99824,
+                "regime_II_transitional": 0.99628,
+                "regime_III_critical": 0.99695
+              },
+              "fc_app": {
+                "regime_I_subcritical": 1.0003,
+                "regime_II_transitional": 0.9998,
+                "regime_III_critical": 0.9944
+              },
+              "E_day_car_macro_kg": 15848868.84,
+              "E_day_with_pt_macro_kg": 18140118.93,
+              "micro_peak_residual_kg": -1943.25,
+              "E_day_with_pt_coupled_kg": 18138175.68
+            }
+          ],
+          "delta_vs_no_tvn_legacy": {
+            "peak_macro_kg": 2674.47,
+            "day_pt_coupled_t": -124.169
+          },
+          "delta_peak_macro_t": 1.5511,
+          "delta_peak_coupled_t": -0.3919,
+          "delta_car_legs_vs_tvn_id1": -2,
+          "delta_pt_legs_vs_tvn_id1": 24
+        },
+        "glidepath_di": {
+          "strict_fp_converged": true,
+          "final_raw_fp_residual": 0.00366,
+          "outer_iters": 1,
+          "E_peak_kg": 1286757.17,
+          "E_day_car_macro_kg": 15883865.76,
+          "E_day_with_pt_macro_kg": 18175065.3,
+          "E_day_car_coupled_kg": 15880132.79,
+          "E_day_with_pt_coupled_kg": 18171332.33,
+          "delta_day_car_macro_vs_no_eco_t": 40.424,
+          "delta_day_pt_macro_vs_no_eco_t": 40.404,
+          "micro_peak_residual_t": -3.733,
+          "delta_day_car_coupled_vs_no_eco_t": 36.691,
+          "delta_day_pt_coupled_vs_no_eco_t": 36.671,
+          "city_day_vkt_km": 89303290.21,
+          "city_day_vht_h": 2284844.65,
+          "mode_legs": {
+            "pt": 657857,
+            "car": 583507,
+            "truck": 29535,
+            "freight": 5459,
+            "ride": 124286,
+            "walk": 3414130,
+            "bike": 270227
+          },
+          "link_delta_map_summary": {
+            "total_delta_peak_co2_kg": 1260.66,
+            "total_delta_day_co2_kg": 40424.36
+          },
+          "trace": [
+            {
+              "outer_k": 0,
+              "lambda": 0.5,
+              "raw_fp_residual": 0.00366,
+              "alphas_raw": {
+                "regime_I_subcritical": 0.99634,
+                "regime_II_transitional": 0.99757,
+                "regime_III_critical": 1.00086
+              },
+              "fc_app": {
+                "regime_I_subcritical": 0.9987,
+                "regime_II_transitional": 0.9975,
+                "regime_III_critical": 0.9999
+              },
+              "E_day_car_macro_kg": 15883865.76,
+              "E_day_with_pt_macro_kg": 18175065.3,
+              "micro_peak_residual_kg": -3732.97,
+              "E_day_with_pt_coupled_kg": 18171332.33
+            }
+          ],
+          "delta_vs_no_tvn_legacy": {
+            "peak_macro_kg": 2384.01,
+            "day_pt_coupled_t": -91.012
+          },
+          "delta_peak_macro_t": 1.2607,
+          "delta_peak_coupled_t": -2.4723,
+          "delta_car_legs_vs_tvn_id1": -2,
+          "delta_pt_legs_vs_tvn_id1": 33
+        },
+        "queue_di": {
+          "strict_fp_converged": true,
+          "final_raw_fp_residual": 0.00478,
+          "outer_iters": 1,
+          "E_peak_kg": 1287542.33,
+          "E_day_car_macro_kg": 15897994.13,
+          "E_day_with_pt_macro_kg": 18189222.44,
+          "E_day_car_coupled_kg": 15896654.83,
+          "E_day_with_pt_coupled_kg": 18187883.15,
+          "delta_day_car_macro_vs_no_eco_t": 54.553,
+          "delta_day_pt_macro_vs_no_eco_t": 54.561,
+          "micro_peak_residual_t": -1.339,
+          "delta_day_car_coupled_vs_no_eco_t": 53.213,
+          "delta_day_pt_coupled_vs_no_eco_t": 53.222,
+          "city_day_vkt_km": 89314040.51,
+          "city_day_vht_h": 2288023.29,
+          "mode_legs": {
+            "pt": 657819,
+            "car": 583506,
+            "truck": 29536,
+            "freight": 5459,
+            "ride": 124286,
+            "walk": 3414099,
+            "bike": 270227
+          },
+          "link_delta_map_summary": {
+            "total_delta_peak_co2_kg": 2045.82,
+            "total_delta_day_co2_kg": 54552.73
+          },
+          "trace": [
+            {
+              "outer_k": 0,
+              "lambda": 0.5,
+              "raw_fp_residual": 0.00478,
+              "alphas_raw": {
+                "regime_I_subcritical": 0.99656,
+                "regime_II_transitional": 0.99522,
+                "regime_III_critical": 1.00009
+              },
+              "fc_app": {
+                "regime_I_subcritical": 0.9975,
+                "regime_II_transitional": 0.9983,
+                "regime_III_critical": 0.9917
+              },
+              "E_day_car_macro_kg": 15897994.13,
+              "E_day_with_pt_macro_kg": 18189222.44,
+              "micro_peak_residual_kg": -1339.3,
+              "E_day_with_pt_coupled_kg": 18187883.15
+            }
+          ],
+          "delta_vs_no_tvn_legacy": {
+            "peak_macro_kg": 3169.17,
+            "day_pt_coupled_t": -74.461
+          },
+          "delta_peak_macro_t": 2.0458,
+          "delta_peak_coupled_t": 0.7068,
+          "delta_car_legs_vs_tvn_id1": -3,
+          "delta_pt_legs_vs_tvn_id1": -5
+        }
+      },
+      "all_arms_strictly_converged": true
+    },
+    "A": {
+      "arterial_regime_counts": {
+        "regime_I_subcritical": 14191,
+        "regime_II_transitional": 4022,
+        "regime_III_critical": 3441
+      },
+      "no_eco_tvn_id1": {
+        "behavior_combination": "R1D1M1",
+        "iterations": 20,
+        "n_arterial_links": 21654,
+        "E_peak_kg": 1266361.4,
+        "E_day_car_kg": 15431043.87,
+        "E_day_with_pt_kg": 17735855.38,
+        "city_day_vkt_km": 86953260.08,
+        "city_day_vht_h": 2207923.37,
+        "mode_legs": {
+          "pt": 633199,
+          "car": 565021,
+          "truck": 29537,
+          "freight": 5459,
+          "ride": 191184,
+          "walk": 3423410,
+          "bike": 255877
+        },
+        "arterial_peak_co2_macro_kg": {
+          "regime_I_subcritical": 248166.91,
+          "regime_II_transitional": 78106.56,
+          "regime_III_critical": 99643.29
+        }
+      },
+      "no_eco_raw_no_tvn": {
+        "E_peak_kg": 1260195.46,
+        "E_day_car_kg": 15489833.65,
+        "E_day_with_pt_kg": 17795028.94,
+        "mode_legs": {
+          "pt": 634563,
+          "car": 563944,
+          "truck": 29533,
+          "freight": 5459,
+          "ride": 191269,
+          "walk": 3423810,
+          "bike": 255988
+        }
+      },
+      "strategies": {
+        "glosa_std": {
+          "strict_fp_converged": true,
+          "final_raw_fp_residual": 0.0072,
+          "outer_iters": 1,
+          "E_peak_kg": 1271085.16,
+          "E_day_car_macro_kg": 15461000.41,
+          "E_day_with_pt_macro_kg": 17759358.89,
+          "E_day_car_coupled_kg": 15469738.92,
+          "E_day_with_pt_coupled_kg": 17768097.4,
+          "delta_day_car_macro_vs_no_eco_t": 29.957,
+          "delta_day_pt_macro_vs_no_eco_t": 23.504,
+          "micro_peak_residual_t": 8.739,
+          "delta_day_car_coupled_vs_no_eco_t": 38.695,
+          "delta_day_pt_coupled_vs_no_eco_t": 32.242,
+          "city_day_vkt_km": 86981423.81,
+          "city_day_vht_h": 2215290.75,
+          "mode_legs": {
+            "pt": 632286,
+            "car": 565495,
+            "truck": 29537,
+            "freight": 5459,
+            "ride": 190859,
+            "walk": 3422396,
+            "bike": 255688
+          },
+          "link_delta_map_summary": {
+            "total_delta_peak_co2_kg": 4723.76,
+            "total_delta_day_co2_kg": 29956.54
+          },
+          "trace": [
+            {
+              "outer_k": 0,
+              "lambda": 0.5,
+              "raw_fp_residual": 0.0072,
+              "alphas_raw": {
+                "regime_I_subcritical": 1.0046,
+                "regime_II_transitional": 1.00688,
+                "regime_III_critical": 1.0072
+              },
+              "fc_app": {
+                "regime_I_subcritical": 1.01,
+                "regime_II_transitional": 1.0056,
+                "regime_III_critical": 0.9949
+              },
+              "E_day_car_macro_kg": 15461000.41,
+              "E_day_with_pt_macro_kg": 17759358.89,
+              "micro_peak_residual_kg": 8738.51,
+              "E_day_with_pt_coupled_kg": 17768097.4
+            }
+          ],
+          "delta_vs_no_tvn_legacy": {
+            "peak_macro_kg": 10889.7,
+            "day_pt_coupled_t": -26.932
+          },
+          "delta_peak_macro_t": 4.7238,
+          "delta_peak_coupled_t": 13.4628,
+          "delta_car_legs_vs_tvn_id1": 474,
+          "delta_pt_legs_vs_tvn_id1": -913
+        },
+        "glidepath_ead": {
+          "strict_fp_converged": true,
+          "final_raw_fp_residual": 0.00494,
+          "outer_iters": 1,
+          "E_peak_kg": 1268944.88,
+          "E_day_car_macro_kg": 15431164.95,
+          "E_day_with_pt_macro_kg": 17729310.31,
+          "E_day_car_coupled_kg": 15433271.02,
+          "E_day_with_pt_coupled_kg": 17731416.38,
+          "delta_day_car_macro_vs_no_eco_t": 0.121,
+          "delta_day_pt_macro_vs_no_eco_t": -6.545,
+          "micro_peak_residual_t": 2.106,
+          "delta_day_car_coupled_vs_no_eco_t": 2.227,
+          "delta_day_pt_coupled_vs_no_eco_t": -4.439,
+          "city_day_vkt_km": 87051159.95,
+          "city_day_vht_h": 2207821.43,
+          "mode_legs": {
+            "pt": 632496,
+            "car": 565739,
+            "truck": 29536,
+            "freight": 5459,
+            "ride": 190634,
+            "walk": 3422298,
+            "bike": 255354
+          },
+          "link_delta_map_summary": {
+            "total_delta_peak_co2_kg": 2583.48,
+            "total_delta_day_co2_kg": 121.08
+          },
+          "trace": [
+            {
+              "outer_k": 0,
+              "lambda": 0.5,
+              "raw_fp_residual": 0.00494,
+              "alphas_raw": {
+                "regime_I_subcritical": 1.00108,
+                "regime_II_transitional": 0.99929,
+                "regime_III_critical": 1.00494
+              },
+              "fc_app": {
+                "regime_I_subcritical": 1.0126,
+                "regime_II_transitional": 1.0069,
+                "regime_III_critical": 0.9757
+              },
+              "E_day_car_macro_kg": 15431164.95,
+              "E_day_with_pt_macro_kg": 17729310.31,
+              "micro_peak_residual_kg": 2106.07,
+              "E_day_with_pt_coupled_kg": 17731416.38
+            }
+          ],
+          "delta_vs_no_tvn_legacy": {
+            "peak_macro_kg": 8749.42,
+            "day_pt_coupled_t": -63.613
+          },
+          "delta_peak_macro_t": 2.5835,
+          "delta_peak_coupled_t": 4.6895,
+          "delta_car_legs_vs_tvn_id1": 718,
+          "delta_pt_legs_vs_tvn_id1": -703
+        },
+        "queue_ead": {
+          "strict_fp_converged": true,
+          "final_raw_fp_residual": 0.00172,
+          "outer_iters": 1,
+          "E_peak_kg": 1261496.86,
+          "E_day_car_macro_kg": 15419382.95,
+          "E_day_with_pt_macro_kg": 17717635.07,
+          "E_day_car_coupled_kg": 15426715.01,
+          "E_day_with_pt_coupled_kg": 17724967.13,
+          "delta_day_car_macro_vs_no_eco_t": -11.661,
+          "delta_day_pt_macro_vs_no_eco_t": -18.22,
+          "micro_peak_residual_t": 7.332,
+          "delta_day_car_coupled_vs_no_eco_t": -4.329,
+          "delta_day_pt_coupled_vs_no_eco_t": -10.888,
+          "city_day_vkt_km": 86972656.52,
+          "city_day_vht_h": 2206231.89,
+          "mode_legs": {
+            "pt": 632521,
+            "car": 564643,
+            "truck": 29537,
+            "freight": 5459,
+            "ride": 191317,
+            "walk": 3422269,
+            "bike": 255765
+          },
+          "link_delta_map_summary": {
+            "total_delta_peak_co2_kg": -4864.54,
+            "total_delta_day_co2_kg": -11660.92
+          },
+          "trace": [
+            {
+              "outer_k": 0,
+              "lambda": 0.5,
+              "raw_fp_residual": 0.00172,
+              "alphas_raw": {
+                "regime_I_subcritical": 0.99828,
+                "regime_II_transitional": 0.99901,
+                "regime_III_critical": 1.00024
+              },
+              "fc_app": {
+                "regime_I_subcritical": 1.0072,
+                "regime_II_transitional": 1.0018,
+                "regime_III_critical": 0.9734
+              },
+              "E_day_car_macro_kg": 15419382.95,
+              "E_day_with_pt_macro_kg": 17717635.07,
+              "micro_peak_residual_kg": 7332.06,
+              "E_day_with_pt_coupled_kg": 17724967.13
+            }
+          ],
+          "delta_vs_no_tvn_legacy": {
+            "peak_macro_kg": 1301.4,
+            "day_pt_coupled_t": -70.062
+          },
+          "delta_peak_macro_t": -4.8645,
+          "delta_peak_coupled_t": 2.4675,
+          "delta_car_legs_vs_tvn_id1": -378,
+          "delta_pt_legs_vs_tvn_id1": -678
+        },
+        "glosa_di": {
+          "strict_fp_converged": true,
+          "final_raw_fp_residual": 0.00696,
+          "outer_iters": 2,
+          "E_peak_kg": 1271096.47,
+          "E_day_car_macro_kg": 15448937.01,
+          "E_day_with_pt_macro_kg": 17750137.42,
+          "E_day_car_coupled_kg": 15446992.47,
+          "E_day_with_pt_coupled_kg": 17748192.88,
+          "delta_day_car_macro_vs_no_eco_t": 17.893,
+          "delta_day_pt_macro_vs_no_eco_t": 14.282,
+          "micro_peak_residual_t": -1.945,
+          "delta_day_car_coupled_vs_no_eco_t": 15.949,
+          "delta_day_pt_coupled_vs_no_eco_t": 12.338,
+          "city_day_vkt_km": 87067517.51,
+          "city_day_vht_h": 2211105.47,
+          "mode_legs": {
+            "pt": 632898,
+            "car": 565529,
+            "truck": 29536,
+            "freight": 5459,
+            "ride": 191174,
+            "walk": 3423240,
+            "bike": 255577
+          },
+          "link_delta_map_summary": {
+            "total_delta_peak_co2_kg": 4735.07,
+            "total_delta_day_co2_kg": 17893.14
+          },
+          "trace": [
+            {
+              "outer_k": 0,
+              "lambda": 0.5,
+              "raw_fp_residual": 0.01392,
+              "alphas_raw": {
+                "regime_I_subcritical": 1.008,
+                "regime_II_transitional": 1.00722,
+                "regime_III_critical": 1.01392
+              },
+              "fc_app": {
+                "regime_I_subcritical": 1.0003,
+                "regime_II_transitional": 0.9998,
+                "regime_III_critical": 0.9944
+              },
+              "E_day_car_macro_kg": 15448937.01,
+              "E_day_with_pt_macro_kg": 17750137.42,
+              "micro_peak_residual_kg": -1944.54,
+              "E_day_with_pt_coupled_kg": 17748192.88
+            },
+            {
+              "outer_k": 1,
+              "lambda": 0.3186,
+              "raw_fp_residual": 0.00696,
+              "alphas_raw": {
+                "regime_I_subcritical": 1.008,
+                "regime_II_transitional": 1.00722,
+                "regime_III_critical": 1.01392
+              },
+              "fc_app": {
+                "regime_I_subcritical": 1.0003,
+                "regime_II_transitional": 0.9998,
+                "regime_III_critical": 0.9944
+              },
+              "E_day_car_macro_kg": 15448937.01,
+              "E_day_with_pt_macro_kg": 17750137.42,
+              "micro_peak_residual_kg": -1944.54,
+              "E_day_with_pt_coupled_kg": 17748192.88
+            }
+          ],
+          "delta_vs_no_tvn_legacy": {
+            "peak_macro_kg": 10901.01,
+            "day_pt_coupled_t": -46.836
+          },
+          "delta_peak_macro_t": 4.7351,
+          "delta_peak_coupled_t": 2.7901,
+          "delta_car_legs_vs_tvn_id1": 508,
+          "delta_pt_legs_vs_tvn_id1": -301
+        },
+        "glidepath_di": {
+          "strict_fp_converged": true,
+          "final_raw_fp_residual": 0.00687,
+          "outer_iters": 1,
+          "E_peak_kg": 1263915.01,
+          "E_day_car_macro_kg": 15415159.87,
+          "E_day_with_pt_macro_kg": 17712885.56,
+          "E_day_car_coupled_kg": 15411581.61,
+          "E_day_with_pt_coupled_kg": 17709307.3,
+          "delta_day_car_macro_vs_no_eco_t": -15.884,
+          "delta_day_pt_macro_vs_no_eco_t": -22.97,
+          "micro_peak_residual_t": -3.578,
+          "delta_day_car_coupled_vs_no_eco_t": -19.462,
+          "delta_day_pt_coupled_vs_no_eco_t": -26.548,
+          "city_day_vkt_km": 87023763.18,
+          "city_day_vht_h": 2203944.46,
+          "mode_legs": {
+            "pt": 632379,
+            "car": 565497,
+            "truck": 29532,
+            "freight": 5459,
+            "ride": 190664,
+            "walk": 3422752,
+            "bike": 256144
+          },
+          "link_delta_map_summary": {
+            "total_delta_peak_co2_kg": -2446.39,
+            "total_delta_day_co2_kg": -15884.0
+          },
+          "trace": [
+            {
+              "outer_k": 0,
+              "lambda": 0.5,
+              "raw_fp_residual": 0.00687,
+              "alphas_raw": {
+                "regime_I_subcritical": 1.00391,
+                "regime_II_transitional": 1.00237,
+                "regime_III_critical": 1.00687
+              },
+              "fc_app": {
+                "regime_I_subcritical": 0.9987,
+                "regime_II_transitional": 0.9975,
+                "regime_III_critical": 0.9999
+              },
+              "E_day_car_macro_kg": 15415159.87,
+              "E_day_with_pt_macro_kg": 17712885.56,
+              "micro_peak_residual_kg": -3578.26,
+              "E_day_with_pt_coupled_kg": 17709307.3
+            }
+          ],
+          "delta_vs_no_tvn_legacy": {
+            "peak_macro_kg": 3719.55,
+            "day_pt_coupled_t": -85.722
+          },
+          "delta_peak_macro_t": -2.4464,
+          "delta_peak_coupled_t": -6.0244,
+          "delta_car_legs_vs_tvn_id1": 476,
+          "delta_pt_legs_vs_tvn_id1": -820
+        },
+        "queue_di": {
+          "strict_fp_converged": true,
+          "final_raw_fp_residual": 0.00624,
+          "outer_iters": 1,
+          "E_peak_kg": 1260904.05,
+          "E_day_car_macro_kg": 15397189.27,
+          "E_day_with_pt_macro_kg": 17694792.14,
+          "E_day_car_coupled_kg": 15395895.95,
+          "E_day_with_pt_coupled_kg": 17693498.81,
+          "delta_day_car_macro_vs_no_eco_t": -33.855,
+          "delta_day_pt_macro_vs_no_eco_t": -41.063,
+          "micro_peak_residual_t": -1.293,
+          "delta_day_car_coupled_vs_no_eco_t": -35.148,
+          "delta_day_pt_coupled_vs_no_eco_t": -42.357,
+          "city_day_vkt_km": 86934262.86,
+          "city_day_vht_h": 2201685.24,
+          "mode_legs": {
+            "pt": 632437,
+            "car": 565438,
+            "truck": 29534,
+            "freight": 5459,
+            "ride": 191220,
+            "walk": 3423508,
+            "bike": 256333
+          },
+          "link_delta_map_summary": {
+            "total_delta_peak_co2_kg": -5457.35,
+            "total_delta_day_co2_kg": -33854.6
+          },
+          "trace": [
+            {
+              "outer_k": 0,
+              "lambda": 0.5,
+              "raw_fp_residual": 0.00624,
+              "alphas_raw": {
+                "regime_I_subcritical": 1.00145,
+                "regime_II_transitional": 1.00349,
+                "regime_III_critical": 1.00624
+              },
+              "fc_app": {
+                "regime_I_subcritical": 0.9975,
+                "regime_II_transitional": 0.9983,
+                "regime_III_critical": 0.9917
+              },
+              "E_day_car_macro_kg": 15397189.27,
+              "E_day_with_pt_macro_kg": 17694792.14,
+              "micro_peak_residual_kg": -1293.33,
+              "E_day_with_pt_coupled_kg": 17693498.81
+            }
+          ],
+          "delta_vs_no_tvn_legacy": {
+            "peak_macro_kg": 708.59,
+            "day_pt_coupled_t": -101.53
+          },
+          "delta_peak_macro_t": -5.4573,
+          "delta_peak_coupled_t": -6.7503,
+          "delta_car_legs_vs_tvn_id1": 417,
+          "delta_pt_legs_vs_tvn_id1": -762
+        }
+      },
+      "all_arms_strictly_converged": true
+    }
+  },
+  "all_18_arms_strictly_converged": true
+}

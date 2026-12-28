@@ -1,0 +1,541 @@
+The MATSim Open Berlin Scenario: An openly available agent-based
+    transport simulation scenario based on synthetic demand modeling
+                                              and Open Data
+
+                             Dominik Ziemke, Ihab Kaddoura, Kai Nagel
+                        Transport Systems Planning and Transport Telematics
+                                    Technische Universität Berlin
+
+                                                 January 10, 2019
+
+
+                                                       Abstract
+
+         With more diverse transport policies being proposed and the advent of novel transport services and
+      technologies the transport system is becoming more individualized in many aspects. Transport models,
+      the most important tool to assess policies and schemes, need to be sufficiently expressive to address these
+      developments. Agent-based transport models, where travelers with individual properties and the ability
+      to act and decide autonomously are resolved individually, allow to appropriately model and analyze such
+      policies. This paper describes the MATSim Open Berlin Scenario, a transport simulation scenario for the
+      Berlin metropolitan area implement in the agent-based transport simulation framework MATSim. The
+      scenario is solely based on open data and the demand for transport is created based on a fully synthetic
+      procedure. As such, the scenario generation procedure is spatially transferable and facilitates the creation
+      of agent-based transport simulation scenarios for other regions.
+
+
+
+1    Introduction
+
+Transport models are the most important tool to assess transport policies and schemes, to forecast their out-
+comes and to assess their effectiveness. In contrast to earlier decades where transport policies mainly consisted
+in infrastructure investment schemes, today more diverse solutions, mainly based on transport demand man-
+agement, are sought to balance the needs imposed on urban systems like high levels of mobility, improved
+sustainability, and livability. Policies intended to meet these ends include, for instance, improvements of the
+public transport system, vehicle sharing systems, ride-pooling services, transit-oriented development, congestion
+or peak-hour pricing, emission pricing, parking management, and environmental zones.
+To be able to assess such policies, models that allow to analyze travellers’ reactions to these policies are required.
+Agent-based transport models, where individual people with individual properties and the ability to act and
+decide autonomously are individually resolved, allow to appropriately model and analyze such policies. The
+present paper describes the MATSim Open Berlin Scenario, a transport simulation scenario for the Berlin
+metropolitan area implemented in the agent-based transport simulation framework MATSim. The scenario
+contains full day plans of agents who represent all adult people living in the states of Berlin and Brandenburg,
+and is set-up such that it represents the traffic in the state of Berlin realistically. It encompasses all relevant
+modes of transport, i.e. private car as driver, private car as passenger, bicycle, walking, and public transport,
+the latter being simulated based on the actual public transport schedule. It relies on openly available and
+unrestrictedly usable data (‘Open Data’), mostly in standardized formats, to ensure spatial transferability of
+the scenario generation procedure. It is set-up to be policy-sensitive in terms of route, mode and departure
+
+
+                                                           1
+time choice.
+The development of the transport simulation scenario is based on a microscopic (i.e. person-specific), econo-
+metric activity scheduling model and a traffic-count-based automated calibration procedure. The underlying
+development concept has been described by Ziemke et al. (2015), however in the context of a scenario that
+only covers car traffic, while this study describes a thoroughly updated version containing all relevant modes of
+transport.
+The described scenario generation approach based on openly available input data is related to the approach by
+Kickhöfer et al. (2016) for Santiago de Chile. The Santiago scenario relies on a region-specific travel survey,
+a type of dataset that is not available in many regions and even if, mostly hard to obtain and procure, e.g.
+for data privacy reasons. In contrast, the Open Berlin scenario generation approach described in the present
+paper, is solely based on data which are almost universally regarded as open data and that may be obtained
+comparatively easily in most places of the world and be procured without significant restrictions. As such, the
+development procedure of the MATSim Open Berlin scenario is readily portable to other regions, as exemplified
+by a scenario for the Ruhr region in Germany which is based on this scenario’s development trajectoryZiemke
+et al. (2018).
+
+
+
+2     Methodology
+
+The generation of the MATSim Open Berlin scenario consists of the creation of a synthetic population of the
+study area and the prepartion of other input information for the activity-scheduling model (CEMDAP), the
+application of CEMDAP (multiple times) to create a set of initial daily activity-travel patterns for each agent, a
+calibration-simulation run of MATSim in conjunction with the CaDyTS calibration procedure to obtain suitable
+(mainly in terms of activity locations) plans from the initial plan set created by CEMDAP, and a subsequent
+calibration of modes of transport.
+The following data sources are used: Zensus 2011, a nation-wide census of Germany Statistische Ämter des
+Bundes und der Länder (accessed 21 July 2017), Pendlerstatistik (commuter statistics) Bundesagentur für Arbeit
+(2010), OpenStreetMap OpenStreetMap (last accessed on 25 June 2018), local GTFS Verkehrsverbund Berlin-
+Brandenburg (2017) data, local traffic counts, BASt counts for freight (Bundesanstalt für Straßenwesen (BASt),
+February 2018), shapefiles that describe the municipality geometries in Brandenburg and LOR1 geometries in
+Berlin, and CORINE land cover Copernicus Land Monitoring Service (2012) data. For validation of various
+properties of travel, the Berlin SrV 2008Ahrens (2009) and Berlin MiD 2008(Infas and DLR, 2010) travel surveys
+are used.
+
+
+2.1     Generation of a synthetic population and other input information for the
+        activity-scheduling model CEMDAP
+
+The population of the scenario consists of all persons aged 18 and above who reside in the German states
+of Berlin and Brandenburg according to the ‘Zensus 2011’ (Statistische Ämter des Bundes und der Länder,
+accessed 21 July 2017). For each municipality, the census file contains the total population, differentiated by
+gender and eleven age classes, the number of employees, differentiated by gender, the number of students, and
+additional information. Workplaces of employees are informed by the ‘Pendlerstatistik 2009’ commuter statistics
+Bundesagentur für Arbeit (2010). Its files contain the number of socially-secured employees, differentiated by
+gender, for each municipality-to-municipality pair. As Berlin is only one, albeit large and populous, municipality,
+this approach requires further refinement for agents residing and/or working in Berlin, as will be discussed later.
+For the surrounding federal state of Brandenburg, with mostly smaller municipalities, no further refinement is
+necessary. While the commuter statistics only inform about the numbers of socially-secured employees, the
+    1 LOR stands for ”Lebensweltlich orientierte Räume” and is a neighborhood-oriented zone system.
+
+
+
+
+                                                               2
+census contains all employees (based on their self-report). To match these informations, a scaling procedure is
+applied, which scales municipality-to-municipality commuter numbers such that the number of all commuters
+(as scaled up from the socially-secured commuters of the commuter statistics) residing in a zone matches the
+number of employed residents of that zone (as by the census). This procedure is applied for all age-and-gender-
+specific subgroups of the population separately to ensure a sufficient level of accuracy.
+Based on this, the procedure iterates over all municipalities and creates in each municipality persons, assign-
+ing them age and gender according to the census. For the municipality of Berlin, one of Berlin’s 447 LORs
+(neighborhood-oriented districts) is chosen randomly as their home location. Since LORs are defined in such
+away that the population of a LOR does not fall below or exceed a certain minimum or maximum (Bömermann
+et al., 2006), this procedure approximates population densities in Berlin. Agents are assigned to be employed
+or to be a student in accordance with the relevant numbers from the census. Work or school location zones are
+assigned according to the commuter information. If the zone is Berlin, a random LOR is also chosen for this
+location.
+This information is written out into a persons file in the format required by the activity-scheduling model
+CEMDAP Bhat et al. (2012). In the same step, one household is created for each agent, i.e. household structures
+are not taken into account and the household file is written out. Children (people under the age of 18 years)
+are not included.
+Furthermore, CEMDAP requires information on transport levels of service and land use. Travel times and travel
+costs between any two zones, contained in the level-of-service file, are computed based on Euclidean distances
+between zone centroids, using shapefiles and speed assumptions. CEMDAP’s zones file can contain information
+regarding numbers of different types of employees in the zone and some accessibility measures for each zone.
+In our setup, no such information is used and the values of specific properties of the zones are set to dummy
+values, rendering each zone (apart from their location) equally attractive. The reason for this approach is that
+location choice is not finalized in CEMDAP, but in a later stage taking advantage of MATSim co-evolutionary
+algorithms in interplay with a calibration procedure (cf. Sec. 2.3).
+
+
+2.2    Application of CEMDAP to create multiple initial daily activity-travel pattern
+       for each agent
+
+Next, CEMDAP (Comprehensive Econometric Microsimulator for Daily Activity-Travel Patterns)Bhat et al.
+(2004), a software implementation of a system of random-utility-based models that represent the decision-
+making behavior of individuals, is used to assign daily activity-travel patterns for each member of the synthetic
+population2 . CEMDAP’s output consists of the complete daily activity-travel patterns of each individual of
+the synthetic population and describes the sequence of activities and intervening trips that a person undertakes
+during the day.
+The software is applied using a model parameter set (’model specification file’) that is taken from CEMDAP’s
+latest implementation for the Los Angeles metropolitan areas in the United States. On the one hand, this
+procedure is associated with the assumption that persons of the model estimation context (Los Angeles) with
+certain demographic attributes do not have highly different preferences as persons with the same demographic
+attributes in the model application context (Berlin). On the other hand, this does not imply that the approach
+would neglect differences between the two regions: First, the obvious fact that the synthetic population and the
+geography of the two regions are different has already been accounted for as described in section 2.1. Second,
+in contrast to a standard use of CEMDAP (i.e. when applied in a regional context for which an explicit model
+estimation has been carried out), the modeling results are not directly and unalteredly used for analysis. Instead,
+CEMDAP is run multiple times (specifically, five times) to generate a selection of initial activity-travel patterns
+    2 For technical details regarding the application of CEMDAP, the reader is referred to Bhat et al. (2012). For technical
+
+information concerning the transfer of information between CEMDAP and MATSim, see Ziemke and Nagel (2017).
+
+
+
+
+                                                             3
+for each agent. All these patterns are fed into the MATSim transport simulation (Horni et al., 2016), which,
+in correspondence with a calibration procedure (cf. Sec. 2.3), sorts out those activity-travel patterns that do
+not contribute sufficiently well to a reproduction of real-world traffic patterns as they are given on the basis of
+traffic counts.
+In a preceding studyZiemke et al. (2015), different methods of model transfer have been described and it has
+been explained that an update of model parameters is generally advisable and found to lead to better results
+than approaches without updating. While in other model transfer studies updating is mostly done with regard
+to parts of model parameters, in the present approach, model updating operates on initial full daily activity
+plans, while the CEMDAP model parameters themselves remain unchanged. This updating on full daily activity
+plan is carried out by MATSim’s co-evolutionary algorithm (cf. sections 2.3 and 2.4), while the activity-travel
+patterns generated by CEMDAP are solely used as a start solution for agents’ plans.
+
+
+2.3    Calibration of activity locations using MATSim in conjunction with the CaDyTS
+       calibration procedure
+
+As a result of the multifold application of CEMDAP (cf. Sec. 2.2), multiple initial daily activity-travel patterns
+are obtained for each member of the synthetic population. The task of this modeling step is to choose those
+patterns that best represent real-world travel observations. Since the main difference among the different initial
+activity-travel patterns consists in different activity locations, this constitutes a procedure of location choice.
+For computational resource efficiency, a 10% sample of the full population is created.
+In MATSim, microscopic home and work locations are quired They are chosen by a random draw of a coordinate
+within the geographies of the home or work zones, respectively. A coordinate is only kept if it falls within an area
+of land use where the corresponding activity seems likely (e.g. home activities only in areas where residential
+buildings are allowed). This is informed by CORINE (’Coordination of information on the environment’) land
+cover dataCopernicus Land Monitoring Service (2012), a standardized data collection on land cover in Europe.
+The home location is kept constant over the various plans of a given agent. The network for the transport
+simulation is based on OpenStreetMap (last accessed on 25 June 2018) data and accounts for all road categories
+within the Berlin city boundaries and all main roads in the outer area (cf. Fig. 5a). The network consists of
+73,689 nodes and 159,039 single-direction car-only links.
+Real-world traffic observations are given by 8,304 hourly count values for 346 count stations. 250 of these
+count stations are operated by the Berlin Traffic Management Center (Verkehrsmanagementzentrale), while the
+remaining 96 stations belong to the motorway administration. In the latter, there is no distinction by vehicle
+type such that it was decided to calibrate against the undistinguished counts of all vehicles for all count stations.
+To ensure consistency with travel demand segments, freight traffic, therefore, needs to be represented in the
+simulation as well. Therefore, a simplified representation of freight agents was added to the scenario based on
+BASt(Bundesanstalt für Straßenwesen (BASt), February 2018) freight counts for all major arterials leading to
+and from Berlin. The freight agents’ trip origins and destinations are fixed and excluded from the location
+choice calibration. Note that counts data constitute the only component of all input data which are not openly
+available, but have to be acquired. As such data are, however, available in the majority of regions, even in
+less-developed regions where such data can be provided by means of manual counts, the inclusion of this dataset
+is not regarded as a major hurdle to model transferability.
+To calibrate an agent’s plan choice set against traffic counts, MATSim is run in conjunction with CaDyTS
+(Calibration of dynamic traffic simulations)Flötteröd (2010). This procedure has been described in more detail
+by Ziemke et al. (2015). In contrast to that work, however, travel demand is not scaled down to the share of car
+travelers since the goal is to create a scenario that considers travelers of all modes. Instead, transport network
+properties are scaled up by the inverse of the Berlin-specific modal share for cars (i.e. to a value of 0.31 instead
+of 0.10 which would be the usual for a scenario with 10% sample size). Therefore, all travelers travel on the car
+
+
+                                                         4
+network in this modeling step. Because of the up-scaling of the network, the traffic dynamics of all tripmakers
+traveling on the car network are still approximately the same as if only the car travelers moved on the original
+network. Note that in this modeling step, the choice of transport modes is not yet been taken into account
+(cf. Sec. 2.4).
+This allows the calibration procedure to exert influence on the choice of plans of all agents, and not just car
+travelers as it was done previouslyZiemke et al. (2015). This involves the implicit assumption that spatial
+patterns of travelers in different modes of transport are similar, which is obviously not the case. This initial
+inconsistency is, however, remedied in the subsequent modeling step (cf. Sec. 2.4), where agents are allowed to
+change their modes of transport.
+The calibration effect of CaDyTS is incorporated into MATSim via the scoring of plansNagel et al. (2016a,b) in
+addition to the default behavioral scoring of activity and travel. CaDyTS’ calibration effect acts as an additional
+scoring component, which evaluates how well a particular plan on an agent matches with real-world traffic
+observations. If a plan is conducive to reproducing real-world traffic patterns, CaDyTS will reward this plan
+with a positive score offset, while a plan that produces trips that are not in line with real-world observations will
+receive a negative score offset. This offset should be interpreted as an alternative-specific constant of the choice
+model, where CaDyTS is the method to determine its value and the different plans constitue the alternatives.
+As this procedure is integrated into MATSim’s iterative transport demand adaptation process, travel demand
+becomes more realistic over the course of iterations.
+In order to obtain realistic values of travel time savings (VTTS), activities are differentiated based on their
+typical durations, e.g. ’shopping’ is split into different activity types for pre-defined bins of typical durationsNagel
+et al. (2016a), e.g. ’shopping 600” for a shopping activity of up to 600 s, or ’shopping 1200’ for a shopping activity
+of 600 to 1200 s, and so on.
+
+
+2.4     Calibration of the choice of transport modes
+
+A subsequent manual scenario calibration is carried out using the selected output plans from the previous step
+(cf. Sec. 2.3) as input plans, together with the original network (without up-scaling). An openly available GTFS
+dataset for the Berlin-Brandenburg region Verkehrsverbund Berlin-Brandenburg (2017) is used to generate
+MATSim public transport schedule and vehicles files and to add public transport links to the network. In
+contrast to the previous calibration step, this calibration is done manually and without any influence of CaDyTS.
+That is, the agents’ scores solely depend on the generalized time- and distance-related travel cost as well as the
+time spent performing activities. Person agents are enabled to change their modes of transport, departure times
+and routes. Besides ‘car’ (as driver), the available modes of transport include ‘ride’ (i.e. car as passenger),
+‘public transport’, ‘bicycle’, and ‘walk’. In the current scenario, all modes besides car and public transport are
+so-called teleported modes, i.e. trips made by these modes are handled by putting the agent to the location of
+the next activity with a time lag. For walk and bicycle, the time lag corresponds to the beeline distance and a
+mode-specific speed (cf. Tab. 2). For the ride mode, the agents are routed on the network and the teleportation
+time is obtained from the (congested) travel time of the car mode along that route. During the calibration
+process, the ride mode share was fixed and agents are not allowed to switch from or to the ‘ride’ mode. For trip
+chains starting and ending at the same activity location, the transport mode may be changed to car or bicycle
+(i.e. chain-based modes) for the whole tour or a combination of public transit and walk. In addition, agents
+are enabled to randomly shift their departure times within a range of 2 hours. For activities with durations
+larger than 2 hours, the end time is adjusted and for activities with durations smaller than 2 hours, the activity
+duration is changed. Furthermore, agents are enabled to adjust their routes. Freight agents are only enabled
+to change their route. To obtain more realistic free-speed travel times, the free speeds of inner-city street from
+OpenStreetMap are reduced by its half in order to account for traffic lights, acceleration and deceleration at
+intersections etc. An explicit modeling of traffic signals is possible via a corresponding extensionGrether and
+Thunig (2016) if data on signals of the study are accessible, which is currently not the case in Berlin. Simulation
+
+
+                                                           5
+setting are stated in Tab. 1, where innovative strategies include choice of mode of transport, departure time
+choice, and route choice. The mode-specific parameters, which have been adjusted in this calibration step and
+constitute the result of this step, as well as other predefined mode-specific settings are given in Tab. 2.
+
+    Table 1: General simulation
+            parameters                                                 Table 2: Mode parameters
+in the mode-choice calibration step.
+                                                Mode               Alt.-spec. constant    Monetary dist. rate   Teleportation speed
+
+ Parameter                         Value        Car                               -1.5       -0.0002 EUR/m                       -
+                                                Public transport                  -0.6                    -                      -
+ Sample size                       10 %         Bicycle                          -1.85                    -              12.0 km/h
+ Flow / Storage capacity factors    0.10        Walk                               0.0                    -               4.0 km/h
+ Weight of innovative strategies    0.05
+
+
+
+
+               (a) After calibrating the activity locations        (b) After calibrating the trip modes
+
+             Figure 1: Evaluation of traffic counts match after the first and second calibration step.
+
+
+
+
+3    Results and discussion
+
+Fig. 1 depicts the relation of simulated and real-world traffic volumes over all count stations. Fig. 1a shows
+the outcome after the first calibration step (location choice, cf. Sec. 2.3). Fig. 1b shows the outcome after
+completing the second calibration step (mode choice, cf. Sec. 2.4). Since in the second calibration step, no
+CaDyTS calibration is active, this step also serves as a stability test (i.e. a simulation run that confirms that
+choices made initially under the influence of CaDyTS stay largely the same after this influence is removed) as
+it has been discussed previouslyZiemke et al. (2015).
+Tab. 3 provides the simulated mode shares after completing the mode choice calibration as well as the mode
+shares given in the Berlin travel surveys for the year 2008. For calibration step 2 (cf. Sec. 2.4), the aggregated
+modal split was compared with the the MiD 2008(Infas and DLR, 2010) data; numbers obtained from the SrV
+2008(Ahrens, 2009) survey differ by some extent.
+
+                      Table 3: Comparison of modes shares between simulation and surveys
+
+    Mode of Transportation                            Mode Share
+                                   Simulation    MiD 2008 survey(Infas and DLR, 2010)       SrV 2008 surveyAhrens (2009)
+                            Car        29.6%                                      30.0%                             24.8%
+               Public transport        22.4%                                      21.0%                             26.1%
+                           Ride        10.0%                                      10.0%                             7.68%
+                        Bicycle        10.6%                                      11.0%                            12.82%
+                          Walk         27.5%                                      28.0%                            28.58%
+
+
+Fig. 2 depicts properties of trips made by agents traveling by car compared to corresponding values of the SrV
+2008 travel survey(Ahrens, 2009). On the simulation side, only those agents who reside in Berlin are taken
+into account so that results are comparable to the survey that only covers this area. Both for simulation and
+
+
+                                                               6
+survey, only trips shorter than 100 km are considered. Travel distances and durations match very well. Also the
+                                 1.00                                                                                          1.00                                                                              0.12                                                                                           0.45
+
+                                                                                                                                                                                                                                                                                                                0.40
+                                                                                                                                                                                                                 0.10
+                                 0.80                                                                                          0.80
+                                                                                                                                                                                                                                                                                                                0.35
+Relative Cummulative Frequency
+
+
+
+
+                                                                                              Relative Cummulative Frequency
+                                                                                                                                                                                                                 0.08                                                                                           0.30
+
+
+
+
+                                                                                                                                                                                            Relative Frequency
+
+
+
+
+                                                                                                                                                                                                                                                                                           Relative Frequency
+                                 0.60                                                                                          0.60
+                                                                                                                                                                                                                                                                                                                0.25
+                                                                                                                                                                                                                 0.06
+                                                                                                                                                                                                                                                                                                                0.20
+                                 0.40                                                                                          0.40
+                                                                                                                                                                                                                 0.04                                                                                           0.15
+
+                                                                                                                                                                                                                                                                                                                0.10
+                                 0.20                                                                                          0.20
+                                                                                                                                                                                                                 0.02
+                                                                                                                                                                                                                                                                                                                0.05
+
+                                 0.00                                                                                          0.00                                                                              0.00                                                                                           0.00
+                                        ≤10     ≤20           ≤30          ≤40   ≤50    ≤60                                           ≤10     ≤20           ≤30          ≤40    ≤50   ≤60                               0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24                               home     leisure        other       shopping   work
+                                                       Trip Distance [km]                                                                            Trip Duration [min]                                                                          Departure Time [h]                                                                        Activity Type
+                                              Simulation              Survey                                                                Simulation              Survey                                                               Simulation             Survey                                                         Simulation               Survey
+
+
+
+
+Figure 2: Comparison of (beeline) distance, duration, and departure time distributions and shares of activity
+types at ends of trips by car in simulation and survey.
+
+share of activity types at trip ends is reproduced sufficiently. Compared to the survey, the simulation produces
+more midday traffic. This has already been observed in a previous car-only version of this scenario Ziemke
+et al. (2015). As explained in Sec. 2.3, the simulation and the counts against which it has been calibrated
+(cf. Sec. 2.3) contain freight traffic, whereas the survey only contains personal traffic with the typical morning
+and afternoon peaks, which is likely the main reason for the visible deviation. Also, the counts contain service
+traffic (e.g. craftspeople, mobile nursing service etc.) that the survey does not cover.
+Fig. 3 depicts a comparison between simulated and counted traffic volumes at three arbitrarily selected individual
+counts stations in different parts of Berlin. While the overall quality of the match for the count stations is good,
+it is also visible that there is no marked midday drop as found in the survey data (cf. Fig. 2), reaffirming the
+above remarks. Fig. 4 contains a comparison for trips made by public transport, showing good results for all
+compared properties. The steps in the survey graph of the trip duration diagram are a result of self-reported
+travel times in the survey where respondents tend to report ”round” numbers rather than exact values by the
+minute.
+Fig. 5 visualizes the network, the traffic situation in the late afternoon, and agents’ activities in the early
+afternoon of the scenario. Tab. 4 compares trip distances and durations by different modes between simulation
+and survey.
+
+                                                                                       Table 4: Comparison between simulation and SrV 2008 survey.
+
+                                                                                       Mode of Transport                                                                       Trip Distance                                                     Trip Duration
+                                                                                                                                                                             Simulation  Survey                                               Simulation   Survey
+                                                                                              Car (incl. freight)                                                                9.2km                              9.6km                              26.9min                22.3min
+                                                                                                             Car                                                                 9.1km                              9.6km                              26.7min                22.3min
+                                                                                               Public transport                                                                  9.1km                             11.7km                              45.1min                40.2min
+                                                                                                         Bicycle                                                                 2.6km                              3.6km                              17.3min                17.6min
+                                                                                                            Walk                                                                 0.7km                              1.0km                               8.9min                14.0min
+
+
+
+
+                                 (a) Northern inner motorway ring                                                                                          (b) Leipziger Straße in Mitte.                                                                                (c) Märkische                                       Allee                 (L158)                   in
+                                 (A100).                                                                                                                                                                                                                                 Marzahn.
+
+Figure 3: Comparison of simulated and counted traffic volumes of three individual count stations, berlin-v5.2-
+10pct.
+
+
+
+
+                                                                                                                                                                                            7
+                                 1.00                                                                                          1.00                                                                             0.12                                                                                           0.45
+
+                                                                                                                                                                                                                                                                                                               0.40
+                                                                                                                                                                                                                0.10
+                                 0.80                                                                                          0.80
+                                                                                                                                                                                                                                                                                                               0.35
+Relative Cummulative Frequency
+
+
+
+
+                                                                                              Relative Cummulative Frequency
+                                                                                                                                                                                                                0.08                                                                                           0.30
+
+
+
+
+                                                                                                                                                                                           Relative Frequency
+
+
+
+
+                                                                                                                                                                                                                                                                                          Relative Frequency
+                                 0.60                                                                                          0.60
+                                                                                                                                                                                                                                                                                                               0.25
+                                                                                                                                                                                                                0.06
+                                                                                                                                                                                                                                                                                                               0.20
+                                 0.40                                                                                          0.40
+                                                                                                                                                                                                                0.04                                                                                           0.15
+
+                                                                                                                                                                                                                                                                                                               0.10
+                                 0.20                                                                                          0.20
+                                                                                                                                                                                                                0.02
+                                                                                                                                                                                                                                                                                                               0.05
+
+                                 0.00                                                                                          0.00                                                                             0.00                                                                                           0.00
+                                        ≤10     ≤20           ≤30          ≤40    ≤50   ≤60                                           ≤10     ≤20           ≤30          ≤40   ≤50   ≤60                               0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24                               home    leisure        other       shopping   work
+                                                       Trip Distance [km]                                                                            Trip Duration [min]                                                                         Departure Time [h]                                                                       Activity Type
+                                              Simulation              Survey                                                                Simulation              Survey                                                              Simulation             Survey                                                        Simulation               Survey
+
+
+
+
+Figure 4: Comparison of (beeline) distance, duration, and departure time distributions and shares of activity
+types at ends of trips by public transport in simulation and survey.
+
+
+
+
+(a) Car network (grey) and public                                                                                                            (b) Cars (green) and public transit ve-                                                                                    (c) Home (green) and work (blue) ac-
+transit network (blue)                                                                                                                       hicles (blue)                                                                                                              tivities.
+
+                                                                                 Figure 5: Visualization of the network, vehicles and activity locations
+
+
+4                                       Accessing the scenario and acknowledgement
+
+The code and data to run the scenario and to add some own functionality can be downloaded from https:
+//github.com/matsim-vsp/matsim-berlin. The scenario version documented and analyzed in this paper is
+the 10% scenario with release number 5.2 and run ID ’berlin-v5.2-10pct’. All required input files and the output
+directory are openly accessible via https://svn.vsp.tu-berlin.de/repos/public-svn/matsim/scenarios/
+countries/de/berlin/berlin-v5.2-10pct/.
+The authors wish to thank Gabriel Thunig for technical work in terms of various analyses. Tilmann Schlenther
+contributed automatizing the mapping between traffic counts to corresponding road segments. The rest of the
+VSP team, in particular Amit Agarwal, provided feedback throughout the development of the scenario.
+
+
+
+References
+Gerd-Axel Ahrens. Endbericht zur Verkehrserhebung Mobilität in Städten – SrV 2008 in Berlin. Techni-
+                                   cal report, Technische Universität Dresden, 2009. http://www.stadtentwicklung.berlin.de/verkehr/
+                                   politik_planung/zahlen_fakten/download/2_SrV_endbericht_tudresden_2008_berlin.pdf.
+
+C.R. Bhat, J.Y. Guo, S. Srinivasan, and A. Sivakumar. A comprehensive econometric microsimulator for
+                                   daily activity-travel patterns. Transportation Research Record, 1894:57–66, 2004. ISSN 0361-1981. doi:
+                                   10.3141/1894-07.
+
+C.R. Bhat, J. Guo, S. Srinivasan, and A. Sivakumar. CEMDAP User’ s Manual. University of Texas at Austin,
+                                   Austin, TX, USA, 2012.
+
+H. Bömermann, S. Jahn, and K. Nelius. Lebensweltlich orientierte Räume im Regionalen Bezugssystem (Teil
+                                   1). Berliner Statistik, 8:366–371, 2006. http://www.stadtentwicklung.berlin.de/planen/basisdaten_
+                                   stadtentwicklung/lor/download/BerlinerStatistik0608.pdf.
+
+
+
+                                                                                                                                                                                           8
+Bundesagentur für Arbeit. Pendlerstatistik 2010. CD-ROM, 2010.
+
+Bundesanstalt für Straßenwesen (BASt), February 2018. https://www.bast.de/.
+
+Copernicus Land Monitoring Service. CORINE Land Cover 2012. last accessed on 09 January 2019, 2012.
+  https://land.copernicus.eu/pan-european/corine-land-cover/clc-2012.
+
+G. Flötteröd. Cadyts – Calibration of dynamic traffic simulations – Version 1.1.0 manual. Transport and
+  Mobility Laboratory, École Polytechnique Fédérale de Lausanne, November 2010. URL http://home.abe.
+  kth.se/~gunnarfl/files/cadyts/Cadyts_manual_1-1-0.pdf.
+
+D. Grether and T. Thunig. Traffic signals and lanes. In Horni et al. (2016), chapter 12. doi: 10.5334/baw.
+
+A. Horni, K. Nagel, and K. W. Axhausen, editors. The Multi-Agent Transport Simulation MATSim. Ubiquity,
+  London, 2016. doi: 10.5334/baw.
+
+Infas and DLR. Mobilität in Deutschland 2008 Ergebnisbericht, 2010.
+
+B. Kickhöfer, D. Hosse, K. Turner, and A. Tirachini. Creating an open MATSim scenario from open data: The
+  case of Santiago de Chile. VSP Working Paper 16-02, TU Berlin, Transport Systems Planning and Transport
+  Telematics, 2016. URL http://www.vsp.tu-berlin.de/publications.
+
+K. Nagel, B. Kickhöfer, A. Horni, and D. Charypar. A closer look at scoring. In Horni et al. (2016), chapter 3.
+  doi: 10.5334/baw.
+
+K. Nagel, M. Zilske, and G. Flötteröd. CaDyTS: Calibration of Dynamic Traffic Simulations. In Horni et al.
+  (2016), chapter 32. doi: 10.5334/baw.
+
+OpenStreetMap, last accessed on 25 June 2018. http://www.openstreetmap.org.
+
+Statistische Ämter des Bundes und der Länder. Zensus 2011, accessed 21 July 2017. www.zensus2011.de.
+
+Verkehrsverbund Berlin-Brandenburg. VBB-Fahrplandaten via GTFS, April 2017. https://www.vbb.de/
+  unsere-themen/vbbdigital/api-entwicklerinfos/datensaetze.
+
+D. Ziemke and K. Nagel. Development of a fully synthetic and open scenario for agent-based transport simula-
+  tions – the matsim open berlin scenario. VSP Working Paper 17-12, TU Berlin, Transport Systems Planning
+  and Transport Telematics, 2017. URL http://www.vsp.tu-berlin.de/publications.
+
+D. Ziemke, K. Nagel, and C. Bhat. Integrating CEMDAP and MATSim to increase the transferability of
+  transport demand models. Transportation Research Record, 2493:117–125, 2015. doi: 10.3141/2493-13.
+
+D. Ziemke, A. Agarwal, and I. Kadoura. Entwicklung eines regionalen, agentenbasierten verkehrssimulations-
+  modells zur analyse von mobilitätszenarien für die region ruhr. In 10. Wissenschaftsforum Mobilität : Mobility
+  in Times of Change – Past, Present, Future, number 18-08, 2018. URL http://www.vsp.tu-berlin.de/
+  publications.
+
+
+
+
+                                                        9

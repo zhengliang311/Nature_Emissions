@@ -1,0 +1,87 @@
+{
+  "unit": "phase7_unified_physical_reference_inputs_20261016",
+  "date": "2026-10-16",
+  "status": "unified_physical_reference_inputs_compiled_not_traffic_ready",
+  "server_result": "/home/zhengliang/Nature_Emissions_Central/repo/Nature_Emissions/05_experiment_runs/phase7_unified_physical_reference_inputs_20261016/analysis/FINAL_INPUT_CONSTRUCTION_RESULT.json",
+  "reference_direction": "User-approved: MATSim behavioral choices; one physical road executor for travel service, experienced costs and reference hot-road CO2. Input construction only; no traffic realization.",
+  "scheduler_tasks": [
+    {
+      "id": "t4284",
+      "status": "done",
+      "exit_code": 0,
+      "dispatch_attempts": 1
+    },
+    {
+      "id": "t4286",
+      "status": "done",
+      "exit_code": 0,
+      "dispatch_attempts": 2
+    },
+    {
+      "id": "t4287",
+      "status": "done",
+      "exit_code": 0,
+      "dispatch_attempts": 1
+    },
+    {
+      "id": "t4288",
+      "status": "done",
+      "exit_code": 0,
+      "dispatch_attempts": 1
+    },
+    {
+      "id": "t4289",
+      "status": "done",
+      "exit_code": 0,
+      "dispatch_attempts": 1
+    },
+    {
+      "id": "t4296",
+      "status": "done",
+      "exit_code": 0,
+      "dispatch_attempts": 1
+    }
+  ],
+  "accepted_attempts": {
+    "population": 1,
+    "network": 1,
+    "services": 1
+  },
+  "tests_passed": 9,
+  "merge_coverage_passed": true,
+  "persons": 52263,
+  "selected_plan_legs": 509829,
+  "driving_legs": 57090,
+  "legs_by_mode": {
+    "walk": 345646,
+    "car": 53635,
+    "ride": 11018,
+    "bike": 26724,
+    "pt": 69351,
+    "freight": 511,
+    "truck": 2944
+  },
+  "driving_route_distinct_roads": 150745,
+  "sumo_external_roads": 215889,
+  "sumo_signal_programs": 2429,
+  "road_ids_missing_native": 0,
+  "road_ids_without_exact_sumo_id": 0,
+  "driving_legs_without_vehicle_record": 0,
+  "transit_departures_without_vehicle_record": 0,
+  "exact_id_path_screen": {
+    "road_legs": 57090,
+    "road_legs_with_all_exact_edge_ids": 57090,
+    "road_legs_with_missing_direct_connection": 12843,
+    "missing_direct_connection_visits": 14689
+  },
+  "transit_routes": 19098,
+  "transit_departures": 78106,
+  "transit_virtual_link_visits": 733950,
+  "traffic_engines_started": 0,
+  "scientific_seeds_added": 0,
+  "population_expansion": false,
+  "official_baselines_modified": false,
+  "T115_ready": false,
+  "next_action": "Construct legal common-physical-graph routes and endpoint positions, vehicle-chain/request chronology, physical road-transit background and source engine boundary using the compiled databases. Keep all driving legs and modes; do not add missing native turns, drop difficult trips, equate ride passengers with independent cars, or infer physical transit paths from pt_ virtual links. No human/control/FRA until separately specified executable construction.",
+  "limitations": "Exact road IDs are not physical route/endpoint validation. Source contains omitted direct turns and virtual transit links. No common human or emissions effect is established. Full raw data, databases and code remain on311linux."
+}

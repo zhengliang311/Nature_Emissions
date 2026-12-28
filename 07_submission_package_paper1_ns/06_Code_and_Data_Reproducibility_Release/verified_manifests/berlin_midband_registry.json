@@ -1,0 +1,439 @@
+{
+  "stage": "stage8_r2_5_midband_registry",
+  "created_utc": "2026-12-20T02:21:46.565553+00:00",
+  "rho_band": [
+    0.485,
+    0.64
+  ],
+  "source_baseline_edgedata": "/home/zhengliang/Nature_Emissions_Central/repo/Nature_Emissions/05_experiment_runs/stage7_ns_hardcore_20261208/w2_1_baseline_census/full_berlin_baseline_edgedata.xml",
+  "source_baseline_edgedata_sha256": "87e809e57da964b2b3ee68a4ed36174f02381518425413e2745d1b3cf9f9d028",
+  "extracted": true,
+  "n_corridors": 6,
+  "corridors": [
+    {
+      "seed_edge": "50056865#0",
+      "controlled_edges": [
+        "-137071143#1",
+        "-137071143#0",
+        "-47266662",
+        "4368310",
+        "50056865#0-AddedOnRampEdge",
+        "50056865#0",
+        "50055731#1",
+        "-379986569",
+        "4396636#0",
+        "4396636#3",
+        "382433907",
+        "4497134#0",
+        "25204793",
+        "4446558#0"
+      ],
+      "n_edges": 14,
+      "n_tls": 5,
+      "n_actuated_tls": 5,
+      "tls_ids": [
+        "26870022",
+        "cluster_26624548_496295954_5836945072_5836945083_5836945084_5836945185",
+        "cluster_26624553_26734508_4677385758_4677385759",
+        "cluster_26646224_5964809751_5964809752_5964809753_5964809754_5964809755_5964809756_5964809757_5964809758_5964809759_602232364_749176289",
+        "joined_26734558"
+      ],
+      "length_m": 1634.52,
+      "max_rho0": 0.6298,
+      "mean_rho0": 0.2392,
+      "mean_flow_veh_h": 395.7,
+      "center_xy": [
+        11201.3,
+        12079.2
+      ],
+      "bbox": [
+        11144.6,
+        11089.7,
+        11337.5,
+        12824.1
+      ],
+      "street_names": [],
+      "corridor_id": "berlin_mid_c01",
+      "extraction": {
+        "status": "verified",
+        "corridor_id": "berlin_mid_c01",
+        "buffer_m": 1300.0,
+        "sumocfg": "/home/zhengliang/Nature_Emissions_Central/repo/Nature_Emissions/04_simulation_assets/sumo/berlin_midband_corridors_100pct/berlin_mid_c01/berlin_mid_c01.sumocfg",
+        "controlled_edges": [
+          "-137071143#1",
+          "-137071143#0",
+          "-47266662",
+          "4368310",
+          "50056865#0-AddedOnRampEdge",
+          "50056865#0",
+          "50055731#1",
+          "-379986569",
+          "4396636#0",
+          "4396636#3",
+          "382433907",
+          "4497134#0",
+          "25204793",
+          "4446558#0"
+        ],
+        "baseline_inserted": 26075,
+        "baseline_waiting_end": 0,
+        "baseline_collisions": 1,
+        "baseline_teleports": 1
+      },
+      "sumocfg": "/home/zhengliang/Nature_Emissions_Central/repo/Nature_Emissions/04_simulation_assets/sumo/berlin_midband_corridors_100pct/berlin_mid_c01/berlin_mid_c01.sumocfg"
+    },
+    {
+      "seed_edge": "30699229",
+      "controlled_edges": [
+        "478432727#1",
+        "29890787#1",
+        "445535614",
+        "156597523",
+        "156597524#0",
+        "844639715#1",
+        "29890799#0",
+        "844639717",
+        "804908633",
+        "844639713",
+        "30699229",
+        "30699231#0",
+        "30699231#1",
+        "844639692#0"
+      ],
+      "n_edges": 14,
+      "n_tls": 4,
+      "n_actuated_tls": 4,
+      "tls_ids": [
+        "cluster_27556049_27556061_3988932284_3988932285_3988932286_3988932287_568050428_5682529188_5682529189_5682529190",
+        "cluster_29654547_298359332_4551270338_4551270339_4551270341_4551270342",
+        "cluster_29658416_29737236",
+        "joinedS_6"
+      ],
+      "length_m": 1939.89,
+      "max_rho0": 0.606,
+      "mean_rho0": 0.4258,
+      "mean_flow_veh_h": 522.6,
+      "center_xy": [
+        18768.2,
+        6855.5
+      ],
+      "bbox": [
+        18063.7,
+        6372.1,
+        19455.5,
+        7828.7
+      ],
+      "street_names": [],
+      "corridor_id": "berlin_mid_c02",
+      "extraction": {
+        "status": "verified",
+        "corridor_id": "berlin_mid_c02",
+        "buffer_m": 1000.0,
+        "sumocfg": "/home/zhengliang/Nature_Emissions_Central/repo/Nature_Emissions/04_simulation_assets/sumo/berlin_midband_corridors_100pct/berlin_mid_c02/berlin_mid_c02.sumocfg",
+        "controlled_edges": [
+          "478432727#1",
+          "29890787#1",
+          "445535614",
+          "156597523",
+          "156597524#0",
+          "844639715#1",
+          "29890799#0",
+          "844639717",
+          "804908633",
+          "844639713",
+          "30699229",
+          "30699231#0",
+          "30699231#1",
+          "844639692#0"
+        ],
+        "baseline_inserted": 9394,
+        "baseline_waiting_end": 0,
+        "baseline_collisions": 0,
+        "baseline_teleports": 0
+      },
+      "sumocfg": "/home/zhengliang/Nature_Emissions_Central/repo/Nature_Emissions/04_simulation_assets/sumo/berlin_midband_corridors_100pct/berlin_mid_c02/berlin_mid_c02.sumocfg"
+    },
+    {
+      "seed_edge": "29549160#6",
+      "controlled_edges": [
+        "29434388#2",
+        "404580763",
+        "404580768",
+        "404580764#0",
+        "450086118#0",
+        "450086118#1",
+        "309070517#0",
+        "707079818#1",
+        "29549160#6",
+        "29549160#10",
+        "29492463#2",
+        "29492463#4",
+        "37906673#0",
+        "37906673#1",
+        "148074976",
+        "69414397",
+        "37906674#0",
+        "37906674#2",
+        "37906674#3"
+      ],
+      "n_edges": 19,
+      "n_tls": 5,
+      "n_actuated_tls": 5,
+      "tls_ids": [
+        "1611914120",
+        "cluster_26569509_270537507_270546177_30051645_3842233422_3842233423_3842233425_3842233427_3842233428_3842233429_3842233430_3842233431_5072121482_5072121483_5072122390_5072122391",
+        "cluster_26569510_32350733_3842233417_3842233419_3842233420_3842233426_6763909919_6763909920",
+        "cluster_26569513_30096720_5072121511_5072121512_5072121513_5072121514_5072121515_5072121516_5072121517_5072121518",
+        "joinedS_321"
+      ],
+      "length_m": 2421.17,
+      "max_rho0": 0.5711,
+      "mean_rho0": 0.3415,
+      "mean_flow_veh_h": 357.2,
+      "center_xy": [
+        15709.3,
+        3569.5
+      ],
+      "bbox": [
+        14634.5,
+        3062.7,
+        17153.8,
+        3952.2
+      ],
+      "street_names": [],
+      "corridor_id": "berlin_mid_c03",
+      "extraction": {
+        "status": "verified",
+        "corridor_id": "berlin_mid_c03",
+        "buffer_m": 1000.0,
+        "sumocfg": "/home/zhengliang/Nature_Emissions_Central/repo/Nature_Emissions/04_simulation_assets/sumo/berlin_midband_corridors_100pct/berlin_mid_c03/berlin_mid_c03.sumocfg",
+        "controlled_edges": [
+          "29434388#2",
+          "404580763",
+          "404580768",
+          "404580764#0",
+          "450086118#0",
+          "450086118#1",
+          "309070517#0",
+          "707079818#1",
+          "29549160#6",
+          "29549160#10",
+          "29492463#2",
+          "29492463#4",
+          "37906673#0",
+          "37906673#1",
+          "148074976",
+          "69414397",
+          "37906674#0",
+          "37906674#2",
+          "37906674#3"
+        ],
+        "baseline_inserted": 5307,
+        "baseline_waiting_end": 0,
+        "baseline_collisions": 0,
+        "baseline_teleports": 0
+      },
+      "sumocfg": "/home/zhengliang/Nature_Emissions_Central/repo/Nature_Emissions/04_simulation_assets/sumo/berlin_midband_corridors_100pct/berlin_mid_c03/berlin_mid_c03.sumocfg"
+    },
+    {
+      "seed_edge": "-172431877#1",
+      "controlled_edges": [
+        "241770475#1",
+        "172431886",
+        "-172431877#1",
+        "-4906395#0",
+        "-4474789#0",
+        "-85023545#2",
+        "-161535820#1",
+        "-20164470#0",
+        "20164468#1",
+        "29277697",
+        "-340966775#9"
+      ],
+      "n_edges": 11,
+      "n_tls": 6,
+      "n_actuated_tls": 6,
+      "tls_ids": [
+        "cluster_151029449_276021689_4444416957_7476502601_7476502602_7476502603_7476502605_7476502606_7476502607_7476502608",
+        "cluster_213227870_26759800",
+        "cluster_273445087_5785727798_5785727799_5785727800_5785727801_5785727802_5785727803_5785727804",
+        "gneJ22",
+        "gneJ23",
+        "joinedS_181"
+      ],
+      "length_m": 2285.31,
+      "max_rho0": 0.548,
+      "mean_rho0": 0.4423,
+      "mean_flow_veh_h": 850.6,
+      "center_xy": [
+        6501.5,
+        14475.2
+      ],
+      "bbox": [
+        5250.8,
+        14146.7,
+        7627.7,
+        14915.0
+      ],
+      "street_names": [],
+      "corridor_id": "berlin_mid_c04",
+      "extraction": {
+        "status": "verified",
+        "corridor_id": "berlin_mid_c04",
+        "buffer_m": 1000.0,
+        "sumocfg": "/home/zhengliang/Nature_Emissions_Central/repo/Nature_Emissions/04_simulation_assets/sumo/berlin_midband_corridors_100pct/berlin_mid_c04/berlin_mid_c04.sumocfg",
+        "controlled_edges": [
+          "241770475#1",
+          "172431886",
+          "-172431877#1",
+          "-4906395#0",
+          "-4474789#0",
+          "-85023545#2",
+          "-161535820#1",
+          "-20164470#0",
+          "20164468#1",
+          "29277697",
+          "-340966775#9"
+        ],
+        "baseline_inserted": 4821,
+        "baseline_waiting_end": 0,
+        "baseline_collisions": 0,
+        "baseline_teleports": 0
+      },
+      "sumocfg": "/home/zhengliang/Nature_Emissions_Central/repo/Nature_Emissions/04_simulation_assets/sumo/berlin_midband_corridors_100pct/berlin_mid_c04/berlin_mid_c04.sumocfg"
+    },
+    {
+      "seed_edge": "-318138844#2",
+      "controlled_edges": [
+        "311849551#0",
+        "311849553#0",
+        "311849553#1",
+        "27465049",
+        "-29024753",
+        "-29024754",
+        "-318138855",
+        "-318138844#2",
+        "-318138844#1",
+        "-318138851#0",
+        "-158184086#0",
+        "150975110#0",
+        "30699891#1",
+        "48792156",
+        "4389202",
+        "157574268",
+        "184791527",
+        "138614363-AddedOnRampEdge"
+      ],
+      "n_edges": 18,
+      "n_tls": 6,
+      "n_actuated_tls": 6,
+      "tls_ids": [
+        "cluster_1420372616_1420372623_26583825_26848991_6235317738_6235317739_6235317740_6235317741",
+        "cluster_26583827_26849033_4540444532_4540444533",
+        "cluster_26627402_6407907602_6407907603_6407907604",
+        "cluster_26848988_26907678_4540444534_4540444535",
+        "joinedS_279",
+        "joinedS_8"
+      ],
+      "length_m": 1910.33,
+      "max_rho0": 0.5095,
+      "mean_rho0": 0.3181,
+      "mean_flow_veh_h": 418.2,
+      "center_xy": [
+        13379.7,
+        9277.7
+      ],
+      "bbox": [
+        12610.6,
+        8750.4,
+        14167.4,
+        10074.1
+      ],
+      "street_names": [],
+      "corridor_id": "berlin_mid_c05",
+      "extraction": {
+        "status": "verified",
+        "corridor_id": "berlin_mid_c05",
+        "buffer_m": 1000.0,
+        "sumocfg": "/home/zhengliang/Nature_Emissions_Central/repo/Nature_Emissions/04_simulation_assets/sumo/berlin_midband_corridors_100pct/berlin_mid_c05/berlin_mid_c05.sumocfg",
+        "controlled_edges": [
+          "311849551#0",
+          "311849553#0",
+          "311849553#1",
+          "27465049",
+          "-29024753",
+          "-29024754",
+          "-318138855",
+          "-318138844#2",
+          "-318138844#1",
+          "-318138851#0",
+          "-158184086#0",
+          "150975110#0",
+          "30699891#1",
+          "48792156",
+          "4389202",
+          "157574268",
+          "184791527",
+          "138614363-AddedOnRampEdge"
+        ],
+        "baseline_inserted": 26636,
+        "baseline_waiting_end": 0,
+        "baseline_collisions": 0,
+        "baseline_teleports": 0
+      },
+      "sumocfg": "/home/zhengliang/Nature_Emissions_Central/repo/Nature_Emissions/04_simulation_assets/sumo/berlin_midband_corridors_100pct/berlin_mid_c05/berlin_mid_c05.sumocfg"
+    },
+    {
+      "seed_edge": "31740296#2",
+      "controlled_edges": [
+        "5117653#1",
+        "34570658#0",
+        "40817055#1",
+        "5117633#0",
+        "31740296#2"
+      ],
+      "n_edges": 5,
+      "n_tls": 3,
+      "n_actuated_tls": 3,
+      "tls_ids": [
+        "cluster_172539_3244748546_5136626307_5136626308_5740302735_5740302736_5740302737",
+        "cluster_172545_271370539_5740307591_5740307592_5740307593_5740307594_5740307595_5740307596_5740307597_899477625",
+        "cluster_172562_223986394_223986402_27197164_2779282806_2779282823_2779282836_2779282838_530351_5729649484_5729649485_5729649486_5729649487_5729649488"
+      ],
+      "length_m": 1421.55,
+      "max_rho0": 0.4913,
+      "mean_rho0": 0.3331,
+      "mean_flow_veh_h": 285.2,
+      "center_xy": [
+        15370.8,
+        20595.6
+      ],
+      "bbox": [
+        14497.8,
+        20214.6,
+        15874.8,
+        20722.5
+      ],
+      "street_names": [],
+      "corridor_id": "berlin_mid_c06",
+      "extraction": {
+        "status": "verified",
+        "corridor_id": "berlin_mid_c06",
+        "buffer_m": 1000.0,
+        "sumocfg": "/home/zhengliang/Nature_Emissions_Central/repo/Nature_Emissions/04_simulation_assets/sumo/berlin_midband_corridors_100pct/berlin_mid_c06/berlin_mid_c06.sumocfg",
+        "controlled_edges": [
+          "5117653#1",
+          "34570658#0",
+          "40817055#1",
+          "5117633#0",
+          "31740296#2"
+        ],
+        "baseline_inserted": 9837,
+        "baseline_waiting_end": 0,
+        "baseline_collisions": 0,
+        "baseline_teleports": 0
+      },
+      "sumocfg": "/home/zhengliang/Nature_Emissions_Central/repo/Nature_Emissions/04_simulation_assets/sumo/berlin_midband_corridors_100pct/berlin_mid_c06/berlin_mid_c06.sumocfg"
+    }
+  ]
+}

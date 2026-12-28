@@ -1,0 +1,275 @@
+{
+  "status": "closed_parallel_inputs_complete_native_lifecycle_and_common_mass_unvalidated",
+  "unit": "phase7_native_lifecycle_and_reference_inputs_20261017",
+  "scheduler_task": "t7004",
+  "accepted_task_manifest": {
+    "native_task": "t6697",
+    "native_analysis_task": "t6837",
+    "reference_tasks": [
+      "t6836",
+      "t6851",
+      "t6869",
+      "t6870",
+      "t6873",
+      "t6874",
+      "t6875"
+    ],
+    "reference_merge": "t6874",
+    "reference_impact": "t6875",
+    "adaptation_tasks": [
+      "t6847",
+      "t6848",
+      "t6864",
+      "t6865",
+      "t6866",
+      "t6867",
+      "t6871"
+    ],
+    "adaptation_merge": "t6871",
+    "failed_tasks_preserved": [
+      "t6697",
+      "t6836"
+    ],
+    "native_budget_consumed": 1,
+    "native_remaining": 0
+  },
+  "exact_candidate_scope": {
+    "candidate_persons": 49006,
+    "candidate_legs": 452773,
+    "private_vehicles": 23075,
+    "private_road_requests": 82804,
+    "parking_positions": 56444
+  },
+  "original_source_registry_retained": {
+    "persons": 52263,
+    "legs": 509829
+  },
+  "private_vehicle_counts": {
+    "total": 23075,
+    "bicycles": 10211,
+    "motorized": 12864
+  },
+  "native_validation": {
+    "status": "closed_single_native_validation_failed_no_retry",
+    "native_task": "t6697",
+    "analysis_task": "t6837",
+    "prepared_input_task_reused": "t6517",
+    "native_invocations": 1,
+    "remaining_native_invocations": 0,
+    "native_version": "SUMO1.25.0",
+    "native_exit_code": 0,
+    "task_exit_code": 1,
+    "native_start_s": 0,
+    "native_terminal_s": 15,
+    "common_activity_native_epoch_s": 13.5,
+    "initial_native_parked_vehicles": 2,
+    "completed_person_legs": 0,
+    "expected_person_legs": 4,
+    "actual_failure": "Native body CO2 rate unavailable during first step after both resume requests; raw invalid rate/vehicle were not persisted.",
+    "steady_parked_rates_observed": true,
+    "body_observation": {
+      "committed_rows": 4,
+      "partial_summary_rows": 5,
+      "missing_vehicle_intervals": 2,
+      "interval_s": 0.5,
+      "partial_summary_not_complete_primary_evidence": true
+    },
+    "mass": {
+      "getter_and_native_export_overlap_rows": 41,
+      "overlap_mismatches": 0,
+      "native_export_hot_g": 2.624722222,
+      "native_lifetime_hot_g": 3.024155556,
+      "residual_g": 0.399433334,
+      "rounding_consistent": false,
+      "visibility_and_mass_difference_are_separate_unresolved_issues": true,
+      "no_idle_imputation": true,
+      "no_proportional_correction": true
+    },
+    "preparation": {
+      "uninserted_vehicle_s": 2.5,
+      "outside_declared_common_activity_epoch": true,
+      "emissions_not_assumed_zero": true
+    },
+    "ride_query": {
+      "status": "prospective_road_service_unresolved",
+      "native_stage_types": [],
+      "qualifies_source_ride_cost": false
+    },
+    "actual_native_collision_teleport_recorded_before_failure": 0,
+    "safety_generalization": false,
+    "source_explanation": "Vehiclegetter visibility excludes some idling bodies while native emission export includes idling. Consistent with re-entry failure, not exact badvehicle/value proof and not an explanation of the entire mass residual.",
+    "implementation_checks": {
+      "new_analysis_cases": 4,
+      "old_cases_rerun": 0
+    },
+    "human_ready": false,
+    "FRA_ready": false,
+    "scientific_seeds": 0,
+    "emission_effects": false,
+    "next": "Resolve durable full-step state observation and choice of common native mass operator; preserve the rate/lifetime discrepancy and incomplete legs. A later native test requires a separately bounded definition, not this unit retry."
+  },
+  "reference_inputs": {
+    "status": "complete_conditional_inputs_with_named_unsupported_requirements",
+    "source_identity_counts": {
+      "private_vehicles": 23075,
+      "motorized": 12864,
+      "bicycles": 10211,
+      "source_persons": 52263,
+      "candidate_persons": 49006,
+      "source_legs": 509829,
+      "candidate_legs": 452773,
+      "private_road_requests": 82804,
+      "parking_positions": 56444,
+      "initially_occupied_positions": 21701,
+      "private_capacity": 57818
+    },
+    "private_parking": {
+      "compiled_conditional_geometry": 49252,
+      "unsupported": 7192
+    },
+    "bus_inputs": {
+      "bus_departures": 33837,
+      "bus_stop_occurrences": 162810,
+      "unsupported_bus_stop_footprints": 7006,
+      "bus_routes": 6734,
+      "declared_nonroad_services": 2222,
+      "departures_with_nonzero_first_stop_offset": 118,
+      "bus_storage_anchors": 1173,
+      "bus_storage_capacity": 34042,
+      "bus_initial_bodies": 33837,
+      "compiled_bus_storage_spaces": 31574,
+      "unsupported_bus_storage_footprints": 65
+    },
+    "original_footprint_rule_impact": {
+      "task": "t6875",
+      "attempt": 1,
+      "receipt": "footprint_counts/attempt_1/RESULT.json",
+      "source_ids": "footprint_counts/attempt_1/affected_source_keys.sqlite",
+      "rule": "[canonical position - maximum assigned source-modeled body length - 0.5m, canonical position], wholly on the same lane; no automatic shift",
+      "interpretation": "Failure under this newly declared exact-anchor/full-body access construction rule only; NOT proof SUMO cannot execute any access and NOT native class-graph disconnection",
+      "native_format_clarification": "SUMO parkingArea defines an access interval longer than 0.1m separately from explicit offroad space dimensions. Requiring the whole body length plus 0.5m within that interval is this compiled proposal, not a documented native-format requirement.",
+      "native_format_source": "https://sumo.dlr.de/docs/Simulation/ParkingArea.html",
+      "parent_next": "Parent may separately define a bounded native-format admissibility comparison as interpretation/input-alternative work. This worker closes with unchanged proposal, classifications and counts; no rerun, tests or dispatch.",
+      "private": {
+        "unsupported_anchors": 7192,
+        "directly_affected_physical_legs": 22584,
+        "selected_vehicles": 8222,
+        "whole_candidate_persons": 8211,
+        "all_selected_chain_legs_of_those_persons": 114274,
+        "initial_bodies": 2696
+      },
+      "bus_separate": {
+        "unsupported_stop_occurrences": 7006,
+        "unsupported_storage_anchors": 65,
+        "route_keys": 3587,
+        "vehicle_departure_ids": 18356
+      },
+      "additional_person_exclusions": 0,
+      "remaps": 0,
+      "rule_changes": 0,
+      "next_model_choice": "A separately specified conditional finite source/parking access representation at the supported exact anchors, retaining source road/class/body/clock identities; this unit does not remap, relax the footprint or select a smaller cohort"
+    },
+    "original_proposal_not_native_feasibility": true,
+    "additional_person_exclusions": 0,
+    "profiles_assigned": false,
+    "human_ready": false,
+    "evidence": "/home/zhengliang/Nature_Emissions_Central/repo/Nature_Emissions/05_experiment_runs/phase7_native_lifecycle_and_reference_inputs_20261017/reference/HANDOFF.json"
+  },
+  "access_format_interpretation": {
+    "status": "complete_targeted_native_format_interpretation_not_geometry_adoption",
+    "counts": {
+      "private_parking": {
+        "native_interval_format_exists_body_space_is_separate": 1334,
+        "no_positive_upstream_interval_at_same_exact_end": 5858
+      },
+      "bus_storage": {
+        "native_interval_format_exists_body_space_is_separate": 35,
+        "no_positive_upstream_interval_at_same_exact_end": 30
+      },
+      "bus_stop_occurrences": {
+        "no_positive_upstream_interval_at_same_exact_end": 3125,
+        "native_interval_format_exists_body_space_is_separate": 3881
+      }
+    },
+    "flagged_records_preserved": {
+      "private_parking": 7192,
+      "bus_storage": 65,
+      "bus_stop_occurrences": 7006
+    },
+    "new_geometry_created": 0,
+    "source_positions_shifted": 0,
+    "capacity_or_type_changed": false,
+    "traffic_execution_validated": false,
+    "definition": "Existence of an upstream access interval longer than0.1m ending at the exact canonical position. This is only documented format admissibility, not complete body/source/traffic feasibility.",
+    "judgment": "Whole body length plus0.5m inside the same access interval is the original proposal's added constraint, not a documented native input requirement. Do not classify all flagged records as source-data failure.",
+    "remaining": "At zero/near-zero exact endpoints an upstream positive interval cannot be defined; retain these records for explicit access representation, without moving or deleting them. Physical storage/boarding/access still need validation.",
+    "sources": [
+      "https://sumo.dlr.de/docs/Simulation/ParkingArea.html",
+      "https://sumo.dlr.de/docs/Simulation/Public_Transport.html"
+    ],
+    "database": "/home/zhengliang/Nature_Emissions_Central/repo/Nature_Emissions/05_experiment_runs/phase7_native_lifecycle_and_reference_inputs_20261017/analysis/attempt_1/access_interval_admissibility.sqlite"
+  },
+  "adaptation_inputs": {
+    "status": "cohort_bound_choice_request_adapter_complete_A_pending",
+    "counts": {
+      "persons": 49006,
+      "legs": 452773,
+      "vehicle_options": 245030,
+      "accepted_shards": 64
+    },
+    "exact_key_reconciliation": {
+      "missing_persons": 0,
+      "extra_persons": 0,
+      "missing_legs": 0,
+      "extra_or_changed_legs": 0,
+      "missing_selected_vehicles": 0,
+      "extra_selected_vehicles": 0
+    },
+    "selected_private_vehicles_by_mode": {
+      "bike": 10211,
+      "car": 11864,
+      "freight": 511,
+      "truck": 489
+    },
+    "vehicle_option_status": {
+      "new_mode_physical_initialization_and_parking_required": 172949,
+      "selected_parking_requirement_not_native_initialization": 23075,
+      "source_id_not_operator_assignment": 49006
+    },
+    "source_mapping_entries_are_not_initialized_vehicles": true,
+    "common_feasible_choice_set_fixed": false,
+    "A_ready": false,
+    "remaining": [
+      "MATSim whole-plan proposal provider not compiled/bound",
+      "fixed common choice universe and departure-window policy",
+      "complete new-mode access/main/egress itinerary and candidate service bindings",
+      "actual initialization/finite parking/continuity for newly needed physical vehicles",
+      "shared supply capacities/new common clocks and ride native cost/representation",
+      "common physical lifecycle/hot mass accounting; no cross-mode common-drift cancellation"
+    ],
+    "evidence": "/home/zhengliang/Nature_Emissions_Central/repo/Nature_Emissions/05_experiment_runs/phase7_native_lifecycle_and_reference_inputs_20261017/adaptation/HANDOFF.json"
+  },
+  "implementation_cases": {
+    "native_analysis": 4,
+    "reference": 4,
+    "adaptation": 20,
+    "access_format": 4
+  },
+  "native_engines_total": 1,
+  "native_invocations_in_parent_merge": 0,
+  "scientific_seeds": 0,
+  "new_R1_effects": false,
+  "new_R2_predictions": false,
+  "new_R3_joint_results": false,
+  "human_ready": false,
+  "FRA_ready": false,
+  "decisive_next": "Define consistent native body observation and hot-mass operator, and replace the self-imposed whole-body access test with an explicitly justified access representation. Preserve source endpoints and affected identities; no new smaller cohort or native retry here.",
+  "subsequent": "Only after supported whole-source physical execution: one common human, two fixed local controls, T115F/R/A; feasible A proposals/itineraries/fleet/service remain separate prerequisites.",
+  "terminal_tasks": {
+    "total": 17,
+    "successful": 15,
+    "failed_preserved": 2,
+    "all_actual_terminal": true
+  },
+  "execution_record": "/home/zhengliang/Nature_Emissions_Central/repo/Nature_Emissions/05_experiment_runs/phase7_native_lifecycle_and_reference_inputs_20261017/execution.json"
+}

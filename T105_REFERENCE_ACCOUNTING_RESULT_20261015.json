@@ -1,0 +1,45 @@
+{
+  "engines_started": 1,
+  "engine_returncode": 0,
+  "execution_error": null,
+  "wall_seconds": 1.7669871949765366,
+  "independent_new_seed": false,
+  "completed": 845,
+  "source_depart_delay_vehicle_s": 0.0,
+  "emission_device_records": 845,
+  "reference_cohort_hot_co2_kg": 186.03508559452303,
+  "traffic_field_differences": [],
+  "checks": {
+    "engine_success": true,
+    "complete_unique_cohort": true,
+    "zero_residual": true,
+    "zero_source_delay": true,
+    "zero_collisions": true,
+    "zero_teleports": true,
+    "zero_emergency_stops": true,
+    "all_emission_devices_present": true,
+    "traffic_fields_unchanged": true,
+    "rate_and_motion_outputs_present": true
+  },
+  "vehicles": {
+    "loaded": "845",
+    "inserted": "845",
+    "running": "0",
+    "waiting": "0"
+  },
+  "safety": {
+    "collisions": "0",
+    "emergencyStops": "0",
+    "emergencyBraking": "0"
+  },
+  "teleports": {
+    "total": "0",
+    "jam": "0",
+    "yield": "0",
+    "wrongLane": "0"
+  },
+  "status": "reference_accounting_recording_passed",
+  "city_effect_established": false,
+  "scope": "Conditional reference context-block cohort, not actual-Berlin or full native trips; no treatment effect",
+  "next_action": "Reuse recorded outputs for regional common accounting; no new seed or repetition. T107 and micro/macro correspondence remain required for T115."
+}

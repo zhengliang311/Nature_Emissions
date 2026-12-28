@@ -1,0 +1,37 @@
+{
+  "generated_utc": "2026-12-27T16:05:41.929559+00:00",
+  "compiled_documents": [
+    {
+      "file": "NS_Main_Manuscript_V7.md",
+      "pages": 13,
+      "pdf_bytes": 701955,
+      "docx_bytes": 3360275,
+      "overfull_hbox": 0,
+      "missing_chars": 0
+    },
+    {
+      "file": "NS_Supplementary_Information_V7.md",
+      "pages": 8,
+      "pdf_bytes": 118797,
+      "docx_bytes": 23260,
+      "overfull_hbox": 29,
+      "missing_chars": 0
+    },
+    {
+      "file": "Cover_Letter_Nature_Sustainability_V7.md",
+      "pages": 2,
+      "pdf_bytes": 91186,
+      "docx_bytes": 13892,
+      "overfull_hbox": 0,
+      "missing_chars": 0
+    },
+    {
+      "file": "Nature_Portfolio_Reporting_Summary_V7.md",
+      "pages": 1,
+      "pdf_bytes": 77097,
+      "docx_bytes": 12995,
+      "overfull_hbox": 0,
+      "missing_chars": 0
+    }
+  ]
+}

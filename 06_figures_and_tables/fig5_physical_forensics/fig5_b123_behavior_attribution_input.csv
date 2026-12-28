@@ -1,0 +1,4 @@
+behavior_variant,strategy_key,iterations,micro_route_slice_delta_CO2_pct_vs_human,delta_tailpipe_proxy_g,delta_tailpipe_proxy_pct,real_road_amf_pct_proxy,delta_car_trip_count,delta_car_distance_km_total,delta_car_distance_pct,delta_mean_car_travel_time_s,delta_mean_car_moving_excess_time_s,cross_scale_direction
+B1,trip_wide_mild_eco_weaker_p100,20,-0.686596,-212572.24216,-0.14397,0.209686,-132,-1317.188,-0.165811,7.411914,5.937688,benefit_preserved
+B2,trip_wide_mild_eco_weaker_p100,20,-0.686596,-19872.125832,-0.013446,0.019584,-96,-284.221,-0.035745,7.897833,6.4617,benefit_preserved
+B3,trip_wide_mild_eco_weaker_p100,20,-0.686596,230586.54082,0.158806,-0.231294,178,1143.3,0.146183,-0.662785,1.471301,benefit_reversed

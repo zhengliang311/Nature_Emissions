@@ -1,0 +1,2020 @@
+     Unleashing the potential of price-based congestion management schemes: a
+     unifying approach to compare alternative models under multiple objectives
+
+                                  Ennio Cascetta a, Marcello Montanino b, *
+
+                          a
+                           Mercatorum University, Piazza Mattei, 10, 00186 Roma, IT
+                    b
+                        University of Naples Federico II, Via Claudio, 21, 80125 Napoli, IT
+
+*
+    Corresponding Author: Ph.: +39 081 7683770
+
+
+E-mail addresses:
+ennio.cascetta@unimercatorum.it
+marcello.montanino@unina.it
+
+
+
+
+                                                                                              1
+ABSTRACT
+A wide range of price-based congestion management schemes were proposed in the literature ranging
+from marginal cost road pricing to trip based multimodal pricing. The underlying models were
+formulated under different theoretical assumptions and with varying, and sometimes conflicting
+objectives. This paper presents a unifying framework under which different approaches can be
+compared based on their respective assumptions. The unifying modelling framework is referred to as
+trip pricing model – which extends path-differentiated pricing to multimodal paths, i.e., trips on
+whatever mode or combinations of modes, and generalizes road pricing schemes (which are shown
+to be a special case). By setting both positive (tolls) and negative (incentives) prices, revenue-neutral
+schemes are also shown to be special cases, with no a-priori assumption on which paths/modes to
+toll/incentivize. For model comparison, the pricing design problem is formulated in a multi-objective
+optimization framework, which combines traffic efficiency, environmental sustainability, users’
+acceptance, social and spatial equity, as pricing objectives. The trip pricing scheme is compared with
+traditional road pricing schemes, and with their revenue-neutral variants. First-best and second-best
+pricing schemes, designed in single- and multi-objective optimization frameworks, are compared on
+the Nguyen-Dupuis network. Results suggest a vast potential for multi-objective trip congestion
+pricing over single-objective road pricing. In addition, the application of both positive and negative
+prices is shown to significantly increase the expected acceptance of pricing schemes and to preserve
+efficiency and sustainability objectives. The results should promote the design of more effective
+pricing policies, i.e., set of pricing rules easier to communicate, based on now available technologies
+of passengers’ tracking and pricing.
+
+
+Keywords:
+Congestion road pricing, trip pricing, multi-objective optimal pricing, public acceptance, equity,
+revenue-neutral schemes.
+
+Highlights:
+1.   A multi-objective optimal design problem with five pricing objectives is specified
+2.   Congestion pricing models are formulated under stochastic user equilibrium
+3.   Two novel MoPs are proposed to quantify users’ acceptance and equity impacts
+4.   Single/multi-objective trip and road pricing model performances are compared
+5.   Results show a large potential of more sophisticated models over traditional ones
+
+
+
+
+                                                                                                       2
+1. INTRODUCTION
+Congestion has long been recognized as an inherent regulator of traffic networks, albeit a very
+inefficient one. By directly influencing travellers’ choice, road pricing has been proposed as a solution
+to push transportation networks towards more (traffic) efficient equilibrium conditions (Vickrey,
+1963). Since then, tremendous technological improvements have become available in terms of
+economic transactions in the transportation market, and price-based policies have become much more
+common in all commodity markets, including revenue management for air and high-speed rail
+systems.
+Despite its undiscussed potential benefits and the technological advances, from a practical viewpoint
+congestion road pricing has faced a number of problems as an effective policy tool. Existing
+implementations have been limited (mostly cordon-based in central urban areas , which only partially
+unleash the true potential of pricing) and price levels have been mostly conceived to meet public
+acceptance, rather than designed to be optimal (e.g., Lehe, 2019). In even more cases, instead, road
+pricing proposals have been outright rejected mainly due to the lack of consensus (see examples in
+Gu et al., 2018). In fact, having car drivers pay for ‘something’ that has been traditionally free is a
+hard sell, even if congestion decreases and public transportation performances improve. On the
+contrary, pricing on newly built roads is very common and well accepted since ‘additions’ to the
+previous system are willingly paid for. Also in these cases, though, flat prices are applied thus wasting
+the opportunity to reduce congestion and increase sustainability of the road system, not to mention
+the multimodal system.
+Negative experiences with congestion pricing have thus prompted theoretical developments of
+traditional pricing models towards equity and acceptance issues, as well as in the verification of
+pricing scheme performances in multimodal networks (e.g., Yang and Zang, 2002; Yin and Yang,
+2004; Hamdouch et al., 2007; Liu et al., 2009; Song et al., 2009; Nie and Liu, 2010; Guo and Yang,
+2010; Wu et al., 2011; Wu et al., 2012; Yu et al., 2017). A variety of price-based models have been
+developed in the last thirty years to address the optimal pricing design problem. The resulting
+literature has become very complex, with many alternative formulations, grounded on very different
+(and often contrasting) assumptions, and tackling the design problem from different angles, e.g., in
+relation to design objectives.
+Therefore, the first contribution of this work is to provide a unifying framework, built upon a common
+theoretical background, to revisit the major model developments from the literature, and to identify
+open issues (Section 2). In fact, a thorough review of the literature revealed that most pricing models
+have been conceived in a link-based setting, developed under the assumption of deterministic traffic
+assignment, and adopted traffic efficiency/social welfare as the main design objective. By means of
+the proposed framework, link-based models were proven inadequate to effectively take into account
+the spatial heterogeneity of travel costs, thus contributing to increase spatial inequity. Moreover,
+pricing schemes designed in a deterministic traffic assignment context were shown to be incapable to
+reach system optimum in presence of stochastic user choice behaviour, even in very simple networks.
+Eventually, the customary design technique based on Marginal Social Cost pricing theory was shown
+to return prices which are far from the minimum toll guaranteeing system optimum conditions, thus
+decreasing users’ acceptance of so-designed schemes.
+To address the above limitations, a unifying modelling framework is first proposed to extend and
+generalize the models available in the literature (Section 3), and to allow a comparison of their
+performances. The generalized model applies pricing to paths, representing possible trips on whatever
+mode or combinations of modes are simulated in the transportation network, rather than on (car-only)
+links. For this reason, it is referred to as trip pricing model in contrast to road pricing model (which
+is shown to be a special case). The trip pricing model extends existing design approaches of path-
+based congestion pricing modelling using a multimodal and multiclass, stochastic user equilibrium
+assignment, while most model proposed in the literature derived from Wardrops’ deterministic
+equilibrium. In addition, the model allows the application of both positive (tolls) and negative
+                                                                                                       3
+(incentives) prices enabling revenue-neutral schemes at the path level, without setting constraints on
+what paths/modes can be tolled/incentivized, which is a novelty in the field. Finally, the pricing
+design problem is formulated in a multi-objective optimization framework, thus overcoming the
+limitations of existing approaches (such as design with objectives as constraints). The framework
+combines all five main pricing objectives in a scalarized objective function, i.e., traffic efficiency,
+environmental sustainability, users’ acceptance, social equity, and spatial equity. In particular, two
+novel measures of performance, based on the satisfaction variable derived from choices among travel
+alternatives, were proposed to quantify users’ acceptance and social/spatial equity.
+It is worth noting that the proposed price-based modelling framework does not include tradable credit
+schemes (see e.g., Yang and Wang, 2011), since such schemes require the establishment of an
+external market to buy and sell mobility credits. The extension of the proposed framework to tradable
+credit schemes is beyond the scope of this work.
+Basing on the proposed generalized modelling framework, the second contribution of the paper is the
+comparison among performances of trip pricing schemes with traditional road pricing schemes, and
+with their revenue-neutral variants (Section 4). Models were compared in the Nguyen-Dupuis
+fictional network ( often adopted to benchmark congestion pricing schemes in the literature), in two
+scenarios: a car-only network scenario with fixed demand, and a multimodal network scenario with
+mode choice elastic demand. Both first-best and second-best pricing schemes were tested. Numerical
+results allowed to i) verify experimentally theoretical properties of the proposed trip pricing model,
+and ii) quantify the impact on pricing performances of different model variants. Clearly, the absolute
+model performances measured in this experiment are not intended to be generally transferable to
+different network configurations.
+Eventually, a technology-ready solution to implement the proposed model is discussed, together with
+potential privacy concerns (Section 5). Conclusions are reported in Section 6.
+
+2. A REVIEW OF EXISTING PRICE-BASED APPROACHES
+Inspired by the seminal work of the English economist Pigou (Pigou, 1920), the bulk of works on
+congestion pricing start flourishing in the transportation field from the nineties of the last century.
+Through Scopus®, we have implemented a comprehensive literature search on “congestion pricing”
+and scrutinized over 350 papers which either were published on journals that are widely recognized
+by transportation policy and modelling researchers as premier venues for dissemination or have been
+well-received in the literature. A selection of 40 papers, which depict a wide range of congestion
+pricing models moving from very different assumptions (e.g., first-best/second-best models, credit-
+based models, Pareto-improving models, etc.), have been classified in Table 1 according to three
+shared dimensions:
+   •   the network element which pricing scheme is applied to, i.e., links or paths;
+   •   the User Equilibrium (UE) assignment model adopted, i.e., Deterministic (DUE) or Stochastic
+       (SUE);
+   •   the number and type of objectives/goals which are considered in the congestion pricing design
+       problem.
+According to Table 1, the vast majority of papers in the field literature concentrated efforts on link-
+based congestion pricing models, i.e., models aiming at designing tolls either for each link (first-best
+pricing) or for a subset of links (second-best pricing), rather than on path-based models. This choice
+was motivated by i) the lower complexity of link-based design problems than path-based ones, as the
+number of links is usually much lower than the number of paths in a network, and ii) the higher level
+of readiness of technology that support link-based implementations, such as automatic number plate
+recognition, short-range communication, and on-board unit systems (for a review, see de Palma and
+Lindsey, 2011).
+
+                                                                                                      4
+Nowadays, the availability of increasingly higher computing power which allows solving complex
+network problems in feasible time, on one hand, and of pervasive connectivity through smartphones,
+on the other hand, is key to enable path-based congestion pricing applications (see Section 4 for a
+discussion on practical implementations). Therefore, in the near future an increasingly higher research
+effort will be devoted to the development of path-based models for congestion pricing. Moreover,
+these models can overcome some limitations of link-based ones, such as the ability of thoroughly
+accounting for spatial equity effects of congestion pricing (see Section 2.2), thus allowing for an
+effective multi-objective design of the pricing scheme.
+
+
+                        Single
+                                                                             Multiple objectives
+    Pricing   Traffic   objective
+    scheme    assign.                                                                              Eff+Env+        Eff+Env+
+                        Eff                  Eff+Env        Eff+Acpt             Eff+Equ
+                                                                                                   Equ             Acpt+Equ
+                        Verhoef et al.
+                        (1996), Yang and
+                        Huang (1998),        Johansson      Eliasson (2001)2,
+                        Liu and              (1997),        Song et al.
+                        McDonald             Johansson      (2009)2, Liu et      Yang and Zang
+                        (1999), Verhoef      (2006), Yin    al. (2009)2,         (2002)1, Yin
+                        (2002), Yang et      and            Lawphongpanich       and Yang
+              DUE       al. (2004), Zhang    Lawphongpan    and Yin (2010)2,     (2004)1,
+                        and Yang (2004),     ich (2006),    Guo and Yang         Sumalee et al.
+                        Hamdouch et al.      Chen and       (2010)2, Nie and     (2009), Yu et
+                        (2007), Yin and      Yang (2012),   Liu (2010)2, Liu     al. (2017)4
+                        Lawphongpanich       Coria and      and Nie (2017)
+    Link-
+                        (2009), Lou et al.   Zhang (2017)
+    based               (2010), Jeff Ban
+                        et al. (2013)
+                                                            Kalmanje and
+                                                            Kockelman
+                                                            (2004)3,
+                                                                                 Wu et al.
+                                                            Kockelman and
+                        Yang (1999)6,                                            (2012), Zheng
+                                             Li et al.      Kalmanje
+              SUE       Cascetta (2001),                                         and                               This paper
+                                             (2012)         (2005)3, Zhao
+                        This paper                                               Geroliminis
+                                                            and Kockelman
+                                                                                 (2020)
+                                                            (2006), Wu et al.
+                                                            (2011), Liu et al.
+                                                            (2014)
+                        Zangui et al.
+                        (2013), Zangui et                                                          Sun et al.
+    Path-     DUE       al. (2015a), Ren                                                           (2016)5
+    based               et al. (2020)
+              SUE        This paper                        Liu et al. (2017)                                   This paper
+Eff = traffic efficiency/social welfare, Env = environment, Acpt = users’ acceptance, Equ = equity (social/spatial)
+1
+  Equity is treated as a constraint.
+2
+  User acceptance is treated as a constraint, i.e., Pareto-improving constraint.
+3
+  User acceptance is indirectly taken into account through a credit-based scheme with an initial credit budget and
+  subsidies.
+4
+  Equity is indirectly taken into account by adding a constraint of non-tollable alternative paths.
+5
+  Environment and equity are treated as constraints.
+6
+  Traffic efficiency is measured through the total generalized cost, rather than the total travel time. See Section 2.3.1 for
+  a discussion.
+Table 1 – Literature review and paper contributions.
+In particular, the type of equilibrium model adopted in the pricing design problem is the second
+classification dimension of Table 1. Most of the literature focused on DUE models, which directly
+follow the Wardropian theory. Such approach was pursued mainly for its consistency with the
+Pigouvian theory (see Section 2.1), and for theoretical analysis of proposed models, e.g., for the sake
+of proving analytical properties of pricing models like the existence and unicity of second-best,
+
+                                                                                                                           5
+Pareto-improving or revenue-neutral solutions (e.g., Verhoef, 1996; Liu and McDonald, 1999;
+Eliasson, 2001; Yin and Lawphongpanich, 2009).
+It comes unsaid that the above-mentioned approach is less suitable to capture users’ travel behaviours
+and may limit the validity of theoretical findings once such pricing models are plugged-in into
+Random Utility (RU) demand modelling frameworks. In addition, as mentioned in Liu et al. (2014)
+and Liu et al. (2017), considering SUE, rather than DUE, in the pricing design problem is more
+consistent with users’ choice behaviours.
+The third dimension in Table 1 refers to the objectives of the pricing design problem. If classical
+models have been developed with a single objective (efficiency-oriented pricing models), models that
+account simultaneously also for all main objectives, i.e., efficiency, environment, users’ acceptance,
+and equity, have never been evaluated in the field literature so far.
+In the next sub-sections, we discussed approaches from Table 1 over more specific topics. The
+notation applied throughout the paper is summarized in Table 2.
+
+2.1. Marginal Social Cost pricing vs. UE with pricing
+In this section, a discussion about the classical theory of Marginal Social Cost (MSC) pricing and
+alternative pricing models is given from a path-based perspective.
+Given a network 𝐺(𝑁, 𝐴), the set of all feasible path flow vectors, H, is given by:
+         | |
+H = ℎ ∈ ℝ |𝑑 = 𝟏 ℎ                                                                         (1)
+Under the assumptions of deterministic path choice behaviour and static traffic assignment,
+Wardrop’s User Equilibrium (UE) and System Optimum (SO) conditions can be formulated as
+follows:
+(𝑔 (ℎ     )+𝑔       ) (ℎ − ℎ    ) ≥ 0, ∀ℎ ∈ H                                              (2)
+ℎ   = arg min (𝑔 (ℎ) + 𝑔          ) ℎ                                                      (3)
+            ∈
+
+where the additive path cost function, 𝑔 , is a linear combination of the link cost function, 𝑐, i.e.,
+𝑔 = ∆ 𝑐(𝑓). It is worth noting that, in Eqs. 2 and 3, non-additive path costs, 𝑔 , i.e., path costs
+which do not result from the sum of link costs, can be present also without applying any congestion
+pricing scheme (they are representative of e.g., public transport fares, motorway tolls, etc.).
+Conditions in Eq. 2 and 3 are formulated in terms of path flows. Equivalent conditions on link flows
+can be easily derived by applying the following supply model equation:
+                          | |
+𝑓 = ∆ℎ, ∀ℎ ∈ H → F = 𝑓 ∈ ℝ |𝑓 = ∆ℎ, ∀ℎ ∈ H                                                 (4)
+In congested networks, UE and SO conditions yield two different flow distributions (see the example
+on a two-link network in Appendix A).
+In case of separable link cost functions, Eq. 3 implies that:
+(𝑔 (ℎ ) + 𝑔 (ℎ ) ℎ ) (ℎ − ℎ ) ≥ 0, ∀ℎ ∈ H                                                  (5)
+By comparing the SO condition in Eq. 5 with the UE variational inequality in Eq. 2, one can easily
+recognize that UE and SO conditions coincide if non-additive path costs are equal to the marginal
+external path cost at SO, i.e., 𝑔 = 𝑔 (ℎ ) ℎ . Such equivalence is at the basis of MSC pricing
+theory, which is a well-known technique applied to design congestion pricing tolls. In fact, if MSC
+tolls 𝜋    = 𝑔 (ℎ ) ℎ = 𝑐(𝑓 ) 𝑓 = 𝛾                are added to path/link cost functions, UE with
+MSC pricing yields a SO flow distribution.
+
+
+
+                                                                                                    6
+ Symbol           Description
+    W             Set of OD pairs, with cardinality |W|
+     Q            Set of users’ classes, with cardinality |Q|
+     A            Set of links, with cardinality |A|
+     K            Set of paths, with cardinality |K|
+    M             Set of modes, with cardinality |M|
+   K ,            Set of paths of mode m between OD pair w, where 𝑚 ∈ M and 𝑤 ∈ W, with cardinality K ,
+    K             Set of paths between OD pair w, where 𝑤 ∈ W, with cardinality |K |
+   ∆ ,            Link-path incidence matrix on mode m between OD pair w, where 𝑚 ∈ 𝑀 and 𝑤 ∈ W, with dimensions |A| × K ,
+     ∆            Link-path incidence matrix, with dimensions |A| × |K|, obtained by horizontal concatenation of ∆ ,
+   𝑓 ,            Vector of vehicle link flows of users of class q on mode m, where 𝑞 ∈ Q and 𝑚 ∈ M, with dimensions |𝐴| × 1, such
+                          ,
+                  that 𝑓     = 0, ∀𝑖 ∶ ∆ ,: , = 0 ∀𝑤
+        𝑓         Vector of vehicle link flows
+    ℎ , ,         Vector of vehicle path flows of users of class q on mode m between OD pair w, where 𝑞 ∈ Q, 𝑚 ∈ M and 𝑤 ∈ W,
+                                                           , ,
+                  with dimensions |K| × 1, such that ℎ          = 0, ∀𝑘 ∉ K ,
+        ℎ         Vector of vehicle path flows, with dimension |K| × 1, such that ℎ = ∑ ∈ ∑ ∈ ∑ ∈ ℎ , ,
+        𝑑         Vector of passenger demand flows
+       𝜓          Vector of proportions of users of class q, where 𝑞 ∈ Q
+       𝑑          Vector of passenger demand flows of users of class q, where 𝑞 ∈ Q, such that 𝑑 = 𝜓 𝑑 , ∀𝑤 ∈ W
+       𝑐          Vector of generalized link costs for users of class q, where 𝑞 ∈ Q, with dimensions |A| × 1
+        𝑐         Vector of generalized link costs, with dimensions |A| × 1
+   𝑔 , , ,        Vector of generalized additive path costs for users of class q on mode m between OD pair w, where 𝑞 ∈ Q, 𝑚 ∈ 𝑀
+                  𝑤 ∈ W, with dimensions K , × 1
+  𝑔 , , ,         Vector of generalized non-additive path costs for users of class q on mode m between OD pair w, where 𝑞 ∈ Q, 𝑚 ∈
+                  𝑀 𝑤 ∈ W, with dimensions K , × 1
+    𝑔 , ,         Vector of generalized path costs for users of class q on mode m between OD pair w, where 𝑞 ∈ Q, 𝑚 ∈ 𝑀 𝑤 ∈ W,
+                  with dimensions K , × 1
+     𝑔 ,          Vector of generalized additive path costs for users of class q, where 𝑞 ∈ Q, with dimensions |K| × 1
+    𝑔 ,           Vector of generalized non-additive path costs for users of class q, where 𝑞 ∈ Q, with dimensions |K| × 1
+       𝑔          Vector of generalized path costs for users of class q, where 𝑞 ∈ Q, with dimensions |K| × 1
+         𝑙        Vector of link lengths, with dimension |A| × 1
+        𝑣         Vector of link speeds, with dimension |A| × 1
+      𝑐𝑎𝑝         Vector of link capacities, with dimension |A| × 1
+     𝑇𝑇(∙)        Link travel time function
+    𝑊𝑇(∙)         Link waiting time function
+   𝑀𝐶 , (∙)       Link energy consumption function
+     𝜂 ,          Passenger occupancy factor of users of class q per unit of vehicle of mode m, where 𝑚 ∈ M
+      𝜁 ,         Unit energy cost for users of class q on mode m, with dimension |A| × 1
+     𝑉𝑂𝑇          Value of Travel time of users of class q, where 𝑞 ∈ Q
+   𝑉𝑂𝑊𝑇           Value of Waiting time of users of class q, where 𝑞 ∈ Q
+      𝑠(∙)        User’s satisfaction function
+       𝑠          Satisfaction of users of class q, on OD pair w, per unit of average path length, where 𝑞 ∈ Q and 𝑤 ∈ W
+       𝜃          Mode choice dispersion parameter of logit model
+       𝜃          Path choice dispersion parameter of logit model
+    𝑝 | ,         Vector of mode choice probabilities for users of class q between OD pair w, where 𝑞 ∈ Q and 𝑤 ∈ W , with
+                                                      | ,
+                  dimensions |M| × 1, such that 𝑝           = 0, ∀𝑚 ∈ M ∶ K , = 0
+           |      Vector of path choice conditional probabilities for users of class q on mode m between OD pair w, where 𝑞 ∈ Q, 𝑚 ∈
+    𝑝 ,
+                                                                             |
+                  M and 𝑤 ∈ W, with dimensions |K| × 1, such that 𝑝 ,          = 0, ∀𝑘 ∉ K ,
+    𝑝 , ,         Vector of path choice probabilities for users of class q between OD pair w, where 𝑞 ∈ Q and 𝑤 ∈ W, with dimensions
+                  |K| × 1, such that 𝑝 , , = 0, ∀𝑘 ∉ K
+        𝛾         Vector of anonymous link prices
+       𝛾          Vector of anonymous link prices per unit of length
+        𝜋         Vector of anonymous path prices
+       𝜋          Vector of anonymous path prices per unit of length
+Sets are indicated with uppercase letters, matrices and vectors with italic uppercase and lowercase letters, respectively. The i-th element
+of a vector 𝑥 is indicated with 𝑥 , while the (I, j)-th element of a matrix 𝑋 is indicated with 𝑋 , .
+
+Table 2 – Notations.
+
+
+
+                                                                                                                                         7
+The MSC toll vector, however, is just one of the possible toll vectors fulfilling the SO condition in
+terms of traffic efficiency/social welfare. More importantly, MSC tolls, i.e., 𝛾    , do not correspond
+to the minimum toll allowing to reach the SO condition, therefore hindering the users’ acceptance of
+such pricing scheme (see an example in Appendix A with positive and negative tolls leading to SO,
+while guaranteeing a lower generalized user cost than UE, i.e., Pareto-improving pricing, Section 2.2,
+and a zero net revenue for the pricing operator, i.e., revenue-neutral pricing, Section 2.3). Explicitly
+allowing negative tolls only on public transport link/paths, has been explored in the literature. In this
+work, we evaluated the impact, on multiple pricing objectives, of setting no a-priori constraints on
+what paths/modes can be tolled/incentivized.
+Schemes inspired to the MSC principle have been designed targeting at the maximization of traffic
+efficiency/social welfare, i.e., targeting at time/cost SO. However, as a transportation demand
+management policy, congestion pricing may target also other objectives, the main ones being
+emissions reduction (e.g., Johansson, 1997; Johansson, 2006; May and Milne, 2000; Yin and
+Lawphongpanich, 2006; Chen and Yang, 2012; Li et al., 2012; Coria and Zhang, 2017), increase of
+users’ acceptance and equity (e.g., Yang and Zang, 2002; Yin and Yang, 2004; Sumalee et al., 2009;
+Wu et al., 2012; Zheng and Geroliminis, 2020). The formulation proposed here encompasses all
+mentioned objectives (i.e., traffic efficiency, environment, users’ acceptance, and equity) in a
+generalized multi-objective pricing design model.
+
+2.2. Pareto-improving pricing, credit-based schemes, and equity
+Social and spatial inequity 1 produced by MSC pricing scheme – and by any scheme aiming at
+maximizing only traffic efficiency or social welfare – has been identified as a main factor hindering
+public acceptance (e.g., Rouwendal and Verhoef, 2006; Eliasson and Mattsson, 2006). Inequity of
+congestion pricing schemes originates from the (high) variability of perceived generalized travel cost
+across users’ classes (social/vertical inequity) and across OD pairs (spatial/horizontal inequity).
+Two main variations of the pricing model have been advocated in the field literature to account for
+inequity effects provoked by congestion pricing, and specifically: i) Pareto-improving schemes and
+ii) credit-based schemes. The objective of Pareto-improving schemes is to make no user class, over
+no OD pair, worse off compared to UE conditions (Song et al., 2009). It is achieved by guaranteeing
+that, for each users’ class q, each generalized link cost in the pricing scenario, i.e., at 𝑓 , is not
+greater than corresponding cost in the non-pricing scenario, i.e., at 𝑓 . Formally, the Pareto-
+improving condition is formulated as follows:
+𝑐 (𝑓     ) ≤ 𝑐 (𝑓       ), ∀𝑞 ∈ Q                                                                              (6)
+Eq. 6 is either applied as an additional constraint in the pricing scheme design problem (e.g., Song et
+al., 2009; Liu et al., 2009; Lawphongpanich, and Yin, 2010), or as objective function in the revenue-
+redistribution scheme design problem (e.g., Eliasson, 2001; Guo and Yang, 2010; Nie and Liu, 2010).
+However, lower travel costs on each link for each user class, relative to the UE condition, do not
+imply a lower variability of costs across classes (which would imply a higher equity, according to
+Ecola and Light, 2010). For instance, a reduction of the average travel costs on each network link for
+every user may leave unchanged the difference of travel costs among users. In other words, the
+Pareto-improving condition does not necessarily make the designed scheme more socially equitable.
+Moreover, it is worth highlighting that Pareto-improving schemes have been formulated in the field
+literature at the link-level only. Therefore, they are inherently unable to effectively capture spatial
+inequity effects. In fact, by pricing each link, the travel costs of each OD pairs cannot be controlled
+individually (as a link may belong to paths serving multiple ODs).
+
+
+
+1
+ These two types of equity have been also referred to as “vertical” and “horizontal” equity in the field literature (e.g.,
+Ecola and Light, 2010).
+                                                                                                                             8
+In credit-based schemes (e.g., Kalmanje and Kockelman, 2004; Kockelman and Kalmanje, 2005;
+Gulipalli and Kockelman, 2008), instead, an initial credit endowment provided to each user is
+expected to alleviate the unequitable welfare effects of congestion pricing. However, link tolls in
+credit-based schemes are still designed through MSC pricing or Pareto-improving pricing/refunding
+schemes. Therefore, the initial credit endowment aims at making the policy tool more acceptable,
+rather than more socially equitable (i.e., travel costs less dispersed among user classes). In addition,
+such endowment is usually anonymous, i.e., not differentiated by user classes, and cannot be
+differentiated by OD trip (credits usage is not spatially restricted), thus making it uncapable to deal
+with spatial inequity.
+In contrast to previous schemes, few works have proposed pricing models able to effectively account
+for equity concerns, according to the definition provided above. In these works, the level of equity is
+quantified through the Gini coefficient of the user generalized travel cost (Yang and Zang, 2002; Yin
+and Yang 2004; Sumalee et al. 2009; Wu et al., 2012; Sun et al., 2016), or its variance (Zheng and
+Geroliminis, 2020). However, the most frequently applied approach in the literature has been an
+equity-constrained single-objective optimization aiming at maximizing traffic efficiency. Only few
+studies attempted to design tolls by solving a multi-objective problem through a weighted
+Generalized Least Square (w-GLS) method with traffic efficiency and equity as objective function
+components (e.g., Wu et al. 2012; Zheng and Geroliminis, 2020). In these models, however, social
+and spatial equity components are not usually accounted simultaneously, rather only one of the two
+types is included in the model (social equity in Wu et al., 2012; and spatial equity in Zheng and
+Geroliminis, 2020).
+
+2.3. Revenue-redistribution vs. revenue-neutral schemes
+Revenue redistribution has been proposed as a mean to increase public acceptance (see Section 2.2),
+by applying the concept of Pareto-improving condition in Eq. 6. Several pricing and redistribution
+schemes have been proposed in the literature, at the link-level (e.g., Small, 1992; Eliasson, 2001;
+Yang and Guo, 2005; Guo and Yang, 2010). In the vast majority of the proposed schemes, however,
+pricing and revenue redistribution are considered as consecutive steps. Therefore, the redistribution
+scheme may result in equilibrium flows in day-to-day dynamics which are different from those
+applied in pricing scheme design (e.g., with MSC). Moreover, users may dynamically change their
+mode/route choice behaviour depending on the amount of distributed refunds, which increases system
+instability.
+In contrast to revenue redistribution schemes, revenue-neutral schemes allow for the simultaneous
+design of both positive prices (tolls) and negative prices (incentives), so that the resulting priced UE
+flows produced a zero net revenue for the pricing operator.
+Such schemes, however, have been largely under-researched in the field literature. In the available
+studies, revenue-neutral models have been proposed at the link-level only. Moreover, either prices on
+transit links only were allowed to be negative (Liu et al., 2009; Zheng et al., 2016), or, if no a-priori
+assumption is made on links to be tolled or incentivized, proposed models have been developed and
+tested only on mono-modal networks (Bernstein, 1993; Adler and Cetin, 2001).
+
+3.   GENERALIZED MULTI-OBJECTIVE PRICING MODELS
+
+3.1. Modelling assumptions
+The proposed modelling framework is based on basic assumptions whose significance and limitations
+are discussed below.
+•    Pricing model
+     In this work, a path-based pricing model is proposed, i.e., prices are differentiated by path. As
+     shown in Section 3.2, link-based models are formulated as a special case of path-based ones.
+     Since prices are designed for each path, explicit (and exhaustive) path enumeration would be
+                                                                                                       9
+    necessary. This approach may generate a large number of paths that share many links and are
+    correlated in their perceived utilities (see next point on “Demand model”). Furthermore, the
+    computational complexity of explicitly enumerating all the paths in a network may require
+    further assumptions to enable the application of the proposed model to real-world network. In
+    particular, path prices may be designed exclusively for a selection of paths which are followed
+    by users (being the collection of users preferences performed through the same technology that
+    enable the application of the pricing scheme, see Section 5).
+    Concerning path prices, both positive prices, i.e., tolls, and negative prices, i.e., incentives, are
+    considered, without any a-priori assumption on paths that are allowed to be tolled/incentivized
+    or not. This choice allows a wider range of solutions with respect to those explored in the
+    previous literature (see Section 2.3). Moreover, a revenue-neutral constraint is introduced in
+    order to guarantee self-financing scheme.
+    Prices are assumed to be not differentiated with respect to users’ socio-economic factors, i.e.,
+    prices are anonymous with respect to users’ classes, i.e., all users pay the same price, regardless
+    of their class. Clearly, if this assumption were relaxed, i.e., user class-specific prices are designed,
+    the social equity objective could be further improved.
+•   Pricing design problem
+    The pricing design problem is formulated as a w-GLS multi-objective optimization problem with
+    traffic efficiency, environment, users’ acceptance, social and spatial equity as objectives (see
+    Section 3.2).
+•   Demand model
+    The proposed model builds upon RU models to describe travellers’ mode and path choice
+    behaviour. Specifically, mode and path choices are modelled through a single-level hierarchical
+    model. For the sake of simplicity, hyperpath choice behaviour is not explicitly modelled in this
+    work (though an extension of the proposed model is straightforward).
+    Taste heterogeneity across users’ classes is modelled with a discrete distribution of reciprocal
+    substitution coefficients (including VOT) in the systematic utility function of mode/path choice
+    models.
+    It is worth noting that the trip frequency, destination, and departure time choice models are not
+    considered in this work.
+    The system-wide demand elasticity is ignored, i.e., destination choices are not influenced by cost
+    variations, but modal elasticity is considered, through mode choice modelling. If system-wide
+    demand were also elastic, prices would affect demand as well as the modal split. Therefore,
+    negative prices on paths of certain ODs, i.e., incentives, may capture demand from other ODs,
+    or even generate new demand (if trip production were considered). Such higher-level effect is
+    not considered in this paper, as in most papers dealing with congestion pricing.
+•   Supply model
+    The generalized link cost function is assumed to be a linear combination of a link travel time
+    function (e.g., BPR) and a link-based specific energy/fuel consumption function. Both functions
+    are class C2, convex, and separable. On road links, the travel time function is strictly increasing
+    with link flow (BPR function), while the specific energy consumption function is not. In fact, it
+    is well-acknowledged that specific (average) energy consumptions of real-world vehicles exhibit
+    a quadratic trend (e.g., Fiori et al., 2019; Fiori et al., 2021a). However, it is worth noting that the
+    rate of change of the specific energy consumption at high speeds (i.e., at low travel time, that is
+    at low link flow) is much lower than the one at low speeds (i.e., at high travel time, that is at high
+    link flow). Therefore, in case of urban congestion pricing applications (average speed lower than
+    80 km/h), also the energy consumption function can be considered as strictly increasing, thus
+    preserving the unicity of the equilibrium. In case of applications to both freeway and urban roads,
+    instead, though the unicity of user equilibrium cannot be analytically proved, it is still very likely
+    to occur.
+                                                                                                         10
+•   User equilibrium model
+    Basing on the assumptions discussed above, a multimodal and multiclass stochastic user
+    equilibrium assignment (SUE) model is adopted. The assignment model is formulated in a static
+    context. A within-day dynamics version of the proposed model can be easily obtained basing on
+    a space-discrete macroscopic or mesoscopic representation of traffic (Cascetta, 2001, 2009).
+
+3.2. Multi-objective trip and road pricing models
+Let Π be the set of feasible path prices 𝜋:
+Π = 𝜋 ∈ ℝ| | |𝜋 = (𝛥 𝑙) ⊙ 𝜋 , 𝜋 ∈ 𝐿𝐵 , 𝑈𝐵                          ⊆ ℝ| |                     (7)
+where ⊙ is the element-wise product operator. According to Eq. 7, a vector of path prices is feasible
+if it results from the product between path lengths, i.e., 𝛥 𝑙, and unit path prices 𝜋 . Unit path prices
+are mainly introduced for practical reasons. In fact, it can be easier to identify feasible/acceptable
+constraints for the range of variation of unit path prices than for the range of total path prices. Unit
+path prices are assumed to be constrained in the range 𝐿𝐵 , 𝑈𝐵 where 𝐿𝐵 ∈ (−∞, ∞) and
+𝑈𝐵 ∈ (𝐿𝐵 , ∞). Therefore, both positive prices, i.e., tolls, and negative prices, i.e., incentives, are
+allowed.
+The proposed trip pricing model, i.e., path-based pricing model, is formulated as the following w-
+GLS multi-objective optimization problem:
+                                       ( )          (𝟎)
+                  ⎧      +𝑤                   (𝟎)             ⎫
+                  ⎪                     ( )          (𝟎)      ⎪
+                  ⎪      +𝑤                   (𝟎)             ⎪
+                  ⎪                                           ⎪
+                                       ( )          (𝟎)
+𝜋 ∗ = arg min             −𝑤                  (𝟎)                                             (8)
+              ∈   ⎨                         ( )            (𝟎)
+                                                               ⎬
+                  ⎪ +𝑤       ( )                    (𝟎)
+                                                               ⎪
+                  ⎪                                            ⎪
+                  ⎪                         ( )             (𝟎)⎪
+                  ⎩+𝑤        (   )                  (𝟎)        ⎭
+Subject to:
+
+𝑓     =∑ ∈ ∆ , 𝑝 , ,                 −∆ ,      𝑐 (𝑓        )−𝑔      , , ,
+                                                                            −𝜋   ,   ∙𝑑       (9)
+              ∈
+              ∈
+
+ℎ    𝜋   −ℎ           |𝜋 | ≤ 𝑏                                                                (10)
+ℎ    𝜋    ≥ℎ          |𝜋 |                                                                    (11)
+where 𝜋 is the vector of users’ class-anonymous path prices, summed to the generalized path costs,
+and 𝜋 ∗ is the vector of optimal path prices.
+Eq. 9 depicts the multimodal multiclass fixed-point Stochastic User Equilibrium model (see
+Appendix B for its derivation), which acts as a constraint.
+Eq. 10, depicts a net revenue constraint where ℎ ≶ are the vectors of path flows corresponding to
+𝜋 ≶ 0, i.e., positive (> 0) and negative (< 0) path prices, respectively, and 𝑏 ∈ ℝ , is the desired
+maximum net revenue for the pricing operator. By setting 𝑏 = 0, a revenue-neutral scheme is
+obtained. Eq. 11 ensures that the total amount of collected tolls is not lower than the total amount of
+incentives applied.
+The scalarized single-objective function in Eq. 8 is composed by five components. Each component
+measures the relative distance of a performance indicator between the pricing scenario and the non-
+pricing scenario. The five objective components relate to five different pricing goals, which are listed
+
+                                                                                                      11
+below. A detailed discussion of each objective, and proposed measures of performance, is provided
+in Sections 4.3.1 to 4.3.4:
+•   Traffic efficiency
+•   Environmental sustainability,
+•   Users’ acceptance,
+•   Social equity, and
+•   Spatial equity.
+The values of the five weights in Eq. 8, i.e., 𝑤 , 𝑤 , 𝑤 , 𝑤 ( ) , 𝑤 ( ) can be set by the
+analyst depending on the relative importance that he/she wishes to give to different pricing objectives,
+such that:
+∑      ,   ,   ,       ( ),   (   ) 𝑤   =1                                                     (12)
+It is worth noting that, among the five objectives, users’ acceptance is the only component to be
+maximized in the optimal solution. For this reason, this component is summed with a negative sign
+in Eq. 8.
+The road pricing model, i.e., link-based pricing model, is a special case of the trip pricing model in
+Eqs. 8-11. In particular, the road pricing model can be formulated as a trip pricing model, where the
+set of feasible link prices is defined by:
+Γ = 𝜋 ∈ ℝ| | |𝜋 = 𝛥 (𝑙 ⊙ 𝛾 ), 𝛾 ∈ 𝐿𝐵 , 𝑈𝐵             ⊆ ℝ| |                                   (13)
+Basically, Eq. 13 reveals that, in road pricing, the corresponding path prices (which are summed in
+Eq. 9, see the last term in the brackets) are a linear combination of link prices. In other words, from
+a path-based viewpoint, link prices are a source of additive path costs. Consequently, the degree of
+freedom of a road pricing system is always lower than the one of a trip pricing system. This evidence
+will affect the performances of road pricing schemes, in comparison to trip pricing ones, as shown in
+Section 4.
+
+3.2.1. Traffic efficiency
+The efficiency of a transportation system can be defined as the degree at which the users’ disutility
+of travel is minimized. As anticipated in Section 3.2, travel disutility can be measured in terms of
+travel time spent in the system, travel cost, consumed energy, or combination of all these factors, i.e.,
+in terms of user generalized cost of travel.
+Two main measures of performance (MoP) have been adopted in the field literature to quantify the
+degree of transportation efficiency:
+𝑇𝑇𝑆(𝜋) = ∑ ∈ 𝑓 , (𝜋) 𝑇𝑇 𝑓(𝜋)                                                                   (14)
+                   ∈
+
+𝑇𝐺𝐶(𝜋) = ∑ ∈ 𝑓 , (𝜋) 𝑐 𝑓(𝜋)                                                                    (15)
+                   ∈
+
+In Eq. 14, efficiency is measured in terms of total time spent by vehicles in the system. As monetary
+costs are not considered in Eq. 14, the financial disutility for the users due to congestion pricing does
+not influence traffic efficiency. Therefore, Eq. 14 is a proxy only of the level of congestion at the
+network level (given convex and strictly increasing flow-travel time functions, such as the BPR).
+Conversely, Eq. 15 takes into account all components of travel disutility, including travel costs, due
+both to consumed energy and other out-of-pocket expenses (e.g., fares, tolls). From this perspective,
+the total generalized cost in Eq. 15 is a proxy of social welfare, that is a measure of the net utility of
+travelling. Therefore, the total generalized cost may seem the most complete MoP to adopt in pricing
+design. In truth, this measure weights objectives with users tastes (e.g., via the VOT), thus providing
+a measure of users’ satisfaction rather than of transportation efficiency. Notwithstanding, the degree
+                                                                                                       12
+of users’ acceptance of a pricing scheme does not necessarily depends on the same attributes that
+influence travel choices, or with the same weights.
+Therefore, as users’ acceptance goal is separately considered in the multi-objective formulation of
+the pricing design problem (Eq. 8), in this work we adopted the total time spent in Eq. 14 as a measure
+of traffic efficiency.
+
+3.2.2. Environmental sustainability
+Environmental externalities of urban transportation are a major concern of our society (May and
+Milne, 2000). Congestion pricing schemes aiming at reducing transport emissions – also called
+environmental pricing or emission charging – has been proposed in the field literature (e.g.,
+Johansson, 1997, 2006; Yin and Lawphongpanich, 2006; Chen and Yang, 2012; Yang et al., 2014;
+Cipriani et al., 2019).
+Traffic efficiency and environmental efficiency may be two contrasting objectives, since the SO flow
+distribution based on total travel time differ from the one based on total emissions (Yin and
+Lawphongpanich, 2006). Therefore, an objective component that explicitly accounts for the level of
+emissions produced by vehicles travelling in the network is included in the multi-objective pricing
+design model.
+In the field literature on emission charging, it is customary to adopt link-based (average) emission
+rate functions for each pollutant. The availability of such functions, however, is often limited, and re-
+estimation of pollutant-specific parameters in each case-study may be not affordable.
+Therefore, in this work, we adopt the total energy consumed by vehicles travelling in the network as
+a proxy of the level of emissions produced in the network:
+𝑇𝐸𝐶(𝜋) = ∑ ∈ 𝑓 , (𝜋) 𝑙 𝑆𝐸𝐶 , (𝑣)                                                                               (16)
+                  ∈
+
+In Eq. 16, 𝑆𝐸𝐶 , (𝑣) is the specific energy consumption, i.e., the energy consumption of a vehicle
+class per unit of travelled distance. 2 In particular, the average speed can be computed as: 𝑣 =
+𝑇𝑇 𝑓(𝜋) ⊘ 𝑙, where ⊘ is the element-wise division operator. Link-based (average) specific energy
+consumption functions have been calibrated in the field literature for several class of vehicles and in
+different operating contexts (see, for instance, Fiori et al, 2019; Fiori et al., 2021b), which improves
+their transferability.
+
+3.2.3. Users’ acceptance or perceived cost
+Consensus building upon a congestion pricing scheme is critical for the success of its implementation
+(e.g., Viegas, 2001; Levinson, 2010; Grisolia et al. 2015). In the past fifteen years, many schemes
+failed because they were stopped by public referenda or citizens’ petitions (e.g., Gu et al., 2018).
+To address public acceptability of congestion pricing schemes, constraints to the pricing design
+problem accounting for users’ acceptance, such as the Pareto-improving constraint, have been
+proposed. Such approaches however are not grounded on evidence about what users’ acceptance
+depends on. In fact, users may be less sensitive to e.g., the reduction of travel times in the pricing
+scenario than to the increase of travel comfort. Eventually, users’ acceptance of a congestion pricing
+scheme may not even be related to transportation performances, rather influenced by e.g., the
+simplicity of the pricing scheme (e.g., Li and Hensher, 2010), or by its social benefits (e.g., Albalate
+and Bel, 2009; Odeck and Kjerkreit, 2010; May et al., 2010).
+
+
+
+
+2
+  Please note that a vehicle class is identified by the type of vehicle selected by users of class q to travel on mode m. In
+this view, users’ classes can be seen as a combination of socio-economic variables and vehicle consumption parameters.
+                                                                                                                         13
+Though strategies to increase public acceptance are available and have been tested, quantitative
+approaches to measure public acceptance are not well established in the literature (available studies
+focused on ex-post evaluations only, rather than on ex-ante interviews to support pricing design).
+In this work, we proposed two methodological approaches to bridge this gap:
+•   a bottom-up approach, which consists in the specification of users’ acceptance function based on
+    evidence collected through Stated Preferences surveys, and estimation of its parameters;
+•   a top-down approach, which consists in the formulation of users’ acceptance function based on
+    consolidated theories to interpret users’ behaviours (such as RU models).
+The former approach is original to the field, and it is authors’ opinion that it is the elective approach
+to be pursued in future research. In turn, it requires case-dependent analyses (see, e.g., Milenković et
+al., 2019). On the other hand, behavioural theories, which explain users’ choices in the usage of the
+transportation supply, are well-consolidated and provides measures to quantify the level of users’
+satisfaction, given a set of path/mode alternatives.
+In this work, we incorporated a measure based on RU theory in the multi-objective pricing design
+model. Specifically, for users’ class q, the expected value of the maximum perceived utility,
+𝑠 𝑉 | , i.e., satisfaction function of path costs (over different modes) between OD pair w is
+adopted as a measure of (average) generalized costs as in e.g., Zhao and Kockelman (2006), Wu et
+al. (2011), Liu et al. (2014) :
+        |                     |
+𝑠   𝑉       = 𝐸 max 𝑈                                                                           (17)
+                     ∈
+            |
+where 𝑈         is the perceived utility, for users of class q, of a path alternative k between OD pair w.
+Depending on the path choice model, the satisfaction function can have a closed-form expression or
+not (e.g., in case of a multinomial logit model, it coincides with the logsum function; Ben-Akiva and
+Lerman, 1975).
+Let 𝑠 be the total satisfaction across all users’ classes between OD pair w:
+𝑠 =∑ ∈ 𝑠                                                                                        (18)
+The adopted users’ acceptance measure is given by:
+𝑈𝐴 = ∑ ∈ 𝑠                                                                                      (19)
+Obviously, the model could easily incorporate other users’ acceptance functions derived from
+preference studies.
+
+3.2.4. Social and spatial equity
+Heterogeneity in travel cost for the same mode/route alternative among different users’ classes, due
+for instance to VOT variability, is a clear symptom of the inherent social inequity of the transportation
+system. Once congestion pricing schemes are applied, the gap between user classes inevitably widens,
+making the system even more inequitable. In addition, users moving between certain OD pairs may
+not have mode/path alternatives as competitive as those available between other OD pairs. Spatial
+inequality is structurally inherent to the system, whether pricing is applied or not. In fact, it depends
+on the availability of path/mode alternatives connecting OD pairs, which structurally depends on the
+topology of the network and on the transportation system. Needless to say, isotropic path prices, i.e.,
+not differentiated by OD pairs – as in road pricing schemes – exacerbates spatial inequality effects.
+To explicitly consider these effects in the pricing design problem, measures aiming at quantifying the
+degree of social and spatial inequity have been proposed (e.g., Yang and Zang, 2002; Yin and Yang,
+2004). In particular, in the majority of the approaches, constraints based on these measures are
+introduced to limit the amplification of the inequity effects relative to the non-pricing scenario. As
+                                                                                                        14
+discussed in Section 2, a constrained optimization, however, does not optimize equity simultaneously
+with all other pricing objectives.
+In contrast, a multi-objective design problem can effectively consider equity and other objectives at
+the same time. In this perspective, the designed tolls and incentives may even improve the social and
+spatial equity of the transportation system, compared to the pre-existing scenario.
+Among proposed measures of equity, the Gini coefficient has been by far the most adopted in the
+field literature (van Wee and Mouter, 2021). Variations of the Gini coefficient, such as the Theil
+index, the Palma ratio, the Atkinson index and the Suit index have also been specified (for a review
+of applications see Souche et al., 2016). These indicators, however, have been mostly applied to
+measure social inequality effects. Rather, accessibility measures have been mostly applied to quantify
+spatial inequalities (e.g., Souche et al., 2016; Zhong et al., 2021).
+In this work we present a novel equity measure, which can be specialized to capture both spatial and
+social effects. The proposed measure captures the average dispersion of the user satisfaction (about
+available transportation alternatives), across OD pairs and across users’ classes. The adoption of user
+satisfaction as quantity of interest in the evaluation of equity is novel to the field.
+Assuming that users’ perceived cost is proportionally higher on long-distance OD pairs than on short-
+distance ones, the satisfaction 𝑠 in Eq. 17 is normalized by trip length in order to compare
+satisfaction of users of class q among different ODs:
+              |    |
+𝑠   =∑                          𝑠                                                                       (20)
+          ∈            :,
+
+𝑠 = | |∑ ∈ 𝑠                                                                                            (21)
+
+𝑠   =|        ∑ ∈ 𝑠                                                                                     (22)
+          |
+
+The spatial equity is thus measured by the mean percentage deviation, over OD pairs, of the unit
+satisfaction in Eq. 21:
+
+𝑀𝐴𝑃𝐷 = |                        ∑ ∈                                                                     (23)
+                            |
+
+where 𝑠 is the average unit satisfaction among all OD pairs, i.e., 𝑠               =|       ∑ ∈ 𝑠 . Similarly, the
+                                                                                        |
+social equity is measured by the mean percentage deviation, over users’ classes, of the unit
+satisfaction in Eq. 22:
+
+𝑀𝐴𝑃𝐷 = | | ∑ ∈                                                                                          (24)
+
+where 𝑠           is the average unit satisfaction among users’ classes, i.e., 𝑠    = | |∑ ∈ 𝑠 .
+
+The mean percentage deviation measure differs from the Gini Coefficient, as the former computes
+deviations of each OD pair (or user class), from the center of mass, while the latter computes the
+mutual deviations from one element to all the others. It is worth noting that the proposed measure
+enhances and generalizes the one adopted in Zheng and Geroliminis (2020) to evaluate spatial equity.
+Eventually, social and spatial equity measures in Eqs. 23 and 24, can be combined in a single measure
+to quantify equity effects over both dimensions, in order to reduce its weight in the multi-objective
+optimization problem:
+
+𝑀𝐴𝑃𝐷 = |                        ∑ ∈                                                                     (25)
+                    || |
+                                    ∈
+
+
+
+                                                                                                               15
+where 𝑠    = | |∑ ∈ 𝑠 .
+
+4. NUMERICAL EXPERIMENTS
+In this section, a thorough comparison of performances of road (link-based) and trip (path-based)
+pricing models is performed on the Nguyen-Dupuis network (Nguyen and Dupuis, 1984). Models
+have been compared both in a car-only network with fixed demand, and in a multimodal network
+with mode choice elastic demand. Pricing schemes were evaluated under a multiclass stochastic
+traffic assignment at equilibrium.
+In order to quantify the impact of design criteria on pricing performances, the comparison analysis
+included models designed either with a single objective (traffic efficiency, environment, users’
+acceptance, social equity, spatial equity) or with multiple (all) objectives. Eventually, a comparison
+between pricing schemes and their revenue-neutral variations was carried out.
+It is worth clarifying that the objective of this numerical exercise was purely comparative. We aimed
+at i) quantifying the impact of different model variants on the pricing scheme performances and ii)
+identifying the range of variability of performances among different design configurations. It comes
+unsaid that the absolute value of models’ performances measured in this experiment are not intended
+to be generally transferable to different network configurations.
+
+4.1. Network and models
+The multimodal Nguyen-Dupuis network used in this work is depicted in Figure 1. The original road
+network was extended in order to include two alternative modes, e-bikes on dedicated lanes and a
+metro line. Four OD pairs were considered (AD, BD, AC, BC), each served by a different number of
+alternative modes, so that the spatial equity effects can be easily outlined.
+The road network is composed by 2-lane tolled highway, 2-lane secondary urban roads with dedicated
+bike lanes, and 1-lane local urban roads without bike lanes. Road paths connects all four OD pairs
+and are used by Internal Combustion Engine (ICE) vehicles, while the bike lanes connect only two
+OD pairs (AD and AC) and are used by e-Bikes. The metro line serves two OD pairs (AD and BD).
+Paths are listed in Figure 1.
+
+
+
+
+                                                                                                   16
+                                                                                                                                                                                                                  WALK+
+                                                                                                                                                                                           CAR       e-BIKE
+                                                                                               AD  car / e-bike / walk+metro                                                                                     METRO
+                             B                  1                                              BD  car / walk+metro                                                 length    capacity    speed      speed        speed
+                                                                                                                                                        LINK
+                                                                                               AC  car / e-bike                                                      [km]     [veh/h]    [km/h]     [km/h]       [km/h]
+                                                                                               BC  car                                                 B,1             3        3600       120          -            -
+                                                                                                                                                        1,5             5        3600       120          -            -
+                                                                                                                                                        A,6             3        3600       120          -            -
+                                                                                                                                                        6,9             3        3600       120          -            -
+ A                           2                  3                                          4                     5                                      9,C             1        3600       120          -            -
+                                                                                                                                                        A,2             1        2400        50         15           5
+                                  10                                                                                                                    2,3             1        2400        50         15           5
+                                                                                                                                                        3,4             1        2400        50         15           5
+                                                                                                      11                                                4,5             1        2400        50         15           5
+                                                                                                                                                        5,D             1        2400        50         15           5
+                             6                  7                                          8                   D                                        4,8             1        2400        50         15           5
+                                                                                                                                                        8,C             1        2400        50         15           5
+                                                                                                        Origin                                          B,2             1        1600        30          -           5
+                                                                                                         Destination                                    1,3             1        1600        30          -           5
+                                                                                                        2-lane tolled highway                           2,6             1        1600        30          -           5
+                                                                                                                                                        3,7             1        1600        30          -           5
+                                                                                                        2-lane secondary + bike lane + sidewalk
+                                                                                                                                                        6,7             1        1600        30          -           5
+                                                9                                          C            1-lane local + sidewalk                         7,8             1        1600        30          -           5
+                                                                                                        metro                                           8,D             1        1600        30          -           5
+                                                                                                        access/egress                                   2,10           0.3         -          -          -           5
+                                                                                                                                                       10,11            4          -          -          -           70
+                                                                                                                                                       11,D            0.3         -          -          -           5
+
+ID   OD         MODE              Nodes                  ID           OD             MODE            Nodes              ID       OD    MODE            Nodes                  ID   OD     MODE            Nodes
+1    AD         Car               A,2,3,4,5,D            6            BD             Car (Freeway)   B,1,5,D            14       AC    Car (Freeway)   A,6,9,C                20   BC     Car (Freeway)   B,1,3,4,8,C
+2    AD         Car               A,2,3,4,8,D            7            BD             Car (Freeway)   B,1,3,4,5,D        15       AC    Car (Freeway)   A,6,7,8,C              21   BC     Car (Freeway)   B,1,3,7,8,C
+3    AD         Car               A,2,3,7,8,D            8            BD             Car (Freeway)   B,1,3,4,8,D        16       AC    Car             A,2,3,4,8,C            22   BC     Car             B,2,3,4,8,C
+4    AD         Car               A,2,6,7,8,D            9            BD             Car (Freeway)   B,1,3,7,8,D        17       AC    Car             A,2,3,7,8,C            23   BC     Car             B,2,3,7,8,C
+5    AD         Car (Freeway)     A,6,7,8,D              10           BD             Car             B,2,3,4,5,D        18       AC    Car             A,2,6,7,8,C            24   BC     Car             B,2,6,7,8,C
+26   AD         e-Bike            A,2,3,4,5,D            11           BD             Car             B,2,3,4,8,D        19       AC    Car (Freeway)   A,2,6,9,C              25   BC     Car (Freeway)   B,2,6,9,C
+28   AD         Metro             A,2,10,11,D            12           BD             Car             B,2,3,7,8,D        27       AC    e-Bike          A,2,3,4,8,C
+                                                         13           BD             Car             B,2,6,7,8,D
+                                                         29           BD             Metro           B,2,10,11,D
+
+
+
+                                                    Figure 1 – Multimodal Nguyen-Dupuis network.
+Concerning the demand model, users’ mode and route choices are modelled through a single-level
+hierarchical logit model. At the path choice level, a c-logit model is assumed for car paths in order to
+account for users’ perception of overlapping paths (Cascetta et al., 1996).
+The utility function of a mode m alternative is specified as the EMPU among path alternatives, which
+is known as logsum variable of path choices in case of a logit-based path choice model (Ben-Akiva
+and Lerman, 1975):
+                                                                           , |
+     | ,
+𝑉               =            ln ∑ ∈             ,
+                                                     𝑒                                     , ∀𝑚 ∈ M ∶ K                      ,        >0                                                              (26)
+
+                         ,   |
+where 𝑉                          is given by Eq. 27:
+      ,    |                      , ,                                                , ,
+𝑉               = −𝑔                          − 𝛽 𝑙𝑛 𝑆𝐹                                                                                                                                               (27)
+                                 , ,
+In Eq. 27, 𝑆𝐹       is the so-called “commonality factor” of the c-logit model (Cascetta et al., 1996),
+i.e., a factor proportional to the overlapping degree of path k with all the other available paths
+connecting the same OD pair, i.e., K , :
+
+                                                                  ,   ,
+          , ,
+𝑆𝐹                =∑∈                   ,            ,        ,            ,     ,
+                                                                                                                                                                                                      (28)
+
+                  , ,
+where 𝑔       is equal to the sum of generalized costs perceived by users of class q related to the
+subset of path links shared by paths j and path k. For e-Bike and metro paths, 𝑆𝐹 is assumed to be
+zero.
+The choice probability for users of class q of mode m between OD pair w is thus equal to:
+
+                                                                                                                                                                                                                        17
+                          | ,                                        | ,
+    | ,
+𝑝                =𝑒                       ∑ ∈M ∶       ,
+                                                               𝑒           , ∀𝑚 ∈ M ∶ K   ,   >0            (29)
+
+The choice probability for users of class q of path k between OD pair w, conditional to the choice of
+mode m, is equal to:
+                                , |                                , |
+     ,       |
+𝑝                =𝑒                         ∑∈     ,
+                                                           𝑒             , ∀𝑘 ∈ K   ,                       (30)
+
+Concerning the supply model, the link generalized cost function 𝑐 (𝑓 ) includes the BPR function
+which accounts for travel time variation with flow, a constant waiting time function and a monetary
+cost. For a link a, it is given by a linear combination of travel times and travel costs:
+𝑐 (𝑓 ) = 𝛽                ,     𝑉𝑂𝑇 ∙ 𝑇𝑇(𝑓 ) + 𝑉𝑂𝑊𝑇 ∙ 𝑊𝑇(𝑓 ) + 𝑀𝐶 , (𝑓 )                                    (31)
+
+where 𝛽               ,       is the reciprocal substitution coefficient of travel time, 𝑇𝑇(𝑓 ) =                  1+
+                                      ,
+𝛼        ,                                  is the BPR function for link a with parameters 𝛼 and 𝛽 that depends on the
+link type/mode (e.g., for motorway 𝛼 = 0.5 and 𝛽 = 4, for urban roads 𝛼 = 2 and 𝛽 = 4; please
+note that transit and bicycle links are assumed to be uncongested, i.e., 𝑇𝑇(𝑓 ) = which means
+𝛼 = 0).
+𝑊𝑇(𝑓 ) is the waiting time function. For the sake of simplicity, the waiting time on transit paths is
+assumed to be independent from the transit line frequency, and thus are here assumed to be constant.
+The monetary cost function of link a is given by 𝑀𝐶 , (𝑓 ) = 𝜁 , ∙ 𝑆𝐸𝐶 , (𝑙 , 𝑓 ) ∙ 𝑙 is, which
+converts the energy consumption of link a in monetary cost via 𝜁 which depends on the link
+type/mode (road, transit, bicycle) and on the user/vehicle class (e.g., electric vehicles, internal
+combustion engine vehicles). The specific energy consumption function 𝑆𝐸𝐶 , (𝑙 , 𝑓 ) depends on
+the link type/mode and user/vehicle class. The following specific energy consumption functions for
+each mode were adopted:
+𝑆𝐸𝐶 (𝑣) = 0.136 + 7.04 ∙ 10                                        ∙ 𝑣 − 1.42 ∙ 10      ∙𝑣                  (32)
+𝑆𝐸𝐶                   = 0.10                                                                                (33)
+In Eq. 32, the average link speed 𝑣 is expressed in km/h and the resulting specific energy consumption
+is expressed in liters/veh-km (Fiori et al., 2019; values in kWh/veh-km are obtained multiplying
+consumptions by 8.9 kWh/l). In Eq. 33, instead, the specific energy consumption is expressed in
+kWh/pax-km.
+Please note that the monetary cost for the users due to the consumed energy by trains operating in the
+metro system does not influence users’ mode choice, i.e., it equals zero. Notwithstanding, a specific
+energy consumption function for metro trains was required in order to compute the energy consumed
+to serve the passenger demand on the metro line, in case of pricing schemes designed with the
+objective of environmental sustainability:
+𝑆𝐸𝐶               = 0.08                                                                                    (34)
+where the specific energy consumption in Eq. 34 is returned in kWh/pax-km.
+Two users’ classes were considered in the numerical experiments, with different values of
+travel/waiting time.
+
+The full list of parameter values applied in numerical experiments is provided in Table 3.
+
+
+                                                                                                                   18
+                                Parameter    Unit of measurement   Value
+                                    𝛽                               1.0
+                                  𝛽                                 3.0
+                                  𝛽                                  1.5
+                                 𝛼                                  0.15
+                                  𝛼                                 2.00
+                                   𝛽                                  4
+                                     𝛽                                1
+                                    𝛼                                 1
+                                   𝜁                  €/l           1.60
+                                       .
+                                   𝜁                €/kWh           0.25
+                                    𝜂               pax/veh         1.20
+                                 𝑓𝑎𝑟𝑒                €/km           0.08
+                                𝑓𝑎𝑟𝑒                 €/pax          2.00
+                                𝑉𝑂𝑇                   €/h             5
+                                𝑉𝑂𝑇                   €/h            10
+                               𝑉𝑂𝑊𝑇                   €/h            10
+                               𝑉𝑂𝑊𝑇                   €/h            20
+                                  𝜓                                 0.7
+                                  𝜓                                 0.3
+                                  𝑊𝑇                 h/pax            0
+                                𝑊𝑇                   h/pax            0
+                                 𝑊𝑇                  h/pax         0.067
+                                     𝜃                                5
+                                     𝜃                                1
+
+                               Table 3 – Values of model parameters.
+
+4.2. Design of Experiments
+Road and trip pricing schemes, as well as their revenue-neutral variants, were compared in two
+network scenarios: i) a car-only network scenario composed by car links only, with a fixed demand,
+and ii) a multimodal network scenario with elastic demand on mode choice.
+In order to compare results of the same model in different network scenarios, demand values assigned
+in the multimodal network have been set equal to values that return SUE car flows (without pricing)
+equal to the car demand flow applied in the car-only network scenario.
+In addition, in the multimodal network scenario, road and trip pricing schemes were compared under
+both first-best and second-best conditions. In first-best conditions, all network links/paths were
+considered priceable, including e-bike and metro elements, while in second-best conditions, pricing
+was restricted only to car network elements. In this network scenario, the first-best pricing scheme
+will also be referred to as multimodal pricing scheme, while the second-best pricing scheme will also
+be referred to as monomodal pricing scheme.
+All pricing schemes were designed either considering a single-objective or considering all objectives
+simultaneously (in this case, equal weights in Eq. 8 were adopted). The black-box optimization
+problem in Eqs. 8-11 was solved through both the genetic algorithm and the interior-point method
+coded in Matlab®, in order to assess the robustness of the optimal solution. In particular, both the
+algorithms converged to the same optimal solution in 92% of cases (in the remaining ones, we
+selected the best solution between the two, i.e., the solution with the lowest objective function value).
+Pricing model performances were evaluated using indicators discussed in Section 3.2, i.e., the total
+travel time spent in the network (TTS), the total energy consumed for travelling by car, e-Bike and
+metro (TEC), the user’s perceived cost of travelling (PC, that is the inverse of UA), the mean absolute
+percentage deviation of generalized costs across users’ classes (MAPDQ) and across OD pairs
+(MAPDW).
+
+                                                                                                      19
+In addition, performances were also evaluated in terms of total network traffic per mode, flow-
+capacity ratio in the car network, percentage of modal split of e-Bike and metro modes, and revenues
+for the pricing operator, for the highway operator and for the metro system operator.
+As discussed in Section 3.2, model performances were calculated in terms of relative distance
+between the scenarios with pricing and the scenario without pricing – in the following referred to as
+reference scenario.
+Results of pricing scheme performances in the two mentioned scenarios are discussed in Section 4.3
+and Section 4.4, respectively.
+
+4.3. Results in the car-only network
+
+4.3.1. Reference scenario
+Figure 2 depicts the SUE link flow distribution in the scenario without pricing. The overall level of
+congestion is high, with most of the link with a flow-capacity ratio greater than 75%. The total travel
+time spent in the system is 3.51 h (26 min/pax, on average).
+
+
+
+
+Figure 2 – SUE flow distribution and passenger traffic in the reference scenario, i.e., (car-only,
+i.e., monomodal) multiclass SUE without pricing. Network links are coloured according to the
+flow/capacity ratio. Total OD flow on each OD pair is equal to 2,000 pax/h (network flow equal
+to 8,000 pax/h).
+
+4.3.2. Road vs. trip pricing schemes
+Road and trip pricing schemes were designed via Eqs. 8-9, either with a single objective or with
+multiple objectives. Link/path unit prices were constrained in the range 0,5 €/km.3
+A first comparison between the pricing schemes was carried out basing on the optimal prices resulting
+from traffic efficiency optimization, i.e., 𝑤 = 1 and remaining weights set to zero in Eq. 8. Table
+4 reports the SUE flow distribution in the reference scenario (without pricing), and in the scenarios
+with optimal road and trip pricing.
+Results revealed that, in road pricing, link price values yielding a high total path price do not imply
+low path flows. In trip pricing, instead, high path prices always return low path flows. Consequently,
+path flows are also more dispersed in road pricing than in trip pricing, no matter how much high the
+prices are.
+
+
+3
+ Theoretically, a constraint on the price space may prevent the existence of a feasible price solution that leads to the SO
+condition (and corresponding flow distribution). This hypothesis was verified experimentally in terms of TTS, and results
+showed that the error between the optimal TTS resulting from trip pricing schemes and the theoretical SO (i.e., without
+price constraints) was less than 3%. Concerning road pricing, instead, the optimal TTS was always found greater than the
+optimal TTS in trip pricing, due to the effect of link price on path flows (see the paper text for an explanation).
+                                                                                                                        20
+                                       Road pricing             Trip pricing
+                        Reference
+                                        (efficiency)            (efficiency)
+                    Flow    TT    Flow        TT     Price Flow       TT     Price
+        OD    Path
+                   [pax/h] [min] [pax/h] [min] [€/km] [pax/h] [min] [€/km]
+               1     598    17     646         8      3.3   572        8      1.5
+                2    462    28     377        10      4.4   501        9      1.7
+         AD     3    303    48     108        11      5.0    17       10      5.0
+                4    300    48     102        14      5.0    17       12      5.0
+                5    337    41     767        10      2.5   893        9      0.8
+                6    374     5    1553         7      0.0  1935        7      0.0
+                7    341    13     186        10      1.5    2         9      4.9
+                8    264    24     108        11      1.9    2        10      4.9
+                9    174    44      31        12      2.8     2       11      4.9
+         BD
+               10    302    22      64        10      4.3    15        9      5.0
+               11    235    33      37        12      4.8    15       10      5.0
+               12    156    52      11        13      5.0    16       11      4.9
+               13    155    53      10        15      5.0    14       13      5.0
+               14    476     4    1642         4      0.0  1948        4      0.0
+               15    266    32      79         8      2.5     5        7      4.9
+               16    362    20      39         7      4.8    16        7      4.9
+         AC
+               17    239    39      11         9      5.0    13        8      5.0
+               18    237    39      10        11      5.0    13       10      5.0
+               19    420    11     218         7      1.7     5        6      5.0
+               20    423    15     531         8      1.9   856        8      0.3
+               21    276    35     152        10      2.8    45        9      2.4
+               22    375    24     183         9      3.8     9        8      5.0
+         BC
+               23    247    43      52        11      5.0    10        9      4.9
+               24    245    44      50        13      5.0     9       11      5.0
+               25    435    15    1032         9      1.7  1070        7      0.2
+
+Table 4 – Road vs. trip pricing schemes, designed with traffic efficiency as single objective. Flow
+values refer to the sum of values among users’ classes. Red boxes highlight paths which are
+priced more than 4/km. Grey text highlight paths which are priced more than 4€/km or are
+assigned with lower than 20 pax/h, at SUE condition with optimal pricing.
+
+Performance comparison of road and trip pricing schemes designed with all tested objective functions
+is reported in Table 5. Concerning the measure of performance discussed in Section 3.2, it is clear
+that the minimum value of the relative error on each measure is obtained by designing the pricing
+scheme with that measure as single objective. For instance, the minimum value of ∆TTS is obtained
+when the pricing scheme is designed aiming at traffic efficiency only, i.e., 𝑤 = 1 and remaining
+weights set to zero.
+
+
+
+
+                                                                                                 21
+                                      Road pricing                                             Trip pricing
+                                     Objective function                                      Objective function
+MoP            Ref.
+                                                 Soc.   Spat.                                           Soc.     Spat.
+                       Eff.     Env.  Acpt.                           All      Eff.     Env.  Acpt.                            All
+                                                 Equ.   Equ.                                            Equ.     Equ.
+∆TTS                     -71%  -19%      -      -46%    +96%          -40%      -74%    0%   -62%      -39% +136%              -73%
+∆TEC                      -9%  -10%      -       -4%    +4%            -4%       -9%   -12%   -6%       -5%      +9%            -9%
+∆PC                     +78%  +118%      -     +302% +210%           +68% +14%         +21%   -4%     +288% +128%             +13%
+∆MAPD                    -90%  -80%      -      -95%    -66%          -81%      -77%   -28% -12%       -96%      -38%          -77%
+∆MAPD                  +132%  +37%       -      -47%    -89%          -68%     +70%    +37% -24%       -41%     -100%        -100%
+Average                  +8%   +9%       -      +22%    +31%          -25%      -15%    4%   -12% +22%          +27%           -49%
+Avg.
+Travel                      8        21               14        51      16         7       26      10       16        61          7
+Time
+               26
+                        (-71%)    (-19%)
+                                             -      (-46%)   (+96%)  (-40%)    (-74%)     (0%)   (-62%)  (-39%)    (+136%)    (-73%)
+[min/pax]
+Traffic
+[kpax-         47          54        49      -         50       43      48        55       49      52       51         45        54
+                        (+15%)     (+4%)            (+6%)     (-8%)   (+2%)    (+17%)    (+4%)   (+10%)   (+9%)      (-4%)    (+14%)
+km]
+Avg.
+                          0.57      0.62             0.69      0.82    0.70      0.53     0.60    0.64     0.68      0.82       0.56
+f/cap         0.76                           -
+                        (-25%)    (-18%)             (-9%)    (+8%)   (-8%)    (-30%)    (-21%)  (-16%)  (-11%)     (+8%)     (-26%)
+ratio
+Total
+revenue
+from            -          72        85      -        171      108      77        21       10      2.0     166         61        29
+pricing
+[k€]
+Total
+revenue
+from                       2.8      2.3               1.9       0.6     1.6       3.1      2.4     2.2      2.0       0.8        2.9
+               1.3                           -
+highway                (+115%)    (+76%)           (+46%)    (-54%)  (+23%) (+138%) (+85%) (+69%)        (+54%)     (-38%)  (+123%)
+tolls
+[k€]
+Revenue
+per pax
+from            -          8.9      10.7     -       21.4      13.5     9.5       2.7      1.2     0.3     20.8       7.6        3.6
+pricing
+[€/pax]
+       Eff = traffic efficiency (min TTS), Env = environment (min TEC), Acpt. = users’ acceptance (max UA), Soc. Equ = social
+       equity (min MAPDQ), Spat. Equ = spatial equity (min MAPDW), All = all objectives (with equal weights).
+      Table 5 – Performance comparison of road and trip pricing schemes, designed with either a
+      single objective or with all objectives. In top half of the table, performances are measured
+      through the cost measures discussed in Section 3.2: total travel time (TTS), total energy
+      consumption (TEC), perceived cost (PC, i.e., the inverse of UA), mean absolute percentage
+      deviation of generalized costs across users’ classes (MAPDQ) and OD pairs (MAPDW). In the
+      bottom half of the table, performances of the pricing schemes are evaluated in terms of total
+      network traffic, and of revenues for the pricing and the highway operators. Variations of
+      performance are computed from the reference scenario, i.e., SUE condition without pricing.
+      Improvements and deteriorations of a measure of performance are indicated with green and
+      red text, respectively.
+
+
+      From the table, the following main considerations are worth noting:
+           •     Performances of road pricing are consistently lower than trip pricing ones. In fact, trip pricing
+                 is more efficient, environmentally sustainable, acceptable, and equitable than road pricing. In
+                 addition, at the path-level, the total path price paid by users in road pricing is always greater
+                 than the one paid in trip pricing. In fact, the total revenue for the pricing operator, as well as
+                 the average price paid by the user, is always greater in road pricing than in trip pricing. This
+                                                                                                                          22
+    result is in accordance with the numerical evidence provided in Zangui et al. (2015a). Such
+    behaviour is basically due to the fact that the link price feasibility space is included in the path
+    price feasibility space, and thus the degree of freedom of a road pricing system is lower than
+    the one of a trip pricing system.
+•   User’s acceptance is the most challenging MoP to optimize. This is due to the fact that the
+    pricing model aiming at all other objectives increases the cost paid by travellers by a quantity
+    which is higher than the corresponding travel time savings. In particular, there is no price
+    configuration in road pricing schemes which allows increasing users’ satisfaction about travel
+    alternatives, not even when the scheme is designed with users’ acceptance as single objective.
+    In turn, trip pricing schemes can lead only to marginal improvements with respect to the
+    reference scenario. From this perspective, revenue-neutral schemes, that allow establishing
+    either tolls or incentives on network elements, are thus expected to be more effective than
+    pricing schemes in increasing users’ satisfaction.
+•   It is harder to increase spatial equity than social equity. In fact, while social equity can be
+    controlled by pricing, e.g., setting a high price on all links is sufficient to increase social equity
+    (at the limit, if all prices were infinite, all users would experience the same cost), spatial equity
+    structurally depends on the topology of the network rather than on transportation system
+    performances (and thus it is harder to control with pricing). Spatial equity and traffic
+    efficiency revealed to be very contrasting objectives, i.e., a decrease of total travel time is
+    detrimental to spatial equity, and vice versa (the highest TTS reduction, -71% and -74% in
+    road and trip pricing, respectively, corresponds to the highest increase of MAPDW, +132%
+    and +70%). In fact, if pricing scheme aims at maximizing spatial equity alone, the shift of
+    users with alternative paths from shortest to longer/less attractive paths in order to freeing
+    capacity for those users without alternatives, deteriorates the total time spent in the system, as
+    well as other MoPs than equity. This evidence is a further confirmation of the need to adopt
+    a multi-objective framework to design pricing schemes.
+•   If a multi-objective framework is adopted to design pricing schemes, i.e., all MoPs are
+    included in the objective function, the average performance of the system (either with road or
+    trip pricing) improves on all objectives, with respect to single-objective optimization. In fact,
+    the maximum average decrease on all objectives is achieved in a multi-objective optimization,
+    reaching -25% and -49% for road and trip pricing, respectively. However, in road pricing, the
+    optimal solution is very influenced by the users’ acceptance performance (a limited
+    deterioration of users’ acceptance relative to the reference scenario, i.e., +68% in the table, is
+    paid by halving the improvement on total travel time with respect to the maximum
+    improvement, i.e., -40% in multi-objective optimization vs. -71% in traffic efficiency
+    optimization). This effect is not observed in trip pricing, where the TTS value in multi-
+    objective optimization is very closed to the optimal value reached in traffic efficiency
+    optimization, and the corresponding network traffic reaches the same value. Furthermore, the
+    increase of revenues (relative to the reference scenario) for the highway operator is lower in
+    multi-objective optimization than in traffic efficiency optimization. This result revealed that
+    traffic is moved from highways to urban roads in order to re-balance (spatial) equity/users’
+    satisfaction and traffic efficiency (see also the previous comment on contrasting objectives).
+•   Improvements on energy consumptions are less relevant than on other MoPs. In fact, being
+    the demand fixed, i.e., the demand is assigned to a car-only network, the number of circulating
+    cars is constant, and the limited increase in pax-km, i.e., the increase of traffic on longer paths,
+    is less beneficial on energy consumption, than on other MoPs (such as spatial equity). This
+    finding reveals that pricing schemes may have limited impact in car-only networks, while
+    stronger impacts are expected in multimodal networks where more energy-efficient mode
+    alternatives are available.
+
+                                                                                                       23
+4.3.3. Pricing vs. Revenue-neutral schemes
+By relaxing the non-negativity constraint on the lower bound of unit prices and adding nonlinear
+constraints in Eqs. 10-11 to the design problem, revenue-neutral schemes were obtained.
+Accordingly, link/path unit prices were constrained in the range −5,5 €/km, and the balance
+constant in Eq. 10, which corresponds to the maximum net revenue allowed for the pricing operator,
+was assumed equal to 1000 € (a zero value for net revenues would have unnecessarily increased the
+computational burden).
+Results from pricing and revenue-neutral schemes design are reported in Table 6. In terms of pricing
+objectives, the comparative analysis was carried out between single-objective optimization on traffic
+efficiency and multi-objective optimization. For the sake of comparison, corresponding columns for
+road and trip pricing schemes were taken from Table 5.
+                                                               Revenue-neutral      Revenue-neutral
+                        Road pricing        Trip pricing
+                                                                 Road pricing          Trip pricing
+  MoP          Ref.
+                         Obj. function       Obj. function       Obj. function         Obj. function
+                        Eff.        All    Eff.         All     Eff.         All     Eff.          All
+  ∆TTS                 -71%       -40%    -74%        -73%     -46%       +19%      -68%          -6%
+  ∆TEC                  -9%        -4%     -9%         -9%      -4%        +1%       -7%          -1%
+  ∆PC                 +78%        +68%    +14%       +13%      -11%        +6%      -17%          +7%
+  ∆MAPD                -90%       -81%    -77%        -77%    +1300%        -6%    +13%           -5%
+  ∆MAPD               +132%       -68%    +70%       -100%    +740%        -65%    +102%         -88%
+  Average              +8%        -25%    -15%        -49%     +47%         -9%     +5%          -19%
+  Avg.
+  Travel                 8        16        7          7        14         31        8           24
+                26
+  Time                 (-71%)    (-40%)   (-74%)    (-73%)     (-46%)     (+19%)   (-68%)       (-6%)
+  [min/pax]
+  Traffic
+  [kpax-        47      54         48       55        54        50         46        53          48
+                       (+15%)    (+2%)    (+17%)    (+14%)     (+6%)      (-2%)    (+13%)       (+2%)
+  km]
+  Avg.
+  f/cap        0.76    0.57       0.70     0.50      0.56      0.68        0.78     0.61        0.75
+                       (-25%)    (-8%)    (-30%)    (-26%)     (-11%)     (+3%)    (-20%)       (-1%)
+  ratio
+  Total net
+  revenue
+  from           -      72         77       21        29        0.9        1.0       0.0         0.9
+  pricing
+  [k€]
+  Total
+  revenue
+  from                  2.8       1.6      3.1        2.9       1.9        1.1       2.5         1.3
+                1.3
+  highway             (+115%)    (+23%)   (+138%)   (+123%)    (+46%)     (-15%)   (+92%)       (+2%)
+  tolls
+  [k€]
+  Net
+  revenue
+  per pax                                                      +2.8       +1.3      +3.2        +2.0
+                 -      8.9       9.5      2.7        3.6
+  from                                                         -2.8       -1.0      -3.1        -0.9
+  pricing
+  [€/pax]
+Table 6 – Performance comparison of road and trip pricing schemes vs. corresponding revenue-
+neutral pricing schemes, designed with a single objective (traffic efficiency) or with all
+objectives. For the interpretation of symbols and colours, please refer to Table 5.
+Revenue-neutral schemes confirmed their ability to improve users’ acceptance of travel alternatives
+with respect to the reference scenario, even when maximizing traffic efficiency only (see -11% and -
+17% for revenue-neutral road and trip pricing schemes, respectively). Results from traffic efficiency
+optimization suggest that, in trip pricing, the compensation between positive and negative prices
+                                                                                                         24
+through revenue-neutral constraints allows reducing congestion (almost) as much as without
+constraints, though with lower users’ perceived costs, i.e., higher users’ acceptance, at no expenses
+for the network regulator. However, in case of traffic efficiency optimization, the detrimental effect
+on spatial equity produced by revenue-neutral schemes is even worse than in case of pricing schemes
+without such constraints (+132% vs. +740% for road pricing and revenue-neutral schemes, and +70%
+vs. +102% for trip pricing and revenue-neutral schemes). This effect is explained by the contrasting
+nature of spatial equity and traffic efficiency objectives (see the discussion in Section 4.3.2).
+Clearly, such detrimental effect on spatial equity could not be appreciated in case of multi-objective
+optimization. Therefore, these results revealed that the adoption of a multi-objective framework to
+design revenue-neutral schemes is crucial to preserve spatial equity. However, it is worth noting that
+the relative improvement of traffic efficiency with respect to the reference scenario is much lower in
+multi-objective revenue-neutral schemes than in pricing schemes. In fact, incentives provided in in a
+car-only network allows increasing spatial equity by shifting cars towards less attractive/longer paths,
+at the expenses of traffic efficiency.
+
+4.4. Results in the multimodal network
+
+4.4.1. Reference scenario
+As anticipated in Section 4.2, the demand values assigned in the multimodal network have been set
+to values that return SUE car flows (without pricing) equal to the car demand flow applied in the car-
+only network scenario (Section 4.3.1).
+Figure 3 depicts the multimodal SUE link flow distribution in the scenario without pricing. Basing
+on the above consideration, the SUE flow distribution on car network coincides with the flow
+distribution in the car-only network scenario shown in Figure 2. In the multimodal network, e-Bikes
+and metro passenger flows amount, on average, to the 28% of the total demand flow. The distribution
+of modal shares for the four OD pairs are shown in Figure 4 showing different levels of availability
+to other modes for different OD pairs as it may be the case for areas with or without access to efficient
+transit services.
+
+
+
+
+Figure 3 – SUE flow distribution and passenger traffic in the reference scenario, i.e.,
+multimodal multiclass SUE without pricing. Car network links are coloured according to the
+flow/capacity ratio.
+
+
+
+
+                                                                                                      25
+Figure 4 – Modal split in the reference scenario. OD demand flow values are set in order to
+achieve a car path flow equal to 2,000 pax/h (network flow on car paths equal to 8,000 pax/h).
+Overall, the multimodal reference scenario depicts a congested road network with limited modal split
+on more sustainable modes. The total travel time spent in the system is 4.66 h (25 min/pax, on
+average).
+
+4.4.2. Monomodal road vs. trip pricing schemes
+Results from second-best pricing in which pricing was restricted only to car network elements, i.e.,
+monomodal pricing, are reported in Table 7.
+Results in Table 7 confirm the main findings discussed in Section 4.3.2 in the car-only network
+scenario. In addition, the negative impact of second-best pricing on users’ acceptance is amplified by
+demand elasticity (compare results with the ones from the car-only network scenario in Table 5).
+Especially for trip pricing – which was proved to yield smaller prices than road pricing – higher prices
+than in the car-only network scenario were required to re-balance traffic efficiency and users’
+acceptance/equity (see 69k€ revenues in the last column of Table 7 vs. 29k€ shown in the
+corresponding column of Table 5).
+It is worth noting that the revenues for the pricing operators, either in road or in trip pricing schemes,
+are higher than the revenues for the highway and metro operators, no matter if single-objective or
+multi-objective optimization is carried out to design the pricing scheme. Therefore, if the pricing
+scheme were operated by a public agency, highway tolls and subway fares could be fully subsidized
+by the pricing operator.
+Focusing on the modal split of more sustainable modes, the highest values are observed in the single-
+objective optimization targeting at environmental goals (on average, 74% in road and trip pricing,
+compared to 28% in the reference scenario). Clearly, such benefit is paid at the expenses of traffic
+efficiency. Overall, as for the car-only network scenario in Section 4.3.2, also in a multimodal
+network, the “best-compromise” monomodal (second-best) pricing solution is obtained through a
+multi-objective optimization approach (-42% and -25% for road and trip pricing, on average among
+all MoPs, with respect to the reference scenario; see the 8th and last column in Table 7).
+
+
+
+
+                                                                                                       26
+                             Monomodal Road pricing (car)                             Monomodal Trip pricing (car)
+                                   Objective function                                     Objective function
+MoP         Ref.
+                                               Soc.   Spat.                                           Soc.    Spat.
+                    Eff.      Env.  Acpt.                        All      Eff.       Env.  Acpt.                                All
+                                              Equ.    Equ.                                           Equ.     Equ.
+∆TTS               -48%      -19%     -       -21%     -7%      -28%     -55%       -19%   -46%      -21%     -28%          -33%
+∆TEC               -19%      -70%     -       -70%    -30%      -55%      -8%       -71%    -4%      -69%     -42%          -48%
+∆PC                +37%     +431%     -     +419% +89%         +108%      -1%      +333%    -3%     +413% +137%            +36%
+∆MAPD              -19%      -74%     -       -75%    -42%      -64%     -12%       -68%    -3%      -75%     -56%          -62%
+∆MAPD              -15%      -68%     -       -65%    -90%      -87%     -15%        -8%    -3%      -65%    -100%         -100%
+Average            -13%     +40%      -      +38%     -16%      -25%     -18%      +33% -12% +36%             -18%          -42%
+Avg.
+Travel              13        20              20       23        18        11        20       14        20        18            17
+Time
+            25
+                   (-48%)   (-19%)
+                                      -      (-21%)   (-7%)    (-28%)    (-55%)    (-19%)    (-46%)   (-21%)    (-28%)         (-33%)
+[min/pax]
+Car
+traffic             46        12              13       31        21        55        12       52        13        26            26
+            47                        -
+[kpax-             (-2%)    (-74%)           (-72%)   (-34%)   (-55%)    (+17%)    (-74%)    (+10%)   (-72%)    (-45%)         (-45%)
+km]
+Avg.
+f/cap       0.76   0.54      0.23     -      0.23     0.59      0.36      0.55      0.20     0.65      0.23      0.49          0.40
+                   (-29%)   (-70%)           (-70%)   (-22%)   (-52%)    (-28%)    (-74%)    (-14%)   (-70%)    (-36%)         (-47%)
+ratio
+e-Bike &
+metro
+traffic     17      22        48      -       48       20        39        16        48       16        48        34            36
+                   (+29%)   (+182%)         (+182%)   (+18%)   (+129%)    (-1%)    (+182%)   (-1%)    (+182%)   (+100%)    (+112%)
+[kpax-
+km]
+e-Bike &
+metro       28%    32%       74%      -      73%      45%       61%       25%       74%      24%       73%       54%           56%
+                   (+14%)   (+164%)         (+161%)   (+61%)   (+118%)   (-11%)    (+164%)   (-14%)   (+161%)   (+93%)     (+100%)
+split
+Total
+revenue
+from         -      50        56      -       56       53        71       7.4       6.3       1.7       56        63            69
+pricing
+[k€]
+Total
+revenue
+from                2.0      0.2              0.3      0.5      0.5       3.0       0.3       2.2      0.3       0.4            0.8
+            1.3                       -
+highway            (+53%)   (-84%)           (-77%)   (-62%)   (-62%)    (+131%)   (-77%)    (+70%)   (-77%)    (-69%)         (-38%)
+tolls
+[k€]
+Total
+revenue
+from                4.3      9.2              9.2      5.5      7.6       3.2       9.2       3.2      9.2       6.8            7.1
+            3.3                       -
+metro              (+30%)   (+179%)         (+179%)   (+67%)   (+130%)    (-1%)    (+179%)   (-1%)    (+179%)   (+106%)    (+115%)
+fares
+[k€]
+Revenue
+per pax
+from         -      4.5      5.0      -       5.0      4.8      6.4       0.7       0.6       0.1      5.0       5.7            6.2
+pricing
+[€/pax]
+      Table 7 – Performance comparison of road and trip pricing schemes applied to the car network
+      and designed with either a single objective or with all objectives. For the interpretation of
+      symbols and colours, please refer to Table 5.
+
+      4.4.3. Multimodal pricing vs. revenue-neutral schemes
+      Table 8 shows the results of the performance comparison between road/trip first-best (multimodal)
+      pricing, i.e., where all network elements can be priced despite the mode type, and second-best
+
+                                                                                                                          27
+        (monomodal, i.e., car-only) pricing (taken from Table 7). In addition, the comparison also includes
+        the revenue-neutral variants of first-best road and trip pricing schemes.
+                                                                                                  Revenue-neutral    Revenue-neutral
+                    Monomodal          Monomodal           Multimodal          Multimodal
+                                                                                                     Multimodal        Multimodal
+                    Road pricing       Trip pricing        Road pricing        Trip pricing
+MoP         Ref.                                                                                    Road pricing       Trip pricing
+                    Obj. function       Obj. function       Obj. function        Obj. function      Obj. function      Obj. function
+                    Eff.     All        Eff       All       Eff.       All      Eff.       All      Eff.       All     Eff.       All
+∆TTS               -48%     -28%      -55%       -33%      -57%      -38%      -63%       -33%     -54%      -39%     -60%      -30%
+∆TEC               -19%     -55%       -8%       -48%      +5%       -23%      +4%        -48%     +1%       -37%     +3%       -58%
+∆PC                +37% +108%          -1%      +36%      +886% +174%         +552% +37%          +46%       +33%    +151% +12%
+∆MAPD              -19%     -64%      -12%       -62%      -74%      -63%      -74%       -63%     -32%      -33%     -48%      -33%
+∆MAPD              -15%     -87%      -15%      -100%     +10%       -65%       -5%      -100%    +96%      -100%    +94%      -100%
+Average            -13%     -25%      -18%       -42%     +154%       -3%     +83%        -41%    +11%       -35%    +28%       -42%
+Avg.
+Travel              13        18        11        17        11        16        9         17        12       15        10           18
+            25
+Time               (-48%)   (-28%)    (-55%)    (-33%)    (-57%)    (-38%)    (-63%)    (-33%)    (-54%)    (-39%)   (-60%)       (-30%)
+[min/pax]
+Car
+traffic             46        21        55        26        63        41        65        26        59       36        62           21
+            47
+[kpax-             (-2%)    (-55%)    (+17%)    (-45%)    (+34%)    (-13%)    (+38%)    (-45%)    (+26%)    (-23%)   (+32%)       (-56%)
+km]
+Avg.
+f/cap       0.76   0.54      0.36      0.55      0.40      0.64      0.57      0.60      0.40      0.61     0.44      0.61         0.30
+                   (-29%)   (-52%)    (-28%)    (-47%)    (-16%)    (-25%)    (-21%)    (-47%)    (-20%)    (-42%)   (-20%)       (-61%)
+ratio
+e-Bike &
+metro
+traffic     17      22        39        16        36        10        24        10        36        14       30        11           40
+                   (+29%)   (+129%)    (-1%)    (+112%)   (-41%)    (+41%)    (-41%)    (+112%)   (-18%)   (+76%)    (-35%)       (+135%)
+[kpax-
+km]
+e-Bike &
+metro       28%    32%       61%       25%       56%       13%       33%       13%       56%       17%      31%       15%          73%
+                   (+14%)   (+118%)   (-11%)    (+100%)   (-54%)    (+18%)    (-54%)    (+100%)   (-39%)   (+10%)    (-46%)       (+160%)
+split
+Total net
+revenue
+from         -      50        71       7.4        69       103        91        19        70       0.8       0.6       1.0         0.6
+pricing
+[k€]
+Total
+revenue
+from                2.0      0.5       3.0       0.8        3.5      1.6       3.9       0.8       3.1       1.7       3.4         0.7
+            1.3
+highway            (+53%)   (-62%)    (+131%)   (-38%)    (+169%)   (+23%)    (+200%)   (-38%)    (+54%)   (+31%)    (+161%)      (-46%)
+tolls
+[k€]
+Total
+revenue
+from                4.3      7.6       3.2       7.1        2.6      7.1       0.0       7.1       3.9      10.0       0.6         6.9
+            3.3
+metro              (+30%)   (+130%)    (-1%)    (+115%)   (-21%)    (+115%)   (-100%)   (+115%)   (+18%)   (+203%)   (-82%)       (+109%)
+fares
+[k€]
+Net
+revenue
+per pax                                                                                            +4.7     +9.8      +6.3         +8.3
+             -      4.5      6.4       0.7       6.2        9.2      8.2       1.7       6.3
+from                                                                                               -5.9     -6.3      -6.9         -5.4
+pricing
+[€/pax]
+        Table 8 – Performance comparison of road and trip pricing schemes vs. corresponding revenue-
+        neutral pricing schemes, designed with either a single objective (traffic efficiency) or with all
+        objectives. For the interpretation of symbols and colours, please refer to Table 5.
+
+                                                                                                                             28
+Results show that allowing car-alternative modes to be priced in multimodal (first-best) pricing
+deteriorates performances, on average, relative to (car-only) monomodal (second-best) pricing
+(compare columns of monomodal and multimodal pricing, for both road and trip pricing). Such
+negative effect is mostly due to the decrease of users’ acceptance and spatial equity, which is not
+compensated by the increased traffic efficiency. Traffic efficiency optimization further amplifies this
+effect, since pricing alternative modes diminishes travel times by pushing users towards car paths, at
+the expenses of increased consumptions, perceived costs, and spatial inequity. In case of multi-
+objective optimization, instead, a more balanced solution among all objectives is reached.
+Introducing revenue-neutral constraints in multi-objective trip pricing optimization, a solution
+yielding the best-compromise among all objectives is achieved (see the last column in Table 8).
+The performances of such solution are comparable with the ones achieved in trip pricing in the car-
+only network, which is a benchmark to compare results on multimodal network (compare the 6th and
+last columns in Table 8).
+Concerning the modal split to sustainable modes, the best-compromise solution resulting from
+revenue-neutral multimodal trip pricing designed in a multi-objective optimization framework
+yielded the higher percentage of demand flow assigned to e-Bikes and metro paths. In turn, the
+general reduction of car path flows with respect to reference scenario, also affects the highway traffic
+and produces a reduction of total revenues from highway tolls. Such effect may thus require
+alternative policy instruments to cope with it.
+
+5. SOLUTIONS FOR PRACTICAL IMPLEMENTATION OF TRIP PRICING MODELS
+To implement trip pricing schemes, the system operator should be able to distinguish paths of
+individual users. In the recent literature, the adoption of automated vehicle identification (AVI)
+sensors, located on specific links that allow an increasing observability of paths, was investigated
+(Zangui et al., 2015b). Such approach grounds on consolidated methods developed in demand
+modelling to address the link count sensor location problem in OD flow estimation/correction, though
+suffering their same limits. In fact, it is well-acknowledged that the performance of path flow
+estimation using link observations is highly influenced by the unbalance between the information
+provided by links and the number of path flows to estimate. Reducing the dimensionality of the
+problem, i.e., the number of paths to monitor, is thus key to effectively observe path flows from link
+counts (e.g., Marzano et al., 2009). Conversely, if one reduces the space of priceable paths to increase
+path observability through AVI sensors, congestion pricing scheme performances may deteriorate.
+Moreover, the adoption of AVI sensors would inherently limit the applicability of path-based pricing
+schemes to car users only.
+To fully exploit the potential of trip pricing schemes, in this work we propose to use a smartphone
+application which allows individual tracking of users’ paths via GPS, at a level of detail which is
+fully compliant with data privacy regulations such as the EU GDPR. To incentivize app downloads
+and increase adoption, trip pricing schemes could be coupled with cordon-based schemes designed
+with (high) tolls to be charged only to non-app users.
+The implementation of revenue-neutral variants of trip pricing schemes would also benefit from such
+app-based system, via users’ in-app wallets that can be charged or credited.
+Eventually, the collection of users’ paths through the app would also allow the system operator to
+limit the design of priceable path to the selection of actual users-followed paths, solving
+computational complexity issues discussed in Section 3.1.
+In turn, a so-designed trip pricing scheme would require to explicitly account for the privacy cost in
+the users’ acceptance function (Ren et al., 2020). Following the top-down approach discussed in
+Section 3.2.3., the inclusion of such additional cost in the users’ perceived generalized cost of travel
+– which contributes to the satisfaction function of path costs (see Eq. 17) – is straightforward.
+                                                                                                     29
+6. CONCLUSIONS
+Basing on a thorough review of the literature on pricing schemes for congestion management, we
+performed a systematic comparison of the performances of price-based models once designed either
+with a single objective (traffic efficiency, environment, users’ acceptance, social equity, or spatial
+equity, alternatively) or with all multiple objectives. It is believed that the potential to reach social
+objectives through price-based policies regulating travel demand has been largely unexpressed in
+real-world applications also because of the way such policies have been conceived and
+communicated.
+To this aim, a comprehensive modelling framework, which extends and generalize available
+formulations proposed so far in the literature to design congestion pricing schemes, was here
+introduced to fairly compare the performances of alternative models against multiple pricing
+objectives. It is worth noting that the proposed modelling framework does not include tradable credit-
+based schemes since they require the establishment of an external market to buy and sell mobility
+credits, which is beyond the scope of this comparative analysis.
+The proposed approach – here referred to as trip pricing model – extends design approaches under a
+multiclass and multimodal stochastic user equilibrium assignment model. In addition, the model takes
+into account revenue-neutral constraints at the path level, without formulating any a-priori assumption
+on what paths/modes to be tolled/incentivized. Through the proposed framework, it was shown that
+the traditional link-based pricing model, i.e., the road pricing model, is a special case of the trip
+pricing model. In particular, link prices in road pricing were proven to be a source of additive path
+costs, thus making the degree of freedom of a road pricing system always lower than the one of a trip
+pricing system. Through numerical experiments, this property was shown to have profound effects
+on road pricing performances, compared to trip pricing ones.
+We formulated the trip pricing design problem under multiple objectives, by combining five main
+pricing objectives in a scalarized objective function, i.e., traffic efficiency, environment
+sustainability, users’ acceptance, social equity, and spatial equity. In particular, two novel measures
+of performance, based on the satisfaction variable among travel alternatives, were proposed to
+quantify users’ acceptance and social/spatial equity.
+Numerical experiments were performed to compare performances of road and trip pricing models
+once designed either with a single objective (traffic efficiency, environment, users’ acceptance, social
+equity, or spatial equity, alternatively) or with all multiple objectives. Eventually, a comparison
+between pricing schemes and their revenue-neutral variants was carried out. Clearly, the absolute
+value of models’ performances measured in the numerical exercise were not intended to be generally
+transferable to different network configurations. Rather, we aimed at identifying the range of
+variability of pricing scheme performances among different design configurations.
+The experiments were carried out on the Nguyen-Dupuis network. Pricing performances were
+evaluated both in a car-only network scenario composed by car links with a fixed demand, and in a
+multimodal network scenario with elastic demand on mode choice over car, e-Bike and metro path
+alternatives.
+In the car-only network scenario, results revealed that in trip pricing highly priced paths always return
+low path flows, in contrast to road pricing. Consequently, path flows are less dispersed in trip pricing
+than in road pricing, no matter high prices. Trip pricing was found to be always more efficient,
+environmentally sustainable, acceptable, and equitable than road pricing. In addition, at the path-
+level, the total path price paid by users in road pricing was always greater than the one paid in trip
+pricing. This result was due to the additive nature of link prices in road pricing, which yields a system
+with less degrees of freedom than the trip pricing one. As expected, user’s acceptance revealed to be
+the most challenging measure of performance to optimize. In fact, higher prices which are set to
+redistribute congestion in space, i.e., to encourage the choice of longer paths, are not compensated by
+the corresponding travel time savings, thus deteriorating users’ satisfaction. This effect called for
+                                                                                                      30
+revenue-neutral schemes, which are able to maximize users’ acceptance through incentives.
+Moreover, spatial equity was found harder to increase than social equity, being structurally dependent
+on the topology of the network rather than on the transportation system performances (which can be
+controlled by pricing). In addition, spatial equity and traffic efficiency were shown to be contrasting
+objectives. In fact, if spatial equity is maximized, shifting users with alternative paths from shortest
+to longer/less attractive paths, deteriorates the total time spent in the system.
+Evidence from the application of the proposed multi-objective design framework revealed that the
+trip pricing model performances improves significantly on all objectives, with respect to a single-
+objective design.
+In the multimodal network scenario, results showed demand elasticity makes users’ acceptance even
+harder to improve (than in the car-only network experiment). For instance, in case of multi-objective
+optimization, second-best trip pricing scheme – which was proved to yield smaller prices than road
+pricing ones – required higher prices (than the ones applied in the car-only network scenario) to re-
+balance traffic efficiency and users’ acceptance.
+Even if all paths were allowed to be priced (i.e., first-best pricing), revenues for the pricing operators,
+both in road and trip pricing schemes, were found to be higher than the revenues for the highway and
+metro operators, no matter if single-objective or multi-objective design was carried out. Therefore, if
+the pricing scheme were operated by a public agency, highway tolls and subway fares could be fully
+subsidized by the pricing operator.
+Eventually, the introduction of revenue-neutral constraints in the multi-objective trip pricing on the
+multimodal network, yielded the best-compromise solution over all five objectives, with
+performances, on average, higher than the ones obtained by road and trip pricing models without such
+constraints.
+Numerical results suggest a vast potential for trip congestion pricing as opposed to road pricing alone.
+Also, the possibility of applying both positive and negative (incentives) prices was shown to
+significantly increase the expected acceptance of pricing schemes. Finally, pricing schemes applied
+in multimodal networks where more energy efficient modes (than car) are available, such as transit
+and e-bikes, allows reaching significant beneficial effects also for the environment.
+The research proposed in this work could be extended over several directions. From a modelling
+standpoint, the formulation of (bottom-up) pricing acceptance measures based on SP surveys eliciting
+users’ preferences for different pricing models and related consequences, is critical. The model could
+be also enhanced by taking into account i) user class-specific (non-anonymous) prices, ii) within-day
+dynamic traffic networks with time-varying prices and pricing effects on departure time choices.
+Eventually, the extension of the comparative analysis among different pricing models to real-world
+transportation networks, would allow extending the validity of the preliminarily results discussed in
+this work.
+
+ACKNOWLEDGEMENTS
+The authors acknowledge the precious discussions with Prof. Armando Cartenì and Dr. Ilaria Henke.
+Research in this paper has been partially funded by the Italian program PON AIM - Attraction and
+International Mobility, Linea 1 (AIM1849341-2, CUP E61G18000540007) and by the Italian
+program MIUR – Departments of Excellence.
+
+APPENDIX A
+Differences between UE and SO conditions can be easily shown on the two-link network in Figure
+A.1, taken from Cascetta (2009), in which link flows and path flows are equivalent, i.e., 𝑓 = ℎ, and
+path costs are purely additive.
+
+
+                                                                                                        31
+                                                                      Path 1
+
+
+
+
+                                                                      Path 2
+
+
+                   Figure A.1 – Two-link network and supply/demand models.
+Figure A.2 shows on the x-axis the set of all feasible path flow vectors, i.e., H, that can be loaded on
+the two paths. Blue and red solid curves depict the cost functions of path 1 and path 2, respectively.
+The deterministic UE flow distribution 𝑓 result in equal costs on the two (used) paths, i.e., any
+flow unit shifted from one path to the other would cause an increase of the user cost on the other path,
+which would violate Eq. 2. Conversely, blue and red dashed line depict the total cost functions of the
+two paths, i.e., 𝑐 (𝑓 )𝑓 = 𝑔 (ℎ )ℎ , with i = 1, 2. The grey dashed line shows the total cost function
+at the network level, i.e., 𝑐(𝑓) 𝑓 = 𝑔(ℎ) ℎ, whose minimum point, 𝑓 , corresponds to the SO
+flows (see Eq. 3).
+
+                                                                  Wardrop's UE/SO and MSC pricing
+                                                                                Flow on path 2 [veh/h]
+                                                    0
+                                                   1000   100
+                                                          900   200
+                                                                800       300
+                                                                          700    400
+                                                                                 600     500     600
+                                                                                                 400     700
+                                                                                                         300   800
+                                                                                                               200   900
+                                                                                                                     100   1000
+                                                                                                                             0
+                                               2000                                                                            400000
+
+                                               1800
+                                                                                                                              350000
+                                               1600
+                                                                                                                              300000
+                   Individual cost [min/veh]
+
+
+
+
+                                               1400
+                                                                                                                              250000
+
+
+
+
+                                                                                                                                        Total cost [min]
+                                               1200
+
+                                               1000                                                                           200000
+
+                                                800
+                                                                                                                              150000
+                                                600
+                                                                                                                              100000
+                                                400
+                                                                                                                              50000
+                                                200
+
+                                                  0                                                                            0
+                                                      0   100   200       300    400     500     600     700   800   900   1000
+                                                                                Flow on path 1 [veh/h]
+Figure A.2 – Wardrop’s UE flows (vertical black dashed line) and SO flows (vertical black solid
+line), and corresponding individual generalized costs (blue and red solid lines for path 1 and 2
+respectively) and total generalized costs (blue and red dashed lines for path 1 and 2,
+respectively). Green and yellow lines depict the marginal external cost functions for path 1 and
+path 2, respectively, while blue and red dash-dot lines depict the corresponding individual
+generalized cost functions with MSC pricing. The circle and the square markers correspond to
+the UE conditions without pricing and with MSC pricing, respectively.
+If MSC tolls 𝜋      = 𝑔 (ℎ ) ℎ = 𝑐(𝑓 ) 𝑓 = 𝛾               are added to path/link cost functions, the
+corresponding cost functions are graphically translated up in Figure 2, so that the costs on both
+paths/links become equal, i.e., UE with MSC pricing yields a SO flow distribution (see blue and red
+dash-dot lines in Figure A.2).
+
+However, MSC pricing allows reaching the SO condition only under the assumption of deterministic
+traffic assignment. In case of stochastic assignment, instead, the toll values which guarantee a SO
+flow distribution depends on the path choice model. Even for the elementary example in Figure A.2,
+if designed MSC prices, i.e., 𝛾    = 609 and 𝛾      = 475, were applied in a stochastic assignment
+
+                                                                                                                                                           32
+based on a logit route choice model with a high dispersion parameter (e.g., equal to 35), the UE flows
+with MSC will be 2% off than stochastic SO flows.
+
+Eventually, MSC tolls, i.e., 𝛾      , do not correspond to the minimum toll allowing to reach the SO
+condition, therefore hindering the users’ acceptance of such pricing scheme. Figure A.3 shows
+alternative valid toll vectors, which are obtained by designing 𝛾 such that the UE condition is reached
+at SO (see the dash-dot blue and red lines).
+                                  MSC pricing vs. UE with pricing
+                                                                           Flow on path 2 [veh/h]
+                                                 0
+                                               1000   100
+                                                      900      200
+                                                               800   300
+                                                                     700    400
+                                                                            600     500    600
+                                                                                           400      700
+                                                                                                    300   800
+                                                                                                          200   900
+                                                                                                                100   1000
+                                                                                                                       0
+                                           1000
+
+                                            900
+
+                                            800
+               Individual cost [min/veh]
+
+
+
+
+                                            700
+
+                                            600
+
+                                            500
+
+                                            400
+
+                                            300
+
+                                            200
+
+                                            100
+
+                                              0
+                                                  0   100      200   300    400     500     600     700   800   900   1000
+                                                                           Flow on path 1 [veh/h]
+Figure A.3 – MSC pricing interpreted as the result of a non-additive path cost summed to the
+individual generalized path cost function. Dash-dot blue and red lines show alternative price
+combinations yielding SO flows at equilibrium, corresponding to lower individual generalized
+costs at equilibrium. In particular, the price combination (𝜸𝟏 , 𝜸𝟐 ) admits both positive prices
+(𝜸𝟏 ) and negative prices (𝜸𝟐 ), i.e., incentives, and produces a zero net revenue.
+In the figure, three valid price vectors, 𝛾 , 𝛾 and 𝛾 , yielding lower tolls than 𝛾       are shown. In
+particular, 𝛾 is composed of a positive price (toll) on path 1, and a negative price (incentive) on path
+2, producing i) a lower generalized user cost than UE cost on both paths (Pareto-improving pricing),
+and ii) a zero net revenue for the pricing operator (revenue-neutral pricing).
+
+APPENDIX B
+
+In this section the multimodal multiclass stochastic user equilibrium assignment model applied in this
+work is presented.
+The transportation supply is simulated with a congested network model. For each users’ class q, the
+relation between path costs, 𝑔 , and link costs, 𝑐 , is given by:
+    , , ,
+𝑔           =∆ ,                             𝑐 (𝑓)                                                                           (B.1)
+𝑔 , , =𝑔      , , ,
+                                              +𝑔       , , ,
+                                                                                                                             (B.2)
+In Eq. B.1, the vehicle link flows are a function of vehicle path flows, which is expressed by:
+𝑓 = ∑ ∈ ∑ ∈ ∑ ∈ ∆ , ℎ , , = ∑ ∈ ∆ℎ                                                                                           (B.3)
+The generalized link cost function 𝑐 (∙) depicts the general congestion model.
+The whole supply model is defined by Eqs. B.1-3, which are combined to express the relationship
+between path costs and path flows:
+                                                                                                                                     33
+𝑔 , , =∆ ,                             𝑐 ∑ ∈ ∑ ∈ ∑ ∈ ∆ , ℎ , ,                                      +𝑔        , , ,
+                                                                                                                                                (B.4)
+The transportation demand is formulated as a RU model. As discussed in Section 3.1, demand flows
+are known and are independent of cost variations. It is also assumed that the demand flows are
+expressed in passenger units.
+Mode and path choices are modelled through a single-level hierarchical logit model, with dispersion
+parameters 𝜃 and 𝜃 . Linear systematic utility functions are assumed for mode and path choice
+alternatives.
+Given a users’ class q and OD pair w, the mode choice probability is a function of the systematic
+                       | ,
+utility of mode m, 𝑉       . Such utility is assumed equal to the Expected Maximum Perceived Utility
+(EMPU; Cascetta, 2009) among path alternatives K , , i.e., 𝑠 𝑉 , | . The EMPU variable is also
+referred to as satisfaction in the field literature (Ben-Akiva and Lerman, 1975):
+    | ,                                         |
+𝑉             =𝑠 𝑉                         ,          , ∀𝑚 ∈ M ∶ K                ,       >0                                                    (B.5)
+                   ,   |
+where 𝑉                            is the systematic utility of path k, given by:
+      ,   |                        , ,
+𝑉             = −𝑔                                                                                                                              (B.6)
+The choice probability for users of class q of mode m between OD pair w is a function of 𝑉 | , :
+    | ,
+𝑝             =𝑝                               𝑉 | ,            , ∀𝑚 ∈ M ∶ K          ,    >0                                                   (B.7)
+The choice probability for users of class q of path k between OD pair w, conditional to the choice of
+mode m, is a function of 𝑉 , | :
+     ,    |                                                |
+𝑝             =𝑝                               𝑉      ,         , ∀𝑘 ∈ K      ,                                                                 (B.8)
+Therefore, for users of class q, given the passenger demand flow, the vehicle path flow vector on
+paths of mode m between OD pair w is given by:
+
+ℎ , , =𝑝                   ,       |
+                                               ∙𝑝 | , ∙            ,    ∙𝑑                                                                      (B.9)
+               | ,
+where 𝑝       is the probability for users of class q of choosing mode m between OD pair w, and
+    , |
+𝑝       is probability for users of class q of choosing path k between OD pair w, conditional to the
+choice of mode m. In Eq. B.9, 𝜓 is the fraction of total demand flow 𝑑 related to users’ class w.
+As path flows are expressed in vehicle units (relative to the corresponding mode m and users’ class
+q), passenger demand flows in Eq. B.9 are converted to mode- and users’ class-specific vehicle flows
+via the occupancy factor 𝜂 , .
+The multimodal multiclass fixed-point user equilibrium model results from combination of Eqs. B.3,
+B.4, B.6, B.7, B.8 and B.9:
+𝑓         =∑ ∈ ∆ , 𝑝                                , |    −∆ ,        𝑐 (𝑓       )−𝑔      , , ,
+                                                                                                   𝑝 | ,   −∆ ,       𝑐 (𝑓   )−𝑔   , , ,
+                                                                                                                                           ,   ∙ 𝑑 (B.10)
+               ∈
+               ∈
+
+For the sake of readability, in the remaining of the paper, Eq. B.10 is expressed as:
+
+𝑓         =∑ ∈ ∆ , 𝑝 , ,                                          −∆ ,        𝑐 (𝑓         )−𝑔        , , ,
+                                                                                                                  ,    ∙𝑑                       (B.11)
+                       ∈
+                       ∈
+
+where the path choice probability vector 𝑝 , , , for users of class q, is given by:
+                                       |                  | ,
+𝑝 , , =𝑝                       ,
+                                                ∙𝑝              , ∀𝑤 ∈ W                                                                        (B.12)
+
+                                                                                                                                                         34
+REFERENCES
+Adler, J.L., Cetin, M. (2001). A direct redistribution model of congestion pricing. Transportation
+    Research Part B: Methodological, 35 (5), pp. 447-460.
+Albalate, D., Bel, G. (2009). What local policy makers should know about urban road charging:
+    Lessons from worldwide experience. Public Administration Review, 69 (5), pp. 962-974.
+Ben-Akiva, M. E., Lerman, S. R. (1985). Discrete Choice Analysis: Theory and Application to Travel
+    Demand. Cambridge, MA: MIT Press.
+Bernstein, D. (1993). Congestion pricing with tolls and subsidies. In: Proceedings of the Pacific Rim
+    Transportation Technology Conference, vol. 2, pp. 145-151.
+Cascetta, E., Nuzzolo, A., Russo, F., Vitetta, A. (1996). A modified logit route choice model
+    overcoming path overlapping problems: Specification and some calibration results for interurban
+    networks. Proceedings of the 13th International Symposium on Transportation and Traffic
+    Theory, pp. 697-711.
+Cascetta, E. (2001). Transportation Systems Engineering: Theory and Methods. 1st edition. Springer.
+Cascetta, E. (2009). Transportation Systems Analysis: Models and Applications. 2nd edition.
+    Springer.
+Chen, L., Yang, H. (2012). Managing congestion and emissions in road networks with tolls and
+    rebates. Transportation Research Part B: Methodological, 46 (8), pp. 933-948.
+Cipriani, E., Mannini, L., Montemarani, B., Nigro, M., Petrelli, M. (2019). Congestion pricing
+    policies: Design and assessment for the city of Rome, Italy. Transport Policy, 80, pp. 127-135.
+Coria, J., Zhang, X.-B. (2017). Optimal environmental road pricing and daily commuting patterns.
+    Transportation Research Part B: Methodological, 105, pp. 297-314.
+de Palma, A., Lindsey, R. (2011). Traffic congestion pricing methodologies and technologies.
+    Transportation Research Part C: Emerging Technologies, 19 (6), pp. 1377-1399.
+Ecola, L., Light, T. (2010). Making congestion pricing equitable. Transportation Research Record,
+    (2187), pp. 53-59.
+Eliasson, J. (2001). Road pricing with limited information and heterogeneous users: A successful
+    case. Annals of Regional Science, 35 (4), pp. 595-604.
+Eliasson, J., Mattsson, L.-G. (2006). Equity effects of congestion pricing. Quantitative methodology
+    and a case study for Stockholm. Transportation Research Part A: Policy and Practice, 40 (7), pp.
+    602-620.
+Fiori, C., Arcidiacono, V., Fontaras, G., Makridis, M., Mattas, K., Marzano, V., Thiel, C., Ciuffo, B.
+    (2019). The effect of electrified mobility on the relationship between traffic conditions and
+    energy consumption. Transportation Research Part D: Transport and Environment, 67, pp. 275-
+    290.
+Fiori, C., Marzano, V., Punzo, V., Montanino, M. (2021a). Energy consumption modeling in presence
+    of uncertainty. IEEE Transactions on Intelligent Transportation Systems, 22 (10), pp. 6330-6341.
+Fiori, C., Montanino, M., Nielsen, S., Seredynski, M., Viti, F. (2021b). Microscopic energy
+    consumption modelling of electric buses: model development, calibration, and validation.
+    Transportation Research Part D: Transport and Environment, 98, art. no. 102978.
+Grisolia, J.M., López, F., Ortúzar, J.D. (2015). Increasing the acceptability of a congestion charging
+    scheme. Transport Policy, 39, pp. 37-47.
+Gu, Z., Liu, Z., Cheng, Q., Saberi, M. (2018). Congestion pricing practices and public acceptance: A
+    review of evidence. Case Studies on Transport Policy, 6 (1), pp. 94-101.
+Gulipalli, P.K., Kockelman, K.M. (2008). Credit-based congestion pricing: A Dallas-Fort Worth
+    application. Transport Policy, 15 (1), pp. 23-32.
+Guo, X., Yang, H. (2010). Pareto-improving congestion pricing and revenue refunding with multiple
+    user classes. Transportation Research Part B: Methodological, 44 (8-9), pp. 972-982.
+Hamdouch, Y., Florian, M., Hearn, D.W., Lawphongpanich, S. (2007). Congestion pricing for multi-
+    modal transportation systems. Transportation Research Part B: Methodological, 41 (3), pp. 275-
+    291.
+                                                                                                   35
+Jeff Ban, X., Ferris, M.C., Tang, L., Lu, S. (2013). Risk-neutral second best toll pricing.
+     Transportation Research Part B: Methodological, 48, pp. 67-87.
+Johansson, O. (1997). Optimal road-pricing: Simultaneous treatment of time losses, increased fuel
+     consumption, and emissions. Transportation Research Part D: Transport and Environment, 2 (2),
+     pp. 77-87.
+Johansson, O. (2006). Optimal environmental road pricing. Economics Letters, 90 (2), pp. 225-229.
+Kalmanje, S., Kockelman, K.M. (2004). Credit-based congestion pricing travel, land value, and
+     welfare impacts. Transportation Research Record, (1864), pp. 45-53.
+Kockelman, K.M., Kalmanje, S. (2005). Credit-based congestion pricing: A policy proposal and the
+     public's response. Transportation Research Part A: Policy and Practice, 39 (7-9), pp. 671-690.
+Lawphongpanich, S., Yin, Y. (2010). Solving the Pareto-improving toll problem via manifold
+     suboptimization. Transportation Research Part C: Emerging Technologies, 18 (2), pp. 234-246.
+Lehe, L. (2019). Downtown congestion pricing in practice. Transportation Research Part C: Emerging
+     Technologies, 100, pp. 200-223.
+Levinson, D. (2010). Equity effects of road pricing: a review. Transport Review, 30, pp. 33-57.
+Li, Z., Hensher, D.A. (2010). Toll roads in Australia: An overview of characteristics and accuracy of
+     demand forecasts. Transport Reviews, 30 (5), pp. 541-569.
+Li, Z.-C., Lam, W.H.K., Wong, S.C., Sumalee, A. (2012). Environmentally sustainable toll design
+     for congested road networks with uncertain demand. International Journal of Sustainable
+     Transportation, 6 (3), pp. 127-155.
+Liu, L.N., McDonald, J.F. (1999). Economic efficiency of second-best congestion pricing schemes
+     in urban highway systems. Transportation Research Part B: Methodological, 33 B (3), pp. 157-
+     188.
+Liu, Y., Guo, X., Yang, H. (2009). Pareto-improving and revenue-neutral congestion pricing schemes
+     in two-mode traffic networks. NETNOMICS: Economic Research and Electronic Networking,
+     10 (1), pp. 123-140.
+Liu, Z., Wang, S., Meng, Q. (2014). Optimal joint distance and time toll for cordon-based congestion
+     pricing. Transportation Research Part B: Methodological, 69, pp. 81-97.
+Liu, Y., Nie, Y.M. (2017). A Credit-Based Congestion Management Scheme in General Two-Mode
+     Networks with Multiclass Users. Networks and Spatial Economics, 17 (3), pp. 681-711.
+Liu, Z., Wang, S., Zhou, B., Cheng, Q. (2017). Robust optimization of distance-based tolls in a
+     network considering stochastic day to day dynamics. Transportation Research Part C: Emerging
+     Technologies, 79, pp. 58-72.
+Lou, Y., Yin, Y., Lawphongpanich, S. (2010). Robust congestion pricing under boundedly rational
+     user equilibrium. Transportation Research Part B: Methodological, 44 (1), pp. 15-28.
+May, A.D., Milne, D.S. (2000). Effects of alternative road pricing systems on network performance.
+     Transportation Research Part A: Policy and Practice, 34 (6), pp. 407-436.
+May, A.D., Koh, A., Blackledge, D., Fioretto, M. (2010). Overcoming the barriers to implementing
+     urban road user charging schemes. European Transport Research Review, 2 (1), pp. 53-68.
+Marzano, V., Papola, A., Simonelli, F. (2009). Limits and perspectives of effective O-D matrix
+     correction using traffic counts. Transportation Research Part C: Emerging Technologies, 17 (2),
+     pp. 120-132.
+Milenković, M., Glavić, D., Maričić, M. (2019). Determining factors affecting congestion pricing
+     acceptability. Transport Policy, 82, pp. 58-74.
+Nguyen, S., Dupuis, C. (1984). An efficient method for computing traffic equilibria in networks with
+     asymmetric transportation costs. Transportation Science, 18, pp. 185-202.
+Nie, Y(M.), Liu, Y. (2010). Existence of self-financing and Pareto-improving congestion pricing:
+     Impact of value of time distribution. Transportation Research Part A: Policy and Practice, 44 (1),
+     pp. 39-51.
+Odeck, J., Kjerkreit, A. (2010). Evidence on users' attitudes towards road user charges-A cross-
+     sectional survey of six Norwegian toll schemes. Transport Policy, 17 (6), pp. 349-358.
+Pigou, A.C. (1920). The Economics of Welfare. Macmillan, London.
+                                                                                                    36
+Ren, T., Huang, H.-J., Liu, T.-L., Nie, Y.M. (2020). Some analytical results on spatial price
+    differentiation in first–best congestion pricing schemes. Transportation Research Part C:
+    Emerging Technologies, 114, pp. 425-445.
+Rouwendal, J., Verhoef, E. (2006). Basic economic principles of road pricing: From theory to
+    applications. Transport Policy, 13 (2), pp. 106-114.
+Small, K.A. (1992). Using the revenues from congestion pricing. Transportation, 19 (4), pp. 359-381.
+Song, Z., Yin, Y., Lawphongpanich, S. (2009). Nonnegative Pareto-improving tolls with multiclass
+    network equilibria.Transportation Research Record, (2091), pp. 70-78.
+Souche, S., Mercier, A., Ovtracht, N. (2016). The impacts of urban pricing on social and spatial
+    inequalities: The case study of Lyon (France). Urban Studies, 53 (2), pp. 373-399.
+Sumalee, A., Shepherd, S., May, A. (2009). Road user charging design: Dealing with multi-objectives
+    and constraints. Transportation, 36 (2), pp. 167-186.
+Sun, X., Liu, Z.-Y., Thompson, R.G., Bie, Y.-M., Weng, J.-X., Chen, S.-Y. (2016). A multi-objective
+    model for cordon-based congestion pricing schemes with nonlinear distance tolls. Journal of
+    Central South University, 23 (5), pp. 1273-1282.
+van Wee, B., Mouter, N. (2021). Evaluating transport equity. Advances in Transport Policy and
+    Planning, 7, pp. 103-126.
+Verhoef, E. (2002). Second-best congestion pricing in general static transportation networks with
+    elastic demands. Regional Science and Urban Economics, 32 (3), pp. 281-310.
+Verhoef, E., Nijkamp, P., Rietveld, P. (1996). Second-best congestion pricing: The case of an untolled
+    alternative. Journal of Urban Economics, 40 (3), pp. 279-302.
+Viegas, J.M. (2001). Making urban road pricing acceptable and effective: Searching for quality and
+    equity in urban mobility. Transport Policy, 8(4), pp. 289-294.
+Vickrey, W.S. (1963). Pricing in urban and suburban transport. Am. Econ. Rev. 53 (2), pp. 452-465.
+Wu, D., Yin, Y., Lawphongpanich, S., Yang, H. (2012). Design of more equitable congestion pricing
+    and tradable credit schemes for multimodal transportation networks. Transportation Research
+    Part B: Methodological, 46 (9), pp. 1273-1287.
+Wu, D., Yin, Y., Lawphongpanich, S. (2011). Pareto-improving congestion pricing on multimodal
+    transportation networks. European Journal of Operational Research, 210 (3), pp. 660-669.
+Yang, H., Huang, H.-J. (1998). Principle of marginal-cost pricing: How does it work in a general road
+    network?. Transportation Research Part A: Policy and Practice, 32 (1), pp. 45-54.
+Yang, H. (1999). System optimum, stochastic user equilibrium, and optimal link tolls. Transportation
+    Science, 33 (4), pp. 354-360.
+Yang, H., Meng, Q., Lee, D.-H. (2004). Trial-and-error implementation of marginal-cost pricing on
+    networks in the absence of demand functions. Transportation Research Part B: Methodological,
+    38 (6), pp. 477-493.
+Yang, H., Wang, X. (2011). Managing network mobility with tradable credits. Transportation
+    Research Part B: Methodological, 45 (3), pp. 580-594.
+Yang, Y., Yin, Y., Lu, H. (2014). Designing Emission Charging Schemes for Transportation
+    Conformity. Journal of Advanced Transportation, 48 (7), pp. 766-781.
+Yang, H., Zhang, X. (2002). Multiclass network toll design problem with social and spatial equity
+    constraints. Journal of Transportation Engineering, 128 (5), pp. 420-428.
+Yang, H., Guo, X.L. (2005). Pareto-improving congestion pricing and revenue refunding schemes in
+    traffic networks (working paper: WP-HKUST-YH-2005-08-04).
+Yin, Y., Lawphongpanich, S. (2006). Internalizing emission externality on road networks.
+    Transportation Research Part D: Transport and Environment, 11 (4), pp. 292-301.
+Yin, Y., Lawphongpanich, S. (2009). Alternative marginal-cost pricing for road networks.
+    NETNOMICS: Economic Research and Electronic Networking, 10 (1), pp. 77-83.
+Yin, Y., Yang, H. (2004). Optimal tolls with a multiclass, bicriterion traffic network equilibrium.
+    Transportation Research Record, (1882), pp. 45-52.
+Yu, B., Zhang, L., Guan, F., Peng, Z., Yao, B. (2017). Equity based congestion pricing: considering
+    the constraint of alternative path. Operational Research, 17 (1), pp. 313-337.
+                                                                                                   37
+Zangui, M., Aashtiani, H.Z., Lawphongpanich, S., Yin, Y. (2015a). Path-differentiated pricing in
+   congestion mitigation. Transportation Research Part B: Methodological, 80, pp. 202-219.
+Zangui, M., Yin, Y., Lawphongpanich, S. (2015b). Sensor location problems in path-differentiated
+   congestion pricing. Transportation Research Part C: Emerging Technologies, 55, pp. 217-230.
+Zangui, M., Yin, Y., Lawphongpanich, S., Chen, S. (2013). Differentiated congestion pricing of urban
+   transportation networks with vehicle-tracking technologies. Transportation Research Part C:
+   Emerging Technologies, 36, pp. 434-445.
+Zhao, Y., Kockelman, K.M. (2006). On-line marginal-cost pricing across networks: Incorporating
+   heterogeneous users and stochastic equilibria. Transportation Research Part B: Methodological,
+   40 (5), pp. 424-435.
+Zhang, X., Yang, H. (2004). The optimal cordon-based network congestion pricing problem.
+   Transportation Research Part B: Methodological, 38 (6), pp. 517-537.
+Zheng, N., Rérat, G., Geroliminis, N. (2016). Time-dependent area-based pricing for multimodal
+   systems with heterogeneous users in an agent-based environment. Transportation Research Part
+   C: Emerging Technologies, 62, pp. 133-148.
+Zheng, N., Geroliminis, N. (2020). Area-based equitable pricing strategies for multimodal urban
+   networks with heterogeneous users. Transportation Research Part A: Policy and Practice, 136,
+   pp. 357-374.
+Zhong, S., Gong, Y., Zhou, Z., Cheng, R., Xiao, F. (2021). Active learning for multi-objective optimal
+   road congestion pricing considering negative land use effect. Transportation Research Part C:
+   Emerging Technologies, 125, art. no. 103002.
+
+
+
+
+                                                                                                   38

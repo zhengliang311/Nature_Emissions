@@ -1,0 +1,392 @@
+{
+  "status": "parallel_input_closure_complete_common_physical_reference_not_yet_executable",
+  "authority": "/home/zhengliang/Nature_Emissions_Central/repo/Nature_Emissions",
+  "unit": "05_experiment_runs/phase7_physical_reference_closure_20261016",
+  "accounting_input_result": {
+    "status": "access_service_and_activity_contracts_constructed_no_traffic",
+    "worker_slots": 112,
+    "exact_merge_passed": true,
+    "roads": {
+      "legs": 83814,
+      "route_changed": 19766,
+      "unresolved_routes": 169,
+      "supported_existing_anchor": 164823,
+      "source_to_physical_geometry_correspondence_required": 2697,
+      "roundoff_anchors_normalized": 2604,
+      "lane_position_extent_required": 0,
+      "source_class_permission_correspondence_required": 108
+    },
+    "full_edge_distance": {
+      "ratio_median": 1,
+      "ratio_p95": 1.175657584958814,
+      "ratio_max": 169.4079696394687,
+      "added_m_max": 53000.79000000001,
+      "largest_ratio_examples": [
+        [
+          169.4079696394687,
+          [
+            "bb_954e500f",
+            4
+          ]
+        ],
+        [
+          81.37830581286079,
+          [
+            "bb_1123a102",
+            7
+          ]
+        ],
+        [
+          38.77152479765333,
+          [
+            "bb_e5ac4a40",
+            7
+          ]
+        ],
+        [
+          34.92172587224269,
+          [
+            "bb_21468e7a",
+            4
+          ]
+        ],
+        [
+          33.59990662931839,
+          [
+            "bb_af322cfd",
+            1
+          ]
+        ],
+        [
+          31.868112488083888,
+          [
+            "bb_85f20cdf",
+            4
+          ]
+        ]
+      ],
+      "role": "Full-edge geometric comparison, not a calibrated service/cost correction."
+    },
+    "bus": {
+      "stop_access_or_execution_domain_requires_definition": 4070,
+      "native_road_present_physical_geometry_support_required": 37,
+      "physical_lane_present_bus_permission_correspondence_required": 1
+    },
+    "bus_stops_processed": 4108,
+    "qualified_bus_stops_reused": 10225,
+    "bus_service_identities_preserved": 16876,
+    "chronology": {
+      "persons": 52263,
+      "legs": 509829,
+      "mode_walk": 345646,
+      "motorized_legs": 57090,
+      "bicycle_legs": 26724,
+      "mode_car": 53635,
+      "mode_pt": 69351,
+      "mode_bike": 26724,
+      "mode_ride": 11018,
+      "ride_with_source_vehicle_reference": 11018,
+      "mode_freight": 511,
+      "mode_truck": 2944
+    },
+    "vehicle_anchor_gap_types": {
+      "vehicle_access_or_relocation_requires_representation": 32
+    },
+    "motorized_native_type_legs": {
+      "car": 41442,
+      "vwCaddy": 3039,
+      "golf1.4": 7677,
+      "mercedes313": 1477,
+      "freight": 511,
+      "medium18t": 949,
+      "light8t": 1743,
+      "heavy40t": 252
+    },
+    "passenger_service_binding": {
+      "status": "complete_passenger_service_binding_constructed",
+      "passenger_legs": 69351,
+      "binding_status": {
+        "unique_ordered_stop_pair": 60980,
+        "passenger_legs": 69351,
+        "ambiguous_ordered_stop_pairs": 8371
+      },
+      "passenger_legs_by_service_mode": {
+        "bus": 20169,
+        "tram": 5165,
+        "subway": 18603,
+        "Suburban Railway": 19982,
+        "rail": 5416,
+        "ferry": 16
+      },
+      "passenger_used_routes": 5688,
+      "all_service_routes_preserved": 19098,
+      "all_departures_preserved": 78106,
+      "native_transit_type_definitions": 7,
+      "historical_boarding_replayed": false,
+      "physical_bus_realization_pending": true,
+      "human_ready": false
+    },
+    "native_mode_contract": {
+      "qsim": {
+        "endTime": "36:00:00",
+        "filterSnapshots": "no",
+        "flowCapacityFactor": "0.01",
+        "insertingWaitingVehiclesBeforeDrivingVehicles": "true",
+        "isRestrictingSeepage": "true",
+        "isSeepModeStorageFree": "false",
+        "linkDynamics": "PassingQ",
+        "linkWidth": "30.0",
+        "mainMode": "car,truck,freight",
+        "nodeOffset": "0.0",
+        "numberOfThreads": "8",
+        "removeStuckVehicles": "false",
+        "seepMode": "bike",
+        "simEndtimeInterpretation": "null",
+        "simStarttimeInterpretation": "maxOfStarttimeAndEarliestActivityEnd",
+        "snapshotStyle": "queue",
+        "snapshotperiod": "00:00:00",
+        "startTime": "00:00:00",
+        "storageCapacityFactor": "0.01",
+        "stuckTime": "30.0",
+        "timeStepSize": "00:00:01",
+        "trafficDynamics": "kinematicWaves",
+        "useLanes": "false",
+        "usePersonIdForMissingVehicleId": "false",
+        "usingFastCapacityUpdate": "true",
+        "vehicleBehavior": "teleport",
+        "vehiclesSource": "modeVehicleTypesFromVehiclesData"
+      },
+      "routing": {
+        "accessEgressType": "accessEgressModeToLink",
+        "clearDefaultTeleportedModeParams": "true",
+        "networkModes": "car,truck,freight,ride,bike",
+        "networkRouteConsistencyCheck": "abortOnInconsistency",
+        "routingRandomness": "3.0"
+      },
+      "transit": {
+        "inputScheduleCRS": "null",
+        "insistingOnUsingDeprecatedAttributeFiles": "false",
+        "routingAlgorithmType": "SwissRailRaptor",
+        "transitLinesAttributesFile": "null",
+        "transitModes": "pt",
+        "transitScheduleFile": "/data/erzhu419/Nature_Emissions_confirmatory_20261004/05_experiment_runs/phase7_official_calibrated_500it_seed1002_20261006/local_xml_overrides/berlin-v6.4.output_transitSchedule.offline.xml.gz",
+        "transitStopsAttributesFile": "null",
+        "useTransit": "true",
+        "usingTransitInMobsim": "true",
+        "vehiclesFile": "/data/erzhu419/Nature_Emissions_confirmatory_20261004/05_experiment_runs/phase7_official_calibrated_500it_seed1002_20261006/local_xml_overrides/berlin-v6.4.output_transitVehicles.offline.xml"
+      },
+      "subtourModeChoice": {
+        "behavior": "betweenAllAndFewerConstraints",
+        "chainBasedModes": "car,bike",
+        "considerCarAvailability": "true",
+        "coordDistance": "100.0",
+        "modes": "car,pt,bike,walk,ride",
+        "probaForRandomSingleTripMode": "0.5"
+      }
+    },
+    "reference_emission_boundary": {
+      "motorized_legs": 57090,
+      "nonmotorized_bicycle_legs": 26724,
+      "ride_operator_assignment": "unresolved_not_inferred_from_vehicleRefId",
+      "source_queue": "must_be_physically_represented_no_idle_factor_imputed"
+    },
+    "network_modified": false,
+    "population_expanded": false,
+    "official_baselines_modified": false,
+    "traffic_engines_started": 0,
+    "scientific_seeds_added": 0,
+    "human_ready": false,
+    "T115_ready": false,
+    "next_action": "Integrate source-supported physical access and service domain into one reference network; resolve ride/operator and actual source/parking activity before a separate human. Controller branch remains separately qualified."
+  },
+  "controller_result": {
+    "status": "two_pure_candidates_implemented_pair_interface_tests_passed",
+    "candidates": [
+      {
+        "name": "causal_local_ecological_mpc",
+        "entry": "causal_eco_mpc.LocalAdvisor",
+        "behavior": "MPC within declared local region on red/yellow, green and without a local forward signal"
+      },
+      {
+        "name": "green_service_handoff_ecological_mpc",
+        "entry": "green_service_protected.GreenServiceProtectedAdvisor",
+        "behavior": "Identical MPC on nearest current red/yellow; release to native on nearest current G/g or no forward signal in0-100m"
+      }
+    ],
+    "primary_basis": {
+      "title": "Influence of Eco-driving on Fuel Consumption of Vehicles in the Following Traffic",
+      "authors": "Kamal, Mukai, Murata and Kawabe",
+      "year": 2013,
+      "doi": "10.20485/jsaeijae.4.3_55",
+      "url": "https://www.jstage.jst.go.jp/article/jsaeijae/4/3/4_20134103/_article"
+    },
+    "reproduction_boundary": "Published ecological objective and coefficients adapted; not original traction model, fitted leader predictor or C/GMRES reproduction.",
+    "baseline_tests": {
+      "task_id": "t4694",
+      "node": "311linux",
+      "attempt": 1,
+      "tests": 23,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "elapsed_s": 0.2643787339911796,
+      "exit_code": 0
+    },
+    "added_pair_interface_tests": {
+      "task_id": "t4699",
+      "node": "311linux",
+      "attempt": 2,
+      "tests": 17,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "elapsed_s": 0.0023196410038508475,
+      "exit_code": 0,
+      "terminal_basis": "native Scheduleurm launcher exit-status receipt",
+      "original_23_tests_rerun": false,
+      "scope": "pure interface fixtures only; no new MPC optimization suite or traffic engine"
+    },
+    "information_condition": {
+      "measurements": [
+        "current ego and immediate leader state",
+        "current next-signal state and distance",
+        "current lane grade and native limits",
+        "explicit local membership"
+      ],
+      "forecast": "constant-speed leader and persistent currently red/yellow stop obstacle",
+      "future_signal_durations_used": false,
+      "signal_changes": false
+    },
+    "mechanism_contrast": {
+      "definition_before_pair_tests": true,
+      "purpose": "Prospective suppress-ecological-advice versus baseline mechanism contrast during current observed green service and after the local signal",
+      "not_original_literature_reproduction": true,
+      "not_tuning_to_remove_observed_adverse_effects": true,
+      "same_mpc_objective_parameters_region_equipped_identities_information": true,
+      "local_signal_distance_m": 100,
+      "distance_boundary_changed": false,
+      "signal_rules_changed": false,
+      "nondecreasing_service_required": false,
+      "favorable_emission_sign_required": false
+    },
+    "two_traffic_valid_local_controllers_available": false,
+    "canonical_handoff": "05_experiment_runs/phase7_physical_reference_closure_20261016/controller/HANDOFF.json"
+  },
+  "reconciliation": {
+    "accepted_slot_attempt": 1,
+    "logical_slots": {
+      "roads": 64,
+      "bus": 32,
+      "chronology": 16
+    },
+    "accepted_first_slots_reused": 3,
+    "remaining_slots": 109,
+    "parallel_group_tasks": 6,
+    "processing_node": "311linux",
+    "reducer_task": "t4707",
+    "passenger_binding_task": "t4706",
+    "input_output_identity_coverage_and_uniqueness_passed": true,
+    "physical_leg_and_person_contract_keys_matched": true,
+    "passenger_binding_and_person_pt_leg_keys_matched": true,
+    "bus_service_identities_preserved": 16876,
+    "numerical_endpoint_normalization_max_m": 0.000001,
+    "access_criterion_m_unchanged": 50,
+    "raw_worker_outputs_preserved": true,
+    "endpoint_roundoff_is_not_physical_geometry_error": true,
+    "new_checks": {
+      "input_contract_tests": {
+        "task": "t4600",
+        "tests": 7
+      },
+      "endpoint_roundoff_test": {
+        "task": "t4697",
+        "tests": 1
+      },
+      "ordered_stop_binding_tests": {
+        "task": "t4706",
+        "tests": 2
+      }
+    }
+  },
+  "scheduler": {
+    "preparations": [
+      "t4560",
+      "t4561",
+      "t4562"
+    ],
+    "accepted_first_slots": [
+      "t4690",
+      "t4691",
+      "t4692"
+    ],
+    "worker_groups": [
+      "t4700",
+      "t4701",
+      "t4702",
+      "t4703",
+      "t4704",
+      "t4705"
+    ],
+    "tests": [
+      "t4600",
+      "t4697",
+      "t4694",
+      "t4699"
+    ],
+    "input_package": "t4693",
+    "binding": "t4706",
+    "reducer": "t4707",
+    "completed_compute_exit_code": 0,
+    "failed_stage": {
+      "task": "t4696",
+      "failure": "GPU1 root filesystem full; claims setup returned empty output",
+      "claim_attempts": 3,
+      "native_process_launched": false,
+      "hpc_workers_launched": 0,
+      "restarted": false
+    },
+    "owned_pending_jobs": 0
+  },
+  "maintenance": {
+    "gpu1_pip_cache": {
+      "user_authorized": true,
+      "source": "/home/erzhu419/.cache/pip",
+      "destination": "/data/erzhu419/pip_cache_20261016",
+      "source_is_preserved_symlink": true,
+      "other_project_files_deleted": false,
+      "root_available_after": "3.2G",
+      "data_available_after": "5.6T",
+      "root_reported_percent_after": "100%",
+      "official_scheduler_claim_list_ok": true,
+      "claims_count": 0,
+      "regenerated_claim_script_bytes": 24396
+    },
+    "hpc_ssh_authorization_changed": false
+  },
+  "core_judgments": [
+    "Connected and legal waypoint-bridge paths are not sufficient common-reference plans: current full-edge comparisons include a maximum extra 53000.79 m. Construct a common physically feasible route space with supported activity access, retaining route-choice alternatives.",
+    "4070 currently unsupported bus stops lack a supporting physical lane or native straight-endpoint segment within unchanged 50 m; their service/execution domain remains undefined, not proven irrelevant.",
+    "All 69351 PT legs are bound to exact source service and facilities; 8371 repeated-stop ordered-pair ambiguities remain explicit. Historical boarding times are not new requests or timetable replay.",
+    "Physical bicycle continuity is distinct from motorized hot emissions. Ride vehicle references do not establish a physical driver/operator assignment. 32 vehicle access/relocation gaps remain.",
+    "Two ecological MPC candidate definitions and pure interface tests are available; traffic validity, local runtime feasibility and emissions effects remain unestablished."
+  ],
+  "next_action": {
+    "priority": "Define and implement source-supported common physical route feasibility, activity access and modal service execution before human/FRA.",
+    "parallel_streams": [
+      "Build route alternatives consistent with physical turns and activity endpoints; do not accept enormous waypoint detours or collapse all route choice to one automatic OD shortest path.",
+      "Resolve bus stop/access and road versus nonroad service execution; retain all source route/departure identities and use new passenger arrivals, not historical boarding replay.",
+      "Represent source/parking and vehicle continuity, including ride operator assignment, before claiming complete affected activity or hot-road accounting."
+    ],
+    "controller_followup": "After an executable common reference, separately define bounded implementation/locality validation of both fixed candidates with unchanged signal rules and safety controls.",
+    "human_run_dispatched": false,
+    "FRA_dispatched": false,
+    "no_population_expansion": true,
+    "no_new_scientific_seeds": true,
+    "no_closed_branch_restart": true
+  },
+  "human_ready": false,
+  "T105_complete": false,
+  "T107_complete": false,
+  "T115_ready": false,
+  "local_delivery": "Small consolidated final JSON only; source code, raw and intermediate outputs remain on311linux."
+}

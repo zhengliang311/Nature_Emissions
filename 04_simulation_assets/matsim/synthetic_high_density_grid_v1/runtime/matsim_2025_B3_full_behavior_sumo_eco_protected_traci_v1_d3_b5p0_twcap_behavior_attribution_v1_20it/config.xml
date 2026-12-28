@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE config SYSTEM "http://www.matsim.org/files/dtd/config_v2.dtd">
+<config>
+  <module name="global">
+    <param name="coordinateSystem" value="EPSG:3857" />
+    <param name="randomSeed" value="251920" />
+  </module>
+  <module name="network">
+    <param name="inputNetworkFile" value="network.xml" />
+  </module>
+  <module name="plans">
+    <param name="inputPlansFile" value="plans.xml" />
+  </module>
+  <module name="controller">
+    <param name="outputDirectory" value="05_experiment_runs/phase3_outer_loop_feedback_mvp/runs/B3_full_behavior_sumo_eco_protected_traci_v1_d3_b5p0_twcap_behavior_attribution_v1_20it" />
+    <param name="firstIteration" value="0" />
+    <param name="lastIteration" value="20" />
+    <param name="overwriteFiles" value="deleteDirectoryIfExists" />
+    <param name="createGraphsInterval" value="0" />
+  </module>
+  <module name="qsim">
+    <param name="startTime" value="00:00:00" />
+    <param name="endTime" value="24:00:00" />
+    <param name="flowCapacityFactor" value="1.0" />
+    <param name="storageCapacityFactor" value="1.0" />
+  </module>
+  <module name="scoring">
+    <parameterset type="activityParams">
+      <param name="activityType" value="home" />
+      <param name="typicalDuration" value="12:00:00" />
+    </parameterset>
+    <parameterset type="activityParams">
+      <param name="activityType" value="work" />
+      <param name="typicalDuration" value="08:00:00" />
+      <param name="openingTime" value="08:00:00" />
+      <param name="closingTime" value="18:00:00" />
+    </parameterset>
+  </module>
+  <module name="routing">
+    <param name="networkModes" value="car" />
+    <param name="clearDefaultTeleportedModeParams" value="true" />
+    <parameterset type="teleportedModeParameters">
+      <param name="mode" value="pt" />
+      <param name="teleportedModeSpeed" value="6.0" />
+    </parameterset>
+    <parameterset type="teleportedModeParameters">
+      <param name="mode" value="walk" />
+      <param name="teleportedModeSpeed" value="1.34" />
+    </parameterset>
+  </module>
+  <module name="replanning">
+    <param name="maxAgentPlanMemorySize" value="5" />
+    <param name="fractionOfIterationsToDisableInnovation" value="1.0" />
+    <parameterset type="strategysettings">
+      <param name="strategyName" value="ChangeExpBeta" />
+      <param name="weight" value="0.55" />
+    </parameterset>
+    <parameterset type="strategysettings">
+      <param name="strategyName" value="ReRoute" />
+      <param name="weight" value="0.10" />
+    </parameterset>
+    <parameterset type="strategysettings">
+      <param name="strategyName" value="TimeAllocationMutator_ReRoute" />
+      <param name="weight" value="0.15" />
+    </parameterset>
+    <parameterset type="strategysettings">
+      <param name="strategyName" value="SubtourModeChoice" />
+      <param name="weight" value="0.20" />
+    </parameterset>
+  </module>
+  <module name="timeAllocationMutator">
+    <param name="latestActivityEndTime" value="86400.0" />
+    <param name="mutateAroundInitialEndTimeOnly" value="false" />
+    <param name="mutationAffectsDuration" value="true" />
+    <param name="mutationRange" value="1800.0" />
+    <param name="mutationRangeStep" value="1.0" />
+  </module>
+  <module name="subtourModeChoice">
+    <param name="behavior" value="fromSpecifiedModesToSpecifiedModes" />
+    <param name="chainBasedModes" value="car" />
+    <param name="considerCarAvailability" value="false" />
+    <param name="coordDistance" value="0.0" />
+    <param name="modes" value="car,pt,walk" />
+    <param name="probaForRandomSingleTripMode" value="0.25" />
+  </module>
+</config>

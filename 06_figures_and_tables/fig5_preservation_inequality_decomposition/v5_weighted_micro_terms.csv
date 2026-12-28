@@ -1,0 +1,8 @@
+term,source,delta_pct_vs_human,benefit_pct,direction
+B_micro_route,fixed-route route-slice CO2,-0.686596,0.686596,benefit
+B_micro_region,fixed-route micro-region CO2,-1.324006,1.324006,benefit
+B_outside_observed,fixed-route outside-route CO2,3.331814,-3.331814,penalty
+candidate_micro_reduced_count,candidate count,5.0,5.0,5/9
+candidate_route_reduced_count,candidate count,5.0,5.0,5/9
+candidate_outflow_preserved_count,candidate count,8.0,8.0,8/9
+clean_fixed_route_candidate_count,candidate count,2.0,2.0,2/9

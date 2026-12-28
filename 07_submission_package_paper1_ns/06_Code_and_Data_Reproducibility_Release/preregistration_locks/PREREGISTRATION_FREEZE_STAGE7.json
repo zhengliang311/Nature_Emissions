@@ -1,0 +1,1275 @@
+{
+  "schema": "stage7_preregistration_freeze_v2",
+  "frozen_utc": "2026-12-08T09:37:05.312572+00:00",
+  "immutable_note": "DO NOT MODIFY. Locked strictly BEFORE extracting any sat_holdout corridor subnetwork from berlin.rou.gz.",
+  "collapse_definition": {
+    "waiting_end_ge": 50,
+    "or_delta_co2_whole_kg_ge": 150.0
+  },
+  "anti_leakage_proof": {
+    "sat_corridor_root": "/home/zhengliang01/scheduleurm_work/Nature_Emissions_stage7/04_simulation_assets/sumo/berlin_sat_corridors_100pct",
+    "existing_subdirs_at_freeze": [
+      "berlin_sat_c01",
+      "berlin_sat_c03",
+      "berlin_sat_c05",
+      "berlin_sat_c07",
+      "berlin_sat_c09",
+      "berlin_sat_c11"
+    ],
+    "sealed_holdout_ids": [
+      "berlin_sat_c02",
+      "berlin_sat_c04",
+      "berlin_sat_c06",
+      "berlin_sat_c08",
+      "berlin_sat_c10",
+      "berlin_sat_c12"
+    ],
+    "holdout_dirs_present_count": 0,
+    "registry_holdout_extracted_flag": false
+  },
+  "hashes": {
+    "stage3_frozen_lock_sha256": "fallback_canonical_dev7",
+    "sat_registry_sha256": "6efbb292d762707b3503945315b6d5413c640c590bac634c5c9fa0321e9beb1f",
+    "predictions_csv_sha256": "86246b92ddef6ffd47786cc47d1fe59c19b041fb6f60418c776daf79057b5fd0",
+    "training_runs_manifest_sha256": "c409fa917d2b9b931526591b24f9a329f54514d755130e6b973bf28df73d50e4",
+    "n_training_run_files": 385
+  },
+  "training_split": {
+    "mitte_dev7": [
+      "berlin_mitte_c01",
+      "berlin_mitte_c03",
+      "berlin_mitte_c05",
+      "berlin_mitte_c07",
+      "berlin_mitte_c09",
+      "berlin_mitte_c11",
+      "berlin_mitte_c13"
+    ],
+    "full_berlin_sat_dev": [
+      "berlin_sat_c01",
+      "berlin_sat_c03",
+      "berlin_sat_c05",
+      "berlin_sat_c07",
+      "berlin_sat_c09",
+      "berlin_sat_c11"
+    ],
+    "n_train_corridors": 13,
+    "training_outcomes": {
+      "berlin_mitte_c01": {
+        "corridor_id": "berlin_mitte_c01",
+        "n_seeds": 5,
+        "seeds": [
+          1001,
+          1002,
+          1003,
+          1004,
+          1005
+        ],
+        "strategies": {
+          "eco_ead": {
+            "n": 5,
+            "dW_mean_kg": 1005.135,
+            "dW_med_kg": 538.347,
+            "dW_sd_kg": 1278.881,
+            "collapse_count": 4,
+            "collapse_rate": 0.8,
+            "gridlock_we50_count": 4,
+            "gridlock_we50_rate": 0.8,
+            "n_both_uncol": 1,
+            "dW_uncol_mean_kg": 52.996
+          },
+          "eco_2ch_only": {
+            "n": 5,
+            "dW_mean_kg": -169.103,
+            "dW_med_kg": -1.034,
+            "dW_sd_kg": 367.22,
+            "collapse_count": 0,
+            "collapse_rate": 0.0,
+            "gridlock_we50_count": 0,
+            "gridlock_we50_rate": 0.0,
+            "n_both_uncol": 4,
+            "dW_uncol_mean_kg": -4.925
+          },
+          "eco_2ch_pure_red": {
+            "n": 5,
+            "dW_mean_kg": -173.399,
+            "dW_med_kg": -6.843,
+            "dW_sd_kg": 369.158,
+            "collapse_count": 0,
+            "collapse_rate": 0.0,
+            "gridlock_we50_count": 0,
+            "gridlock_we50_rate": 0.0,
+            "n_both_uncol": 4,
+            "dW_uncol_mean_kg": -8.34
+          },
+          "eco_3ch_protected": {
+            "n": 5,
+            "dW_mean_kg": -171.103,
+            "dW_med_kg": -5.878,
+            "dW_sd_kg": 363.568,
+            "collapse_count": 0,
+            "collapse_rate": 0.0,
+            "gridlock_we50_count": 0,
+            "gridlock_we50_rate": 0.0,
+            "n_both_uncol": 4,
+            "dW_uncol_mean_kg": -8.577
+          }
+        },
+        "base_co2_mean_kg": 1749.082,
+        "base_collapse_rate": 0.2,
+        "I_ead_minus_3ch_mean_kg": 1176.238,
+        "I_ead_minus_3ch_med_kg": 812.495
+      },
+      "berlin_mitte_c03": {
+        "corridor_id": "berlin_mitte_c03",
+        "n_seeds": 5,
+        "seeds": [
+          1001,
+          1002,
+          1003,
+          1004,
+          1005
+        ],
+        "strategies": {
+          "eco_ead": {
+            "n": 5,
+            "dW_mean_kg": 20.506,
+            "dW_med_kg": 19.489,
+            "dW_sd_kg": 4.419,
+            "collapse_count": 0,
+            "collapse_rate": 0.0,
+            "gridlock_we50_count": 0,
+            "gridlock_we50_rate": 0.0,
+            "n_both_uncol": 5,
+            "dW_uncol_mean_kg": 20.506
+          },
+          "eco_2ch_only": {
+            "n": 5,
+            "dW_mean_kg": 15.418,
+            "dW_med_kg": 17.5,
+            "dW_sd_kg": 4.676,
+            "collapse_count": 0,
+            "collapse_rate": 0.0,
+            "gridlock_we50_count": 0,
+            "gridlock_we50_rate": 0.0,
+            "n_both_uncol": 5,
+            "dW_uncol_mean_kg": 15.418
+          },
+          "eco_2ch_pure_red": {
+            "n": 5,
+            "dW_mean_kg": 1.056,
+            "dW_med_kg": -0.69,
+            "dW_sd_kg": 5.009,
+            "collapse_count": 0,
+            "collapse_rate": 0.0,
+            "gridlock_we50_count": 0,
+            "gridlock_we50_rate": 0.0,
+            "n_both_uncol": 5,
+            "dW_uncol_mean_kg": 1.056
+          },
+          "eco_3ch_protected": {
+            "n": 5,
+            "dW_mean_kg": 2.002,
+            "dW_med_kg": 3.555,
+            "dW_sd_kg": 6.606,
+            "collapse_count": 0,
+            "collapse_rate": 0.0,
+            "gridlock_we50_count": 0,
+            "gridlock_we50_rate": 0.0,
+            "n_both_uncol": 5,
+            "dW_uncol_mean_kg": 2.002
+          }
+        },
+        "base_co2_mean_kg": 2688.258,
+        "base_collapse_rate": 0.0,
+        "I_ead_minus_3ch_mean_kg": 18.504,
+        "I_ead_minus_3ch_med_kg": 20.697
+      },
+      "berlin_mitte_c05": {
+        "corridor_id": "berlin_mitte_c05",
+        "n_seeds": 5,
+        "seeds": [
+          1001,
+          1002,
+          1003,
+          1004,
+          1005
+        ],
+        "strategies": {
+          "eco_ead": {
+            "n": 5,
+            "dW_mean_kg": 6.233,
+            "dW_med_kg": 3.708,
+            "dW_sd_kg": 4.733,
+            "collapse_count": 0,
+            "collapse_rate": 0.0,
+            "gridlock_we50_count": 0,
+            "gridlock_we50_rate": 0.0,
+            "n_both_uncol": 5,
+            "dW_uncol_mean_kg": 6.233
+          },
+          "eco_2ch_only": {
+            "n": 5,
+            "dW_mean_kg": 0.198,
+            "dW_med_kg": 0.711,
+            "dW_sd_kg": 5.088,
+            "collapse_count": 0,
+            "collapse_rate": 0.0,
+            "gridlock_we50_count": 0,
+            "gridlock_we50_rate": 0.0,
+            "n_both_uncol": 5,
+            "dW_uncol_mean_kg": 0.198
+          },
+          "eco_2ch_pure_red": {
+            "n": 5,
+            "dW_mean_kg": -2.506,
+            "dW_med_kg": -3.295,
+            "dW_sd_kg": 2.483,
+            "collapse_count": 0,
+            "collapse_rate": 0.0,
+            "gridlock_we50_count": 0,
+            "gridlock_we50_rate": 0.0,
+            "n_both_uncol": 5,
+            "dW_uncol_mean_kg": -2.506
+          },
+          "eco_3ch_protected": {
+            "n": 5,
+            "dW_mean_kg": 0.856,
+            "dW_med_kg": -0.088,
+            "dW_sd_kg": 7.593,
+            "collapse_count": 0,
+            "collapse_rate": 0.0,
+            "gridlock_we50_count": 0,
+            "gridlock_we50_rate": 0.0,
+            "n_both_uncol": 5,
+            "dW_uncol_mean_kg": 0.856
+          }
+        },
+        "base_co2_mean_kg": 2187.883,
+        "base_collapse_rate": 0.0,
+        "I_ead_minus_3ch_mean_kg": 5.377,
+        "I_ead_minus_3ch_med_kg": 4.956
+      },
+      "berlin_mitte_c07": {
+        "corridor_id": "berlin_mitte_c07",
+        "n_seeds": 5,
+        "seeds": [
+          1001,
+          1002,
+          1003,
+          1004,
+          1005
+        ],
+        "strategies": {
+          "eco_ead": {
+            "n": 5,
+            "dW_mean_kg": 11.948,
+            "dW_med_kg": 11.442,
+            "dW_sd_kg": 4.03,
+            "collapse_count": 0,
+            "collapse_rate": 0.0,
+            "gridlock_we50_count": 0,
+            "gridlock_we50_rate": 0.0,
+            "n_both_uncol": 5,
+            "dW_uncol_mean_kg": 11.948
+          },
+          "eco_2ch_only": {
+            "n": 5,
+            "dW_mean_kg": 5.511,
+            "dW_med_kg": 5.736,
+            "dW_sd_kg": 3.628,
+            "collapse_count": 0,
+            "collapse_rate": 0.0,
+            "gridlock_we50_count": 0,
+            "gridlock_we50_rate": 0.0,
+            "n_both_uncol": 5,
+            "dW_uncol_mean_kg": 5.511
+          },
+          "eco_2ch_pure_red": {
+            "n": 5,
+            "dW_mean_kg": -0.961,
+            "dW_med_kg": 0.043,
+            "dW_sd_kg": 2.293,
+            "collapse_count": 0,
+            "collapse_rate": 0.0,
+            "gridlock_we50_count": 0,
+            "gridlock_we50_rate": 0.0,
+            "n_both_uncol": 5,
+            "dW_uncol_mean_kg": -0.961
+          },
+          "eco_3ch_protected": {
+            "n": 5,
+            "dW_mean_kg": 0.794,
+            "dW_med_kg": 0.576,
+            "dW_sd_kg": 2.287,
+            "collapse_count": 0,
+            "collapse_rate": 0.0,
+            "gridlock_we50_count": 0,
+            "gridlock_we50_rate": 0.0,
+            "n_both_uncol": 5,
+            "dW_uncol_mean_kg": 0.794
+          }
+        },
+        "base_co2_mean_kg": 2148.804,
+        "base_collapse_rate": 0.0,
+        "I_ead_minus_3ch_mean_kg": 11.154,
+        "I_ead_minus_3ch_med_kg": 10.89
+      },
+      "berlin_mitte_c09": {
+        "corridor_id": "berlin_mitte_c09",
+        "n_seeds": 5,
+        "seeds": [
+          1001,
+          1002,
+          1003,
+          1004,
+          1005
+        ],
+        "strategies": {
+          "eco_ead": {
+            "n": 5,
+            "dW_mean_kg": 11.751,
+            "dW_med_kg": 10.066,
+            "dW_sd_kg": 4.735,
+            "collapse_count": 0,
+            "collapse_rate": 0.0,
+            "gridlock_we50_count": 0,
+            "gridlock_we50_rate": 0.0,
+            "n_both_uncol": 5,
+            "dW_uncol_mean_kg": 11.751
+          },
+          "eco_2ch_only": {
+            "n": 5,
+            "dW_mean_kg": 8.11,
+            "dW_med_kg": 8.529,
+            "dW_sd_kg": 3.44,
+            "collapse_count": 0,
+            "collapse_rate": 0.0,
+            "gridlock_we50_count": 0,
+            "gridlock_we50_rate": 0.0,
+            "n_both_uncol": 5,
+            "dW_uncol_mean_kg": 8.11
+          },
+          "eco_2ch_pure_red": {
+            "n": 5,
+            "dW_mean_kg": -0.827,
+            "dW_med_kg": -0.71,
+            "dW_sd_kg": 3.162,
+            "collapse_count": 0,
+            "collapse_rate": 0.0,
+            "gridlock_we50_count": 0,
+            "gridlock_we50_rate": 0.0,
+            "n_both_uncol": 5,
+            "dW_uncol_mean_kg": -0.827
+          },
+          "eco_3ch_protected": {
+            "n": 5,
+            "dW_mean_kg": 1.258,
+            "dW_med_kg": 1.448,
+            "dW_sd_kg": 2.924,
+            "collapse_count": 0,
+            "collapse_rate": 0.0,
+            "gridlock_we50_count": 0,
+            "gridlock_we50_rate": 0.0,
+            "n_both_uncol": 5,
+            "dW_uncol_mean_kg": 1.258
+          }
+        },
+        "base_co2_mean_kg": 1646.19,
+        "base_collapse_rate": 0.0,
+        "I_ead_minus_3ch_mean_kg": 10.493,
+        "I_ead_minus_3ch_med_kg": 10.352
+      },
+      "berlin_mitte_c11": {
+        "corridor_id": "berlin_mitte_c11",
+        "n_seeds": 5,
+        "seeds": [
+          1001,
+          1002,
+          1003,
+          1004,
+          1005
+        ],
+        "strategies": {
+          "eco_ead": {
+            "n": 5,
+            "dW_mean_kg": 0.202,
+            "dW_med_kg": -0.674,
+            "dW_sd_kg": 2.111,
+            "collapse_count": 0,
+            "collapse_rate": 0.0,
+            "gridlock_we50_count": 0,
+            "gridlock_we50_rate": 0.0,
+            "n_both_uncol": 5,
+            "dW_uncol_mean_kg": 0.202
+          },
+          "eco_2ch_only": {
+            "n": 5,
+            "dW_mean_kg": -1.428,
+            "dW_med_kg": -1.552,
+            "dW_sd_kg": 2.55,
+            "collapse_count": 0,
+            "collapse_rate": 0.0,
+            "gridlock_we50_count": 0,
+            "gridlock_we50_rate": 0.0,
+            "n_both_uncol": 5,
+            "dW_uncol_mean_kg": -1.428
+          },
+          "eco_2ch_pure_red": {
+            "n": 5,
+            "dW_mean_kg": -0.763,
+            "dW_med_kg": -0.134,
+            "dW_sd_kg": 2.55,
+            "collapse_count": 0,
+            "collapse_rate": 0.0,
+            "gridlock_we50_count": 0,
+            "gridlock_we50_rate": 0.0,
+            "n_both_uncol": 5,
+            "dW_uncol_mean_kg": -0.763
+          },
+          "eco_3ch_protected": {
+            "n": 5,
+            "dW_mean_kg": 0.266,
+            "dW_med_kg": 0.06,
+            "dW_sd_kg": 2.149,
+            "collapse_count": 0,
+            "collapse_rate": 0.0,
+            "gridlock_we50_count": 0,
+            "gridlock_we50_rate": 0.0,
+            "n_both_uncol": 5,
+            "dW_uncol_mean_kg": 0.266
+          }
+        },
+        "base_co2_mean_kg": 840.953,
+        "base_collapse_rate": 0.0,
+        "I_ead_minus_3ch_mean_kg": -0.064,
+        "I_ead_minus_3ch_med_kg": -1.002
+      },
+      "berlin_mitte_c13": {
+        "corridor_id": "berlin_mitte_c13",
+        "n_seeds": 5,
+        "seeds": [
+          1001,
+          1002,
+          1003,
+          1004,
+          1005
+        ],
+        "strategies": {
+          "eco_ead": {
+            "n": 5,
+            "dW_mean_kg": 12.315,
+            "dW_med_kg": 9.129,
+            "dW_sd_kg": 4.83,
+            "collapse_count": 0,
+            "collapse_rate": 0.0,
+            "gridlock_we50_count": 0,
+            "gridlock_we50_rate": 0.0,
+            "n_both_uncol": 5,
+            "dW_uncol_mean_kg": 12.315
+          },
+          "eco_2ch_only": {
+            "n": 5,
+            "dW_mean_kg": 9.608,
+            "dW_med_kg": 9.426,
+            "dW_sd_kg": 5.223,
+            "collapse_count": 0,
+            "collapse_rate": 0.0,
+            "gridlock_we50_count": 0,
+            "gridlock_we50_rate": 0.0,
+            "n_both_uncol": 5,
+            "dW_uncol_mean_kg": 9.608
+          },
+          "eco_2ch_pure_red": {
+            "n": 5,
+            "dW_mean_kg": 2.235,
+            "dW_med_kg": 2.737,
+            "dW_sd_kg": 2.982,
+            "collapse_count": 0,
+            "collapse_rate": 0.0,
+            "gridlock_we50_count": 0,
+            "gridlock_we50_rate": 0.0,
+            "n_both_uncol": 5,
+            "dW_uncol_mean_kg": 2.235
+          },
+          "eco_3ch_protected": {
+            "n": 5,
+            "dW_mean_kg": -0.331,
+            "dW_med_kg": 0.151,
+            "dW_sd_kg": 5.862,
+            "collapse_count": 0,
+            "collapse_rate": 0.0,
+            "gridlock_we50_count": 0,
+            "gridlock_we50_rate": 0.0,
+            "n_both_uncol": 5,
+            "dW_uncol_mean_kg": -0.331
+          }
+        },
+        "base_co2_mean_kg": 3144.288,
+        "base_collapse_rate": 0.0,
+        "I_ead_minus_3ch_mean_kg": 12.645,
+        "I_ead_minus_3ch_med_kg": 10.281
+      },
+      "berlin_sat_c01": {
+        "corridor_id": "berlin_sat_c01",
+        "n_seeds": 5,
+        "seeds": [
+          1001,
+          1002,
+          1003,
+          1004,
+          1005
+        ],
+        "strategies": {
+          "eco_ead": {
+            "n": 5,
+            "dW_mean_kg": 14.342,
+            "dW_med_kg": 15.781,
+            "dW_sd_kg": 4.32,
+            "collapse_count": 0,
+            "collapse_rate": 0.0,
+            "gridlock_we50_count": 0,
+            "gridlock_we50_rate": 0.0,
+            "n_both_uncol": 5,
+            "dW_uncol_mean_kg": 14.342
+          },
+          "eco_2ch_only": {
+            "n": 5,
+            "dW_mean_kg": 5.418,
+            "dW_med_kg": 7.273,
+            "dW_sd_kg": 7.445,
+            "collapse_count": 0,
+            "collapse_rate": 0.0,
+            "gridlock_we50_count": 0,
+            "gridlock_we50_rate": 0.0,
+            "n_both_uncol": 5,
+            "dW_uncol_mean_kg": 5.418
+          },
+          "eco_2ch_pure_red": {
+            "n": 5,
+            "dW_mean_kg": -5.274,
+            "dW_med_kg": -2.184,
+            "dW_sd_kg": 11.083,
+            "collapse_count": 0,
+            "collapse_rate": 0.0,
+            "gridlock_we50_count": 0,
+            "gridlock_we50_rate": 0.0,
+            "n_both_uncol": 5,
+            "dW_uncol_mean_kg": -5.274
+          },
+          "eco_3ch_protected": {
+            "n": 5,
+            "dW_mean_kg": 795.749,
+            "dW_med_kg": 4.254,
+            "dW_sd_kg": 1787.73,
+            "collapse_count": 1,
+            "collapse_rate": 0.2,
+            "gridlock_we50_count": 1,
+            "gridlock_we50_rate": 0.2,
+            "n_both_uncol": 4,
+            "dW_uncol_mean_kg": -3.74
+          },
+          "eco_glosa_opt": {
+            "n": 5,
+            "dW_mean_kg": 14.405,
+            "dW_med_kg": 20.375,
+            "dW_sd_kg": 9.584,
+            "collapse_count": 0,
+            "collapse_rate": 0.0,
+            "gridlock_we50_count": 0,
+            "gridlock_we50_rate": 0.0,
+            "n_both_uncol": 5,
+            "dW_uncol_mean_kg": 14.405
+          },
+          "eco_glosa_opt_3ch": {
+            "n": 5,
+            "dW_mean_kg": -1.939,
+            "dW_med_kg": -4.317,
+            "dW_sd_kg": 7.491,
+            "collapse_count": 0,
+            "collapse_rate": 0.0,
+            "gridlock_we50_count": 0,
+            "gridlock_we50_rate": 0.0,
+            "n_both_uncol": 5,
+            "dW_uncol_mean_kg": -1.939
+          }
+        },
+        "base_co2_mean_kg": 5583.714,
+        "base_collapse_rate": 0.0,
+        "I_ead_minus_3ch_mean_kg": -781.407,
+        "I_ead_minus_3ch_med_kg": 11.432
+      },
+      "berlin_sat_c03": {
+        "corridor_id": "berlin_sat_c03",
+        "n_seeds": 5,
+        "seeds": [
+          1001,
+          1002,
+          1003,
+          1004,
+          1005
+        ],
+        "strategies": {
+          "eco_ead": {
+            "n": 5,
+            "dW_mean_kg": 17.937,
+            "dW_med_kg": -3.125,
+            "dW_sd_kg": 181.87,
+            "collapse_count": 1,
+            "collapse_rate": 0.2,
+            "gridlock_we50_count": 0,
+            "gridlock_we50_rate": 0.0,
+            "n_both_uncol": 4,
+            "dW_uncol_mean_kg": -40.611
+          },
+          "eco_2ch_only": {
+            "n": 5,
+            "dW_mean_kg": -33.592,
+            "dW_med_kg": 1.008,
+            "dW_sd_kg": 128.776,
+            "collapse_count": 0,
+            "collapse_rate": 0.0,
+            "gridlock_we50_count": 0,
+            "gridlock_we50_rate": 0.0,
+            "n_both_uncol": 5,
+            "dW_uncol_mean_kg": -33.592
+          },
+          "eco_2ch_pure_red": {
+            "n": 5,
+            "dW_mean_kg": 29.958,
+            "dW_med_kg": -1.283,
+            "dW_sd_kg": 180.25,
+            "collapse_count": 2,
+            "collapse_rate": 0.4,
+            "gridlock_we50_count": 0,
+            "gridlock_we50_rate": 0.0,
+            "n_both_uncol": 3,
+            "dW_uncol_mean_kg": -81.321
+          },
+          "eco_3ch_protected": {
+            "n": 5,
+            "dW_mean_kg": -41.13,
+            "dW_med_kg": -9.227,
+            "dW_sd_kg": 130.103,
+            "collapse_count": 0,
+            "collapse_rate": 0.0,
+            "gridlock_we50_count": 0,
+            "gridlock_we50_rate": 0.0,
+            "n_both_uncol": 5,
+            "dW_uncol_mean_kg": -41.13
+          },
+          "eco_glosa_opt": {
+            "n": 5,
+            "dW_mean_kg": -22.947,
+            "dW_med_kg": 10.321,
+            "dW_sd_kg": 157.477,
+            "collapse_count": 1,
+            "collapse_rate": 0.2,
+            "gridlock_we50_count": 0,
+            "gridlock_we50_rate": 0.0,
+            "n_both_uncol": 4,
+            "dW_uncol_mean_kg": -69.887
+          },
+          "eco_glosa_opt_3ch": {
+            "n": 5,
+            "dW_mean_kg": -41.626,
+            "dW_med_kg": -8.657,
+            "dW_sd_kg": 137.468,
+            "collapse_count": 0,
+            "collapse_rate": 0.0,
+            "gridlock_we50_count": 0,
+            "gridlock_we50_rate": 0.0,
+            "n_both_uncol": 5,
+            "dW_uncol_mean_kg": -41.626
+          }
+        },
+        "base_co2_mean_kg": 7557.175,
+        "base_collapse_rate": 0.0,
+        "I_ead_minus_3ch_mean_kg": 59.067,
+        "I_ead_minus_3ch_med_kg": 15.443
+      },
+      "berlin_sat_c05": {
+        "corridor_id": "berlin_sat_c05",
+        "n_seeds": 5,
+        "seeds": [
+          1001,
+          1002,
+          1003,
+          1004,
+          1005
+        ],
+        "strategies": {
+          "eco_ead": {
+            "n": 5,
+            "dW_mean_kg": 13.788,
+            "dW_med_kg": 7.751,
+            "dW_sd_kg": 11.912,
+            "collapse_count": 0,
+            "collapse_rate": 0.0,
+            "gridlock_we50_count": 0,
+            "gridlock_we50_rate": 0.0,
+            "n_both_uncol": 5,
+            "dW_uncol_mean_kg": 13.788
+          },
+          "eco_2ch_only": {
+            "n": 5,
+            "dW_mean_kg": 11.055,
+            "dW_med_kg": 10.947,
+            "dW_sd_kg": 6.186,
+            "collapse_count": 0,
+            "collapse_rate": 0.0,
+            "gridlock_we50_count": 0,
+            "gridlock_we50_rate": 0.0,
+            "n_both_uncol": 5,
+            "dW_uncol_mean_kg": 11.055
+          },
+          "eco_2ch_pure_red": {
+            "n": 5,
+            "dW_mean_kg": -4.091,
+            "dW_med_kg": -3.77,
+            "dW_sd_kg": 7.288,
+            "collapse_count": 0,
+            "collapse_rate": 0.0,
+            "gridlock_we50_count": 0,
+            "gridlock_we50_rate": 0.0,
+            "n_both_uncol": 5,
+            "dW_uncol_mean_kg": -4.091
+          },
+          "eco_3ch_protected": {
+            "n": 5,
+            "dW_mean_kg": 5.299,
+            "dW_med_kg": 7.322,
+            "dW_sd_kg": 9.527,
+            "collapse_count": 0,
+            "collapse_rate": 0.0,
+            "gridlock_we50_count": 0,
+            "gridlock_we50_rate": 0.0,
+            "n_both_uncol": 5,
+            "dW_uncol_mean_kg": 5.299
+          },
+          "eco_glosa_opt": {
+            "n": 5,
+            "dW_mean_kg": 6.194,
+            "dW_med_kg": 6.418,
+            "dW_sd_kg": 4.4,
+            "collapse_count": 0,
+            "collapse_rate": 0.0,
+            "gridlock_we50_count": 0,
+            "gridlock_we50_rate": 0.0,
+            "n_both_uncol": 5,
+            "dW_uncol_mean_kg": 6.194
+          },
+          "eco_glosa_opt_3ch": {
+            "n": 5,
+            "dW_mean_kg": -0.211,
+            "dW_med_kg": 3.553,
+            "dW_sd_kg": 10.993,
+            "collapse_count": 0,
+            "collapse_rate": 0.0,
+            "gridlock_we50_count": 0,
+            "gridlock_we50_rate": 0.0,
+            "n_both_uncol": 5,
+            "dW_uncol_mean_kg": -0.211
+          }
+        },
+        "base_co2_mean_kg": 4961.584,
+        "base_collapse_rate": 0.0,
+        "I_ead_minus_3ch_mean_kg": 8.489,
+        "I_ead_minus_3ch_med_kg": 12.284
+      },
+      "berlin_sat_c07": {
+        "corridor_id": "berlin_sat_c07",
+        "n_seeds": 5,
+        "seeds": [
+          1001,
+          1002,
+          1003,
+          1004,
+          1005
+        ],
+        "strategies": {
+          "eco_ead": {
+            "n": 5,
+            "dW_mean_kg": -135.341,
+            "dW_med_kg": -112.944,
+            "dW_sd_kg": 745.741,
+            "collapse_count": 5,
+            "collapse_rate": 1.0,
+            "gridlock_we50_count": 5,
+            "gridlock_we50_rate": 1.0,
+            "n_both_uncol": 0,
+            "dW_uncol_mean_kg": null
+          },
+          "eco_2ch_only": {
+            "n": 5,
+            "dW_mean_kg": -525.097,
+            "dW_med_kg": 149.476,
+            "dW_sd_kg": 1553.795,
+            "collapse_count": 3,
+            "collapse_rate": 0.6,
+            "gridlock_we50_count": 3,
+            "gridlock_we50_rate": 0.6,
+            "n_both_uncol": 0,
+            "dW_uncol_mean_kg": null
+          },
+          "eco_2ch_pure_red": {
+            "n": 5,
+            "dW_mean_kg": -673.631,
+            "dW_med_kg": -2.514,
+            "dW_sd_kg": 1046.128,
+            "collapse_count": 4,
+            "collapse_rate": 0.8,
+            "gridlock_we50_count": 3,
+            "gridlock_we50_rate": 0.6,
+            "n_both_uncol": 1,
+            "dW_uncol_mean_kg": -2.514
+          },
+          "eco_3ch_protected": {
+            "n": 5,
+            "dW_mean_kg": -448.145,
+            "dW_med_kg": 46.717,
+            "dW_sd_kg": 1582.631,
+            "collapse_count": 4,
+            "collapse_rate": 0.8,
+            "gridlock_we50_count": 3,
+            "gridlock_we50_rate": 0.6,
+            "n_both_uncol": 0,
+            "dW_uncol_mean_kg": null
+          },
+          "eco_glosa_opt": {
+            "n": 5,
+            "dW_mean_kg": -570.067,
+            "dW_med_kg": 69.858,
+            "dW_sd_kg": 1091.414,
+            "collapse_count": 4,
+            "collapse_rate": 0.8,
+            "gridlock_we50_count": 3,
+            "gridlock_we50_rate": 0.6,
+            "n_both_uncol": 0,
+            "dW_uncol_mean_kg": null
+          },
+          "eco_glosa_opt_3ch": {
+            "n": 5,
+            "dW_mean_kg": -413.059,
+            "dW_med_kg": -103.964,
+            "dW_sd_kg": 797.097,
+            "collapse_count": 4,
+            "collapse_rate": 0.8,
+            "gridlock_we50_count": 3,
+            "gridlock_we50_rate": 0.6,
+            "n_both_uncol": 1,
+            "dW_uncol_mean_kg": -103.964
+          }
+        },
+        "base_co2_mean_kg": 10345.99,
+        "base_collapse_rate": 0.6,
+        "I_ead_minus_3ch_mean_kg": 312.804,
+        "I_ead_minus_3ch_med_kg": 588.791
+      },
+      "berlin_sat_c09": {
+        "corridor_id": "berlin_sat_c09",
+        "n_seeds": 5,
+        "seeds": [
+          1001,
+          1002,
+          1003,
+          1004,
+          1005
+        ],
+        "strategies": {
+          "eco_ead": {
+            "n": 5,
+            "dW_mean_kg": 141.465,
+            "dW_med_kg": 25.531,
+            "dW_sd_kg": 277.839,
+            "collapse_count": 1,
+            "collapse_rate": 0.2,
+            "gridlock_we50_count": 1,
+            "gridlock_we50_rate": 0.2,
+            "n_both_uncol": 4,
+            "dW_uncol_mean_kg": 17.275
+          },
+          "eco_2ch_only": {
+            "n": 5,
+            "dW_mean_kg": 16.995,
+            "dW_med_kg": 12.418,
+            "dW_sd_kg": 17.771,
+            "collapse_count": 0,
+            "collapse_rate": 0.0,
+            "gridlock_we50_count": 0,
+            "gridlock_we50_rate": 0.0,
+            "n_both_uncol": 5,
+            "dW_uncol_mean_kg": 16.995
+          },
+          "eco_2ch_pure_red": {
+            "n": 5,
+            "dW_mean_kg": 208.59,
+            "dW_med_kg": 2.102,
+            "dW_sd_kg": 466.036,
+            "collapse_count": 1,
+            "collapse_rate": 0.2,
+            "gridlock_we50_count": 1,
+            "gridlock_we50_rate": 0.2,
+            "n_both_uncol": 4,
+            "dW_uncol_mean_kg": 0.191
+          },
+          "eco_3ch_protected": {
+            "n": 5,
+            "dW_mean_kg": 570.362,
+            "dW_med_kg": -5.56,
+            "dW_sd_kg": 1289.268,
+            "collapse_count": 1,
+            "collapse_rate": 0.2,
+            "gridlock_we50_count": 1,
+            "gridlock_we50_rate": 0.2,
+            "n_both_uncol": 4,
+            "dW_uncol_mean_kg": -6.207
+          },
+          "eco_glosa_opt": {
+            "n": 5,
+            "dW_mean_kg": 880.095,
+            "dW_med_kg": 33.912,
+            "dW_sd_kg": 1411.048,
+            "collapse_count": 2,
+            "collapse_rate": 0.4,
+            "gridlock_we50_count": 2,
+            "gridlock_we50_rate": 0.4,
+            "n_both_uncol": 3,
+            "dW_uncol_mean_kg": 20.837
+          },
+          "eco_glosa_opt_3ch": {
+            "n": 5,
+            "dW_mean_kg": 207.317,
+            "dW_med_kg": 2.545,
+            "dW_sd_kg": 462.568,
+            "collapse_count": 1,
+            "collapse_rate": 0.2,
+            "gridlock_we50_count": 1,
+            "gridlock_we50_rate": 0.2,
+            "n_both_uncol": 4,
+            "dW_uncol_mean_kg": 0.469
+          }
+        },
+        "base_co2_mean_kg": 8199.658,
+        "base_collapse_rate": 0.0,
+        "I_ead_minus_3ch_mean_kg": -428.897,
+        "I_ead_minus_3ch_med_kg": 9.96
+      },
+      "berlin_sat_c11": {
+        "corridor_id": "berlin_sat_c11",
+        "n_seeds": 5,
+        "seeds": [
+          1001,
+          1002,
+          1003,
+          1004,
+          1005
+        ],
+        "strategies": {
+          "eco_ead": {
+            "n": 5,
+            "dW_mean_kg": 444.043,
+            "dW_med_kg": 23.279,
+            "dW_sd_kg": 711.777,
+            "collapse_count": 2,
+            "collapse_rate": 0.4,
+            "gridlock_we50_count": 2,
+            "gridlock_we50_rate": 0.4,
+            "n_both_uncol": 3,
+            "dW_uncol_mean_kg": 18.046
+          },
+          "eco_2ch_only": {
+            "n": 5,
+            "dW_mean_kg": 216.528,
+            "dW_med_kg": 11.681,
+            "dW_sd_kg": 467.526,
+            "collapse_count": 1,
+            "collapse_rate": 0.2,
+            "gridlock_we50_count": 1,
+            "gridlock_we50_rate": 0.2,
+            "n_both_uncol": 4,
+            "dW_uncol_mean_kg": 7.48
+          },
+          "eco_2ch_pure_red": {
+            "n": 5,
+            "dW_mean_kg": 1.275,
+            "dW_med_kg": 1.629,
+            "dW_sd_kg": 8.298,
+            "collapse_count": 0,
+            "collapse_rate": 0.0,
+            "gridlock_we50_count": 0,
+            "gridlock_we50_rate": 0.0,
+            "n_both_uncol": 5,
+            "dW_uncol_mean_kg": 1.275
+          },
+          "eco_3ch_protected": {
+            "n": 5,
+            "dW_mean_kg": -3.474,
+            "dW_med_kg": -4.298,
+            "dW_sd_kg": 2.784,
+            "collapse_count": 0,
+            "collapse_rate": 0.0,
+            "gridlock_we50_count": 0,
+            "gridlock_we50_rate": 0.0,
+            "n_both_uncol": 5,
+            "dW_uncol_mean_kg": -3.474
+          },
+          "eco_glosa_opt": {
+            "n": 5,
+            "dW_mean_kg": 18.593,
+            "dW_med_kg": 19.21,
+            "dW_sd_kg": 8.752,
+            "collapse_count": 0,
+            "collapse_rate": 0.0,
+            "gridlock_we50_count": 0,
+            "gridlock_we50_rate": 0.0,
+            "n_both_uncol": 5,
+            "dW_uncol_mean_kg": 18.593
+          },
+          "eco_glosa_opt_3ch": {
+            "n": 5,
+            "dW_mean_kg": -0.87,
+            "dW_med_kg": -0.614,
+            "dW_sd_kg": 5.646,
+            "collapse_count": 0,
+            "collapse_rate": 0.0,
+            "gridlock_we50_count": 0,
+            "gridlock_we50_rate": 0.0,
+            "n_both_uncol": 5,
+            "dW_uncol_mean_kg": -0.87
+          }
+        },
+        "base_co2_mean_kg": 3012.905,
+        "base_collapse_rate": 0.0,
+        "I_ead_minus_3ch_mean_kg": 447.516,
+        "I_ead_minus_3ch_med_kg": 27.577
+      }
+    }
+  },
+  "fitted_models": {
+    "feature_names": [
+      "max_rho0",
+      "mean_rho0",
+      "act_share",
+      "length_km",
+      "flow_veh_h_div_500"
+    ],
+    "scaler_mu": [
+      0.5984153846153846,
+      0.2974230769230769,
+      1.0,
+      1.3959615384615385,
+      0.8723076923076925
+    ],
+    "scaler_sd": [
+      0.41503099577696756,
+      0.1703052786292723,
+      1.0,
+      0.4418093715941326,
+      0.16156874441425123
+    ],
+    "rho_mu": 0.5984153846153846,
+    "rho_sd": 0.41503099577696756,
+    "conditional_medians_kg": {
+      "dw_ead_sub_med": 9.5975,
+      "dw_ead_sup_med": 444.043,
+      "dw_3ch_all_med": 0.151,
+      "dw_3ch_sup_med": -171.103,
+      "n_sub": 8,
+      "n_sup": 3
+    },
+    "P0_2R": {
+      "best_l2_loocv": 2.0,
+      "loocv_brier_ead": 0.12253,
+      "w_ead": [
+        0.042044337567793175
+      ],
+      "b_ead": -1.3868245540304185,
+      "w_3ch": [
+        0.03139330605714734
+      ],
+      "b_3ch": -2.2861858329033855
+    },
+    "P_2R": {
+      "best_l2_loocv": 2.0,
+      "loocv_brier_ead": 0.12187,
+      "w_ead": [
+        0.036052714861887616,
+        0.05195467234883357,
+        -8.115894735991452e-09,
+        0.07060795202565018,
+        0.022918775094661187
+      ],
+      "b_ead": -1.392184150903361,
+      "w_3ch": [
+        0.02896422332631808,
+        0.03184833908232765,
+        -8.952051010455705e-09,
+        0.05007508936029492,
+        0.03753432166620327
+      ],
+      "b_3ch": -2.290779236776228,
+      "w_slog_ead": [
+        0.07853956931039682,
+        0.5581422686035586,
+        0.0,
+        -0.33889818084156215,
+        -0.4185021779130115
+      ],
+      "b_slog_ead": 2.6421478869433837,
+      "w_slog_3ch": [
+        0.572087285655408,
+        0.14333345808441877,
+        0.0,
+        -0.8505060655327846,
+        0.3149149184013523
+      ],
+      "b_slog_3ch": 0.11084870038623873
+    }
+  },
+  "preregistered_hypotheses": {
+    "H1_R1_ead_harm": "On sealed sat_holdout (n=6 x 5 seeds), eco_ead increases whole-corridor CO2 and collapse probability relative to no_eco (exact Wilcoxon/sign test on corridor means & paired McNemar on seed-level collapse).",
+    "H2_R2_rank_and_brier": "Frozen P0-2R and P-2R achieve positive Spearman rank correlation with observed dW_ead and lower Brier score than naive constant-rate baseline across all blind corridors (combined Blind7 + SatHoldout, n=13, AND SatHoldout alone, n=6).",
+    "H3_R3_improvement_I": "eco_3ch_protected reduces whole-corridor CO2 and collapse probability relative to eco_ead (I = dW_ead - dW_3ch > 0) on sealed sat_holdout.",
+    "H4_R3_net_benefit_N": "eco_3ch_protected is strictly non-degrading in service (collapse rate <= no_eco) and reported honestly for both mean and median net CO2 change (dW_3ch vs no_eco), without suppressing unfavorable signs."
+  },
+  "predictions": [
+    {
+      "corridor_id": "berlin_sat_c02",
+      "max_rho0": 1.4367,
+      "mean_rho0": 0.4669,
+      "act_share": 1.0,
+      "length_km": 1.2038,
+      "flow_veh_h": 470.3,
+      "P0_2R_pcol_ead": 0.2138,
+      "P0_2R_pcol_3ch": 0.0977,
+      "P0_2R_dW_ead_kg": 102.5,
+      "P0_2R_dW_3ch_kg": -16.58,
+      "P0_2R_I_kg": 119.09,
+      "P_2R_pcol_ead": 0.2161,
+      "P_2R_pcol_3ch": 0.0992,
+      "P_2R_dW_ead_mix_kg": 103.47,
+      "P_2R_dW_ead_slog_kg": 26.85,
+      "P_2R_dW_3ch_mix_kg": -16.83,
+      "P_2R_dW_3ch_slog_kg": 5.77,
+      "P_2R_I_mix_kg": 120.3,
+      "pred_ead_harmful": 1,
+      "pred_ead_high_collapse": 0,
+      "pred_3ch_improves_over_ead": 1
+    },
+    {
+      "corridor_id": "berlin_sat_c04",
+      "max_rho0": 0.7833,
+      "mean_rho0": 0.4813,
+      "act_share": 1.0,
+      "length_km": 1.6895,
+      "flow_veh_h": 496.0,
+      "P0_2R_pcol_ead": 0.2029,
+      "P0_2R_pcol_3ch": 0.0935,
+      "P0_2R_dW_ead_kg": 97.76,
+      "P0_2R_dW_3ch_kg": -15.85,
+      "P0_2R_I_kg": 113.61,
+      "P_2R_pcol_ead": 0.2216,
+      "P_2R_pcol_3ch": 0.1013,
+      "P_2R_dW_ead_mix_kg": 105.89,
+      "P_2R_dW_ead_slog_kg": 14.56,
+      "P_2R_dW_3ch_mix_kg": -17.2,
+      "P_2R_dW_3ch_slog_kg": 0.21,
+      "P_2R_I_mix_kg": 123.09,
+      "pred_ead_harmful": 1,
+      "pred_ead_high_collapse": 0,
+      "pred_3ch_improves_over_ead": 1
+    },
+    {
+      "corridor_id": "berlin_sat_c06",
+      "max_rho0": 0.7417,
+      "mean_rho0": 0.4531,
+      "act_share": 1.0,
+      "length_km": 1.9623,
+      "flow_veh_h": 299.9,
+      "P0_2R_pcol_ead": 0.2022,
+      "P0_2R_pcol_3ch": 0.0932,
+      "P0_2R_dW_ead_kg": 97.46,
+      "P0_2R_dW_3ch_kg": -15.81,
+      "P0_2R_I_kg": 113.27,
+      "P_2R_pcol_ead": 0.2175,
+      "P_2R_pcol_3ch": 0.0953,
+      "P_2R_dW_ead_mix_kg": 104.08,
+      "P_2R_dW_ead_slog_kg": 30.53,
+      "P_2R_dW_3ch_mix_kg": -16.17,
+      "P_2R_dW_3ch_slog_kg": -2.26,
+      "P_2R_I_mix_kg": 120.25,
+      "pred_ead_harmful": 1,
+      "pred_ead_high_collapse": 0,
+      "pred_3ch_improves_over_ead": 1
+    },
+    {
+      "corridor_id": "berlin_sat_c08",
+      "max_rho0": 0.6889,
+      "mean_rho0": 0.3295,
+      "act_share": 1.0,
+      "length_km": 0.7327,
+      "flow_veh_h": 401.8,
+      "P0_2R_pcol_ead": 0.2014,
+      "P0_2R_pcol_3ch": 0.0928,
+      "P0_2R_dW_ead_kg": 97.09,
+      "P0_2R_dW_3ch_kg": -15.75,
+      "P0_2R_I_kg": 112.84,
+      "P_2R_pcol_ead": 0.1839,
+      "P_2R_pcol_3ch": 0.0855,
+      "P_2R_dW_ead_mix_kg": 89.48,
+      "P_2R_dW_ead_slog_kg": 30.54,
+      "P_2R_dW_3ch_mix_kg": -14.49,
+      "P_2R_dW_3ch_slog_kg": 3.08,
+      "P_2R_I_mix_kg": 103.98,
+      "pred_ead_harmful": 1,
+      "pred_ead_high_collapse": 0,
+      "pred_3ch_improves_over_ead": 1
+    },
+    {
+      "corridor_id": "berlin_sat_c10",
+      "max_rho0": 0.6821,
+      "mean_rho0": 0.3445,
+      "act_share": 1.0,
+      "length_km": 2.0343,
+      "flow_veh_h": 664.2,
+      "P0_2R_pcol_ead": 0.2013,
+      "P0_2R_pcol_3ch": 0.0928,
+      "P0_2R_dW_ead_kg": 97.04,
+      "P0_2R_dW_3ch_kg": -15.74,
+      "P0_2R_I_kg": 112.78,
+      "P_2R_pcol_ead": 0.2308,
+      "P_2R_pcol_3ch": 0.1093,
+      "P_2R_dW_ead_mix_kg": 109.86,
+      "P_2R_dW_ead_slog_kg": 2.13,
+      "P_2R_dW_3ch_mix_kg": -18.57,
+      "P_2R_dW_3ch_slog_kg": -0.08,
+      "P_2R_I_mix_kg": 128.43,
+      "pred_ead_harmful": 1,
+      "pred_ead_high_collapse": 0,
+      "pred_3ch_improves_over_ead": 1
+    },
+    {
+      "corridor_id": "berlin_sat_c12",
+      "max_rho0": 0.6437,
+      "mean_rho0": 0.2797,
+      "act_share": 1.0,
+      "length_km": 1.639,
+      "flow_veh_h": 508.9,
+      "P0_2R_pcol_ead": 0.2006,
+      "P0_2R_pcol_3ch": 0.0926,
+      "P0_2R_dW_ead_kg": 96.77,
+      "P0_2R_dW_3ch_kg": -15.7,
+      "P0_2R_I_kg": 112.47,
+      "P_2R_pcol_ead": 0.2085,
+      "P_2R_pcol_3ch": 0.0971,
+      "P_2R_dW_ead_mix_kg": 100.17,
+      "P_2R_dW_ead_slog_kg": 6.61,
+      "P_2R_dW_3ch_mix_kg": -16.48,
+      "P_2R_dW_3ch_slog_kg": -0.03,
+      "P_2R_I_mix_kg": 116.65,
+      "pred_ead_harmful": 1,
+      "pred_ead_high_collapse": 0,
+      "pred_3ch_improves_over_ead": 1
+    }
+  ]
+}

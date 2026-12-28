@@ -1,0 +1,286 @@
+{
+  "status": "closed_conditional_reference_candidate_defined_native_lifecycle_unvalidated",
+  "scheduler_task": "t6562",
+  "unit": "phase7_conditional_reference_definition_20261017",
+  "scope": {
+    "status": "candidate_conditional_whole_chain_population_and_supply_defined_not_human_ready",
+    "scheduler_task": "t6561",
+    "logical_shards": 64,
+    "source_persons": 52263,
+    "source_legs": 509829,
+    "person_counts": {
+      "retained": 49006,
+      "excluded": 3257
+    },
+    "retained_legs": 452773,
+    "retained_physical_legs": 82804,
+    "retained_selected_private_physical_vehicles": 23075,
+    "mode_counts": {
+      "retained": {
+        "walk": 310103,
+        "car": 52834,
+        "bike": 26537,
+        "ride": 9929,
+        "pt": 49937,
+        "freight": 511,
+        "truck": 2922
+      },
+      "excluded": {
+        "walk": 35543,
+        "pt": 19414,
+        "car": 801,
+        "ride": 1089,
+        "bike": 187,
+        "truck": 22
+      }
+    },
+    "exclusion_reason_person_counts_overlap": {
+      "selected_PT_service_outside_candidate_supply": 3131,
+      "private_vehicle_continuity_unresolved": 32,
+      "selected_physical_request_unresolved": 62,
+      "initial_vehicle_anchor_unresolved": 13,
+      "ride_zero_network_distance_clock_not_defined": 25,
+      "ride_native_class_path_unreachable": 4,
+      "ride_network_time_anchor_unsupported": 7
+    },
+    "source_composition": {
+      "retained:subpopulation": {
+        "person": 45748,
+        "commercialPersonTraffic": 734,
+        "commercialPersonTraffic_service": 1130,
+        "freight": 511,
+        "goodsTraffic": 883
+      },
+      "retained:RegioStaR7": {
+        "1": 35093,
+        "2": 1770,
+        "3": 6753,
+        "4": 1604,
+        "5": 77,
+        "6": 101,
+        "7": 350,
+        "not_supplied": 3258
+      },
+      "retained:carAvail": {
+        "always": 38268,
+        "never": 7480,
+        "not_supplied": 3258
+      },
+      "retained:bikeAvail": {
+        "always": 37864,
+        "never": 7884,
+        "not_supplied": 3258
+      },
+      "retained:hasLicense": {
+        "yes": 38277,
+        "no": 7471,
+        "not_supplied": 3258
+      },
+      "excluded:subpopulation": {
+        "person": 3220,
+        "commercialPersonTraffic_service": 22,
+        "commercialPersonTraffic": 10,
+        "goodsTraffic": 5
+      },
+      "excluded:RegioStaR7": {
+        "1": 2274,
+        "2": 108,
+        "3": 527,
+        "4": 103,
+        "5": 53,
+        "6": 45,
+        "7": 110,
+        "not_supplied": 37
+      },
+      "excluded:carAvail": {
+        "always": 3007,
+        "never": 213,
+        "not_supplied": 37
+      },
+      "excluded:bikeAvail": {
+        "always": 2820,
+        "never": 400,
+        "not_supplied": 37
+      },
+      "excluded:hasLicense": {
+        "yes": 3008,
+        "no": 212,
+        "not_supplied": 37
+      }
+    },
+    "ride_support": {
+      "graph_and_anchor_supported_native_cost_unvalidated": 10978,
+      "ride_zero_network_distance_clock_not_defined": 28,
+      "ride_native_class_path_unreachable": 4,
+      "ride_network_time_anchor_unsupported": 8
+    },
+    "service_routes": {
+      "bus:False": 10142,
+      "bus:True": 6734,
+      "tram:True": 749,
+      "rail:True": 1026,
+      "ferry:True": 8,
+      "Suburban Railway:True": 311,
+      "subway:True": 128
+    },
+    "service_departures": {
+      "bus:False": 24802,
+      "bus:True": 33837,
+      "tram:True": 8988,
+      "rail:True": 2636,
+      "ferry:True": 357,
+      "Suburban Railway:True": 3275,
+      "subway:True": 4211
+    },
+    "bus_source_vehicles_reused": 0,
+    "corridor_input_counts": {
+      "retained_any_candidate_context": 1431,
+      "retained_initial_context": 663,
+      "retained_initial_target": 250,
+      "excluded_any_candidate_context": 6,
+      "excluded_initial_context": 3,
+      "excluded_initial_target": 1
+    },
+    "prospective_units": 212,
+    "units_with_retained_initial_request_incidence": 212,
+    "definition": {
+      "cohort_rule": "Whole original person/vehicle chains with supported selected physical,modal/service and ride-cost inputs. Every excluded original identity is retained with reasons.",
+      "supply_rule": "Candidate supply retains whole supported bus routes and source vehicle blocks; declared nonroad ordered services separate. No unsupported bus timetable substitution.",
+      "road_network": "Unchanged full retained215889-edge source physical network",
+      "physical_vehicle_weight": 1,
+      "original_sampling_metadata_preserved": true,
+      "population_expansion": false,
+      "nonroad_service": "Declared fixed source nonroad clock/capacity,not simulated operating emissions",
+      "ride": "Proposed source-semantic nonphysical prospective common-network time; real operator activity/CO2 unknown,not zero",
+      "parking": "Canonical selected private vehicle chain requirements supplied; finite native storage/continuous lifecycle recipe pending",
+      "mode_adaptation": "Source person availability metadata retained; new-mode itinerary/access/fleet feasibility not yet qualified"
+    },
+    "exact_complete_source_key_merge": true,
+    "cohort_or_service_adopted_for_traffic": false,
+    "traffic_engines": 0,
+    "scientific_seeds": 0,
+    "effects_evaluated": false,
+    "human_ready": false,
+    "elapsed_s": 9.840598344802856
+  },
+  "parking_inputs": {
+    "status": "exact_conditional_anchor_requirements_not_native_facilities",
+    "physical_vehicles": 23075,
+    "leg_endpoint_keys": 165608,
+    "canonical_road_lane_positions": 56444,
+    "initially_occupied_positions": 21701,
+    "maximum_initial_bodies_at_one_position": 65,
+    "candidate_finite_capacity_sum": 57818,
+    "positions_without_greater_than_0p1m_lane_access": 0,
+    "native_type_counts": {
+      "car": 9606,
+      "bike": 10211,
+      "golf1.4": 1340,
+      "mercedes313": 371,
+      "vwCaddy": 547,
+      "freight": 511,
+      "medium18t": 157,
+      "light8t": 295,
+      "heavy40t": 37
+    },
+    "capacity_rule": "Candidate max(initial assigned native bodies,1) per exact accepted road/lane/position. Finite, not adopted or observed parking supply.",
+    "source_geometry_preserved": true,
+    "native_parking_areas_created": 0,
+    "remaining": "Fix explicit off-road spaces/access footprint, capacity, source/native epoch and ignition inputs; native continuous execution remains unvalidated.",
+    "database": "/home/zhengliang/Nature_Emissions_Central/repo/Nature_Emissions/05_experiment_runs/phase7_conditional_reference_definition_20261017/analysis/attempt_1/parking_anchor_requirements.sqlite"
+  },
+  "lifecycle": {
+    "status": "closed_sole_native_invocation_failed_before_connection",
+    "accepted_implementation_cases": 6,
+    "native_invocations": 1,
+    "connected_native_engines": 0,
+    "traffic_steps": 0,
+    "original_failure": "SUMO1.25 rejects --precision.emissions before TraCI connection; no native parking or scientific result was obtained.",
+    "source_corrected_no_rerun": {
+      "failed_source_preserved": true,
+      "protocol_unchanged": true,
+      "unsupported_precision_option_removed": true,
+      "native_rerun": false,
+      "clock": "native = source - source_epoch_s + native_epoch_s; default source epoch 0 only for artificial fixture"
+    },
+    "evidence": "/home/zhengliang/Nature_Emissions_Central/repo/Nature_Emissions/05_experiment_runs/phase7_conditional_reference_definition_20261017/lifecycle/HANDOFF.json"
+  },
+  "prospective": {
+    "status": "complete_prospective_definition_resource_and_motor_scope_unqualified",
+    "distinct_new_cases": 24,
+    "source_units": 212,
+    "development_known": 10,
+    "response_use_unknown": 202,
+    "evaluation": "Whole-site prediction targets with within-system paired vectors and uncertainty across independent system blocks.",
+    "resource": "Same explicitly declared controller-supported motor-vehicle equipment roster and whole-unit budget across rules; private bicycles and physical bus background remain separate.",
+    "traffic_authorized": false,
+    "layouts_selected": 0,
+    "predictor_fits": 0,
+    "evidence": "/home/zhengliang/Nature_Emissions_Central/repo/Nature_Emissions/05_experiment_runs/phase7_conditional_reference_definition_20261017/design/HANDOFF.json",
+    "candidate_scope_metadata": {
+      "candidate_database": "/home/zhengliang/Nature_Emissions_Central/repo/Nature_Emissions/05_experiment_runs/phase7_conditional_reference_definition_20261017/scope/analysis/attempt_1/reference_scope.sqlite",
+      "candidate_result": "/home/zhengliang/Nature_Emissions_Central/repo/Nature_Emissions/05_experiment_runs/phase7_conditional_reference_definition_20261017/scope/analysis/attempt_1/RESULT.json",
+      "parent_source_task": "t6561",
+      "retained_persons": 49006,
+      "retained_legs": 452773,
+      "retained_physical_legs": 82804,
+      "selected_private_physical_vehicles_all_classes_including_bicycles": 23075,
+      "source_registry_persons": 52263,
+      "source_registry_legs": 509829,
+      "status": "candidate_metadata_recorded_only_not_adopted",
+      "binding_task_started": false,
+      "binding_output_created": false,
+      "source_vehicle_class_ID_binding_completed": false,
+      "controller_or_unit_eligibility_adopted": false,
+      "equipment_roster_adopted": false,
+      "R3_layout_selected": false,
+      "new_tests": 0,
+      "new_scientific_engines": 0,
+      "stop_direction": "Parent final merge is not blocked; do not submit a new candidate-binding task. Existing three accepted design task outputs remain unchanged."
+    }
+  },
+  "implementation_cases": {
+    "scope": 8,
+    "lifecycle": 6,
+    "prospective": 24
+  },
+  "failed_attempts_preserved": [
+    {
+      "task": "t6503",
+      "kind": "test_fixture_source_window_error",
+      "corrected_cases_task": "t6523",
+      "original_preserved": true
+    },
+    {
+      "task": "t6538",
+      "kind": "native_cli_error_before_connection",
+      "native_invocations": 1,
+      "traffic_steps": 0,
+      "original_preserved": true,
+      "rerun": false
+    }
+  ],
+  "traffic_steps": 0,
+  "scientific_seeds": 0,
+  "effects_evaluated": false,
+  "cohort_adopted_for_traffic": false,
+  "human_ready": false,
+  "FRA_ready": false,
+  "limitations": [
+    "Conditional source-supported whole-chain subset, not all original travelers or observed Berlin traffic/fleet.",
+    "Retained ride network cost is graph-supported only; actual native cost and unrepresented operator activity/emissions remain unresolved.",
+    "Finite parking inputs are requirements, not physical facilities or validated source waiting.",
+    "A requires feasible new-mode itineraries, access, fleet and parking; source availability attributes alone do not qualify adaptation.",
+    "202 unknown response-use units are not qualified heldouts; topology alone does not establish independent samples.",
+    "No matched human, two-control traffic validation, R1 effects, independent R2 predictions or joint R3 evaluation occurred."
+  ],
+  "elapsed_s": 5.313553094863892,
+  "terminal_tasks": {
+    "total": 17,
+    "successful": 15,
+    "failed_preserved": 2,
+    "all_actual_terminal": true
+  },
+  "execution_record": "/home/zhengliang/Nature_Emissions_Central/repo/Nature_Emissions/05_experiment_runs/phase7_conditional_reference_definition_20261017/execution.json",
+  "metadata_refreshed_after_final_task": true
+}

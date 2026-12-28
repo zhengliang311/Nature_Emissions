@@ -1,0 +1,7 @@
+{
+    "sumoConfigurationFile": "berlin.sumocfg",
+    "updateInterval": "1s",
+    "additionalSumoParameters": "",
+    "subscribeToAllVehicles": false,
+    "subscriptions": [ "roadposition" ]
+}

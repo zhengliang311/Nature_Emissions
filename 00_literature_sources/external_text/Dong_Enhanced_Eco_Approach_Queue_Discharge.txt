@@ -1,0 +1,1052 @@
+       Enhanced Eco-Approach Control of Connected
+       Electric Vehicles at Signalized Intersection with
+                 Queue Discharge Prediction
+          Haoxuan Dong, Weichao Zhuang, Boli Chen, Member, IEEE, Guodong Yin, Senior Member, IEEE,
+                                                 Yan Wang
+                                                                             studies have indicated the energy-saving and emission
+Abstract—Long queues of vehicles are often found at signalized               reduction potentials of deploying the eco-driving system [6]. In
+intersections, which increases the energy consumption of all the             general, researchers optimized the energy-efficient driving
+vehicles involved. This paper proposes an enhanced eco-approach              profile from two cases: highway cruising and urban driving.
+control (EEAC) strategy with consideration of the queue ahead for
+connected electric vehicles (EVs) at a signalized intersection. The             On highways, the eco-driving system is designed to regulate
+discharge movement of the vehicle queue is predicted by an                   the vehicle cruising speed for minimizing energy consumption.
+improved queue discharge prediction method (IQDP), which takes               Some studies indicate that the rule-based strategy, e.g., smooth
+both vehicle and driver dynamics into account. Based on the                  speed or pulse-and-glide operation has great potential in
+prediction of the queue, the EEAC strategy is designed with a                improving vehicle energy efficiency [7, 8]. However, the terrain
+hierarchical framework: the upper-stage uses dynamic
+                                                                             and surrounding traffic information have a significant influence
+programming to find the general trend of the energy-efficient
+speed profile, which is followed by the lower-stage model                    on vehicle operation, and neglecting them in controller design
+predictive controller to computes the explicit solution for a short          may lead to loss of potential of eco-driving. Thus, Zhuang et al.
+horizon with guaranteed safe inter-vehicular distance. Finally,              [9] designs a cruising strategy on the highway with varying
+numerical simulations are conducted to demonstrate the energy                slopes by using dynamic programming (DP) to improve electric
+efficiency improvement of the EEAC strategy. Besides, the effects            vehicle energy efficiency and battery life simultaneously. Ding
+of the queue prediction accuracy on the performance of the EEAC
+                                                                             et al. [10] investigates the eco-cruising control while driving on
+strategy are also investigated.
+   Index Terms—electric vehicles, connected vehicles, eco-driving,           winding roads. The optimal solution indicates that the vehicle
+energy efficiency, velocity planning, dynamic programming,                   should decelerate before entering a corner, sustain the optimal
+                                                                             constant speed during turning, and accelerate out of the corner.
+                         I. INTRODUCTION                                     In addition, Zhang et al. [11] proposes a model predictive
+
+T
+                                                                             control (MPC) based eco-driving strategy for hybrid electric
+     he growing transportation activities have been not only
+                                                                             vehicles to achieve efficient vehicle control by predicting the
+     substantially enhancing the mobility of people and goods,
+                                                                             preceding vehicle velocity. Another study, presented by Xu et
+but also producing more greenhouse gas (GHG) emissions and
+                                                                             al. [12] proposes an instantaneous optimization method by
+consuming a large amount of energy [1]. To reduce the vehicles’
+                                                                             converting vehicle kinetic energy into energy consumption to
+environmental impacts, tightening vehicle emission standards
+                                                                             achieve cruising speed optimization.
+are introduced, which promotes the development of alternative
+                                                                                The eco-driving strategy design in urban traffic complex due
+vehicle propulsion [2] and energy storage systems [3]. Electric
+                                                                             to the complicated conditions, for example, the traffic streams
+vehicles (EVs) is one of the promising approaches to reduce the
+                                                                             can be interrupted by the traffic signals. Recent developments
+emissions of the transportation sector. However, its limited
+                                                                             in vehicle automation and connectivity technologies provide
+driving range and charging rate are still issues for large-scale
+                                                                             possibilities to obtain or predict the surrounding traffic
+promotion [4]. Another approach to achieve efficient vehicle
+                                                                             conditions [6, 13]. In particular, the signal phase and timing
+operation is driving the vehicle at an energy-efficient speed,
+                                                                             (SPaT) information of traffic signals can be obtained by
+which is called the eco-driving in some literature [5]. Previous
+                                                                             vehicle-to-infrastructure (V2I) communication. Therefore, the
+   Copyright (c) 2015 IEEE. Personal use of this material is permitted.      eco-approach and departure strategy (EAD) at a signalized
+However, permission to use this material for any other purposes must be
+obtained from the IEEE by sending a request to pubs-permissions@ieee.org.    intersection has been designed based on different approaches.
+   This work was supported by Key R&D Program of Jiangsu Province under      Katsaros et al. [14] develops a green light optimized speed
+Grants BE2019004, National Natural Science Funds for Distinguished Young     advisory system (GLOSA) using deterministic and known
+Scholar under Grants 52025121, National Nature Science Foundation of China
+under Grants 51805081 and 51975118, UCL-ZJU Seed Funding 2020-21.
+                                                                             SPaT information, to minimize average fuel consumption and
+(Corresponding author: Guodong Yin; Weichao Zhuang.)                         stop delay at an intersection. Considering the uncertain of the
+   H. Dong, W. Zhuang, G. Yin, Y. Wang are with the School of Mechanical     traffic signal SPaT, Mahler et al. [15] introduces a signal-phase
+Engineering, Southeast University, Nanjing 211189, China (e-mail:            prediction model to determine the probability of green signals,
+donghaox@foxmail.com;        wezhuang@seu.edu.cn;         ygd@seu.edu.cn;
+yanwangiv@outlook.com ).
+                                                                             then the best velocity trajectory is derived that maximizes the
+  B. Chen is with the Dept. of Electronic and Electrical Engineering at      chance of going through an intersection. Lin et al. [16] studies
+University College, London, UK (boli.chen@ucl.ac.uk).
+> REPLACE THIS LINE WITH YOUR PAPER IDENTIFICATION NUMBER (DOUBLE-CLICK HERE TO EDIT) <                                                                            2
+
+
+
+
+energy-efficient control at multiple signalized intersections in a    improved queue discharge prediction method (IQDP) is
+free-flow traffic environment, and presents a quasi-optimal rule      proposed to predict the queue discharge movement for energy-
+to replace numerical solutions for real-time applications.            efficient speed planning, which considers the vehicle dynamics.
+However, EAD studies above generally assume that the vehicle          Second, a hierarchical control framework is proposed. In the
+is driving in a free-flow environment. The stopping events are        upper-stage, the DP algorithm is used to derive the long-term
+determined not only by the traffic signal but also by preceding       energy-efficient vehicle speed trajectory while considering the
+vehicles at the incoming intersection [17]. Thus, some studies        vehicle queue, followed by MPC deployed in the lower-stage,
+investigated the EAD strategy considering preceding vehicles.         targeting the local adaptation of vehicle operation for safety
+Li et al. [18] considers the constraints arising from the             purposes (account for the prediction error).
+preceding vehicles, a control method combining the safety-               The remainder of this paper is organized as follows. Section
+guaranteed and fuel-optimal operation is proposed. Xie et al.         II introduces vehicle dynamics and the problem of EAD at a
+[19] uses the on-board radar to detect the movement of the            signalized intersection considering vehicle queue. In Section III,
+preceding vehicle and developed an energy-saving control              the IQDP method is presented to predict the queue discharge
+strategy. In addition, Ye et al. [20] designs an EAD strategy         movement. Section IV formulates the energy-efficient control
+with consideration of predicted preceding vehicle, to ensure that     problem and solves it by using DP and linear time-varying MPC
+the vehicle reaches the intersection stop line safely and energy      (LTV-MPC). The performance of queue discharge prediction
+efficiently. Bakibillah et al. [21] presents a learning-based         and energy efficiency is evaluated by simulation in Section V.
+method, which estimates the probability that the vehicle              Section VI concludes this paper.
+traveled through the intersection with moderated and no-
+congested traffic flow.                                                     II. VEHICLE DYNAMICS AND PROBLEM FORMULATION
+   In reality, the movement of a vehicle may be interrupted or
+                                                                      A. Vehicle Dynamics
+restricted by a vehicle queue rather than a single preceding
+vehicle while driving through a signalized intersection. By              For the EAD study, only the vehicle longitudinal dynamics
+utilizing the information of the vehicle queue at the intersection    is modeled, as expressed in (1),
+through V2I technologies, He et al. [22] investigates the eco-        𝑥𝑥̇ (𝑡𝑡) = 𝑓𝑓�𝑢𝑢(𝑡𝑡), 𝑥𝑥(𝑡𝑡)�=                                                             (1)
+driving strategy considering vehicle queue length. But the
+traffic information was given in a fully connected environment,         0                        1                                  0
+                                                                       �       𝑔𝑔𝑔𝑔 cos 𝜃𝜃 𝑔𝑔 sin 𝜃𝜃 0.5𝐶𝐶𝐷𝐷 𝐴𝐴𝐴𝐴𝐴𝐴(𝑡𝑡)� 𝑥𝑥(𝑡𝑡) + � 1 � 𝑢𝑢(𝑡𝑡)
+the connectivity capabilities at all intersections and vehicles can     0    −            −         −
+only be realized in the distant future [23]. While, the vehicle                   𝑣𝑣(𝑡𝑡)     𝑣𝑣(𝑡𝑡)         𝑚𝑚                     𝑚𝑚
+queue ahead of the intersection changes over time, and the            where 𝑥𝑥 is the state variable, 𝑥𝑥 = [𝑑𝑑 𝑣𝑣]𝑇𝑇 . 𝑑𝑑 and 𝑣𝑣 are the
+queue discharge movement is not easy to detect especially in          travel distance and vehicle speed, respectively. 𝑢𝑢 is the control
+partially connected environments [24]. Besides, most previous         variable, which is the vehicle traction force 𝐹𝐹, i.e., positive for
+studies focused on the eco-driving control of conventional            propulsion and negative for braking. 𝑔𝑔 is the acceleration of
+vehicles with an internal combustion engine. The energy-              gravity, 𝑓𝑓 is the rolling resistance coefficient, 𝑚𝑚 is the vehicle
+efficient operation of EVs may be different because it could          mass, 𝐶𝐶𝐷𝐷 is the aerodynamic drag coefficient, 𝐴𝐴 is the frontal
+recover energy from regenerative braking.                             area, 𝜌𝜌 is the air density, and 𝜃𝜃 is the road gradient.
+   Therefore, this paper will focus on the EV’s EAD strategy             This paper optimizes the EAD strategy of four-wheel-drive
+design at the signalized intersection with consideration of           (4WD) EVs, which is powered by four identical in-wheel
+vehicle queue, where the key is the queue discharge prediction.       motors (IWM). The layout of 4WD EVs is shown in Fig. 1. The
+In the respect of vehicle speed optimization, there are a variety     torques on each wheel can be controlled independently in 4WD
+of queue discharge prediction methods available, including            EVs, which enables advantages in terms of vehicle dynamics
+deterministic kinematic based method (DKM) [25, 26] and               control [31], energy optimization [32], and vehicle structural
+traffic flow based method [27, 28]. These methods mostly              flexibility [33].
+assume that all vehicles in the queue are simplified as a point-
+mass, and moving as a whole. Such assumptions ignore the
+dynamics of vehicles and drivers, i.e., acceleration and                                          Power
+                                                                                                  Battery                    Accessory
+                                                                                Motor     MCU
+deceleration response time, startup delay and vehicle length,                                           Power                  12V
+                                                                                                                                             MCU     Motor
+                                                                                                  BMS Distribution DC/DC
+which are the main cause of queue oscillation [29]. In addition,                                          Box
+                                                                                                                              Battery
+
+Sun et al. [30] considers vehicle queue causes greater delay on
+the feasible traveling time window while the vehicle is passing                                                                VCU
+through intersections, thus estimates queue delay via traffic data.             Motor     MCU                                                MCU     Motor
+However, a large amount of high-resolution traffic data is not
+easily accessible. Therefore, an accurate vehicle queue
+discharge prediction method is required to design an enhanced                   Signal line     High-voltage line   Low-voltage line     Mechanical connection
+
+
+eco-approach control strategy (EEAC) in terms of energy-              Fig. 1. The layout of 4WD EVs. Here MCU, VCU, and BMS represent the
+                                                                      motor control unit, vehicle control unit, and battery management system,
+saving and efficient traffic.                                         respectively.
+   The major contributions of this paper are twofold. First, an
+> REPLACE THIS LINE WITH YOUR PAPER IDENTIFICATION NUMBER (DOUBLE-CLICK HERE TO EDIT) <                                                                                                  3
+
+
+
+
+   This paper focuses on eco-driving control in the context of            feasible due to the vehicle queue ahead. In this context, to
+daily driving. There is some evidence [34] that everyday drivers          realize a more practical control system, this paper proposes an
+use accelerations remarkably smaller than adherence limits for            enhanced EAD strategy of connected EVs for safely and
+driving comfort and safety purposes. Hence, we assume the                 efficiently driving through a signalized intersection with the
+wheels do not slip at their contact point with the ground but can         consideration of the vehicle queue.
+rotate freely about their axes of rotation. Such assumption is               Fig. 4 shows the schematic of the problem, which is single-
+usually invoked in eco-driving and energy management studies              lane driving, thus the lane-change and overtaking maneuvers
+in the literature [6, 28]. Under the non-slip assumption, the             are not considered. The ego vehicle is equipped with V2I device
+                                                                                       320
+vehicle force during the traction process is only supplied by                                                                                   Efficiency map                     0.9
+
+IWM. Otherwise, the EVs have the function of regenerative
+                                                                                                                                                Maximum generating torque
+                                                                                       240                                                      Maximum propulsion torque
+                                                                                                                                                                                   0.8
+braking, then the vehicle barking force including motor and                            160
+friction braking force. The relationship of the vehicle force,                                                                                                                     0.7
+                                                                                        80
+motor force, and friction braking force is shown in (2),
+
+
+
+
+                                                                       Torque (N·m)
+                                                                                                                                                                                   0.6
+                                                                                         0
+                            � 𝐹𝐹𝑚𝑚          if 𝐹𝐹 ≥ 0                                                                                                                              0.5
+                𝐹𝐹 = �                                           (2)                   -80
+                                                                                                                                                                                   0.4
+                         𝐹𝐹𝑏𝑏𝑏𝑏 + � 𝐹𝐹𝑚𝑚    if 𝐹𝐹 < 0                                 -160
+
+where 𝐹𝐹𝑚𝑚 the motor force, positive for propulsion and negative                      -240
+                                                                                                                                                                                   0.3
+
+for generating. 𝐹𝐹𝑏𝑏𝑏𝑏 is the friction braking force.                                 -320
+                                                                                                                                                                                   0.2
+
+   The power of the IWM is calculated by (3),                                                 0                  400               800                1200                  1600
+                                                                                                                       Rotational speed (rpm)
+                                2𝜋𝜋𝑟𝑟𝑤𝑤 𝑛𝑛
+                         𝑃𝑃𝑚𝑚 = 𝐹𝐹𝑚𝑚                      (3)             Fig. 2. The efficiency map and maximum torque of IWM.
+                                  60
+where 𝑃𝑃𝑚𝑚 is the motor power for each wheel, 𝑛𝑛 is the wheel                                     Position
+rotational speed, and 𝑟𝑟𝑤𝑤 is the radius of wheels. Then, the
+required battery power 𝑃𝑃𝑏𝑏 is the sum of four IWMs and                                           Traffic signal (Red→Green→Red)
+                                                                                      Stop
+auxiliary power 𝑃𝑃𝑎𝑎 , i.e.,                                                          line                                                                                  Time (s)
+                                                                                                                                         Zone A
+                                       −sign(𝑃𝑃𝑚𝑚) −sign(𝑃𝑃𝑚𝑚)
+         𝑃𝑃𝑏𝑏 = 𝑃𝑃𝑎𝑎 𝜂𝜂𝑏𝑏−1 + � 𝑃𝑃𝑚𝑚 𝜂𝜂𝑚𝑚         𝜂𝜂𝑏𝑏           (4)
+
+where 𝜂𝜂𝑚𝑚 is the motor efficiency which is determined by the
+motor torque and speed as shown in Fig. 2. 𝜂𝜂𝑏𝑏 is the battery
+                                                                                                                               Constant speed strategy
+efficiency, and sign(∙) is the signum function.
+   In addition, the energy consumption of 4WD EVs is affected                                                                  Speed range of GLOSA
+by the driving and braking torque allocation strategy. In this                                                                 Energy-efficient speed of EAD
+paper, the driving torque of each wheel is allocated based on the                                                                  (a)
+axle load, which is expressed in detail in [35], and the ideal                                    Position
+regenerative braking strategy proposed in [36] is used in the                         Stop        Traffic signal (Red→Green→Red)
+braking control.                                                                      line
+                                                                                                                                                                 Queue Time (s)
+B. Problem Formulation                                                                                                                                           length
+   The EAD strategy at the signalized intersection is recognized                         ··
+                                                                                          ·
+as a promising technique to reduce vehicle energy consumption
+in urban traffic. The simplest EAD strategy (known as GLOSA                                                                         Preceding vehicles at intersection
+in some literature [14]) targets the vehicle speed range that                                                                       Original energy-efficient
+enables the vehicle to drive into the intersection on green signal.                                                                  speed of EAD
+   As shown in Fig. 3(a), zone A is the derived vehicle speed                                                                       Real trajectory by following
+                                                                                                                                    energy-efficient one
+range without stop-and-go maneuver by using the SPaT                                                                                 Proposed EEAC strategy
+information of the traffic signal. By eliminating the stop-and-
+                                                                                                                (b)
+go maneuvers at a signalized intersection, significant vehicle            Fig. 3. The EAD at the signalized intersection. (a) EAD in free-flow traffic. (b)
+energy consumption reduction can be achieved. In addition,                EAD with vehicle queue.
+many studies focused on the optimization of vehicle speed
+trajectory to achieve the energy-efficient driving operation, as                         Ego vehicle                     Vhicle nv                          Vhicle 1
+the blue solid line in Fig. 3(a). The strategy which calculates the
+                                                                                                                                             …
+vehicle speed is referred to as the regular EAD in the following.                 0
+                                                                                                                                                                              Distance
+   However, the signalized intersection typically introduces                                  d(t)           dsafe                          dq(t)
+vehicle stops along a trip thus form the vehicle queue, as shown                                                               D
+in Fig. 3(b), the energy-efficient speed trajectory maybe not             Fig. 4. The schematic of vehicles traveling towards a signalized intersection.
+> REPLACE THIS LINE WITH YOUR PAPER IDENTIFICATION NUMBER (DOUBLE-CLICK HERE TO EDIT) <                                                          4
+
+
+
+
+(Dedicated Short Range Communication or LTE-V) and able to                  the stop line, which is determined by the predicted vehicle
+access the traffic information by communicating with the Road               queue discharged time 𝑇𝑇𝑞𝑞 , i.e., 𝑇𝑇𝑝𝑝 = 𝑇𝑇𝑞𝑞 . This constraint is
+Side Unit (RSU) of the intersection within the communication                intended to improve traffic throughput. Operational constraints
+range D. Since this paper focuses on the EAD strategy design                are introduced in (6) to ensure overall safe and efficient traffic
+with the presence of vehicle queue at the intersection, we                  flow. First, the ego vehicle is expected to catch up with the lead
+assume that the traffic signal is a red indication when ego                 vehicle at the end when 𝑡𝑡 = 𝑇𝑇𝑝𝑝 . That is, the vehicle needs to
+vehicle enters the communication range. The moment that the                 drive to the desired distance 𝐷𝐷 at the moment 𝑇𝑇𝑝𝑝 with desired
+ego vehicle entering is defined as the initialization of the system         speed 𝑣𝑣𝑑𝑑𝑑𝑑𝑑𝑑 . Second, the ego vehicle also needs to keep a safe
+(𝑡𝑡 = 0). 𝑑𝑑(𝑡𝑡) is the travel distance of the ego vehicle, and 𝑑𝑑𝑞𝑞 (𝑡𝑡)   distance 𝑑𝑑𝑠𝑠𝑠𝑠𝑠𝑠𝑠𝑠 to its preceding vehicle, i.e., the last vehicle of
+is the distance from the last vehicle of the queue to the stop line.        the queue. Third, the vehicle should meet the road lowest and
+𝑑𝑑𝑠𝑠𝑠𝑠𝑠𝑠𝑠𝑠 is a pre-defined minimum inter-vehicle distance, which is        highest speed limits, i.e., 𝑣𝑣𝑚𝑚𝑚𝑚𝑚𝑚 and 𝑣𝑣𝑚𝑚𝑚𝑚𝑚𝑚 . Fourth, the ego
+used to prevent possible rear-end collision between the ego                 vehicle acceleration is constrained to meet the driving comfort
+vehicle and the vehicle in front.                                           requirement. On one hand, the acceleration 𝑎𝑎 is subject to
+    The energy-efficient control problem of the EEAC strategy               driving comfort constraints, i.e., the maximum braking
+is formulated as shown in (5) and (6), whose objective is to                deceleration 𝑎𝑎𝑚𝑚𝑚𝑚𝑚𝑚 < 0 and driving acceleration 𝑎𝑎𝑚𝑚𝑚𝑚𝑚𝑚 ≥ 0. On
+minimize the total vehicle energy consumption for driving                   the other hand, the jerk is also limited for ride comfort jerk 𝑎𝑎𝐽𝐽 .
+through a signalized intersection.
+                                                    𝑇𝑇𝑝𝑝
+                                                                            Finally, the control force is subject to physical limits 𝑢𝑢𝑚𝑚𝑚𝑚𝑚𝑚 < 0
+            Minimize       𝐽𝐽(𝑢𝑢(𝑡𝑡), 𝑥𝑥(𝑡𝑡)) = � 𝑃𝑃𝑏𝑏 𝑑𝑑𝑑𝑑          (5)    and 𝑢𝑢𝑚𝑚𝑚𝑚𝑚𝑚 ≥ 0, which are the maximum propulsion and braking
+                𝒖𝒖∈𝑼𝑼                             0                         force, respectively.
+s.t
+                                                                            C. Control Framework
+                      𝑑𝑑(0) = 0, 𝑣𝑣(0) = 𝑣𝑣𝑠𝑠
+                   𝑑𝑑�𝑇𝑇𝑝𝑝 � = 𝐷𝐷, 𝑣𝑣�𝑇𝑇𝑝𝑝 � = 𝑣𝑣𝑑𝑑𝑑𝑑𝑑𝑑                        The whole control framework for solving the optimal control
+                 [𝐷𝐷 − 𝑑𝑑(𝑡𝑡)] − 𝑑𝑑𝑞𝑞 (𝑡𝑡) ≥ 𝑑𝑑𝑠𝑠𝑠𝑠𝑠𝑠𝑠𝑠                     problem in (5) and (6) is shown in Fig. 5, which is composed of
+                                                                            queue discharge prediction, long-term optimization, and local
+                      𝑢𝑢𝑚𝑚𝑚𝑚𝑚𝑚 ≤ 𝑢𝑢(𝑡𝑡) ≤ 𝑢𝑢𝑚𝑚𝑚𝑚𝑚𝑚                   (6)
+                                                                            adaptation. The queue discharge prediction part predicts the
+                      𝑣𝑣𝑚𝑚𝑚𝑚𝑚𝑚 ≤ 𝑣𝑣(𝑡𝑡) ≤ 𝑣𝑣𝑚𝑚𝑚𝑚𝑚𝑚
+                                                                            discharge time of the vehicle queue after the traffic signal turns
+                      𝑎𝑎𝑚𝑚𝑚𝑚𝑚𝑚 ≤ 𝑎𝑎(𝑡𝑡) ≤ 𝑎𝑎𝑚𝑚𝑚𝑚𝑚𝑚
+                                                                            to green indication, which is treated as the first constraint in (6)
+                               𝑎𝑎̇ (𝑡𝑡) ≤ 𝑎𝑎𝐽𝐽
+                                                                            as mentioned in the last subsection. DP is used in the upper-
+                      𝑥𝑥̇ (𝑡𝑡) = 𝑓𝑓(𝑢𝑢(𝑡𝑡), 𝑥𝑥(𝑡𝑡))                         stage to solve the energy-efficient control problem and derive
+where 𝑇𝑇𝑝𝑝 is the moment when the ego vehicle drives through                the globally optimized control trajectories.
+
+
+
+
+Fig. 5. The framework of the EEAC strategy.
+> REPLACE THIS LINE WITH YOUR PAPER IDENTIFICATION NUMBER (DOUBLE-CLICK HERE TO EDIT) <                                                                           5
+
+   However, the DP cannot account for unforeseen disturbances,
+                                                                                                            𝑑𝑑𝑛𝑛𝑣𝑣 (𝑡𝑡) = 𝑑𝑑𝑛𝑛𝑣𝑣 (0)                         (10)
+for example, the prediction errors. Rear-end collision may
+occur if we just follow the derived optimal control rules. Thus,               Otherwise, the distance of the 𝑛𝑛𝑣𝑣 th vehicle to the stop line is
+in the lower-stage, an online LTV-MPC is proposed to follow                  calculated by (11),
+the optimal speed derived from the upper-stage over a smaller
+time step while accounting for unforeseen disturbances.                                      𝑑𝑑𝑛𝑛𝑣𝑣 (𝑡𝑡) = 𝑑𝑑𝑛𝑛𝑣𝑣 (0) − � 𝑣𝑣𝑛𝑛𝑣𝑣 (𝑡𝑡)𝑑𝑑𝑑𝑑                    (11)
+
+    III. QUEUE DISCHARGE PREDICTION AT INTERSECTION                          Thus, the vehicle queue length 𝑑𝑑𝑞𝑞 (𝑡𝑡) is determined by the
+                                                                             movement of the final 𝑛𝑛𝑣𝑣 th vehicle, that is 𝑑𝑑𝑞𝑞 (𝑡𝑡) = 𝑑𝑑𝑛𝑛𝑣𝑣 (𝑡𝑡).
+   This section will formulate a vehicle queue discharge
+prediction method which is used for predicting the time of                   Besides, when the ego vehicle has not passed through the
+queue dispersion at the intersection. The ego vehicle will                   intersection (i.e., 𝑑𝑑𝑛𝑛𝑣𝑣 (𝑡𝑡) ≤ 𝑑𝑑𝑛𝑛𝑣𝑣 (0) ), the duration of the 𝑛𝑛𝑣𝑣 th
+communicate with the RSU to access the SPaT and speed limits                 vehicle 𝑇𝑇𝑛𝑛𝑣𝑣 approaching the stop line can be evaluated by (12),
+of the road. It is assumed that all vehicles can pass through the            𝑇𝑇𝑛𝑛𝑣𝑣 =                                                                        (12)
+intersection within a green signal, thus, only the traffic signal
+transition time 𝑡𝑡𝑠𝑠 (from red to green) is required. Since not
+every vehicle is equipped with a V2I device, the ego vehicle                 ⎧                     𝑛𝑛𝑣𝑣            �2𝑎𝑎𝑑𝑑 𝑑𝑑𝑛𝑛𝑣𝑣 (0)                          2
+                                                                                                                                                            𝑣𝑣𝑚𝑚𝑚𝑚𝑚𝑚
+                                                                             ⎪
+                                                                             ⎪          𝑡𝑡𝑠𝑠 + �          𝜅𝜅𝑗𝑗 +                        𝑖𝑖𝑖𝑖 𝑑𝑑𝑛𝑛𝑣𝑣 (0) ≤
+cannot get access to the locations and speeds of the vehicles in                               𝑗𝑗=1                      𝑎𝑎𝑑𝑑                                2𝑎𝑎𝑑𝑑
+the queue. However, the RSU will provide the number of
+                                                                             ⎨                                      𝑣𝑣 2
+vehicles for the queue (𝑛𝑛𝑣𝑣 ) by using in-ground loop detectors                    𝑛𝑛𝑣𝑣    𝑣𝑣     𝑑𝑑𝑛𝑛𝑣𝑣 (0) − 𝑚𝑚𝑚𝑚𝑚𝑚
+                                                                             ⎪
+                                                                             ⎪𝑡𝑡 + � 𝜅𝜅 + 𝑚𝑚𝑚𝑚𝑚𝑚 +                   2𝑎𝑎𝑑𝑑
+[37]. To achieve accurate detection at the intersection segment,                𝑠𝑠       𝑗𝑗                                                 𝑜𝑜𝑜𝑜ℎ𝑒𝑒𝑒𝑒𝑒𝑒𝑒𝑒𝑒𝑒𝑒𝑒
+                                                                             ⎩      𝑗𝑗=1      𝑎𝑎𝑑𝑑         𝑣𝑣𝑚𝑚𝑚𝑚𝑚𝑚
+the in-ground loop detectors are deployed at both the entrance
+and stop line of the intersection segment.                                      Finally, the anticipated duration of the vehicle queue
+   As shown in Fig. 4, supposing that the vehicle queue at the               approaching the stop line 𝑇𝑇𝑞𝑞 is determined by the last 𝑛𝑛𝑣𝑣 th
+intersection is composed of 𝑛𝑛𝑣𝑣 heterogeneous vehicles, which               vehicle, i.e., 𝑇𝑇𝑞𝑞 = 𝑇𝑇𝑛𝑛𝑣𝑣 . The predicted vehicle queue discharge
+are indexed from 1 to 𝑛𝑛𝑣𝑣 . Then, the initial distance from the rear        time 𝑇𝑇𝑞𝑞 is a fixed value, which will be utilized to determine the
+end of the 𝑛𝑛𝑣𝑣 th vehicle to the stop line is defined as 𝑑𝑑𝑛𝑛𝑣𝑣 (0) and     total number of time steps in the upper-stage of EEAC strategy.
+calculated by (7),                                                           The predicted pass through speed of the last vehicle in the queue
+                                    𝑛𝑛𝑣𝑣                                     is also used as the desired speed 𝑣𝑣𝑑𝑑𝑑𝑑𝑑𝑑 in the upper-stage
+                    𝑑𝑑𝑛𝑛𝑣𝑣 (0) = ��𝐿𝐿𝑗𝑗 + 𝐻𝐻𝑗𝑗 �                      (7)    optimization.
+                                    𝑗𝑗=1
+
+where 𝐻𝐻𝑗𝑗 is the standstill spacing of the 𝑗𝑗th vehicle, and 𝐻𝐻1                         IV. THE HIERARCHICAL EEAC STRATEGY
+represents the space between the first vehicle and the stop line.               To generate the energy-efficient speed trajectory, a temporal-
+𝐿𝐿𝑗𝑗 is the length of the 𝑗𝑗th vehicle. Thus, the maximum queue              domain optimal control problem is formulated in Section II.
+length occurs at the moment 𝑡𝑡 = 0 , which is equal to the                   This section will present the hierarchical EEAC strategy, where
+distance of the 𝑛𝑛𝑣𝑣 th vehicle to stop line, i.e., 𝑑𝑑𝑞𝑞 (0) = 𝑑𝑑𝑛𝑛𝑣𝑣 (0).   the upper-stage uses DP to calculate the global optimal control
+                                                                             for long-term energy-efficient driving and the lower-stage
+The movement of the preceding vehicles is predicted through
+                                                                             deploys LTV-MPC to derive the feasible actions for safe local
+                           𝑣𝑣𝚥𝚥̇ (𝑡𝑡) = 𝑎𝑎𝑗𝑗 (𝑡𝑡)                    (8)     adaptation.
+   For computational efficiency of the prediction, we simply                 A. Long-Term Optimization
+assume that all the vehicles in the queue follow an identical                   The upper-stage of the EEAC strategy uses DP to optimize
+constant acceleration (until 𝑣𝑣𝑚𝑚𝑚𝑚𝑚𝑚 is reached), when the traffic          the trajectory of vehicle traction force. Since DP calculates the
+signal turns to green indication. A first-order lag relation is              optimal solutions by breaking the problem into simpler sub-
+introduced to represent the dynamic response performance, i.e.,              problems, the whole optimization problem in (5) is discretized
+                     𝜏𝜏𝑗𝑗 𝑎𝑎𝚥𝚥̇ (𝑡𝑡) + 𝑎𝑎𝑗𝑗 (𝑡𝑡) = 𝑎𝑎𝑑𝑑              (9)     in the time-domain and rewritten in a discrete form with the
+                                                                             time step ∆𝑡𝑡𝐷𝐷 . Since the time step is small, the vehicle traction
+where 𝑎𝑎𝑑𝑑 is the desired acceleration, which equates to half of
+                                                                             force of each sub-problem is assumed to be constant.
+the maximum comfort acceleration. 𝜏𝜏𝑗𝑗 is the time constant of
+                                                                                The states and control variables of the optimal problem
+the response. In addition, a delay coefficient 𝜅𝜅𝑗𝑗 is introduced to         should be determined first. As modeled in Section II, the
+represent the delay caused by the response of the driver when                vehicle travel distance and speed are selected as the state 𝑥𝑥. The
+the vehicle is starting.                                                     vehicle control force is selected as the control variable, and
+   Thus, the position of each vehicle in the queue is calculated             denoted by 𝑢𝑢 = [𝑢𝑢(0) ⋯ 𝑢𝑢(𝑁𝑁𝐷𝐷 − 1)]𝑇𝑇 . 𝑁𝑁𝐷𝐷 is the total number
+from two cases. When the traffic signal is red or its preceding              of time steps, which is determined by the queue discharge time
+                                               𝑛𝑛𝑣𝑣
+vehicle have not started (i.e., 𝑡𝑡 < 𝑡𝑡𝑠𝑠 + ∑𝑗𝑗=1    𝜅𝜅𝑗𝑗 ), the 𝑛𝑛𝑣𝑣 th                       𝑇𝑇  𝑞𝑞
+                                                                             𝑇𝑇𝑞𝑞 , i.e., 𝑁𝑁𝐷𝐷 = ∆𝑡𝑡 + 1. Besides, the state and control variables
+vehicle is keeping standing, i.e.,                                                                  𝐷𝐷
+                                                                             are quantized for DP calculation as shown in Table I.
+> REPLACE THIS LINE WITH YOUR PAPER IDENTIFICATION NUMBER (DOUBLE-CLICK HERE TO EDIT) <                                                                                                    6
+
+                                      TABLE I                                                        Equation (18) shows the control problem formulation of
+                       GRIDS OF STATE AND CONTROL VARIABLES                                       MPC for the local adaptation. The first term is to minimize the
+                               Variable                                Grid                       vehicle speed and position tracking errors, and the second term
+                          Speed 𝑣𝑣 (𝑚𝑚 ⋅ 𝑠𝑠 −1 )             [𝑣𝑣𝑚𝑚𝑚𝑚𝑚𝑚 : 0.1: 𝑣𝑣𝑚𝑚𝑚𝑚𝑚𝑚 ]          considers the vehicle driving comfort by minimizing the
+        State
+                       Travel distance 𝑑𝑑 (𝑚𝑚)                    [0: 0.2: 𝐷𝐷]                    increment of the traction forces.
+    Control             Traction force 𝑢𝑢 (𝑁𝑁)               [𝑢𝑢𝑚𝑚𝑚𝑚𝑚𝑚 : 15: 𝑢𝑢𝑚𝑚𝑚𝑚𝑚𝑚 ]            Minimize 𝐽𝐽𝑀𝑀 (𝑢𝑢𝑀𝑀 | 𝑘𝑘) =                               (18)
+                                                                                                     𝑢𝑢𝑀𝑀 ∈𝑼𝑼
+                                                                                                                  𝑁𝑁𝑃𝑃                            𝑁𝑁𝑐𝑐 −1
+   Thus, the global optimal problem is indexed by 𝑘𝑘 as shown
+in (13),                                                                                                          �‖𝑥𝑥�(𝑘𝑘 + 𝑖𝑖|𝑘𝑘)‖2𝑄𝑄 + � ‖∆𝑢𝑢(𝑘𝑘 + 𝑗𝑗|𝑘𝑘)‖2𝑅𝑅
+                                                                                                                  𝑖𝑖=1                             𝑗𝑗=1
+Minimize              𝐽𝐽𝐷𝐷 (𝑢𝑢𝐷𝐷 , 𝑥𝑥) =                                                   (13)
+   𝑢𝑢𝐷𝐷 ∈𝑼𝑼                                                                                       s.t.
+    𝑁𝑁𝐷𝐷
+                                                                                                                 𝑢𝑢𝑚𝑚𝑚𝑚𝑚𝑚 (𝑘𝑘 + 𝑗𝑗) ≤ 𝑢𝑢𝑀𝑀 (𝑘𝑘 + 𝑗𝑗) ≤ 𝑢𝑢𝑚𝑚𝑚𝑚𝑚𝑚 (𝑘𝑘 + 𝑗𝑗)
+   � 𝑃𝑃𝑏𝑏 (𝑘𝑘) ∆𝑡𝑡𝐷𝐷 + 𝛼𝛼1 (𝑣𝑣(𝑁𝑁𝐷𝐷 ) − 𝑣𝑣𝑑𝑑𝑑𝑑𝑑𝑑 )2 + 𝛼𝛼2 (𝑑𝑑(𝑁𝑁𝐷𝐷 ) − 𝐷𝐷)2                                     [𝐷𝐷 − 𝑑𝑑(𝑘𝑘 + 𝑗𝑗)] − 𝑑𝑑𝑞𝑞𝑟𝑟 (𝑘𝑘 + 𝑗𝑗) ≥ 𝑑𝑑𝑠𝑠𝑠𝑠𝑠𝑠𝑠𝑠 (𝑘𝑘 + 𝑗𝑗)
+   𝑘𝑘=1
+                                                                                                                       𝑥𝑥̇ (𝑘𝑘 + 𝑗𝑗) = 𝑓𝑓�𝑢𝑢(𝑘𝑘 + 𝑗𝑗), 𝑥𝑥(𝑘𝑘 + 𝑗𝑗)�
+s. t.
+                           𝑢𝑢𝑚𝑚𝑚𝑚𝑚𝑚 (𝑘𝑘) ≤ 𝑢𝑢𝐷𝐷 (𝑘𝑘) ≤ 𝑢𝑢𝑚𝑚𝑚𝑚𝑚𝑚 (𝑘𝑘)                              where 𝑥𝑥� is the tracking error for ego vehicle, i.e., 𝑥𝑥� =
+                            𝑣𝑣𝑚𝑚𝑚𝑚𝑚𝑚 (𝑘𝑘) ≤ 𝑣𝑣(𝑘𝑘) ≤ 𝑣𝑣𝑚𝑚𝑚𝑚𝑚𝑚 (𝑘𝑘)                                [𝑑𝑑 − 𝑑𝑑𝑟𝑟𝑟𝑟𝑟𝑟 𝑣𝑣 − 𝑣𝑣𝑟𝑟𝑟𝑟𝑟𝑟 ]𝑇𝑇 . 𝑑𝑑𝑟𝑟𝑟𝑟𝑟𝑟 and 𝑣𝑣𝑟𝑟𝑟𝑟𝑟𝑟 are the reference vehicle
+                                 𝑥𝑥̇ (𝑘𝑘) = 𝑓𝑓�𝑢𝑢(𝑘𝑘), 𝑥𝑥(𝑘𝑘)�                                    position and speed trajectory, respectively, which are derived
+                                                                                                  from the upper-stage long-term optimization. 𝑁𝑁𝑝𝑝 and 𝑁𝑁𝑐𝑐 are the
+   Even we made the constraints of the terminal state in (6) for
+improving traffic throughput, the terminal conditions of the                                      prediction and control horizon for the MPC, respectively. 𝑑𝑑𝑞𝑞𝑟𝑟 is
+distance and velocity have been relaxed by converting them to                                     the actual vehicle queue length, (𝑢𝑢𝑀𝑀 |𝑘𝑘) represents the derived
+soft constraints and merged into the objective function as (13),                                  control variable of MPC at k moment, Q and R are the weighting
+with 𝛼𝛼1 and 𝛼𝛼2 two weighting factors for the latter two terms.                                  factor matrix.
+In addition, denote the transitional cost-to-go function from 𝑘𝑘                                     In addition, a proper inter-vehicle distance between the ego
+step to 𝑘𝑘 + 1 step 𝐿𝐿�𝑢𝑢𝐷𝐷 (𝑘𝑘), 𝑥𝑥(𝑘𝑘)� and the penalty function for                            vehicle and its preceding is designed to avoid the possible rear-
+                                                                                                  end collision [39] and defined in (19),
+the terminal states 𝐺𝐺𝑁𝑁 (𝑥𝑥(𝑁𝑁𝐷𝐷 )), i.e.,
+                                                                                                                                                                    𝑣𝑣 2 (𝑘𝑘 + 𝑗𝑗)
+                        𝐿𝐿�𝑢𝑢𝐷𝐷 (𝑘𝑘), 𝑥𝑥(𝑘𝑘)� = 𝑃𝑃𝑏𝑏 (𝑘𝑘)∆𝑡𝑡𝐷𝐷                             (14)          𝑑𝑑𝑠𝑠𝑠𝑠𝑠𝑠𝑠𝑠 (𝑘𝑘 + 𝑗𝑗) = 𝐻𝐻0 + 𝜆𝜆 �𝑣𝑣(𝑘𝑘 + 𝑗𝑗)𝛥𝛥𝛥𝛥𝑀𝑀 +                       �   (19)
+                                                                                                                                                                     2|𝑎𝑎𝑏𝑏𝑏𝑏𝑏𝑏𝑏𝑏 |
+  𝐺𝐺𝑁𝑁 �𝑥𝑥(𝑁𝑁𝐷𝐷 )� = 𝛼𝛼1 (𝑣𝑣(𝑁𝑁𝐷𝐷 ) − 𝑣𝑣𝑑𝑑𝑑𝑑𝑑𝑑 )2 + 𝛼𝛼2 (𝑑𝑑(𝑁𝑁𝐷𝐷 ) − 𝐷𝐷)2 (15)                    where the first term 𝐻𝐻0 is a “static gap” and determines the
+                                                                                                  minimum gap when the vehicle is stopped, and the second term
+   The formulated global optimal problem is solved recursively                                    is a “dynamic gap” providing an extra safe gap with increased
+by following the Bellman Principle [38].                                                          speed. 𝜆𝜆 ≥ 1 is a margin for driving safety concerns. 𝑎𝑎𝑏𝑏𝑏𝑏𝑏𝑏𝑏𝑏 is
+𝑁𝑁𝐷𝐷 − 1 step:                                                                                    the vehicle maximum braking deceleration, ∆𝑡𝑡𝑀𝑀 is the time step
+𝐽𝐽𝑁𝑁∗ 𝐷𝐷 −1 �𝑥𝑥(𝑁𝑁𝐷𝐷 − 1)� =                                                               (16)   of MPC controller, and 𝑣𝑣𝑝𝑝 (𝑘𝑘) is the speed of the preceding
+                                                                                                  vehicle, which is measured by the equipped radar in the ego
+           min [𝐿𝐿�𝑢𝑢𝐷𝐷 (𝑁𝑁𝐷𝐷 − 1), 𝑥𝑥(𝑁𝑁𝐷𝐷 − 1)� + 𝐺𝐺𝑁𝑁 (𝑥𝑥(𝑁𝑁𝐷𝐷 ))]                             vehicle. It should be noted that the safety distance is generally
+           𝑢𝑢𝐷𝐷 ∈𝑼𝑼
+                                                                                                  less than the detectable distance of the vehicle radar, thus the
+𝑘𝑘 step:
+                                                                                                  rear-end collision avoidance control is enabled when the
+   𝐽𝐽𝑘𝑘∗ �𝑥𝑥(𝑘𝑘)� = min [𝐿𝐿�𝑢𝑢𝐷𝐷 (𝑘𝑘), 𝑥𝑥(𝑘𝑘)� + 𝐽𝐽𝑘𝑘+1
+                                                   ∗
+                                                        (𝑥𝑥(𝑘𝑘 + 1))] (17)                        preceding vehicle is detected.
+                    𝑢𝑢 ∈𝑼𝑼𝐷𝐷
+                                                                                                     The MPC problem in (18) is solved in three steps:
+where 𝐽𝐽𝑘𝑘∗ �𝑥𝑥(𝑘𝑘)� is the minimum cost-to-go value at the moment                                1) State Prediction
+𝑘𝑘. Through the backward calculation, the optimal control law                                        To reduce the computational burden, we employ the
+can be obtained.                                                                                  approximate linearization method to transform the nonlinear
+                                                                                                  time-varying vehicle longitudinal dynamics to a linear time-
+B. Local Adaptation
+                                                                                                  varying (LTV) system [40]. Then, the vehicle state error model
+   If no disturbances emerge, the ego vehicle could achieve                                       is obtained,
+efficient and safe driving by following the optimal solution
+derived in the upper-stage. However, the reference speed                                                                    0             1                           0
+cannot be perfectly tracked, and the prediction error for the                                               𝑥𝑥�̇ (𝑡𝑡) = �         𝐶𝐶𝐷𝐷 𝐴𝐴𝐴𝐴𝑣𝑣𝑟𝑟𝑟𝑟𝑟𝑟 (𝑡𝑡)� 𝑥𝑥�(𝑡𝑡) + � 1 � 𝑢𝑢�(𝑡𝑡)       (20)
+                                                                                                                            0   −
+queue discharge time is inevitable. The rear-end collision may                                                                             𝑚𝑚                        𝑚𝑚
+occur if implementing the optimal control solution directly.                                      where 𝑢𝑢�(𝑡𝑡) = 𝐹𝐹(𝑡𝑡) − 𝐹𝐹𝑟𝑟𝑟𝑟𝑟𝑟 (𝑡𝑡) , 𝐹𝐹𝑟𝑟𝑟𝑟𝑟𝑟 is the reference vehicle
+Thus, the lower-stage controller aims to develop an MPC-based                                     control force which is derived from the upper-stage
+controller for the ego vehicle to track the optimal vehicle speed                                 optimization. The LTV system (20) is discretized by the Euler
+trajectory while keeping a safe distance to its preceding vehicle.                                method, yielding
+> REPLACE THIS LINE WITH YOUR PAPER IDENTIFICATION NUMBER (DOUBLE-CLICK HERE TO EDIT) <                                                                                                                                             7
+
+𝑥𝑥�(𝑘𝑘 + 1) =                                                                                                           (21)      where 𝑎𝑎 is the vehicle acceleration, which is calculated by (26)
+                                                                                                                                                               𝑢𝑢𝑀𝑀 (𝑘𝑘 + 𝑖𝑖) − 𝐶𝐶𝑟𝑟 (𝑘𝑘 + 𝑖𝑖 − 1)
+                  1          Δ𝑡𝑡𝑀𝑀                              0                                                                              𝑎𝑎(𝑘𝑘 + 𝑖𝑖) =                                       (26)
+              �       𝐶𝐶𝐷𝐷 𝐴𝐴𝐴𝐴𝑣𝑣𝑟𝑟𝑟𝑟𝑟𝑟 (𝑘𝑘)Δ𝑡𝑡𝑀𝑀 � 𝑥𝑥�(𝑘𝑘) + �Δ𝑡𝑡𝑀𝑀 � 𝑢𝑢�(𝑘𝑘)                                                                                                 𝑚𝑚
+          0 1−                                                                                                                    where 𝐶𝐶𝑟𝑟 is the sum of resistance, i.e., rolling resistance, gravity
+                                   𝑚𝑚                           𝑚𝑚
+                                                                                                                                  resistance, and aerodynamic drag, 𝐶𝐶𝑟𝑟 (𝑘𝑘) = 𝑚𝑚𝑚𝑚𝑚𝑚𝑚𝑚𝑚𝑚𝑚𝑚𝑚𝑚 +
+where Δ𝑡𝑡𝑀𝑀 is the time step. In addition, the system output is                                                                   𝑚𝑚𝑚𝑚𝑚𝑚𝑚𝑚𝑚𝑚𝑚𝑚 + 0.5𝐶𝐶𝐷𝐷 𝐴𝐴𝐴𝐴𝑣𝑣 2 (𝑘𝑘).
+defined as the system states, i.e., 𝑦𝑦�(𝑘𝑘 + 1) = 𝐶𝐶𝑥𝑥�(𝑘𝑘 + 1), where                                                               Combining the (19), (25), and (26), the collision avoidance
+𝐶𝐶 is the coefficient matrix.                                                                                                     constraint is converted to
+   Denote a state prediction matrix                                                                                                                        (Δ𝑡𝑡 )2
+                                                                                                                                                          ⎡ 𝑀𝑀         ⋯            0    ⎤
+                                              𝑥𝑥�(𝑖𝑖|𝑘𝑘)                                                                                                  ⎢ 𝑚𝑚                           ⎥
+                        𝜍𝜍(𝑖𝑖|𝑘𝑘) = �                     �                    (22)                                                          𝐷𝐷𝑠𝑠𝑠𝑠𝑠𝑠𝑠𝑠 ≥ ⎢ ⋮      ⋱            ⋮                  𝑈𝑈𝑀𝑀 (𝑘𝑘) +
+                                          𝑢𝑢�(𝑖𝑖 − 1|𝑘𝑘)                                                                                                                                 ⎥
+                                                                                                                                                          ⎢              (𝑁𝑁𝑐𝑐 Δ𝑡𝑡𝑀𝑀 )2 ⎥
+where 𝑥𝑥�(𝑖𝑖|𝑘𝑘) represents the system i-step-ahead predicted error                                                                                       ⎣ 0      ⋯                     ⎦𝑁𝑁 ×𝑁𝑁
+                                                                                                                                                                               𝑚𝑚
+at the kth step. Substituting (21) into (22), the state-space model                                                                                                                         𝑐𝑐  𝑐𝑐
+
+                                                                                                                                                                                  𝐶𝐶𝑟𝑟 (𝑘𝑘 − 1) 2
+for state prediction is obtained                                                                                                        ⎡      𝑑𝑑(𝑘𝑘 − 1) − 𝑣𝑣(𝑘𝑘 − 1)Δ𝑡𝑡𝑀𝑀 −                     Δ𝑡𝑡𝑀𝑀       ⎤
+                                                                                                                                                                                         𝑚𝑚                                (27)
+                   𝑌𝑌�(𝑘𝑘) = 𝛤𝛤𝑘𝑘 𝜍𝜍(𝑘𝑘) + 𝛯𝛯𝑘𝑘 Δ𝑈𝑈      �(𝑘𝑘)                 (23)                                                     ⎢                                                                     ⎥
+                                                                                                                                        ⎢ 𝑑𝑑(𝑘𝑘 − 1) − 𝑣𝑣(𝑘𝑘 − 1)2Δ𝑡𝑡 − 𝐶𝐶𝑟𝑟 (𝑘𝑘 − 1) (2Δ𝑡𝑡 )2 ⎥
+with                                                                                                                                    ⎢                               𝑀𝑀
+                                                                                                                                                                                       𝑚𝑚             𝑀𝑀
+                                                                                                                                                                                                              ⎥
+           � 𝑘𝑘,1 𝜍𝜍(1|𝑘𝑘) ⋯ 𝐶𝐶
+                             � 𝑘𝑘,𝑁𝑁 𝜍𝜍(𝑁𝑁𝑐𝑐 |𝑘𝑘)                                      � 𝑘𝑘,𝑁𝑁 𝜍𝜍�𝑁𝑁𝑝𝑝 |𝑘𝑘��𝑇𝑇                          ⎢                             ⋮                                       ⎥
+𝑌𝑌�(𝑘𝑘) = �𝐶𝐶                                                                        ⋯ 𝐶𝐶                                                                                      𝐶𝐶𝑟𝑟 (𝑘𝑘 − 1)
+                                    𝑐𝑐                                                        𝑝𝑝                       1×𝑁𝑁𝑝𝑝           ⎢                                                                   2 ⎥
+                                                                                                                                                                                               (𝑁𝑁𝑐𝑐 Δ𝑡𝑡𝑀𝑀 )
+                                                  𝑁𝑁                            𝑁𝑁 𝑇𝑇                                                   ⎣𝑑𝑑(𝑘𝑘 − 1) − 𝑣𝑣(𝑘𝑘 − 1)𝑁𝑁𝑐𝑐 Δ𝑡𝑡𝑀𝑀 −           𝑚𝑚                     ⎦𝑁𝑁 ×1
+𝛤𝛤𝑘𝑘 = �𝐶𝐶̃𝑘𝑘,𝑖𝑖 𝐴𝐴̃𝑘𝑘,𝑖𝑖   ⋯         𝐶𝐶̃𝑘𝑘,𝑖𝑖 𝐴𝐴̃𝑘𝑘,𝑖𝑖𝑐𝑐   ⋯       𝐶𝐶̃𝑘𝑘,𝑖𝑖 𝐴𝐴̃𝑘𝑘,𝑖𝑖𝑝𝑝 �                                                                                                                        𝑐𝑐
+                                                                                         1×𝑁𝑁
+                                                                                            𝑝𝑝                                    with
+               𝐶𝐶̃𝑘𝑘,𝑖𝑖 𝐵𝐵�𝑘𝑘,𝑖𝑖                          0                                              0
+        ⎡                                                                   ⋯                                          ⎤            𝐷𝐷𝑠𝑠𝑠𝑠𝑠𝑠𝑠𝑠 = 𝐷𝐷 + 𝑑𝑑𝑞𝑞 (𝑘𝑘) − [𝑑𝑑𝑠𝑠𝑠𝑠𝑠𝑠𝑠𝑠 (𝑘𝑘) ⋯         𝑑𝑑𝑠𝑠𝑠𝑠𝑠𝑠𝑠𝑠 (𝑘𝑘 + 𝑁𝑁𝑐𝑐 − 1)]1×𝑁𝑁
+                                                                                                                                                                                                                        𝑇𝑇
+
+        ⎢ 𝑘𝑘,𝑖𝑖 𝐴𝐴̃𝑘𝑘,𝑖𝑖 𝐵𝐵�𝑘𝑘,𝑖𝑖
+             ̃
+            𝐶𝐶                                     𝐶𝐶̃𝑘𝑘,𝑖𝑖 𝐵𝐵�𝑘𝑘,𝑖𝑖        ⋯                            0             ⎥
+                                                                                                                                                                                                                            𝑐𝑐
+
+
+        ⎢              ⋮                                   ⋮                ⋱                            ⋮             ⎥          3) LTV-MPC Solving
+ 𝛯𝛯𝑘𝑘 = ⎢ ̃ ̃ 𝑁𝑁𝑐𝑐 �
+            𝐶𝐶𝑘𝑘,𝑖𝑖 𝐴𝐴𝑘𝑘,𝑖𝑖 𝐵𝐵𝑘𝑘,𝑖𝑖
+                                                        𝑁𝑁 −1
+                                            𝐶𝐶̃𝑘𝑘,𝑖𝑖 𝐴𝐴̃𝑘𝑘,𝑖𝑖𝑐𝑐 𝐵𝐵�𝑘𝑘,𝑖𝑖    ⋯               𝐶𝐶̃𝑘𝑘,𝑖𝑖 𝐴𝐴̃𝑘𝑘,𝑖𝑖 𝐵𝐵�𝑘𝑘,𝑖𝑖 ⎥              In this paper, the local adaptation control problem in (18) is
+        ⎢                                                  ⋮                ⋱                            ⋮             ⎥          solved using quadratic programming (QP), and the objective
+                       ⋮
+        ⎢                                               𝑁𝑁 −2               ⋯                     𝑁𝑁 −𝑁𝑁 −1
+                                                                                      𝐶𝐶̃𝑘𝑘,𝑖𝑖 𝐴𝐴̃𝑘𝑘,𝑖𝑖𝑝𝑝 𝑐𝑐 𝐵𝐵�𝑘𝑘,𝑖𝑖 ⎥
+           ̃      ̃ 𝑁𝑁𝑝𝑝 −1
+                                            𝐶𝐶̃𝑘𝑘,𝑖𝑖 𝐴𝐴̃𝑘𝑘,𝑖𝑖𝑝𝑝 𝐵𝐵�𝑘𝑘,𝑖𝑖                                                          function and constraints are both converted to the standard QP
+        ⎣ 𝑘𝑘,𝑖𝑖 𝑘𝑘,𝑖𝑖 𝐵𝐵�𝑘𝑘,𝑖𝑖
+          𝐶𝐶    𝐴𝐴                                                                                                     ⎦𝑁𝑁 ×𝑁𝑁
+                                                                                                                       𝑝𝑝    𝑐𝑐   form [41]. Then, the control problem is converted to
+Δ𝑈𝑈�(𝑘𝑘) = [Δ𝑢𝑢�(𝑘𝑘|𝑘𝑘) Δ𝑢𝑢�(𝑘𝑘 + 1|𝑘𝑘) ⋯ Δ𝑢𝑢�(𝑘𝑘 + 𝑁𝑁𝑐𝑐 |𝑘𝑘)]1×𝑁𝑁
+                                                              𝑇𝑇
+                                                                  𝑐𝑐                                                                       �|𝑘𝑘� =
+                                                                                                                                   𝐽𝐽𝑀𝑀 �𝛥𝛥𝑈𝑈                                                  (28)
+            1              Δ𝑡𝑡𝑀𝑀                  0
+                    𝐶𝐶 𝐴𝐴𝐴𝐴𝑣𝑣𝑟𝑟𝑟𝑟𝑟𝑟 (𝑖𝑖|𝑘𝑘)Δ𝑡𝑡𝑀𝑀 Δ𝑡𝑡𝑀𝑀                                                                              1 𝛥𝛥𝑈𝑈
+                                                                                                                                        �(𝑘𝑘)𝑇𝑇 2(𝛯𝛯𝑘𝑘𝑇𝑇 𝑄𝑄𝛯𝛯𝑘𝑘 + 𝑅𝑅)         0� �∆𝑈𝑈
+                                                                                                                                                                                              𝑇𝑇
+                                                                                                                                                                                   �(𝑘𝑘)𝑇𝑇 2𝐸𝐸𝑘𝑘𝑇𝑇 𝑄𝑄𝛯𝛯𝑘𝑘 ∆𝑈𝑈   𝑇𝑇
+                                                                                                                                                                                                             � 𝑇𝑇              𝑇𝑇
+𝐴𝐴̃𝑘𝑘,𝑖𝑖 = �0 1 − 𝐷𝐷                                   �                                                                              �        ��                                         � �            � � (𝑘𝑘) �
+                                𝑚𝑚                𝑚𝑚                                                                                2      0               0                  0       0          0            0
+            0                0                    1
+              Δ𝑡𝑡𝑀𝑀     𝑇𝑇
+                             ̃           1 0 0                                                                                    s.t
+ �
+𝐵𝐵𝑘𝑘,𝑖𝑖 = �0          1� , 𝐶𝐶𝑘𝑘,𝑖𝑖 = �            �
+               𝑚𝑚                        0 1 0                                                                                                                        𝑥𝑥(0) = [0 𝑣𝑣𝑠𝑠 ]𝑇𝑇
+where 𝑌𝑌� (𝑘𝑘) and Δ𝑈𝑈
+                     �(𝑘𝑘) are output and control increments of                                                                                          1 ⋯ 0
+                                                                                                                                         𝑈𝑈𝑚𝑚𝑚𝑚𝑚𝑚 ≤ �⋯ ⋱ ⋯�                 Δ𝑈𝑈�(𝑘𝑘) + 1𝑁𝑁 𝑢𝑢𝑀𝑀 (𝑘𝑘 − 1) ≤ 𝑈𝑈𝑚𝑚𝑚𝑚𝑚𝑚
+the prediction model, respectively. 𝜍𝜍(𝑘𝑘) is the state variable at                                                                                                                              𝑐𝑐
+                                                                                                                                                         1 ⋯ 1 𝑁𝑁𝑐𝑐 ×𝑁𝑁𝑐𝑐
+the 𝑘𝑘th step. Besides, since 𝑁𝑁𝑝𝑝 ≥ 𝑁𝑁𝑐𝑐 , the control variable                                                                                               (Δ𝑡𝑡 )2
+beyond 𝑁𝑁𝑐𝑐 is always the last control variable of 𝑁𝑁𝑝𝑝 .                                                                                                     ⎡ 𝑀𝑀       ⋯            0         ⎤
+                                                                                                                                                              ⎢ 𝑚𝑚                              ⎥
+2) Constraints Conversion                                                                                                                        𝐷𝐷𝑠𝑠𝑠𝑠𝑠𝑠𝑠𝑠 ≥ ⎢ ⋮         ⋱           ⋮         ⎥          𝑈𝑈𝑀𝑀 (𝑘𝑘) +
+                                                                                                                                                                               (𝑁𝑁𝑐𝑐 Δ𝑡𝑡𝑀𝑀 ) ⎥2
+   The solution of the proposed LTV-MPC is the control                                                                                                        ⎢
+increment. Thus, the subsection will convert the constraints to                                                                                               ⎣ 0        ⋯
+                                                                                                                                                                                     𝑚𝑚         ⎦𝑁𝑁 ×𝑁𝑁
+                                                                                                                                                                                                    𝑐𝑐  𝑐𝑐
+
+the form of control increment.                                                                                                                                                          𝐶𝐶𝑟𝑟 (𝑘𝑘 − 1) 2
+                                                                                                                                           ⎡      𝑑𝑑(𝑘𝑘 − 1) − 𝑣𝑣(𝑘𝑘 − 1)Δ𝑡𝑡𝑀𝑀 −                          Δ𝑡𝑡𝑀𝑀       ⎤
+   For the first constraint in (18) is converted to                                                                                        ⎢                                                  2𝑚𝑚                     ⎥
+                   𝑈𝑈𝑚𝑚𝑚𝑚𝑚𝑚 ≤ 𝑈𝑈𝑀𝑀 (𝑘𝑘) ≤ 𝑈𝑈𝑚𝑚𝑚𝑚𝑚𝑚            (24)                                                                         ⎢ 𝑑𝑑(𝑘𝑘 − 1) − 𝑣𝑣(𝑘𝑘 − 1)2Δ𝑡𝑡 − 𝐶𝐶𝑟𝑟 (𝑘𝑘 − 1) (2Δ𝑡𝑡 )2 ⎥
+                                                                                                                                                                              𝑀𝑀                              𝑀𝑀
+                                                                                                                                           ⎢                                               2𝑚𝑚                        ⎥
+with                                                                                                                                       ⎢                                ⋮                                         ⎥
+             1               ⋯ 0                                                                                                           ⎢                                         𝐶𝐶𝑟𝑟 (𝑘𝑘 − 1)                  2 ⎥
+                                                                                                                                                                                                       (𝑁𝑁𝑐𝑐 Δ𝑡𝑡𝑀𝑀 )
+𝑈𝑈𝑀𝑀 (𝑘𝑘) = �⋯               ⋱ ⋯�           �(𝑘𝑘) + 1𝑁𝑁 𝑢𝑢𝑀𝑀 (𝑘𝑘 − 1)
+                                           Δ𝑈𝑈         𝑐𝑐
+                                                                                                                                           ⎣𝑑𝑑(𝑘𝑘 − 1) − 𝑣𝑣(𝑘𝑘 − 1)𝑁𝑁𝑐𝑐 Δ𝑡𝑡𝑀𝑀 −            2𝑚𝑚                        ⎦𝑁𝑁 ×1
+                                                                                                                                                                                                                         𝑐𝑐
+             1               ⋯ 1 𝑁𝑁𝑐𝑐×𝑁𝑁𝑐𝑐                                                                                                                                            �𝑘𝑘∗ within the
+                                                                       𝑇𝑇                                                           A series of control variable increments Δ𝑈𝑈
+𝑈𝑈𝑚𝑚𝑚𝑚𝑚𝑚 = [𝑢𝑢𝑚𝑚𝑚𝑚𝑚𝑚 (𝑘𝑘) 𝑢𝑢𝑚𝑚𝑚𝑚𝑚𝑚 (𝑘𝑘 + 1) ⋯ 𝑢𝑢𝑚𝑚𝑚𝑚𝑚𝑚 (𝑘𝑘 + 𝑁𝑁𝑐𝑐 − 1)]1×𝑁𝑁
+                                                                          𝑇𝑇
+                                                                             𝑐𝑐
+                                                                                                                                  control horizon 𝑁𝑁𝑐𝑐 can be obtained by solving the QP problem
+𝑈𝑈𝑚𝑚𝑚𝑚𝑚𝑚 = [𝑢𝑢𝑚𝑚𝑚𝑚𝑚𝑚 (𝑘𝑘) 𝑢𝑢𝑚𝑚𝑚𝑚𝑚𝑚 (𝑘𝑘 + 1) ⋯ 𝑢𝑢𝑚𝑚𝑚𝑚𝑚𝑚 (𝑘𝑘 + 𝑁𝑁𝑐𝑐 − 1)]1×𝑁𝑁     𝑐𝑐                                                in every control period. Then, the resulted optimal control
+where 1𝑁𝑁𝑐𝑐 is a column vector with 𝑁𝑁𝑐𝑐 rows. 𝑈𝑈𝑚𝑚𝑚𝑚𝑚𝑚 and 𝑈𝑈𝑚𝑚𝑎𝑎𝑎𝑎 are                                                          variable for the first step of the prediction horizon 𝑁𝑁𝑃𝑃 is
+the minimum and maximum value set of control variable in 𝑁𝑁𝑐𝑐 .                                                                                                                           �𝑘𝑘∗
+                                                                                                                                        𝑢𝑢�∗ (𝑘𝑘) = 𝑢𝑢�(𝑘𝑘 − 1) + [𝐼𝐼𝑁𝑁𝑐𝑐 0 ⋯ 0]1×𝑁𝑁 Δ𝑈𝑈         (29)
+Moreover, in the prediction horizon, the relation between the                                                                                                                                              𝑐𝑐
+
+control variable and travel distance is                                                                                             Finally, the vehicle traction force is
+ 𝑑𝑑(𝑘𝑘 + 𝑖𝑖) =                                                      (25)                                                                             𝑢𝑢∗ (𝑘𝑘) = 𝑢𝑢�∗ (𝑘𝑘) + 𝐹𝐹𝑟𝑟𝑟𝑟𝑟𝑟 (𝑘𝑘)    (30)
+                                                                 2
+       𝑑𝑑(𝑘𝑘 + 𝑖𝑖 − 1) + 𝑣𝑣(𝑘𝑘 + 𝑖𝑖 − 1)Δ𝑡𝑡𝑀𝑀 + 0.5𝑎𝑎(𝑘𝑘 + 𝑖𝑖)Δ𝑡𝑡𝑀𝑀                                                               where 𝐹𝐹𝑟𝑟𝑟𝑟𝑟𝑟 are the reference vehicle control force which is
+> REPLACE THIS LINE WITH YOUR PAPER IDENTIFICATION NUMBER (DOUBLE-CLICK HERE TO EDIT) <                                                                                       8
+
+derived from the upper-stage optimization.                                                                                    TABLE III
+                                                                                                                         VEHICLE PARAMETERS
+                    V. SIMULATION AND RESULTS                                              Component                      Parameter                             Value
+                                                                                                                   Maximum power                      20.75 kW / -20.53 kW
+  To evaluate the performance of the proposed EEAC strategy,
+we conduct several simulations by using an open-source                                       Motor                 Maximum torque                    312.50 Nm / -311.50 Nm
+microscopic multi-modal traffic simulation, SUMO, on a PC                                                          Maximum speed                            1600 rpm
+with Intel Core i7-8700 @ 3.20GHz CPU and 16GB RAM.                                                                       Capacity                             140 Ah
+
+A. Simulation Setup                                                                      Li-ion Battery          Open circuit voltage                           360 V
+
+  In SUMO, we built the road section map using                                                                          Efficiency 𝜂𝜂𝑏𝑏                           0.9
+OpenStreetMap, and the Intelligent Diver Model (IDM) is                                                                    Mass 𝑚𝑚                             1421 kg
+employed as the car-following model to simulate the queue                                                               Front area 𝐴𝐴                          2.22 m2
+movement dynamics at an intersection. The IDM is a well-                                                  Aerodynamic drag coefficient 𝐶𝐶𝐷𝐷                       0.3
+accepted model for single-lane traffic flow, it can be used to                                                          Air density 𝜌𝜌                    1.206 kg·m-3
+describe the dynamic behavior of human-driven or autonomous
+                                                                                                           Rotational inertia coefficient 𝛿𝛿                    1.022
+vehicles [42]. It can be described by                                                       Vehicle
+                                                                                                           Rolling resistance coefficient 𝑓𝑓                    0.015
+                           𝑑𝑑𝑗𝑗̇ = 𝑣𝑣𝑗𝑗
+                                                                  2                                                     Tire radius 𝑟𝑟𝑤𝑤                       0.325 m
+              �                       𝑣𝑣𝑗𝑗 𝜛𝜛 𝑑𝑑 ∗                                (31)
+                  𝑣𝑣̇𝑗𝑗 = 𝑎𝑎max �1 − � ∗ � − � � �                                                                 Road gradient 𝜃𝜃                               0
+                                      𝑣𝑣      𝑑𝑑�𝑗𝑗
+                                                                                                                  Auxiliary power 𝑃𝑃𝑎𝑎                          300 W
+with
+                                                           �𝚥𝚥
+                                                      𝑣𝑣𝑗𝑗 𝑣𝑣
+                                                                                                              Acceleration of gravity 𝑔𝑔                       9.8 m·s-2
+                     𝑑𝑑 ∗ =𝐻𝐻𝑗𝑗 +𝑇𝑇ℎ,𝑗𝑗 𝑣𝑣𝑗𝑗 + 2�𝑎𝑎                 }
+                                                  𝑚𝑚𝑚𝑚𝑚𝑚 𝑎𝑎𝑚𝑚𝑚𝑚𝑚𝑚
+                                                                                                                             TABLE IV
+where 𝑑𝑑�𝚥𝚥 is the bumper-to-bumper inter-vehicle clearance of                                                          SIMULATION SCENARIOS
+the 𝑗𝑗th vehicle and preceding one, 𝑣𝑣�𝚥𝚥 is the velocity difference                                   Parameter                           Scenario A            Scenario B
+of the 𝑗𝑗th vehicle and preceding one. 𝑑𝑑 ∗ and 𝑣𝑣 ∗ are the desired                            Vehicles of queue nv                          10                        5
+inter-vehicle clearance and road speed limit, respectively. 𝑇𝑇ℎ,𝑗𝑗
+                                                                                                  Switching time ts                           28 s                    23 s
+is the 𝑗𝑗th vehicle safe headway, 𝜛𝜛 is acceleration exponent. In
+                                                                                              Communication range D                                     350 m
+this paper, we evaluate the proposed EEAC strategy in a
+stochastic traffic environment, thus the parameters 𝐻𝐻𝑗𝑗 , 𝑇𝑇ℎ,𝑗𝑗 ,                                  Initial speed vs                                 54 km·h-1
+𝑎𝑎𝑚𝑚𝑚𝑚𝑚𝑚 , and 𝑎𝑎𝑚𝑚𝑚𝑚𝑚𝑚 are initialized randomly. Table II shows the                            Minimum speed vmin                                    20 km·h-1
+parameter bounds used for the IDM model implemented in the                                      Maximum speed vmax                                    60 km·h-1
+stochastic traffic environment [43, 44].                                                         Fixed signal timing                                    60 s
+
+                                 TABLE II                                                B. Results and Discussion
+                             PARAMETER BOUNDS
+                                                                                            Three control strategies are compared in this subsection, i.e.,
+               Parameter                                          Bounds
+                                                                                         constant speed (CS) [45], regular EAD, and proposed EEAC.
+          Standstill spacing 𝐻𝐻𝑗𝑗                                [1 m, 3 m]
+                                                                                         For CS strategy, the ego vehicle will approach the intersection
+         Safe time headway 𝑇𝑇ℎ,𝑗𝑗                                [0.5 s, 2 s]            at a fixed speed and stop to join the vehicle queue if the traffic
+  Maximum comfort acceleration 𝑎𝑎𝑚𝑚𝑚𝑚𝑚𝑚                      [2 m·s-2, 4 m·s-2]          signal is a red indication. The braking deceleration is -3 m·s-2,
+  Maximum comfort deceleration 𝑎𝑎𝑚𝑚𝑚𝑚𝑚𝑚                    [-2 m·s-2, -4 m·s-2]          and the standstill spacing between the preceding vehicle is 2 m.
+        Acceleration exponent 𝜛𝜛                                        4                The regular EAD uses the SPaT information to calculate the
+                                                                                         eco-friendly speed trajectory to control the vehicle driving
+                                                                                         through the signalized intersection without stopping as
+  Table III lists the main parameters of the ego vehicle in this
+                                                                                         introduced in Section II. In this paper, the regular EAD
+paper. The time step Δ𝑡𝑡 is 0.1 s for DP algorithm in long-term
+                                                                                         trajectory is also composed of two stages, where the upper-
+optimization. The weighting factors 𝛼𝛼1 and 𝛼𝛼2 in upper-stage
+                                                                                         stage calculates the optimal speed trajectory by using DP
+optimization are both 800, and weighting matrices in (18) are Q
+                                                                                         without considering the vehicle queue, and the lower-stage uses
+= 100𝐼𝐼2𝑁𝑁𝑝𝑝 ×2𝑁𝑁𝑝𝑝 and R = 0.1𝐼𝐼𝑁𝑁𝑐𝑐 . In addition, the prediction and                  the same LTV-MPC controller as the proposed EEAC to track
+control horizon and the step size of the MPC are set to 𝑁𝑁𝑝𝑝 = 100                       the derived optimal trajectory.
+and ∆𝑡𝑡𝑀𝑀 = 0.01, which finds a good compromise between                                     In the simulation, the time consumption of DP in the upper-
+optimality and computational efficiency, as verified by a                                stage for EEAC strategy is 836.2 seconds and 657.9 seconds of
+systematic simulative analysis for various step sizes and                                Scenario A and Scenario B, respectively. The average
+horizon lengths. Two simulations with various traffic                                    calculation speed of LTV-MPC in each step is 39.2
+parameters were conducted, which are referred to as Scenarios                            milliseconds and 38.9 milliseconds of Scenario A and Scenario
+A and B as listed in Table IV.                                                           B, respectively. The local adaption controller (i.e., LTV-MPC)
+> REPLACE THIS LINE WITH YOUR PAPER IDENTIFICATION NUMBER (DOUBLE-CLICK HERE TO EDIT) <                                                                                         9
+
+has better convergence performance, only requires 0.66 seconds                                achieves energy consumption reduction by 12.48% and 12.01%
+and 0.49 seconds respectively in scenarios A and B to reach the                               in Scenario A, and 8.51 % and 11.22 % in Scenario B.
+steady-state, where the velocity tracking error converges to zero.                               The importance of the queue discharge prediction is also
+1) Energy Efficiency                                                                          reflected by further comparing the energy consumption of the
+   Figs. 6, 7, and 8 show the travel distance, vehicle speed, and                             CS and regular EAD. Although the anticipated energy saving
+battery power for the CS, regular EAD, and EEAC strategy.                                     of the upper-stage of the regular EAD is significantly achieved
+Tables V and VI list their average motor efficiency and energy                                19.50 %, the actual saving (obtained from the lower-stage) is
+consumption, respectively. The average motor efficiencies of                                  limited to 0.54 % in Scenario A, and in Scenario B even more
+the front and rear axles of different strategies and scenarios are                            energy is consumed than the CS strategy as the upper-stage
+reported in Table V, provided the motor efficiencies are                                      solution for the regular EAD. The upper-stage optimized
+uniform along an axle. In Table VI, the results of the upper-                                 trajectory cannot be followed by the lower-stage due to the
+stage for regular EAD and EEAC are derived from the long-                                     vehicle queue ahead, which is not modeled and predicted.
+term optimization controller of both strategies, and the lower-                                  In addition, Fig. 9 shows the distance and speed tracking
+stage results are referred to as the results of the local adaption                            errors for the proposed EEAC. As observed, the velocity
+controller. The sum of battery energy consumption and vehicle                                 trajectory exists dips in the lower-stage at 46.75 seconds and
+kinetic energy changes are combined to calculate the overall                                  30.14 seconds in Scenario A and Scenario B, respectively. The
+energy efficiency improvement to ensure a fair comparison                                     reason for this phenomenon is the inevitable prediction error of
+among different strategies.                                                                   the upper-stage. As the ego vehicle approaches the preceding
+   As observed in Fig. 6, in both Scenarios A and B, the ego                                  vehicle, proper braking is applied to maintain the safe inter-
+vehicle with CS and regular EAD has to stop and join the queue                                vehicle distance between the ego and lead vehicles. Even both
+before driving through the intersection, while the ego vehicle                                distance and speed tracking errors are observed, they are small
+with EEAC can pass through the intersection without stops due                                 and have a limited impact on energy efficiency as shown in
+to the availability of the vehicle queue discharge prediction. Fig.                           Table VI (with 6.17 % and 4.55 % energy consumption
+7 shows that the ego vehicle with EEAC strategy decelerates to                                increased). To illuminate the effects of the prediction accuracy,
+a lower speed at the beginning, and keeps cruising at this speed                              we will conduct more simulations in the next subsection.
+for a while in both Scenarios A and B. The reason is that the                                 2) Influence of Vehicle Queue Discharge Prediction Accuracy
+vehicle tends to consume more energy at high speeds due to the                                on Energy-saving
+aerodynamic losses. Thus, as shown in Fig. 8, the battery output                                 In this subsection, Scenario A is run 10,000 times in a Monte
+power is reduced in lower cruising speed than high-speed range.                               Carlo type experiment in which the parameters of the vehicle
+Note that the battery power profiles of the regular EAD and the                               queue were randomized in SUMO, including the acceleration
+proposed EEAC involve high-frequency oscillations, which are                                  exponent 𝜛𝜛 , standstill spacing 𝐻𝐻 j , safe time headway 𝑇𝑇h,j ,
+incurred by the direct implementation of the nonlinear motor                                  maximum comfort acceleration 𝑎𝑎𝑚𝑚𝑚𝑚𝑚𝑚 , and maximum comfort
+efficiency map (see Fig. 2). The results can be smoothened by                                 deceleration 𝑎𝑎𝑚𝑚𝑚𝑚𝑚𝑚 for each vehicle. The feasible set of each
+introducing further approximations (to the motor map or the                                   parameter is listed in Table II.
+reference speed generated in the upper-stage), which, however,                                   To evaluate the prediction accuracy, the vehicle queue
+degrade the optimality of the solution.                                                       discharge time prediction error 𝑇𝑇�𝑞𝑞 is defined in (32),
+   In Table V, the EEAC achieves motor efficiency
+improvement over 20 % and 15 % compared with CS and                                                                       𝑇𝑇𝑞𝑞𝑟𝑟 − 𝑇𝑇𝑞𝑞
+                                                                                                                𝑇𝑇�𝑞𝑞 =                 × 100%                               (32)
+regular EAD in Scenario A and Scenario B, respectively. It can                                                                  𝑇𝑇𝑞𝑞
+be concluded that the EEAC strategy can reduce vehicle                                        where 𝑇𝑇𝑞𝑞 is the predicted queue discharge time, and 𝑇𝑇𝑞𝑞𝑟𝑟 is the
+resistance losses and ensure motor working in a high-efficiency                               actual queue discharge time in the simulations. The prediction
+zone. Hence, as shown in Table VI, the energy efficiency is                                   error of discharge time is illustrated in Fig. 10.
+improved. Compared with CS and regular EAD, the EEAC
+               350                                                                                    350
+
+
+               280                                                                                    280
+
+
+               210                                                                                    210
+                                                                                       Distance (m)
+Distance (m)
+
+
+
+
+               140                                                                                    140
+                                                      Vehicle queue                                                                              Vehicle queue
+                                                      Proposed EEAC                                                                              Proposed EEAC
+                70                                    Regular EAD (Lower-stage)                        70                                        Regular EAD (Lower-stage)
+                                                      Regular EAD (Upper-stage)                                                                  Regular EAD (Upper-stage)
+                                                      CS strategy                                                                                CS strategy
+                 0                                                                                      0
+                     0        20                      40                          60                        0     10                 20                  30                    40
+                                       Time (s)                                                                                   Time (s)
+
+                                          (a)                                                                                      (b)
+Fig. 6. The distance trajectory of vehicle queue and ego vehicle. (a) Scenario A. (b) Scenario B.
+> REPLACE THIS LINE WITH YOUR PAPER IDENTIFICATION NUMBER (DOUBLE-CLICK HERE TO EDIT) <                                                                                                                                                                    10
+
+                        60                                                                                                                           60
+                                                                                          Proposed EEAC
+                                                                                          Regular EAD (Lower-stage)
+                                                                                          Regular EAD (Upper-stage)
+                        45                                                                                                                           45
+                                                                                          CS strategy
+
+
+
+
+                                                                                                                               )
+       )
+
+
+
+
+                                                                                                                              -1
+-1
+
+
+
+
+                        30
+
+
+
+
+                                                                                                                               Speed (km·h
+                                                                                                                                                     30
+       Speed (km·h
+
+
+
+
+                                                                                                                                                                  Proposed EEAC
+                        15                                                                                                                           15
+                                                                                                                                                                  Regular EAD (Lower-stage)
+                                                                                                                                                                  Regular EAD (Upper-stage)
+                                                                                                                                                                  CS strategy
+                            0                                                                                                                             0
+                                0                                    20                     40                           60                                   0                      10                    20                        30                    40
+                                                                              Time (s)                                                                                                                  Time (s)
+
+                                        (a)                                                                             (b)
+Fig. 7. The ego vehicle speed trajectory of CS strategy, regular EAD strategy, and EEAC strategy. (a) Scenario A. (b) Scenario B.
+
+                       80                                                                                                                            80
+                                    Proposed EEAC strategy                                                                                                                                                            Proposed EEAC strategy
+                                    Regular EAD strategy (Lower-stage)                                                                               60                                                               Regular EAD strategy (Lower-stage)
+                       60
+                                    Regular EAD strategy (Upper-stage)                                                                                                                                                Regular EAD strategy (Upper-stage)
+                                    CS strategy                                                                                                                                                                       CS strategy
+                       40                                                                                                                            40
+
+
+
+
+                                                                                                                               Battery power (kW)
+                                                                                                                                                     20
+Battery power (kW)
+
+
+
+
+                       20
+
+                        0                                                                                                                             0
+
+
+                      -20                                                                                                                           -20
+
+
+                      -40                                                                                                                           -40
+
+
+                      -60                                                                                                                           -60
+                            0                                       20                      40                           60                               0                          10                    20                        30                    40
+                                                                              Time (s)                                                                                                                  Time (s)
+
+                                        (a)                                                                            (b)
+Fig. 8. The ego vehicle battery power of CS strategy, regular EAD strategy, and EEAC strategy. (a) Scenario A. (b) Scenario B.
+                       400                                                                                                                            60
+                                     Scenario A (Lower-stage)                                                                                                                                                                   Scenario A (Lower-stage)
+                                     Scenario A (Upper-stage)                                                                                                                                                                   Scenario A (Upper-stage)
+                                     Scenario B (Lower-stage)                                                                                         50                                                                        Scenario B (Lower-stage)
+                       300
+                                     Scenario B (Upper-stage)
+                                                                                                                                  )
+
+
+
+
+                                                                                                                                                                                                                                Scenario B (Upper-stage)
+                                                                                                                              -1
+
+
+
+
+                                                                                                                                                      40
+ Distance (m)
+
+
+
+
+                                                                                                                                Velocity (km·h
+
+
+
+
+                       200
+                                                                                                                                                      30
+
+                       100
+                                                                                                                                                      20
+
+
+                            0                                                                                                                         10
+                                0                                        20                 40                           60                                   0                                20                         40                               60
+                                                                              Time (s)                                                                                                                  Time (s)
+
+                                           (a)                                                                           (b)
+Fig. 9. The distance and speed trajectory of long-term optimization and local adaption. (a) Distance and the tracking error. (b) Speed and the tracking error.
+
+                                                                                                          TABLE V
+                                                                     AVERAGE MOTOR EFFICIENCY OF CS STRATEGY, REGULAR EAD STRATEGY, AND EEAC STRATEGY
+                                                                                                            Scenario A                                                                                          Scenario B
+                                                                                         Front axle                           Rear axle                                                   Front axle                                Rear axle
+                                            CS strategy                                  59.63 %                              55.62 %                                                         57.98 %                               51.35 %
+                     Regular EAD strategy (Upper-stage)                                  72.36 %                              70.35 %                                                         70.33 %                               68.97 %
+                     Regular EAD strategy (Lower-stage)                                  61.10 %                              58.95 %                                                         60.55 %                               60.01 %
+                            EEAC strategy (Upper-stage)                                  74.25 %                              73.21 %                                                         71.89 %                               70.52 %
+                            EEAC strategy (Lower-stage)                                  73.69 %                              72.66 %                                                         70.03 %                               69.91 %
+
+   In Fig. 10, the prediction error of discharge time is within the                                                                       that the comparison can be carried out based only on the battery
+range -13.02 % ~ 7.41 %. Although the maximum error is -                                                                                  energy consumption in Table VII.
+13.02 %, the mean error is only 3.83 %. Besides, Table VII lists                                                                             As observed, the queue discharge prediction accuracy has a
+the results of several simulations, i.e., the cases result in                                                                             significant influence on energy efficiency of the EEAC strategy.
+maximum and minimum vehicle queue discharge time                                                                                          The battery energy consumption for cases with maximum
+prediction errors. To further investigate the advantages of the                                                                           queue discharge time prediction error increased by around 20%
+proposed IQDP method, the EEAC using the traditional DKM                                                                                  compared with that from the long-term global optimization.
+[25] for queue discharge prediction is used as the baseline. The                                                                          Besides, the EEAC with DKM shows the worst performance,
+terminal velocity is made identical for all simulated cases so                                                                            with the battery energy consumption increased by 33.52 %.
+> REPLACE THIS LINE WITH YOUR PAPER IDENTIFICATION NUMBER (DOUBLE-CLICK HERE TO EDIT) <                                                                                                      11
+
+                                                                                          TABLE VI
+                                                         ENERGY CONSUMPTION OF CS STRATEGY, REGULAR EAD STRATEGY, AND EEAC STRATEGY
+                                                                                  Scenario A                                                            Scenario B
+                                                  Battery energy           Vehicle kinetic               Energy efficiency       Battery energy   Vehicle kinetic        Energy efficiency
+                                                   consumption             energy changes                  improvement            consumption     energy changes           improvement
+                             CS strategy             249.38 kJ                    58.20 kJ                        N/A              194.15 kJ         99.48 kJ                  N/A
+                         Regular EAD strategy
+                                                     175.88 kJ                    71.71 kJ               19.50 % (vs. CS)          138.67 kJ        112.30 kJ            14.53 % (vs. CS)
+                            (Upper-stage)
+                         Regular EAD strategy
+                                                     248.39 kJ                    57.52 kJ                0.54 % (vs. CS)          203.11 kJ         99.48 kJ            -3.05 % (vs. CS)
+                            (Lower-stage)
+                            EEAC strategy
+                                                     182.97 kJ                    70.56 kJ               17.57 % (vs. CS)          121.42 kJ        135.55 kJ            12.49 % (vs. CS)
+                            (Upper-stage)
+                            EEAC strategy                                                                12.48 % (vs. CS)                                                 8.51 % (vs. CS)
+                                                     197.32 kJ                    71.86 kJ                                         134.04 kJ        134.61 kJ
+                            (Lower-stage)                                                            12.01 % (vs. regular EAD)                                       11.22 % (vs. regular EAD)
+
+                               10
+                                                                                                                        CS and regular EAD since the EEAC can reduce vehicle
+                                4
+                                                                                                                        resistance losses and is able to operate the motor working in a
+                                                                                                                        high-efficiency zone by manipulating the driving speed. In
+Error of discharge time (%)
+
+
+
+
+                               -2
+                                                                                                                        addition, the vehicle queue discharge prediction accuracy has a
+                                                                                                                        considerable influence on the energy-saving of the EEAC. Thus,
+                               -8
+                                                                                                                        it can improve the robustness of EEAC if a more accurate real-
+                                                                                                                        time queue discharge prediction method is employed.
+                              -14                                                                                          There are some directions for future work. One is to relax the
+                                    0      2000        4000
+                                                              Test times
+                                                                           6000              8000             10000
+                                                                                                                        study of dynamic traffic influences, such as actuated traffic
+                                                                                                                        signal control logic and nonstationary traffic flow at the
+Fig. 10. The prediction error of vehicle queue discharge time.
+                                                                                                                        intersection. It is also promising to integrate data-driven
+                                                      Table VII                                                         prediction approaches with real-world traffic data.
+                                        ENERGY CONSUMPTION OF 10,000 SIMULATIONS
+                                                  Battery energy consumption                  Compared with
+                                                                                                                                                  REFERENCES
+                                                  Upper-stage        Lower-stage             upper-stage result         [1] S. Davis, and R. Boundy, Transportation Energy Data Book:
+                                DKM                179.04 kJ           239.05 kJ                    33.52 %
+                                                                                                                             Edition 38, U.S. Dept. Energy, Washington, DC, USA,
+                                                                                                                             2020. doi:10.2172/1606919.
+                         Minimum discharge
+                         time prediction error
+                                                                       183.74 kJ                    0.42 %              [2] W. Zhang, S. E. Li, X. Zhang, D. Kum, Z. Song, G. Yin,
+                                                   182.97 kJ                                                                 and F. Ju, “A survey of powertrain configuration studies on
+                         Maximum discharge
+                                                                       220.36 kJ                    20.41 %
+                         time prediction error                                                                               hybrid electric vehicles,” Applied Energy, vol. 262, pp. 1-
+   In summary, the above results demonstrate the vehicle queue                                                               17, Mar. 2020.
+discharge prediction accuracy is important to achieve reliable                                                          [3] J. J. Eckert, L. C. d. A. Silva, F. G. Dedini, and F. C. Corrêa,
+eco-approach control at the signalized intersection. It deserves                                                             “Electric vehicle powertrain and fuzzy control multi-
+more investigation in the future.                                                                                            objective optimization, considering dual hybrid energy
+                                                                                                                             storage systems,” IEEE Transactions on Vehicular
+                                                   VI. CONCLUSION                                                            Technology, vol. 69, no. 4, pp. 3773-3782, Apr. 2020.
+                                                                                                                        [4] A. Desreveaux, A. Bouscayrol, R. Trigui, E. Castex, and J.
+   This paper presents the EEAC strategy to achieve vehicle                                                                  Klein, “Impact of the velocity profile on energy
+energy-efficient operation at the signalized intersection with                                                               consumption of electric vehicles,” IEEE Transactions on
+consideration of vehicle queue. First, the vehicle queue                                                                     Vehicular Technology, vol. 68, no. 12, pp. 11420-11426,
+discharge movement is predicted by using the proposed IQDP                                                                   Dec. 2019.
+method which considers the vehicle and driver dynamics.                                                                 [5] N. Jollands, P. Waide, M. Ellis, T. Onoda, J. Laustsen, K.
+Second, a hierarchical control framework is presented, which                                                                 Tanaka, P. de TSerclaes, I. Barnsley, R. Bradley, and A.
+includes two stages: the upper-stage for long-term global                                                                    Meier, “The 25 IEA energy efficiency policy
+optimization and the lower-stage for short-term adaptation. In                                                               recommendations to the G8 Gleneagles Plan of Action,”
+the upper-stage, the vehicle energy-efficient speed is calculated                                                            Energy policy, vol. 38, no. 11, pp. 6409–6418, Nov. 2010.
+by using the temporal-domain DP, which enables efficient and                                                            [6] A. Vahidi and A. Sciarretta, “Energy-saving potentials of
+safe vehicle operation while driving through the intersection. In                                                            connected and automated vehicles,” Transportation
+the lower-stage, an online LTV-MPC controller is proposed to                                                                 Research Part C. Emerging Technologies, vol. 95, pp. 822-
+follow the optimal speed profile derived from the upper-stage                                                                843, Oct. 2018.
+to prevent possible rear-end collision caused by the queue                                                              [7] J. Kim and C. Ahn, “Real-time speed trajectory planning for
+discharge time prediction error.                                                                                             minimum fuel consumption of a ground vehicle,” IEEE
+   Simulation results indicated that the EEAC can achieve                                                                    Transactions on Intelligent Transportation Systems, vol.
+                                                                                                                             21, no. 6, pp. 2324-2338, Jun. 2020.
+significant energy efficiency improvement as compared with
+> REPLACE THIS LINE WITH YOUR PAPER IDENTIFICATION NUMBER (DOUBLE-CLICK HERE TO EDIT) <                                            12
+
+[8] S. E. Li, R. Li, J. Wang, X. Hu, B. Cheng, and K. Li,                Transportation Systems, vol. 20, no. 4, pp. 1378-1389, Apr.
+     “Stabilizing periodic control of automated vehicle platoon          2019
+     with minimized fuel consumption,” IEEE Transactions on         [21] A. Bakibillah, M. Kamal, C. Tan, T. Hayakawa, and J.
+     Transportation Electrification, vol. 3, no. 1, pp. 259-271,         Imura, “Event-driven stochastic eco-driving strategy at
+     Mar. 2017.                                                          signalized intersections from self-driving data,” IEEE
+[9] W. Zhuang, L. Qu, S. Xu, B. Li, C. Chen, and G. Yin,                 Transactions on Vehicular Technology, vol. 68, no. 9, pp.
+     “Integrated energy-oriented cruising control of electric            8557-8569, Sept. 2019.
+     vehicle on highway with varying slopes considering             [22] X. He, X. Liu, and H. Liu, “Optimal vehicle speed
+     battery aging,” Science China Technological Sciences,               trajectory on a signalized arterial with consideration of
+     vol.63, no.1, pp.155-165, Nov. 2019.                                queue,” Transportation Research Part C: Emerging
+[10] F. Ding and H. Jin, “On the optimal speed profile for eco-          Technologies, vol. 61, pp. 106-120, Dec. 2015.
+     driving on curved roads,” IEEE Transactions on Intelligent     [23] A. Adriano, A.Campagna, P. Site, F. Filippi, and L. Persia,
+     Transportation Systems, vol. 19, no. 12, pp. 4000-4010,             “Automated vehicles and the rethinking of mobility and
+     Dec. 2018.                                                          cities,” Transportation Research Procedia, vol. 5, pp. 145-
+[11] S. Zhang, Y. Luo, J. Wang, X. Wang, and K. Li,                      160, Feb. 2015.
+     “Predictive energy management strategy for fully electric      [24] H. Yang, F. Almutairi, and H. Rakha, “Eco-driving at
+     vehicles based on preceding vehicle movement,” IEEE                 signalized intersections: a multiple signal optimization
+     Transactions on Intelligent Transportation Systems, vol.            approach,”      IEEE      Transactions      on    Intelligent
+     18, no. 11, pp. 3049-3060, Nov. 2017.                               Transportation Systems, pp. 1-13, Mar. 2020. doi:
+[12] S. Xu and H. Peng, “Design and comparison of fuel-saving            10.1109/TITS.2020.2978184.
+     speed planning algorithms for automated vehicles,” IEEE        [25] H. Liu, X. Y. Lu, and S. Shladover, “Traffic signal control
+     Access, vol. 6, pp. 9070-9080, Feb. 2018.                           by leveraging Cooperative Adaptive Cruise Control
+[13] Q. Guo, L. Li, and X. J. Ban, “Urban traffic signal control         (CACC) vehicle platooning capabilities,” Transportation
+     with connected and automated vehicles: a survey,”                   Research Part C: Emerging Technologies, vol. 104, pp.
+     Transportation research part C: emerging technologies,              390-407, Jul. 2019.
+     vol. 101, pp. 313-334, Apr. 2019.                              [26] S. Yu, R. Fu, Y. Guo, Q. Xin, and Z. Shi, “Consensus and
+[14] K. Katsaros, R. Kernchen, M. Dianati, and C. Zinoviou,              optimal speed advisory model for mixed traffic at an
+     “Application of vehicular communications for improving              isolated signalized intersection,” Physica A: Statistical
+     the efficiency of traffic in urban areas,” Wireless                 Mechanics and its Applications, vol. 531, no. 1, pp. 1-22,
+     Communications and Mobile Computing, Vol. 11, 2011, pp.             Oct. 2019.
+     1657–1667, Dec. 2011.                                          [27] H. Yang, H. Rakha, and M. Ala, “Eco-cooperative adaptive
+[15] G. Mahler and A. Vahidi, “An optimal velocity-planning              cruise control at signalized intersections considering queue
+     scheme for vehicle energy efficiency through probabilistic          effects,” IEEE Transactions on Intelligent Transportation
+     prediction of traffic-signal timing,” IEEE Transactions on          Systems, vol. 18, no. 6, pp. 1575-1585, Jun. 2017.
+     Intelligent Transportation Systems, vol. 15, no. 6, pp.        [28] Z. Yang, Y. Feng, X. Gong, D. Zhao, and J. Sun, “Eco-
+     2516-2523, Dec. 2014.                                               trajectory planning with consideration of queue along
+[16] Q. Lin, S. Li, X. Du, X. Zhang, H. Peng, Y. Luo, and K.             congested corridor for hybrid electric vehicles,”
+     Li, “Minimize the fuel consumption of connected vehicles            Transportation Research Record, vol. 2673, no. 9, pp. 277-
+     between two red-signalized intersections in urban traffic,”         286, May 2019.
+     IEEE Transactions on Vehicular Technology, vol. 67, no.        [29] M. Zhou, Y. Yu, and X. Qu, “Development of an efficient
+     10, pp. 9060-9072, Oct. 2018.                                       driving strategy for connected and automated vehicles at
+[17] Z. Wang, Y. Bian, S. E. Shladover, G. Wu, S. E. Li, and             signalized intersections: a reinforcement learning
+     M. J. Barth, “A survey on cooperative longitudinal motion           approach,”      IEEE      Transactions      on    Intelligent
+     control of multiple connected and automated vehicles,”              Transportation Systems, vol. 21, no. 1, pp. 433-443, Jan.
+     IEEE Intelligent Transportation Systems Magazine, vol. 12,          2020.
+     no. 1, pp. 4-24, Dec. 2020.                                    [30] C. Sun, J. Guanetti, F. Borrelli, and S. J. Moura, “Optimal
+[18] S. E. Li, S. Xu, X. Huang, B. Cheng, and H. Peng, “Eco-             eco-driving control of connected and autonomous vehicles
+     departure of connected vehicles with V2X communication              through signalized intersections,” IEEE Internet of Things
+     at signalized intersections,” IEEE Transactions on                  Journal, vol. 7, no. 5, pp. 3759-3773, May 2020.
+     Vehicular Technology, vol. 64, no. 12, pp. 5439-5449, Dec.     [31] J. Zhang, W. Sun, and H. Du, “Integrated motion control
+     2015.                                                               scheme for four-wheel-independent vehicles considering
+[19] L. Xie, Y. Luo, D. Zhang, R. Chen, and K. Li, “Intelligent          critical conditions,” IEEE Transactions on Vehicular
+     energy-saving control strategy for electric vehicle based on        Technology, vol. 68, no. 8, pp. 7488-7497, Aug. 2019.
+     preceding vehicle movement,” Mechanical Systems and            [32] H. Peng, W. Wang, C. Xiang, L. Li, and X. Wang, “Torque
+     Signal Processing, vol. 130, pp. 484-501, Sept. 2019.               coordinated control of four in-wheel motor independent-
+[20] F. Ye, P. Hao, X. Qi, G. Wu, K. Boriboonsomsin, and M.              drive vehicles with consideration of the safety and
+     J. Barth, “Prediction-based eco-approach and departure at           economy,” IEEE Transactions on Vehicular Technology,
+     signalized intersections with speed forecasting on                  vol. 68, no. 10, pp. 9604-9618, Oct. 2019.
+     preceding vehicles,” IEEE Transactions on Intelligent
+> REPLACE THIS LINE WITH YOUR PAPER IDENTIFICATION NUMBER (DOUBLE-CLICK HERE TO EDIT) <                                           13
+
+[33] F. Ju, W. Zhuang, L. Wang, and Z. Zhang, “Comparison                                Haoxuan Dong received the M.S. degree
+    of four-wheel-drive hybrid powertrain configurations,”                               in vehicle engineering from Chang’an
+    Energy, vol. 209, pp. 1-14, Oct. 2020.                                               University, Xi’an, China, in 2018. He is
+[34] F. Biral, M. Da Lio, and E. Bertolazzi, "Combining safety                           currently pursuing the Ph.D. degree with
+    margins and user preferences into a driving criterion for                            the Southeast University, Nanjing, China.
+    optimal control-based computation of reference maneuvers                                His current research interests include
+    for an ADAS of the next generation," IEEE Intelligent                                connected and automated vehicles, energy-
+    Vehicles Symposium, Las Vegas, NV, USA, 2005, pp. 36-                                efficient driving, vehicle dynamics control.
+    41.
+[35] Z. Wang, Y. Wang, Z. Gao, and J. Gao, “Torque                                       Weichao Zhuang received the B.S. and
+    distribution control strategy based on dynamic axle load for                         Ph.D. degrees in mechanical engineering
+    8 in-wheel motor drive vehicle,” Energy Procedia, vol. 104,                          from the Nanjing University of Science
+    pp. 550-555, Dec. 2016.                                                              and Technology, Nanjing, China, in 2012
+[36] C. Kumar and S. Subramanian, “Cooperative control of                                and 2017, respectively. From 2014 to
+    regenerative braking and friction braking for a hybrid                               2015, he was a Visiting Student with the
+    electric vehicle,” Proceedings of the Institution of                                 Department of Mechanical Engineering,
+    Mechanical Engineers Part D: Journal of Automobile                                   University of Michigan, Ann Arbor, MI,
+    Engineering, vol. 230, no. 1, pp. 103-116, Apr. 2016.            USA. He is currently an Assistant Professor with the School of
+[37] N. Polson and V. Sokolov, “Deep learning for short-term         Mechanical Engineering, Southeast University, Nanjing.
+    traffic flow prediction,” Transportation Research Part C:          His current research interests include, optimal control, clean
+    Emerging Technologies, vol. 79, pp. 1-17, Jun. 2017.             energy vehicles, connected vehicles, and multiagent control.
+[38] R. E. Bellman and S. E. Dreyfus, Applied Dynamic
+    Programming. Princeton, NJ, USA: Princeton Univ. Press,                                Boli Chen (M’16) received the B. Eng. in
+    2015.                                                                                  Electrical and Electronic Engineering in
+[39] B. Asadi and A. Vahidi, “Predictive cruise control:                                   2010 from Northumbria University, UK.
+    utilizing upcoming traffic signal information for improving                            In 2011 and 2015, he respectively received
+    fuel economy and reducing trip time,” IEEE Transactions                                the MSc and the Ph.D. in Control Systems
+    on Control Systems Technology, vol. 19, no. 3, pp. 707-714,                            from Imperial College London, UK.
+    May 2011.                                                                              Currently, he is a Lecturer in the
+[40] P. Falcone, F. Borrelli, H. E. Tseng, J. Asgari, and D.                               Department of Electronic and Electrical
+    Hrovat, “Linear time‐varying model predictive control and        Engineering, University College London, U.K.
+    its application to active steering systems: stability analysis      His research focuses on control, optimization, estimation and
+    and experimental validation,” International Journal of           identification of a range of complex dynamical systems, mainly
+    Robust and Nonlinear Control, vol.18, no.8, pp. 862-875,         from automotive and power electronics areas.
+    Jul. 2007.
+[41] Z. Chen, C.C. Mi, R. Xiong, J. Xu, C. You. “Energy
+                                                                                         Guodong Yin (M’15-SM’20) received
+    management of a power-split plug-in hybrid electric
+    vehicle based on genetic algorithm and quadratic                                     the Ph.D. degree in vehicle engineering
+    programming,”. Journal of Power Sources, 2014, vol. 248,                             from Southeast University, Nanjing, China,
+    no. 7, pp. 416-426, Feb. 2014.                                                       in 2007. From 2011 to 2012, he was a
+[42] M. Treiber, A. Hennecke, and D. Helbing, “Congested                                 Visiting Research Scholar with the
+    traffic states in empirical observations and microscopic                             Department of Mechanical and Aerospace
+    simulations,” Physical review E, vol. 62, no. 2, pp. 1805-                           Engineering, Ohio State University,
+    1824, Aug. 2000.                                                                     Columbus, OH, USA. He is currently a
+[43] A. Kesting, M. Treiber, M. Schönhof, and D. Helbing,                                Professor with the School of Mechanical
+    “Extending adaptive cruise control to adaptive driving           Engineering, Southeast University.
+    strategies,” Transportation Research Record, vol. 2000, no.        His current research interests include vehicle dynamics and
+    1, pp. 16-24, Jan. 2007.                                         control, connected vehicles, and multiagent control.
+[44] S. Shladover, D. Su, and X. Lu. “Impacts of cooperative
+    adaptive cruise control on freeway traffic flow,”                                    Yan Wang received the M.S. degrees in
+    Transportation Research Record, vol. 2324. no. 1, pp. 63-                            vehicle engineering from the Nanjing
+    70, Jan. 2012.                                                                       University of Aeronautics and Astronautics,
+[45] S. E. Li and H. Peng, “Strategies to minimize the fuel                              Nanjing, China, in 2018. He is currently
+    consumption of passenger cars during car-following                                   pursuing a Ph.D. degree with the Southeast
+    scenarios,” Proceedings of the Institution of Mechanical                             University, Nanjing, China.
+    Engineers, Part D: Journal of Automobile Engineering,                                  His current research interests include
+    vol. 226, no. 3, pp. 419-429, Mar. 2012.                                             vehicle state and parameter estimation,
+                                                                     automotive active safety control.

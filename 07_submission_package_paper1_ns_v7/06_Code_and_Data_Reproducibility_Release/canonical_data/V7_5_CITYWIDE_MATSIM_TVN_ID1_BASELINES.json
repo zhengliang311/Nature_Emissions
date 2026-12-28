@@ -1,0 +1,77 @@
+{
+  "schema": "v7_5_matsim_tvn_id1_baselines_v1",
+  "baselines": {
+    "F": {
+      "behavior_combination": "R0D0M0",
+      "iterations": 0,
+      "n_arterial_links": 21021,
+      "E_peak_kg": 1273802.9,
+      "E_day_car_kg": 15701069.26,
+      "E_day_with_pt_kg": 17991252.7,
+      "city_day_vkt_km": 87402124.41,
+      "city_day_vht_h": 2247669.46,
+      "mode_legs": {
+        "pt": 657772,
+        "car": 583511,
+        "truck": 29537,
+        "freight": 5459,
+        "ride": 124286,
+        "walk": 3414070,
+        "bike": 270227
+      },
+      "arterial_peak_co2_macro_kg": {
+        "regime_I_subcritical": 240760.11,
+        "regime_II_transitional": 74026.36,
+        "regime_III_critical": 122275.36
+      }
+    },
+    "R": {
+      "behavior_combination": "R1D0M0",
+      "iterations": 20,
+      "n_arterial_links": 22597,
+      "E_peak_kg": 1285496.51,
+      "E_day_car_kg": 15843441.4,
+      "E_day_with_pt_kg": 18134661.53,
+      "city_day_vkt_km": 89292524.0,
+      "city_day_vht_h": 2276438.09,
+      "mode_legs": {
+        "pt": 657824,
+        "car": 583509,
+        "truck": 29534,
+        "freight": 5459,
+        "ride": 124286,
+        "walk": 3414104,
+        "bike": 270227
+      },
+      "arterial_peak_co2_macro_kg": {
+        "regime_I_subcritical": 257314.51,
+        "regime_II_transitional": 85779.22,
+        "regime_III_critical": 98432.9
+      }
+    },
+    "A": {
+      "behavior_combination": "R1D1M1",
+      "iterations": 20,
+      "n_arterial_links": 21654,
+      "E_peak_kg": 1266361.4,
+      "E_day_car_kg": 15431043.87,
+      "E_day_with_pt_kg": 17735855.38,
+      "city_day_vkt_km": 86953260.08,
+      "city_day_vht_h": 2207923.37,
+      "mode_legs": {
+        "pt": 633199,
+        "car": 565021,
+        "truck": 29537,
+        "freight": 5459,
+        "ride": 191184,
+        "walk": 3423410,
+        "bike": 255877
+      },
+      "arterial_peak_co2_macro_kg": {
+        "regime_I_subcritical": 248166.91,
+        "regime_II_transitional": 78106.56,
+        "regime_III_critical": 99643.29
+      }
+    }
+  }
+}

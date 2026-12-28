@@ -1,0 +1,438 @@
+{
+  "stage": "stage3_3_r2_fit_and_preregistration_freeze",
+  "frozen_utc": "2026-12-04T15:41:08Z",
+  "firewall_verification": {
+    "n_dev_corridors_used": 7,
+    "dev_corridors": [
+      "berlin_mitte_c01",
+      "berlin_mitte_c03",
+      "berlin_mitte_c05",
+      "berlin_mitte_c07",
+      "berlin_mitte_c09",
+      "berlin_mitte_c11",
+      "berlin_mitte_c13"
+    ],
+    "n_heldout_corridors_untouched": 7,
+    "heldout_corridors": [
+      "berlin_mitte_c02",
+      "berlin_mitte_c04",
+      "berlin_mitte_c06",
+      "berlin_mitte_c08",
+      "berlin_mitte_c10",
+      "berlin_mitte_c12",
+      "berlin_mitte_c14"
+    ],
+    "heldout_extracted_at_freeze_time": []
+  },
+  "frozen_r3_rule_m": {
+    "strategy_id": "eco_3ch_protected",
+    "controller_script": "/home/zhengliang/Nature_Emissions_Central/repo/Nature_Emissions/scripts/stage1_breakthrough/stage1_2_physics_optimal_controllers.py",
+    "controller_script_sha256": "86509c486368dcc805b92964ee0f497b3fa8bae9c9c66a551ea6aa76737049d3",
+    "parameters": {
+      "v_glide_min_mps": 7.5,
+      "a_fuel_cut_mps2": 1.6,
+      "stop_coast_release_v_mps": 4.0,
+      "stop_coast_release_dist_m": 20.0,
+      "ch3_pregreen_release_s": 4.5,
+      "ch3_platoon_gap_guard_s": 2.6,
+      "green_phase_accel_cap": "NONE (native discharge, zero Eco-Acceleration Fallacy)",
+      "spat_horizon": "multi_phase_exact_actuated_logic"
+    }
+  },
+  "dev_loo_cv_metrics": {
+    "physics_3ch": {
+      "mae_kg": 156.01,
+      "rmse_kg": 414.509,
+      "sign_accuracy": 0.2857
+    },
+    "baseline_linear_micro": {
+      "mae_kg": 251.21,
+      "rmse_kg": 439.231,
+      "sign_accuracy": 0.2857
+    },
+    "baseline_ridge_nophysics": {
+      "mae_kg": 180.146,
+      "rmse_kg": 420.654,
+      "sign_accuracy": 0.2857
+    },
+    "physics_pre_sim_structural": {
+      "mae_kg": 117.37,
+      "rmse_kg": 357.818,
+      "sign_accuracy": 0.7857
+    }
+  },
+  "frozen_model_weights": {
+    "physics_3ch_with_fixed_micro": [
+      -0.280608,
+      -6.979614,
+      -170.344508,
+      173.886186
+    ],
+    "physics_pre_sim_structural": [
+      8.496648,
+      -44.116772,
+      140.477726,
+      -26.352327
+    ],
+    "baseline_linear_micro": [
+      123.161658,
+      -21.908946
+    ]
+  },
+  "predictions_csv": "/home/zhengliang/Nature_Emissions_Central/repo/Nature_Emissions/05_experiment_runs/stage3_breakthrough_20261204/preregistration_freeze_v1/PREDICTIONS_BEFORE_EVALUATION.csv",
+  "predictions_csv_sha256": "5f017b33c5c8e156e24b73b41d532fcd6d7bd05381547c97df62a89922f27abc",
+  "dev_training_table": [
+    {
+      "corridor_id": "berlin_mitte_c01",
+      "strategy": "eco_ead",
+      "is_eco_ead": 1.0,
+      "max_rho0": 0.915,
+      "queue_stress": 10.7647,
+      "n_tls": 3,
+      "length_m": 1636.5,
+      "ell_obs": 0.40963,
+      "dE_micro_kg": -51.7207,
+      "dE_sumo_whole_kg": 1478.1108
+    },
+    {
+      "corridor_id": "berlin_mitte_c01",
+      "strategy": "eco_3ch_protected",
+      "is_eco_ead": 0.0,
+      "max_rho0": 0.915,
+      "queue_stress": 10.7647,
+      "n_tls": 3,
+      "length_m": 1636.5,
+      "ell_obs": 0.00462,
+      "dE_micro_kg": 23.9443,
+      "dE_sumo_whole_kg": -275.494
+    },
+    {
+      "corridor_id": "berlin_mitte_c03",
+      "strategy": "eco_ead",
+      "is_eco_ead": 1.0,
+      "max_rho0": 0.324,
+      "queue_stress": 0.4793,
+      "n_tls": 5,
+      "length_m": 1714.1,
+      "ell_obs": 0.1089,
+      "dE_micro_kg": 13.8443,
+      "dE_sumo_whole_kg": 17.6118
+    },
+    {
+      "corridor_id": "berlin_mitte_c03",
+      "strategy": "eco_3ch_protected",
+      "is_eco_ead": 0.0,
+      "max_rho0": 0.324,
+      "queue_stress": 0.4793,
+      "n_tls": 5,
+      "length_m": 1714.1,
+      "ell_obs": 0.06629,
+      "dE_micro_kg": -1.7475,
+      "dE_sumo_whole_kg": 0.0238
+    },
+    {
+      "corridor_id": "berlin_mitte_c05",
+      "strategy": "eco_ead",
+      "is_eco_ead": 1.0,
+      "max_rho0": 0.296,
+      "queue_stress": 0.4205,
+      "n_tls": 5,
+      "length_m": 1243.7,
+      "ell_obs": 0.0,
+      "dE_micro_kg": 6.7089,
+      "dE_sumo_whole_kg": 4.4468
+    },
+    {
+      "corridor_id": "berlin_mitte_c05",
+      "strategy": "eco_3ch_protected",
+      "is_eco_ead": 0.0,
+      "max_rho0": 0.296,
+      "queue_stress": 0.4205,
+      "n_tls": 5,
+      "length_m": 1243.7,
+      "ell_obs": 0.09091,
+      "dE_micro_kg": -1.2307,
+      "dE_sumo_whole_kg": -1.7421
+    },
+    {
+      "corridor_id": "berlin_mitte_c07",
+      "strategy": "eco_ead",
+      "is_eco_ead": 1.0,
+      "max_rho0": 0.285,
+      "queue_stress": 0.3986,
+      "n_tls": 5,
+      "length_m": 1190.5,
+      "ell_obs": 0.53247,
+      "dE_micro_kg": 10.7475,
+      "dE_sumo_whole_kg": 13.6878
+    },
+    {
+      "corridor_id": "berlin_mitte_c07",
+      "strategy": "eco_3ch_protected",
+      "is_eco_ead": 0.0,
+      "max_rho0": 0.285,
+      "queue_stress": 0.3986,
+      "n_tls": 5,
+      "length_m": 1190.5,
+      "ell_obs": 0.06493,
+      "dE_micro_kg": -1.3866,
+      "dE_sumo_whole_kg": -0.2421
+    },
+    {
+      "corridor_id": "berlin_mitte_c09",
+      "strategy": "eco_ead",
+      "is_eco_ead": 1.0,
+      "max_rho0": 0.204,
+      "queue_stress": 0.2563,
+      "n_tls": 5,
+      "length_m": 1139.3,
+      "ell_obs": -0.0677,
+      "dE_micro_kg": 9.6624,
+      "dE_sumo_whole_kg": 12.5736
+    },
+    {
+      "corridor_id": "berlin_mitte_c09",
+      "strategy": "eco_3ch_protected",
+      "is_eco_ead": 0.0,
+      "max_rho0": 0.204,
+      "queue_stress": 0.2563,
+      "n_tls": 5,
+      "length_m": 1139.3,
+      "ell_obs": -0.2,
+      "dE_micro_kg": -0.6117,
+      "dE_sumo_whole_kg": 0.2991
+    },
+    {
+      "corridor_id": "berlin_mitte_c11",
+      "strategy": "eco_ead",
+      "is_eco_ead": 1.0,
+      "max_rho0": 0.179,
+      "queue_stress": 0.218,
+      "n_tls": 3,
+      "length_m": 487.7,
+      "ell_obs": 0.0,
+      "dE_micro_kg": -0.5413,
+      "dE_sumo_whole_kg": -0.1965
+    },
+    {
+      "corridor_id": "berlin_mitte_c11",
+      "strategy": "eco_3ch_protected",
+      "is_eco_ead": 0.0,
+      "max_rho0": 0.179,
+      "queue_stress": 0.218,
+      "n_tls": 3,
+      "length_m": 487.7,
+      "ell_obs": 0.0,
+      "dE_micro_kg": -0.9204,
+      "dE_sumo_whole_kg": 0.5388
+    },
+    {
+      "corridor_id": "berlin_mitte_c13",
+      "strategy": "eco_ead",
+      "is_eco_ead": 1.0,
+      "max_rho0": 0.166,
+      "queue_stress": 0.199,
+      "n_tls": 4,
+      "length_m": 1970.8,
+      "ell_obs": -0.2,
+      "dE_micro_kg": 13.1785,
+      "dE_sumo_whole_kg": 11.3995
+    },
+    {
+      "corridor_id": "berlin_mitte_c13",
+      "strategy": "eco_3ch_protected",
+      "is_eco_ead": 0.0,
+      "max_rho0": 0.166,
+      "queue_stress": 0.199,
+      "n_tls": 4,
+      "length_m": 1970.8,
+      "ell_obs": -0.06432,
+      "dE_micro_kg": 1.0955,
+      "dE_sumo_whole_kg": 2.6651
+    }
+  ],
+  "heldout_blind_predictions": [
+    {
+      "corridor_id": "berlin_mitte_c02",
+      "split": "heldout_independent",
+      "strategy": "eco_ead",
+      "baseline_max_rho0": 0.484,
+      "baseline_queue_stress": 0.938,
+      "baseline_n_tls": 5,
+      "baseline_length_m": 1762.5,
+      "pred_dE_whole_kg_point": 96.146,
+      "pred_dE_whole_kg_lo90": 77.06,
+      "pred_dE_whole_kg_hi90": 115.231,
+      "pred_sign": "adverse_increase"
+    },
+    {
+      "corridor_id": "berlin_mitte_c02",
+      "split": "heldout_independent",
+      "strategy": "eco_3ch_protected",
+      "baseline_max_rho0": 0.484,
+      "baseline_queue_stress": 0.938,
+      "baseline_n_tls": 5,
+      "baseline_length_m": 1762.5,
+      "pred_dE_whole_kg_point": -16.221,
+      "pred_dE_whole_kg_lo90": -35.307,
+      "pred_dE_whole_kg_hi90": 2.864,
+      "pred_sign": "beneficial_saving"
+    },
+    {
+      "corridor_id": "berlin_mitte_c04",
+      "split": "heldout_independent",
+      "strategy": "eco_ead",
+      "baseline_max_rho0": 0.305,
+      "baseline_queue_stress": 0.4388,
+      "baseline_n_tls": 4,
+      "baseline_length_m": 801.0,
+      "pred_dE_whole_kg_point": 26.028,
+      "pred_dE_whole_kg_lo90": 6.844,
+      "pred_dE_whole_kg_hi90": 45.212,
+      "pred_sign": "adverse_increase"
+    },
+    {
+      "corridor_id": "berlin_mitte_c04",
+      "split": "heldout_independent",
+      "strategy": "eco_3ch_protected",
+      "baseline_max_rho0": 0.305,
+      "baseline_queue_stress": 0.4388,
+      "baseline_n_tls": 4,
+      "baseline_length_m": 801.0,
+      "pred_dE_whole_kg_point": -3.068,
+      "pred_dE_whole_kg_lo90": -22.252,
+      "pred_dE_whole_kg_hi90": 16.116,
+      "pred_sign": "beneficial_saving"
+    },
+    {
+      "corridor_id": "berlin_mitte_c06",
+      "split": "heldout_independent",
+      "strategy": "eco_ead",
+      "baseline_max_rho0": 0.287,
+      "baseline_queue_stress": 0.4025,
+      "baseline_n_tls": 5,
+      "baseline_length_m": 957.4,
+      "pred_dE_whole_kg_point": 20.926,
+      "pred_dE_whole_kg_lo90": 1.733,
+      "pred_dE_whole_kg_hi90": 40.119,
+      "pred_sign": "adverse_increase"
+    },
+    {
+      "corridor_id": "berlin_mitte_c06",
+      "split": "heldout_independent",
+      "strategy": "eco_3ch_protected",
+      "baseline_max_rho0": 0.287,
+      "baseline_queue_stress": 0.4025,
+      "baseline_n_tls": 5,
+      "baseline_length_m": 957.4,
+      "pred_dE_whole_kg_point": -2.111,
+      "pred_dE_whole_kg_lo90": -21.304,
+      "pred_dE_whole_kg_hi90": 17.082,
+      "pred_sign": "beneficial_saving"
+    },
+    {
+      "corridor_id": "berlin_mitte_c08",
+      "split": "heldout_independent",
+      "strategy": "eco_ead",
+      "baseline_max_rho0": 0.245,
+      "baseline_queue_stress": 0.3245,
+      "baseline_n_tls": 5,
+      "baseline_length_m": 1168.3,
+      "pred_dE_whole_kg_point": 9.965,
+      "pred_dE_whole_kg_lo90": -9.247,
+      "pred_dE_whole_kg_hi90": 29.178,
+      "pred_sign": "adverse_increase"
+    },
+    {
+      "corridor_id": "berlin_mitte_c08",
+      "split": "heldout_independent",
+      "strategy": "eco_3ch_protected",
+      "baseline_max_rho0": 0.245,
+      "baseline_queue_stress": 0.3245,
+      "baseline_n_tls": 5,
+      "baseline_length_m": 1168.3,
+      "pred_dE_whole_kg_point": -0.055,
+      "pred_dE_whole_kg_lo90": -19.268,
+      "pred_dE_whole_kg_hi90": 19.158,
+      "pred_sign": "beneficial_saving"
+    },
+    {
+      "corridor_id": "berlin_mitte_c10",
+      "split": "heldout_independent",
+      "strategy": "eco_ead",
+      "baseline_max_rho0": 0.201,
+      "baseline_queue_stress": 0.2516,
+      "baseline_n_tls": 5,
+      "baseline_length_m": 940.8,
+      "pred_dE_whole_kg_point": -0.281,
+      "pred_dE_whole_kg_lo90": -19.513,
+      "pred_dE_whole_kg_hi90": 18.951,
+      "pred_sign": "beneficial_saving"
+    },
+    {
+      "corridor_id": "berlin_mitte_c10",
+      "split": "heldout_independent",
+      "strategy": "eco_3ch_protected",
+      "baseline_max_rho0": 0.201,
+      "baseline_queue_stress": 0.2516,
+      "baseline_n_tls": 5,
+      "baseline_length_m": 940.8,
+      "pred_dE_whole_kg_point": 1.867,
+      "pred_dE_whole_kg_lo90": -17.365,
+      "pred_dE_whole_kg_hi90": 21.1,
+      "pred_sign": "adverse_increase"
+    },
+    {
+      "corridor_id": "berlin_mitte_c12",
+      "split": "heldout_independent",
+      "strategy": "eco_ead",
+      "baseline_max_rho0": 0.175,
+      "baseline_queue_stress": 0.2121,
+      "baseline_n_tls": 4,
+      "baseline_length_m": 1601.2,
+      "pred_dE_whole_kg_point": -5.822,
+      "pred_dE_whole_kg_lo90": -25.065,
+      "pred_dE_whole_kg_hi90": 13.421,
+      "pred_sign": "beneficial_saving"
+    },
+    {
+      "corridor_id": "berlin_mitte_c12",
+      "split": "heldout_independent",
+      "strategy": "eco_3ch_protected",
+      "baseline_max_rho0": 0.175,
+      "baseline_queue_stress": 0.2121,
+      "baseline_n_tls": 4,
+      "baseline_length_m": 1601.2,
+      "pred_dE_whole_kg_point": 2.907,
+      "pred_dE_whole_kg_lo90": -16.336,
+      "pred_dE_whole_kg_hi90": 22.15,
+      "pred_sign": "adverse_increase"
+    },
+    {
+      "corridor_id": "berlin_mitte_c14",
+      "split": "heldout_independent",
+      "strategy": "eco_ead",
+      "baseline_max_rho0": 0.141,
+      "baseline_queue_stress": 0.1641,
+      "baseline_n_tls": 3,
+      "baseline_length_m": 919.6,
+      "pred_dE_whole_kg_point": -12.561,
+      "pred_dE_whole_kg_lo90": -31.818,
+      "pred_dE_whole_kg_hi90": 6.695,
+      "pred_sign": "beneficial_saving"
+    },
+    {
+      "corridor_id": "berlin_mitte_c14",
+      "split": "heldout_independent",
+      "strategy": "eco_3ch_protected",
+      "baseline_max_rho0": 0.141,
+      "baseline_queue_stress": 0.1641,
+      "baseline_n_tls": 3,
+      "baseline_length_m": 919.6,
+      "pred_dE_whole_kg_point": 4.171,
+      "pred_dE_whole_kg_lo90": -15.086,
+      "pred_dE_whole_kg_hi90": 23.428,
+      "pred_sign": "adverse_increase"
+    }
+  ]
+}

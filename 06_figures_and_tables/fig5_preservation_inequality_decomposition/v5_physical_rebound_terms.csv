@@ -1,0 +1,8 @@
+term,value,unit,side,interpretation
+R_queue_lane_front_count,4.0,candidates,R_queue,V5 candidates with lane-level delta(queue proxy) >= 30 s.
+R_queue_max_lane_delta,226.99,s,R_queue,Maximum lane-level strategy-minus-human queue-front burden.
+B_micro_high_vsp_delta,-8.458796535600241,percentage_points,B_micro,Weighted cluster high-VSP share change; negative means smoother/lower-power operation.
+R_queue_idle_delta,0.0805101927069223,percentage_points,R_queue,Weighted cluster low-speed/idle share change.
+B_micro_speed_delta,1.1669363089919635,m_per_s,B_micro,Weighted cluster FCD mean-speed change.
+B_outside_required,0.163555,pct_CO2_per_km_benefit,B_outside,Break-even outside-route CO2/km benefit required after B3 rebound.
+B_outside_observed_weighted,-3.331814,pct_CO2_per_km_benefit,B_outside,Observed weighted outside-route benefit; negative means penalty.

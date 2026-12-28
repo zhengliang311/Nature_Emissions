@@ -1,0 +1,6 @@
+eclipse-sumo==1.25.0
+traci==1.25.0
+sumolib==1.25.0
+pyproj==3.7.2
+paramiko==4.0.0
+matplotlib==3.11.2

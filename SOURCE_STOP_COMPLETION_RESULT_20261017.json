@@ -1,0 +1,40 @@
+{
+  "status": "complete_bounded_source_execution_and_analysis",
+  "scheduler_task": "t8179",
+  "native_task": "t8165",
+  "native_task_exit": 0,
+  "predecessor_failure": "t7339",
+  "native_status": "complete_bounded_actual_source_execution",
+  "native_process_exit": 0,
+  "whole_source_execution_complete": true,
+  "exact_checks": [
+    "whole18leg_private_chain_and_zero_displacement_request",
+    "five_original_car_paths_exact_before_resume",
+    "all21_actual_bus_arrivals_and_departures_match_native_stop_XML",
+    "persistent_bus_terminal_and_actual_passenger_egress",
+    "exact_common_body_time_phase_hot_mass_account"
+  ],
+  "original_failure_preserved": true,
+  "private_completed_legs": 18,
+  "private_source_legs": 18,
+  "bus_completed_services": 1,
+  "bus_terminal_bodies": 1,
+  "native_route_restorations": [
+    [
+      "bb_00005f6f",
+      16
+    ]
+  ],
+  "hot_mass_complete": true,
+  "primary_hot_co2_g": 44523.14442889381,
+  "common_epoch_s": 4.5,
+  "horizon_s": 58091.5,
+  "body_intervals": 232348,
+  "unknown_intervals": 0,
+  "scientific_seeds_added": 0,
+  "human_ready": false,
+  "two_controls_validated": false,
+  "T115_FRA_started": false,
+  "limitation": "Two-body conditional implementation check, not loaded common human, controller effects, empirical Berlin fleet or city net emissions.",
+  "original_exception": null
+}

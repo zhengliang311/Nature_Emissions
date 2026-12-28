@@ -1,0 +1,121 @@
+{
+  "status": "native_boundary_observer_fixtures_and_supply_initialization_complete",
+  "expected_shards": [
+    "single_thread",
+    "native_threads",
+    "supply"
+  ],
+  "accepted_attempts": {
+    "single_thread": 2,
+    "native_threads": 2,
+    "supply": 1
+  },
+  "fixture_results": [
+    {
+      "case": "single_thread",
+      "agents": 8,
+      "threads": 1,
+      "event_multisets_equal": true,
+      "native_events": 118,
+      "request_attempt_rows": 290,
+      "distinct_requested_transfers": 20,
+      "accepted_network_cut_transfers": 20,
+      "blocked_receiving_attempts": 279,
+      "native_forced_receiving_transfers": 9,
+      "local_origins": 1,
+      "local_destinations": 1,
+      "vehicles_with_reentry": 3,
+      "scientific_seeds_added": 0
+    },
+    {
+      "case": "native_threads",
+      "agents": 48,
+      "threads": 8,
+      "event_multisets_equal": true,
+      "native_events": 758,
+      "request_attempt_rows": 2194,
+      "distinct_requested_transfers": 140,
+      "accepted_network_cut_transfers": 140,
+      "blocked_receiving_attempts": 2122,
+      "native_forced_receiving_transfers": 68,
+      "local_origins": 1,
+      "local_destinations": 1,
+      "vehicles_with_reentry": 23,
+      "scientific_seeds_added": 0
+    }
+  ],
+  "native_supply_roads": 38,
+  "native_storage_exceeds_unrounded_scaled_formula_roads": 26,
+  "native_storage_range_pcu": [
+    0.04101333333333334,
+    1.3876885992043315
+  ],
+  "native_flow_range_pcu_step": [
+    0.0014694444444444444,
+    0.02816944444444444
+  ],
+  "city_replays_started": 0,
+  "real_data_micro_engines_started": 0,
+  "scientific_seeds_added": 0,
+  "official_baselines_modified": false,
+  "population_expansion_applied": false,
+  "historical_boundary_requests_recovered": 0,
+  "physical_micro_service_mapping_identified": false,
+  "T115_ready": false,
+  "core_dependency_changed": "Native head-of-queue attempts and model receiving snapshots can be exported without changing tested native trajectories; native queue supply is now queried rather than imputed.",
+  "limitations": "Fictional native fixtures, not a city replay or physical-micro service validation. Receiving snapshots are immediate states, not future guarantees; original native forced transfers are retained.",
+  "next_action": "Define one common reference service representation linking demand, PCU storage, upstream waiting, receiving constraints and hot-road emissions before any separately specified real-data human/control unit. Native nominal0.01 scaling alone is not a demonstrated physical correspondence.",
+  "server_unit": "/home/zhengliang/Nature_Emissions_Central/repo/Nature_Emissions/05_experiment_runs/phase7_native_boundary_request_export_20261016",
+  "canonical_server_result": "/home/zhengliang/Nature_Emissions_Central/repo/Nature_Emissions/05_experiment_runs/phase7_native_boundary_request_export_20261016/analysis/FINAL_NATIVE_REQUEST_EXPORT_RESULT.json",
+  "focused_merge_tests_passed": 5,
+  "native_fixture_runs": 4,
+  "empty_native_supply_initializations": 1,
+  "scheduler_tasks": [
+    {
+      "id": "t4113",
+      "status": "done",
+      "exit_code": 0
+    },
+    {
+      "id": "t4114",
+      "status": "failed",
+      "exit_code": 1
+    },
+    {
+      "id": "t4115",
+      "status": "failed",
+      "exit_code": 1
+    },
+    {
+      "id": "t4116",
+      "status": "done",
+      "exit_code": 0
+    },
+    {
+      "id": "t4118",
+      "status": "done",
+      "exit_code": 0
+    },
+    {
+      "id": "t4119",
+      "status": "done",
+      "exit_code": 0
+    },
+    {
+      "id": "t4120",
+      "status": "done",
+      "exit_code": 0
+    },
+    {
+      "id": "t4121",
+      "status": "done",
+      "exit_code": 0
+    },
+    {
+      "id": "t4122",
+      "status": "done",
+      "exit_code": 0
+    }
+  ],
+  "preserved_failures": "The first observer preparations failed on a missing explicit native-factory binding. One binding correction was compiled; completed native fixtures were reused, not rerun."
+}

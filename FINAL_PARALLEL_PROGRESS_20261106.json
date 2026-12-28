@@ -1,0 +1,44 @@
+{
+  "task": "t30321",
+  "status": "three_offline_branches_joined_native_dependencies_remain",
+  "branch_tasks": {
+    "emissions": "t30318",
+    "optimize": "t30319",
+    "controller": "t30320"
+  },
+  "actual_receipts": {
+    "emissions": {
+      "path": "/tmp/scheduleurm_exit_t30318_f56aee2e8fe8a44046de5ed3.status",
+      "receipt": "0\t1793933163\t1793933148112493300:30084:26976"
+    },
+    "optimize": {
+      "path": "/tmp/scheduleurm_exit_t30319_3f118662d5a77b429050a367.status",
+      "receipt": "0\t1793933184\t1793933148114496500:30084:26976"
+    },
+    "controller": {
+      "path": "/tmp/scheduleurm_exit_t30320_b797a5fadeaa9a78dd6b0a37.status",
+      "receipt": "0\t1793933199\t1793933148116481800:30084:26976"
+    }
+  },
+  "unknown_intervals": 8,
+  "unknown_vehicle_s": 4.0,
+  "recovered_emission_intervals": 0,
+  "exact_role_output": true,
+  "role_copy_median_s": {
+    "accepted": 0.14643965987488627,
+    "candidate": 0.06551949819549918
+  },
+  "candidate_faster_in_this_replay": true,
+  "native_candidate_integrated": false,
+  "real_controller_input_records": 0,
+  "actual_optimizer_calls": 0,
+  "native_engines": 0,
+  "full_human_accepted": false,
+  "qualified_independent_units": 0,
+  "next_action": "Validate observation-only native emission output across the source transition; integrate only worthwhile exact-output optimization. Capture actual fixed-corridor MPC inputs before any solver-cost claim; then separately define the 1800s shared diagnostic.",
+  "actual_join_exit": 0,
+  "join_receipt": {
+    "path": "/tmp/scheduleurm_exit_t30321_c8133a10eb49e01e955fe01e.status",
+    "receipt": "0\t1793933459\t1793933441792541200:30084:26976"
+  }
+}

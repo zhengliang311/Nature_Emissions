@@ -1,0 +1,2654 @@
+{
+  "stage": "stage7_w3_msa_coupled",
+  "unit_name": "berlin_mitte_c01",
+  "corridor_ids": [
+    "berlin_mitte_c01"
+  ],
+  "matsim_sample": "1pct",
+  "matsim_iterations": 40,
+  "max_outer_iters": 8,
+  "msa_gamma": 0.75,
+  "tol_raw": 0.03,
+  "tol_step": 0.015,
+  "matsim_seed": 1004,
+  "sumo_seeds": [
+    1001,
+    1002,
+    1003
+  ],
+  "elapsed_s": 110601.43,
+  "results_by_behavior": {
+    "F": {
+      "no_eco": {
+        "d0_per_corridor": {
+          "berlin_mitte_c01": 4500.0
+        },
+        "E_micro_peak_kg": 131.0839,
+        "E_sumo_whole_peak_kg": 1854.7944,
+        "E_catchment_3km_peak_kg": 51290.5291,
+        "E_whole_peak_kg": 1192430.5055,
+        "E_whole_day_kg": 15704898.1962,
+        "E_whole_day_with_uba_pt_kg": 18242213.4762,
+        "E_whole_day_const_speed_kg": 15891546.2176,
+        "calibrated_outside": {
+          "outside_peak_co2_cal_glob_kg": 1198587.7441,
+          "outside_day_co2_cal_glob_kg": 15819284.0531,
+          "catchment_3km_peak_co2_cal_glob_kg": 51706.0418,
+          "outside_peak_co2_cal_rc_kg": 1155064.6155,
+          "outside_day_co2_cal_rc_kg": 15264075.902,
+          "catchment_3km_peak_co2_cal_rc_kg": 49992.3145
+        },
+        "matsim_metrics": {
+          "iteration": 0,
+          "behavior_combination": "R0D0M0",
+          "n_link_hour_records": 1176691,
+          "pt_completed_legs": 69585,
+          "pt_total_travel_s": 63877630.0,
+          "mode_legs": {
+            "pt": 69585,
+            "car": 131446,
+            "truck": 2944,
+            "freight": 511,
+            "ride": 10983,
+            "walk": 345340,
+            "bike": 26792
+          }
+        },
+        "matsim_eval": {
+          "corridor_peak_car_traversals": 4500.0,
+          "corridor_peak_vkt_km": 613.253,
+          "corridor_peak_mean_speed_kmh": 14.36,
+          "per_corridor_peak": {
+            "berlin_mitte_c01": {
+              "peak_traversals": 4500.0,
+              "peak_vkt_km": 613.253,
+              "peak_mean_speed_kmh": 14.36
+            }
+          },
+          "catchment_3km_peak_co2_state_kg": 51159.4452,
+          "catchment_3km_peak_elec_kwh": 548.416,
+          "catchment_3km_peak_vkt_km": 108587.04,
+          "catchment_3km_day_co2_state_kg": 582650.6667,
+          "outside_peak_co2_state_kg": 1192299.4216,
+          "outside_peak_co2_const_kg": 1204110.8397,
+          "outside_peak_kinematic_bias_kg": -11811.4181,
+          "outside_peak_elec_kwh": 14957.3995,
+          "outside_peak_vkt_km": 5946435.64,
+          "outside_peak_vht_h": 174863.86,
+          "outside_day_co2_state_kg": 15704767.1123,
+          "outside_day_co2_const_kg": 15891415.1337,
+          "outside_day_elec_kwh": 196558.6179,
+          "city_day_total_vkt_km": 77887160.04,
+          "city_day_total_vht_h": 2330471.06,
+          "pt_day_pkm": 39035619.69,
+          "pt_day_co2_shortrun_kg": 0.0,
+          "pt_day_co2_uba_longrun_kg": 2537315.28,
+          "mode_legs": {
+            "pt": 69585,
+            "car": 131446,
+            "truck": 2944,
+            "freight": 511,
+            "ride": 10983,
+            "walk": 345340,
+            "bike": 26792
+          },
+          "car_activity": {
+            "iteration": "0",
+            "started_car_episodes": "53340",
+            "ended_car_episodes": "53338",
+            "active_car_episodes_at_end": "2",
+            "executed_car_km": "793114.921969940",
+            "ended_car_time_s": "85582055.000000000",
+            "mean_ended_car_time_s": "1604.523135476",
+            "car_stuck_events": "2",
+            "all_stuck_events": "158"
+          },
+          "multi_fleet_outside": {
+            "berlin_2022_official": {
+              "catch_peak_co2_kg": 51159.4452,
+              "catch_peak_elec_kwh": 548.416,
+              "catch_day_co2_kg": 582650.6667,
+              "catch_day_elec_kwh": 6330.4119,
+              "out_peak_co2_state_kg": 1192299.4216,
+              "out_peak_co2_const_kg": 1204110.8397,
+              "out_peak_elec_kwh": 14957.3995,
+              "out_day_co2_state_kg": 15704767.1123,
+              "out_day_co2_const_kg": 15891415.1337,
+              "out_day_elec_kwh": 196558.6179
+            },
+            "berlin_2030_bev25": {
+              "catch_peak_co2_kg": 39013.612,
+              "catch_peak_elec_kwh": 8309.3336,
+              "catch_day_co2_kg": 444322.5953,
+              "catch_day_elec_kwh": 95915.3315,
+              "out_peak_co2_state_kg": 909230.296,
+              "out_peak_co2_const_kg": 918239.2894,
+              "out_peak_elec_kwh": 226627.2658,
+              "out_day_co2_state_kg": 11976228.974,
+              "out_day_co2_const_kg": 12118587.3525,
+              "out_day_elec_kwh": 2978160.8769
+            },
+            "berlin_2035_bev50": {
+              "catch_peak_co2_kg": 26008.616,
+              "catch_peak_elec_kwh": 16618.6671,
+              "catch_day_co2_kg": 296209.7963,
+              "catch_day_elec_kwh": 191830.6629,
+              "out_peak_co2_state_kg": 606141.6171,
+              "out_peak_co2_const_kg": 612146.5747,
+              "out_peak_elec_kwh": 453254.5315,
+              "out_day_co2_state_kg": 7983996.2176,
+              "out_day_co2_const_kg": 8078887.7514,
+              "out_day_elec_kwh": 5956321.7539
+            },
+            "bev_only": {
+              "catch_peak_co2_kg": 0.0,
+              "catch_peak_elec_kwh": 33237.3342,
+              "catch_day_co2_kg": 0.0,
+              "catch_day_elec_kwh": 383661.3259,
+              "out_peak_co2_state_kg": 0.0,
+              "out_peak_co2_const_kg": 0.0,
+              "out_peak_elec_kwh": 906509.0631,
+              "out_day_co2_state_kg": 0.0,
+              "out_day_co2_const_kg": 0.0,
+              "out_day_elec_kwh": 11912643.5077
+            }
+          }
+        }
+      },
+      "eco_ead": {
+        "outer_iters_executed": 1,
+        "strict_fp_converged": true,
+        "msa_step_converged": true,
+        "final_raw_fp_residual": 0.17778,
+        "final_damped_step": 0.17778,
+        "alphas_final": {
+          "berlin_mitte_c01": 1.0
+        },
+        "E_micro_peak_kg": 79.3632,
+        "E_sumo_whole_peak_kg": 3332.9052,
+        "E_catchment_3km_peak_kg": 50449.0376,
+        "E_whole_peak_kg": 1190415.1579,
+        "E_whole_day_kg": 15695702.5966,
+        "E_whole_day_with_uba_pt_kg": 18232963.4185,
+        "E_whole_day_const_speed_kg": 15879899.0557,
+        "calibrated_outside": {
+          "outside_peak_co2_cal_glob_kg": 1196587.7611,
+          "outside_day_co2_cal_glob_kg": 15805156.4995,
+          "catchment_3km_peak_co2_cal_glob_kg": 50909.0173,
+          "outside_peak_co2_cal_rc_kg": 1153144.4741,
+          "outside_day_co2_cal_rc_kg": 15252392.3613,
+          "catchment_3km_peak_co2_cal_rc_kg": 49223.2824
+        },
+        "outer_trace": [
+          {
+            "outer_k": 0,
+            "lambda_k": 1.0,
+            "alphas_in": {
+              "berlin_mitte_c01": 1.0
+            },
+            "alphas_raw_out": {
+              "berlin_mitte_c01": 1.17778
+            },
+            "alphas_damped_next": {
+              "berlin_mitte_c01": 1.17778
+            },
+            "raw_fp_residual": 0.17778,
+            "damped_step": 0.17778,
+            "fc_applied": {
+              "berlin_mitte_c01": 0.43667
+            },
+            "fv_applied": {
+              "berlin_mitte_c01": 1.0
+            },
+            "transfers_raw": {
+              "berlin_mitte_c01": {
+                "transfer_mode": "multiseed_median_Qx_ratio",
+                "flow_cap_factor_raw": 0.43667,
+                "freespeed_factor_raw": 1.0,
+                "base_Qx_median": 11.08,
+                "trt_Qx_median": 6.1956,
+                "left_ratio_median": 0.3142,
+                "n_seeds": 3,
+                "n_collapsed_base": 1,
+                "n_collapsed_trt": 3,
+                "co2_micro_mean_kg": 79.3632,
+                "co2_whole_mean_kg": 3332.9052,
+                "co2_whole_sd_kg": 1173.8785,
+                "bus_co2_mean_kg": 362.568
+              }
+            },
+            "E_day_pt_kg": 18232963.42,
+            "matsim_wall_s": 173.71
+          }
+        ],
+        "matsim_metrics": {
+          "iteration": 0,
+          "behavior_combination": "R0D0M0",
+          "n_link_hour_records": 1176352,
+          "pt_completed_legs": 69585,
+          "pt_total_travel_s": 63876259.0,
+          "mode_legs": {
+            "pt": 69585,
+            "car": 131446,
+            "truck": 2944,
+            "freight": 511,
+            "ride": 10983,
+            "walk": 345340,
+            "bike": 26792
+          }
+        },
+        "matsim_eval": {
+          "corridor_peak_car_traversals": 5300.0,
+          "corridor_peak_vkt_km": 731.52,
+          "corridor_peak_mean_speed_kmh": 1.07,
+          "per_corridor_peak": {
+            "berlin_mitte_c01": {
+              "peak_traversals": 5300.0,
+              "peak_vkt_km": 731.52,
+              "peak_mean_speed_kmh": 1.07
+            }
+          },
+          "catchment_3km_peak_co2_state_kg": 50369.6744,
+          "catchment_3km_peak_elec_kwh": 540.3857,
+          "catchment_3km_peak_vkt_km": 107846.83,
+          "catchment_3km_day_co2_state_kg": 578530.3159,
+          "outside_peak_co2_state_kg": 1190335.7947,
+          "outside_peak_co2_const_kg": 1202212.1457,
+          "outside_peak_kinematic_bias_kg": -11876.351,
+          "outside_peak_elec_kwh": 14937.2713,
+          "outside_peak_vkt_km": 5944306.87,
+          "outside_peak_vht_h": 174508.56,
+          "outside_day_co2_state_kg": 15695623.2334,
+          "outside_day_co2_const_kg": 15879819.6925,
+          "outside_day_elec_kwh": 196438.0961,
+          "city_day_total_vkt_km": 77890050.76,
+          "city_day_total_vht_h": 2329807.97,
+          "pt_day_pkm": 39034781.87,
+          "pt_day_co2_shortrun_kg": 0.0,
+          "pt_day_co2_uba_longrun_kg": 2537260.8219,
+          "mode_legs": {
+            "pt": 69585,
+            "car": 131446,
+            "truck": 2944,
+            "freight": 511,
+            "ride": 10983,
+            "walk": 345340,
+            "bike": 26792
+          },
+          "car_activity": {
+            "iteration": "0",
+            "started_car_episodes": "53340",
+            "ended_car_episodes": "53338",
+            "active_car_episodes_at_end": "2",
+            "executed_car_km": "793143.829149928",
+            "ended_car_time_s": "85553506.000000000",
+            "mean_ended_car_time_s": "1603.987888560",
+            "car_stuck_events": "2",
+            "all_stuck_events": "158"
+          },
+          "multi_fleet_outside": {
+            "berlin_2022_official": {
+              "catch_peak_co2_kg": 50369.6744,
+              "catch_peak_elec_kwh": 540.3857,
+              "catch_day_co2_kg": 578530.3159,
+              "catch_day_elec_kwh": 6289.3911,
+              "out_peak_co2_state_kg": 1190335.7947,
+              "out_peak_co2_const_kg": 1202212.1457,
+              "out_peak_elec_kwh": 14937.2713,
+              "out_day_co2_state_kg": 15695623.2334,
+              "out_day_co2_const_kg": 15879819.6925,
+              "out_day_elec_kwh": 196438.0961
+            },
+            "berlin_2030_bev25": {
+              "catch_peak_co2_kg": 38411.3409,
+              "catch_peak_elec_kwh": 8187.6614,
+              "catch_day_co2_kg": 441180.4554,
+              "catch_day_elec_kwh": 95293.8045,
+              "out_peak_co2_state_kg": 907732.8552,
+              "out_peak_co2_const_kg": 916791.355,
+              "out_peak_elec_kwh": 226322.2917,
+              "out_day_co2_state_kg": 11969255.8929,
+              "out_day_co2_const_kg": 12109744.6521,
+              "out_day_elec_kwh": 2976334.79
+            },
+            "berlin_2035_bev50": {
+              "catch_peak_co2_kg": 25607.1087,
+              "catch_peak_elec_kwh": 16375.3228,
+              "catch_day_co2_kg": 294115.0714,
+              "catch_day_elec_kwh": 190587.6089,
+              "out_peak_co2_state_kg": 605143.3406,
+              "out_peak_co2_const_kg": 611181.307,
+              "out_peak_elec_kwh": 452644.5834,
+              "out_day_co2_state_kg": 7979347.5968,
+              "out_day_co2_const_kg": 8072992.7915,
+              "out_day_elec_kwh": 5952669.5799
+            },
+            "bev_only": {
+              "catch_peak_co2_kg": 0.0,
+              "catch_peak_elec_kwh": 32750.6456,
+              "catch_day_co2_kg": 0.0,
+              "catch_day_elec_kwh": 381175.2179,
+              "out_peak_co2_state_kg": 0.0,
+              "out_peak_co2_const_kg": 0.0,
+              "out_peak_elec_kwh": 905289.1667,
+              "out_day_co2_state_kg": 0.0,
+              "out_day_co2_const_kg": 0.0,
+              "out_day_elec_kwh": 11905339.1599
+            }
+          }
+        }
+      },
+      "eco_3ch_protected": {
+        "outer_iters_executed": 1,
+        "strict_fp_converged": true,
+        "msa_step_converged": true,
+        "final_raw_fp_residual": 0.0,
+        "final_damped_step": 0.0,
+        "alphas_final": {
+          "berlin_mitte_c01": 1.0
+        },
+        "E_micro_peak_kg": 155.0282,
+        "E_sumo_whole_peak_kg": 1579.3004,
+        "E_catchment_3km_peak_kg": 51201.6232,
+        "E_whole_peak_kg": 1192402.7869,
+        "E_whole_day_kg": 15688820.6152,
+        "E_whole_day_with_uba_pt_kg": 18226113.4129,
+        "E_whole_day_const_speed_kg": 15873437.1567,
+        "calibrated_outside": {
+          "outside_peak_co2_cal_glob_kg": 1198504.6671,
+          "outside_day_co2_cal_glob_kg": 15797667.1862,
+          "catchment_3km_peak_co2_cal_glob_kg": 51595.5732,
+          "outside_peak_co2_cal_rc_kg": 1154957.939,
+          "outside_day_co2_cal_rc_kg": 15244900.1046,
+          "catchment_3km_peak_co2_cal_rc_kg": 49872.7547
+        },
+        "outer_trace": [
+          {
+            "outer_k": 0,
+            "lambda_k": 1.0,
+            "alphas_in": {
+              "berlin_mitte_c01": 1.0
+            },
+            "alphas_raw_out": {
+              "berlin_mitte_c01": 1.0
+            },
+            "alphas_damped_next": {
+              "berlin_mitte_c01": 1.0
+            },
+            "raw_fp_residual": 0.0,
+            "damped_step": 0.0,
+            "fc_applied": {
+              "berlin_mitte_c01": 0.97473
+            },
+            "fv_applied": {
+              "berlin_mitte_c01": 1.0
+            },
+            "transfers_raw": {
+              "berlin_mitte_c01": {
+                "transfer_mode": "multiseed_median_Qx_ratio",
+                "flow_cap_factor_raw": 0.97473,
+                "freespeed_factor_raw": 1.0,
+                "base_Qx_median": 11.08,
+                "trt_Qx_median": 10.8,
+                "left_ratio_median": 1.0012,
+                "n_seeds": 3,
+                "n_collapsed_base": 1,
+                "n_collapsed_trt": 0,
+                "co2_micro_mean_kg": 155.0282,
+                "co2_whole_mean_kg": 1579.3004,
+                "co2_whole_sd_kg": 3.0096,
+                "bus_co2_mean_kg": 287.8078
+              }
+            },
+            "E_day_pt_kg": 18226113.41,
+            "matsim_wall_s": 170.42
+          }
+        ],
+        "matsim_metrics": {
+          "iteration": 0,
+          "behavior_combination": "R0D0M0",
+          "n_link_hour_records": 1177488,
+          "pt_completed_legs": 69585,
+          "pt_total_travel_s": 63877064.0,
+          "mode_legs": {
+            "pt": 69585,
+            "car": 131446,
+            "truck": 2944,
+            "freight": 511,
+            "ride": 10983,
+            "walk": 345340,
+            "bike": 26792
+          }
+        },
+        "matsim_eval": {
+          "corridor_peak_car_traversals": 4500.0,
+          "corridor_peak_vkt_km": 613.253,
+          "corridor_peak_mean_speed_kmh": 13.77,
+          "per_corridor_peak": {
+            "berlin_mitte_c01": {
+              "peak_traversals": 4500.0,
+              "peak_vkt_km": 613.253,
+              "peak_mean_speed_kmh": 13.77
+            }
+          },
+          "catchment_3km_peak_co2_state_kg": 51046.595,
+          "catchment_3km_peak_elec_kwh": 546.9786,
+          "catchment_3km_peak_vkt_km": 107819.25,
+          "catchment_3km_day_co2_state_kg": 583216.48,
+          "outside_peak_co2_state_kg": 1192247.7587,
+          "outside_peak_co2_const_kg": 1204023.4203,
+          "outside_peak_kinematic_bias_kg": -11775.6617,
+          "outside_peak_elec_kwh": 14955.0892,
+          "outside_peak_vkt_km": 5942959.67,
+          "outside_peak_vht_h": 174883.47,
+          "outside_day_co2_state_kg": 15688665.587,
+          "outside_day_co2_const_kg": 15873282.1285,
+          "outside_day_elec_kwh": 196373.5954,
+          "city_day_total_vkt_km": 77887922.69,
+          "city_day_total_vht_h": 2327731.83,
+          "pt_day_pkm": 39035273.81,
+          "pt_day_co2_shortrun_kg": 0.0,
+          "pt_day_co2_uba_longrun_kg": 2537292.7977,
+          "mode_legs": {
+            "pt": 69585,
+            "car": 131446,
+            "truck": 2944,
+            "freight": 511,
+            "ride": 10983,
+            "walk": 345340,
+            "bike": 26792
+          },
+          "car_activity": {
+            "iteration": "0",
+            "started_car_episodes": "53340",
+            "ended_car_episodes": "53338",
+            "active_car_episodes_at_end": "2",
+            "executed_car_km": "793122.548469946",
+            "ended_car_time_s": "85475140.000000000",
+            "mean_ended_car_time_s": "1602.518654618",
+            "car_stuck_events": "2",
+            "all_stuck_events": "158"
+          },
+          "multi_fleet_outside": {
+            "berlin_2022_official": {
+              "catch_peak_co2_kg": 51046.595,
+              "catch_peak_elec_kwh": 546.9786,
+              "catch_day_co2_kg": 583216.48,
+              "catch_day_elec_kwh": 6334.8353,
+              "out_peak_co2_state_kg": 1192247.7587,
+              "out_peak_co2_const_kg": 1204023.4203,
+              "out_peak_elec_kwh": 14955.0892,
+              "out_day_co2_state_kg": 15688665.587,
+              "out_day_co2_const_kg": 15873282.1285,
+              "out_day_elec_kwh": 196373.5954
+            },
+            "berlin_2030_bev25": {
+              "catch_peak_co2_kg": 38927.554,
+              "catch_peak_elec_kwh": 8287.5538,
+              "catch_day_co2_kg": 444754.0821,
+              "catch_day_elec_kwh": 95982.3537,
+              "out_peak_co2_state_kg": 909190.9012,
+              "out_peak_co2_const_kg": 918172.6306,
+              "out_peak_elec_kwh": 226592.2611,
+              "out_day_co2_state_kg": 11963950.0722,
+              "out_day_co2_const_kg": 12104759.14,
+              "out_day_elec_kwh": 2975357.5062
+            },
+            "berlin_2035_bev50": {
+              "catch_peak_co2_kg": 25951.2451,
+              "catch_peak_elec_kwh": 16575.1076,
+              "catch_day_co2_kg": 296497.4499,
+              "catch_day_elec_kwh": 191964.7074,
+              "out_peak_co2_state_kg": 606115.3555,
+              "out_peak_co2_const_kg": 612102.1358,
+              "out_peak_elec_kwh": 453184.5222,
+              "out_day_co2_state_kg": 7975810.438,
+              "out_day_co2_const_kg": 8069669.1866,
+              "out_day_elec_kwh": 5950715.0124
+            },
+            "bev_only": {
+              "catch_peak_co2_kg": 0.0,
+              "catch_peak_elec_kwh": 33150.2153,
+              "catch_day_co2_kg": 0.0,
+              "catch_day_elec_kwh": 383929.4149,
+              "out_peak_co2_state_kg": 0.0,
+              "out_peak_co2_const_kg": 0.0,
+              "out_peak_elec_kwh": 906369.0443,
+              "out_day_co2_state_kg": 0.0,
+              "out_day_co2_const_kg": 0.0,
+              "out_day_elec_kwh": 11901430.0248
+            }
+          }
+        }
+      }
+    },
+    "R": {
+      "no_eco": {
+        "d0_per_corridor": {
+          "berlin_mitte_c01": 8400.0
+        },
+        "E_micro_peak_kg": 131.0839,
+        "E_sumo_whole_peak_kg": 1854.7944,
+        "E_catchment_3km_peak_kg": 52252.1375,
+        "E_whole_peak_kg": 1192125.4418,
+        "E_whole_day_kg": 15857877.04,
+        "E_whole_day_with_uba_pt_kg": 18406168.4827,
+        "E_whole_day_const_speed_kg": 16042874.52,
+        "calibrated_outside": {
+          "outside_peak_co2_cal_glob_kg": 1197613.6659,
+          "outside_day_co2_cal_glob_kg": 15973911.2388,
+          "catchment_3km_peak_co2_cal_glob_kg": 52683.3146,
+          "outside_peak_co2_cal_rc_kg": 1154344.244,
+          "outside_day_co2_cal_rc_kg": 15413731.4739,
+          "catchment_3km_peak_co2_cal_rc_kg": 50896.7429
+        },
+        "matsim_metrics": {
+          "iteration": 40,
+          "behavior_combination": "R1D0M0",
+          "n_link_hour_records": 1194201,
+          "pt_completed_legs": 69922,
+          "pt_total_travel_s": 64153958.0,
+          "mode_legs": {
+            "pt": 69922,
+            "car": 131325,
+            "truck": 2944,
+            "freight": 511,
+            "ride": 10857,
+            "walk": 345518,
+            "bike": 26880
+          }
+        },
+        "matsim_eval": {
+          "corridor_peak_car_traversals": 8400.0,
+          "corridor_peak_vkt_km": 1174.259,
+          "corridor_peak_mean_speed_kmh": 19.02,
+          "per_corridor_peak": {
+            "berlin_mitte_c01": {
+              "peak_traversals": 8400.0,
+              "peak_vkt_km": 1174.259,
+              "peak_mean_speed_kmh": 19.02
+            }
+          },
+          "catchment_3km_peak_co2_state_kg": 52121.0536,
+          "catchment_3km_peak_elec_kwh": 556.8036,
+          "catchment_3km_peak_vkt_km": 106453.55,
+          "catchment_3km_day_co2_state_kg": 607540.3691,
+          "outside_peak_co2_state_kg": 1191994.3579,
+          "outside_peak_co2_const_kg": 1203344.304,
+          "outside_peak_kinematic_bias_kg": -11349.9461,
+          "outside_peak_elec_kwh": 14931.1581,
+          "outside_peak_vkt_km": 5908584.07,
+          "outside_peak_vht_h": 175278.56,
+          "outside_day_co2_state_kg": 15857745.9561,
+          "outside_day_co2_const_kg": 16042743.4361,
+          "outside_day_elec_kwh": 198075.8974,
+          "city_day_total_vkt_km": 77978225.37,
+          "city_day_total_vht_h": 2361655.0,
+          "pt_day_pkm": 39204483.73,
+          "pt_day_co2_shortrun_kg": 0.0,
+          "pt_day_co2_uba_longrun_kg": 2548291.4427,
+          "mode_legs": {
+            "pt": 69922,
+            "car": 131325,
+            "truck": 2944,
+            "freight": 511,
+            "ride": 10857,
+            "walk": 345518,
+            "bike": 26880
+          },
+          "car_activity": {
+            "iteration": "40",
+            "started_car_episodes": "53219",
+            "ended_car_episodes": "53217",
+            "active_car_episodes_at_end": "2",
+            "executed_car_km": "793996.342869943",
+            "ended_car_time_s": "86715190.000000000",
+            "mean_ended_car_time_s": "1629.464081027",
+            "car_stuck_events": "2",
+            "all_stuck_events": "158"
+          },
+          "multi_fleet_outside": {
+            "berlin_2022_official": {
+              "catch_peak_co2_kg": 52121.0536,
+              "catch_peak_elec_kwh": 556.8036,
+              "catch_day_co2_kg": 607540.3691,
+              "catch_day_elec_kwh": 6573.7637,
+              "out_peak_co2_state_kg": 1191994.3579,
+              "out_peak_co2_const_kg": 1203344.304,
+              "out_peak_elec_kwh": 14931.1581,
+              "out_day_co2_state_kg": 15857745.9561,
+              "out_day_co2_const_kg": 16042743.4361,
+              "out_day_elec_kwh": 198075.8974
+            },
+            "berlin_2030_bev25": {
+              "catch_peak_co2_kg": 39746.9248,
+              "catch_peak_elec_kwh": 8436.4186,
+              "catch_day_co2_kg": 463303.243,
+              "catch_day_elec_kwh": 99602.4802,
+              "out_peak_co2_state_kg": 908997.6924,
+              "out_peak_co2_const_kg": 917654.7993,
+              "out_peak_elec_kwh": 226229.6681,
+              "out_day_co2_state_kg": 12092889.131,
+              "out_day_co2_const_kg": 12233989.6032,
+              "out_day_elec_kwh": 3001149.9612
+            },
+            "berlin_2035_bev50": {
+              "catch_peak_co2_kg": 26497.484,
+              "catch_peak_elec_kwh": 16872.8372,
+              "catch_day_co2_kg": 308863.3538,
+              "catch_day_elec_kwh": 199204.9604,
+              "out_peak_co2_state_kg": 605986.5641,
+              "out_peak_co2_const_kg": 611756.9221,
+              "out_peak_elec_kwh": 452459.3363,
+              "out_day_co2_state_kg": 8061768.3583,
+              "out_day_co2_const_kg": 8155820.8969,
+              "out_day_elec_kwh": 6002299.9223
+            },
+            "bev_only": {
+              "catch_peak_co2_kg": 0.0,
+              "catch_peak_elec_kwh": 33745.6743,
+              "catch_day_co2_kg": 0.0,
+              "catch_day_elec_kwh": 398409.9209,
+              "out_peak_co2_state_kg": 0.0,
+              "out_peak_co2_const_kg": 0.0,
+              "out_peak_elec_kwh": 904918.6726,
+              "out_day_co2_state_kg": 0.0,
+              "out_day_co2_const_kg": 0.0,
+              "out_day_elec_kwh": 12004599.8447
+            }
+          }
+        }
+      },
+      "eco_ead": {
+        "outer_iters_executed": 8,
+        "strict_fp_converged": false,
+        "msa_step_converged": false,
+        "final_raw_fp_residual": 0.20526,
+        "final_damped_step": 0.04315,
+        "alphas_final": {
+          "berlin_mitte_c01": 0.70973
+        },
+        "E_micro_peak_kg": 88.6063,
+        "E_sumo_whole_peak_kg": 1562.3306,
+        "E_catchment_3km_peak_kg": 54081.2822,
+        "E_whole_peak_kg": 1197185.3069,
+        "E_whole_day_kg": 15832182.3438,
+        "E_whole_day_with_uba_pt_kg": 18379493.5393,
+        "E_whole_day_const_speed_kg": 16017130.2529,
+        "calibrated_outside": {
+          "outside_peak_co2_cal_glob_kg": 1203049.6826,
+          "outside_day_co2_cal_glob_kg": 15944762.4088,
+          "catchment_3km_peak_co2_cal_glob_kg": 54601.214,
+          "outside_peak_co2_cal_rc_kg": 1159402.1117,
+          "outside_day_co2_cal_rc_kg": 15384261.5979,
+          "catchment_3km_peak_co2_cal_rc_kg": 52703.7432
+        },
+        "outer_trace": [
+          {
+            "outer_k": 0,
+            "lambda_k": 1.0,
+            "alphas_in": {
+              "berlin_mitte_c01": 1.0
+            },
+            "alphas_raw_out": {
+              "berlin_mitte_c01": 0.59524
+            },
+            "alphas_damped_next": {
+              "berlin_mitte_c01": 0.59524
+            },
+            "raw_fp_residual": 0.40476,
+            "damped_step": 0.40476,
+            "fc_applied": {
+              "berlin_mitte_c01": 0.43667
+            },
+            "fv_applied": {
+              "berlin_mitte_c01": 1.0
+            },
+            "transfers_raw": {
+              "berlin_mitte_c01": {
+                "transfer_mode": "multiseed_median_Qx_ratio",
+                "flow_cap_factor_raw": 0.43667,
+                "freespeed_factor_raw": 1.0,
+                "base_Qx_median": 11.08,
+                "trt_Qx_median": 6.1956,
+                "left_ratio_median": 0.3142,
+                "n_seeds": 3,
+                "n_collapsed_base": 1,
+                "n_collapsed_trt": 3,
+                "co2_micro_mean_kg": 79.3632,
+                "co2_whole_mean_kg": 3332.9052,
+                "co2_whole_sd_kg": 1173.8785,
+                "bus_co2_mean_kg": 362.568
+              }
+            },
+            "E_day_pt_kg": 18394605.16,
+            "matsim_wall_s": 3422.33
+          },
+          {
+            "outer_k": 1,
+            "lambda_k": 0.5946,
+            "alphas_in": {
+              "berlin_mitte_c01": 0.59524
+            },
+            "alphas_raw_out": {
+              "berlin_mitte_c01": 0.84524
+            },
+            "alphas_damped_next": {
+              "berlin_mitte_c01": 0.74389
+            },
+            "raw_fp_residual": 0.25,
+            "damped_step": 0.14865,
+            "fc_applied": {
+              "berlin_mitte_c01": 0.60098
+            },
+            "fv_applied": {
+              "berlin_mitte_c01": 1.0
+            },
+            "transfers_raw": {
+              "berlin_mitte_c01": {
+                "transfer_mode": "multiseed_median_Qx_ratio",
+                "flow_cap_factor_raw": 0.713,
+                "freespeed_factor_raw": 1.0,
+                "base_Qx_median": 11.08,
+                "trt_Qx_median": 7.9,
+                "left_ratio_median": 0.5863,
+                "n_seeds": 3,
+                "n_collapsed_base": 1,
+                "n_collapsed_trt": 0,
+                "co2_micro_mean_kg": 90.6367,
+                "co2_whole_mean_kg": 908.2378,
+                "co2_whole_sd_kg": 1.7183,
+                "bus_co2_mean_kg": 167.8951
+              }
+            },
+            "E_day_pt_kg": 18414844.39,
+            "matsim_wall_s": 3424.34
+          },
+          {
+            "outer_k": 2,
+            "lambda_k": 0.43869,
+            "alphas_in": {
+              "berlin_mitte_c01": 0.74389
+            },
+            "alphas_raw_out": {
+              "berlin_mitte_c01": 0.67857
+            },
+            "alphas_damped_next": {
+              "berlin_mitte_c01": 0.71523
+            },
+            "raw_fp_residual": 0.06532,
+            "damped_step": 0.02865,
+            "fc_applied": {
+              "berlin_mitte_c01": 0.5231
+            },
+            "fv_applied": {
+              "berlin_mitte_c01": 1.0
+            },
+            "transfers_raw": {
+              "berlin_mitte_c01": {
+                "transfer_mode": "multiseed_median_Qx_ratio",
+                "flow_cap_factor_raw": 0.42346,
+                "freespeed_factor_raw": 1.0,
+                "base_Qx_median": 11.08,
+                "trt_Qx_median": 7.6522,
+                "left_ratio_median": 0.1563,
+                "n_seeds": 3,
+                "n_collapsed_base": 1,
+                "n_collapsed_trt": 2,
+                "co2_micro_mean_kg": 76.8326,
+                "co2_whole_mean_kg": 2446.1562,
+                "co2_whole_sd_kg": 1139.6651,
+                "bus_co2_mean_kg": 272.119
+              }
+            },
+            "E_day_pt_kg": 18363481.44,
+            "matsim_wall_s": 3440.49
+          },
+          {
+            "outer_k": 3,
+            "lambda_k": 0.35355,
+            "alphas_in": {
+              "berlin_mitte_c01": 0.71523
+            },
+            "alphas_raw_out": {
+              "berlin_mitte_c01": 0.53571
+            },
+            "alphas_damped_next": {
+              "berlin_mitte_c01": 0.65176
+            },
+            "raw_fp_residual": 0.17952,
+            "damped_step": 0.06347,
+            "fc_applied": {
+              "berlin_mitte_c01": 0.60406
+            },
+            "fv_applied": {
+              "berlin_mitte_c01": 1.0
+            },
+            "transfers_raw": {
+              "berlin_mitte_c01": {
+                "transfer_mode": "multiseed_median_Qx_ratio",
+                "flow_cap_factor_raw": 0.7521,
+                "freespeed_factor_raw": 1.0,
+                "base_Qx_median": 11.08,
+                "trt_Qx_median": 8.3333,
+                "left_ratio_median": 0.4411,
+                "n_seeds": 3,
+                "n_collapsed_base": 1,
+                "n_collapsed_trt": 1,
+                "co2_micro_mean_kg": 89.4572,
+                "co2_whole_mean_kg": 1857.7803,
+                "co2_whole_sd_kg": 1076.4646,
+                "bus_co2_mean_kg": 228.6625
+              }
+            },
+            "E_day_pt_kg": 18387956.55,
+            "matsim_wall_s": 3433.1
+          },
+          {
+            "outer_k": 4,
+            "lambda_k": 0.29907,
+            "alphas_in": {
+              "berlin_mitte_c01": 0.65176
+            },
+            "alphas_raw_out": {
+              "berlin_mitte_c01": 1.0
+            },
+            "alphas_damped_next": {
+              "berlin_mitte_c01": 0.75591
+            },
+            "raw_fp_residual": 0.34824,
+            "damped_step": 0.10415,
+            "fc_applied": {
+              "berlin_mitte_c01": 0.52808
+            },
+            "fv_applied": {
+              "berlin_mitte_c01": 1.0
+            },
+            "transfers_raw": {
+              "berlin_mitte_c01": {
+                "transfer_mode": "multiseed_collapse_left_ratio",
+                "flow_cap_factor_raw": 0.35,
+                "freespeed_factor_raw": 1.0,
+                "base_Qx_median": 11.08,
+                "trt_Qx_median": null,
+                "left_ratio_median": 0.1304,
+                "n_seeds": 3,
+                "n_collapsed_base": 1,
+                "n_collapsed_trt": 3,
+                "co2_micro_mean_kg": 51.9693,
+                "co2_whole_mean_kg": 2708.191,
+                "co2_whole_sd_kg": 252.9171,
+                "bus_co2_mean_kg": 255.5158
+              }
+            },
+            "E_day_pt_kg": 18378013.19,
+            "matsim_wall_s": 3434.78
+          },
+          {
+            "outer_k": 5,
+            "lambda_k": 0.26085,
+            "alphas_in": {
+              "berlin_mitte_c01": 0.75591
+            },
+            "alphas_raw_out": {
+              "berlin_mitte_c01": 0.67857
+            },
+            "alphas_damped_next": {
+              "berlin_mitte_c01": 0.73574
+            },
+            "raw_fp_residual": 0.07734,
+            "damped_step": 0.02017,
+            "fc_applied": {
+              "berlin_mitte_c01": 0.59044
+            },
+            "fv_applied": {
+              "berlin_mitte_c01": 1.0
+            },
+            "transfers_raw": {
+              "berlin_mitte_c01": {
+                "transfer_mode": "multiseed_median_Qx_ratio",
+                "flow_cap_factor_raw": 0.76715,
+                "freespeed_factor_raw": 1.0,
+                "base_Qx_median": 11.08,
+                "trt_Qx_median": 8.5,
+                "left_ratio_median": 0.5983,
+                "n_seeds": 3,
+                "n_collapsed_base": 1,
+                "n_collapsed_trt": 1,
+                "co2_micro_mean_kg": 99.5268,
+                "co2_whole_mean_kg": 1326.7297,
+                "co2_whole_sd_kg": 233.1633,
+                "bus_co2_mean_kg": 215.0394
+              }
+            },
+            "E_day_pt_kg": 18413833.49,
+            "matsim_wall_s": 3434.17
+          },
+          {
+            "outer_k": 6,
+            "lambda_k": 0.23237,
+            "alphas_in": {
+              "berlin_mitte_c01": 0.73574
+            },
+            "alphas_raw_out": {
+              "berlin_mitte_c01": 0.80952
+            },
+            "alphas_damped_next": {
+              "berlin_mitte_c01": 0.75288
+            },
+            "raw_fp_residual": 0.07379,
+            "damped_step": 0.01715,
+            "fc_applied": {
+              "berlin_mitte_c01": 0.53457
+            },
+            "fv_applied": {
+              "berlin_mitte_c01": 1.0
+            },
+            "transfers_raw": {
+              "berlin_mitte_c01": {
+                "transfer_mode": "multiseed_median_Qx_ratio",
+                "flow_cap_factor_raw": 0.35,
+                "freespeed_factor_raw": 1.0,
+                "base_Qx_median": 11.08,
+                "trt_Qx_median": 3.6574,
+                "left_ratio_median": 0.2094,
+                "n_seeds": 3,
+                "n_collapsed_base": 1,
+                "n_collapsed_trt": 2,
+                "co2_micro_mean_kg": 72.3306,
+                "co2_whole_mean_kg": 2150.9458,
+                "co2_whole_sd_kg": 929.8753,
+                "bus_co2_mean_kg": 248.6282
+              }
+            },
+            "E_day_pt_kg": 18391456.89,
+            "matsim_wall_s": 3381.19
+          },
+          {
+            "outer_k": 7,
+            "lambda_k": 0.21022,
+            "alphas_in": {
+              "berlin_mitte_c01": 0.75288
+            },
+            "alphas_raw_out": {
+              "berlin_mitte_c01": 0.54762
+            },
+            "alphas_damped_next": {
+              "berlin_mitte_c01": 0.70973
+            },
+            "raw_fp_residual": 0.20526,
+            "damped_step": 0.04315,
+            "fc_applied": {
+              "berlin_mitte_c01": 0.57792
+            },
+            "fv_applied": {
+              "berlin_mitte_c01": 1.0
+            },
+            "transfers_raw": {
+              "berlin_mitte_c01": {
+                "transfer_mode": "multiseed_median_Qx_ratio",
+                "flow_cap_factor_raw": 0.74077,
+                "freespeed_factor_raw": 1.0,
+                "base_Qx_median": 11.08,
+                "trt_Qx_median": 8.2077,
+                "left_ratio_median": 0.6131,
+                "n_seeds": 3,
+                "n_collapsed_base": 1,
+                "n_collapsed_trt": 1,
+                "co2_micro_mean_kg": 88.6063,
+                "co2_whole_mean_kg": 1562.3306,
+                "co2_whole_sd_kg": 604.2283,
+                "bus_co2_mean_kg": 226.1205
+              }
+            },
+            "E_day_pt_kg": 18379493.54,
+            "matsim_wall_s": 3416.52
+          }
+        ],
+        "matsim_metrics": {
+          "iteration": 40,
+          "behavior_combination": "R1D0M0",
+          "n_link_hour_records": 1191804,
+          "pt_completed_legs": 69890,
+          "pt_total_travel_s": 64129280.0,
+          "mode_legs": {
+            "pt": 69890,
+            "car": 131404,
+            "truck": 2944,
+            "freight": 511,
+            "ride": 10852,
+            "walk": 345599,
+            "bike": 26919
+          }
+        },
+        "matsim_eval": {
+          "corridor_peak_car_traversals": 4600.0,
+          "corridor_peak_vkt_km": 637.516,
+          "corridor_peak_mean_speed_kmh": 1.7,
+          "per_corridor_peak": {
+            "berlin_mitte_c01": {
+              "peak_traversals": 4600.0,
+              "peak_vkt_km": 637.516,
+              "peak_mean_speed_kmh": 1.7
+            }
+          },
+          "catchment_3km_peak_co2_state_kg": 53992.6759,
+          "catchment_3km_peak_elec_kwh": 574.4677,
+          "catchment_3km_peak_vkt_km": 105239.38,
+          "catchment_3km_day_co2_state_kg": 613267.4308,
+          "outside_peak_co2_state_kg": 1197096.7006,
+          "outside_peak_co2_const_kg": 1208335.414,
+          "outside_peak_kinematic_bias_kg": -11238.7134,
+          "outside_peak_elec_kwh": 15007.0041,
+          "outside_peak_vkt_km": 5955778.67,
+          "outside_peak_vht_h": 175625.47,
+          "outside_day_co2_state_kg": 15832093.7375,
+          "outside_day_co2_const_kg": 16017041.6466,
+          "outside_day_elec_kwh": 197876.9069,
+          "city_day_total_vkt_km": 78011205.34,
+          "city_day_total_vht_h": 2355331.81,
+          "pt_day_pkm": 39189403.01,
+          "pt_day_co2_shortrun_kg": 0.0,
+          "pt_day_co2_uba_longrun_kg": 2547311.1955,
+          "mode_legs": {
+            "pt": 69890,
+            "car": 131404,
+            "truck": 2944,
+            "freight": 511,
+            "ride": 10852,
+            "walk": 345599,
+            "bike": 26919
+          },
+          "car_activity": {
+            "iteration": "40",
+            "started_car_episodes": "53298",
+            "ended_car_episodes": "53296",
+            "active_car_episodes_at_end": "2",
+            "executed_car_km": "794334.000109932",
+            "ended_car_time_s": "86467799.000000000",
+            "mean_ended_car_time_s": "1622.406916091",
+            "car_stuck_events": "2",
+            "all_stuck_events": "158"
+          },
+          "multi_fleet_outside": {
+            "berlin_2022_official": {
+              "catch_peak_co2_kg": 53992.6759,
+              "catch_peak_elec_kwh": 574.4677,
+              "catch_day_co2_kg": 613267.4308,
+              "catch_day_elec_kwh": 6628.6488,
+              "out_peak_co2_state_kg": 1197096.7006,
+              "out_peak_co2_const_kg": 1208335.414,
+              "out_peak_elec_kwh": 15007.0041,
+              "out_day_co2_state_kg": 15832093.7375,
+              "out_day_co2_const_kg": 16017041.6466,
+              "out_day_elec_kwh": 197876.9069
+            },
+            "berlin_2030_bev25": {
+              "catch_peak_co2_kg": 41174.2087,
+              "catch_peak_elec_kwh": 8704.0563,
+              "catch_day_co2_kg": 467670.6512,
+              "catch_day_elec_kwh": 100434.0734,
+              "out_peak_co2_state_kg": 912888.6337,
+              "out_peak_co2_const_kg": 921460.9147,
+              "out_peak_elec_kwh": 227378.8499,
+              "out_day_co2_state_kg": 12073326.9672,
+              "out_day_co2_const_kg": 12214389.4636,
+              "out_day_elec_kwh": 2998134.9536
+            },
+            "berlin_2035_bev50": {
+              "catch_peak_co2_kg": 27448.991,
+              "catch_peak_elec_kwh": 17408.1126,
+              "catch_day_co2_kg": 311774.9098,
+              "catch_day_elec_kwh": 200868.1468,
+              "out_peak_co2_state_kg": 608580.467,
+              "out_peak_co2_const_kg": 614294.2785,
+              "out_peak_elec_kwh": 454757.6998,
+              "out_day_co2_state_kg": 8048727.0899,
+              "out_day_co2_const_kg": 8142754.4076,
+              "out_day_elec_kwh": 5996269.9073
+            },
+            "bev_only": {
+              "catch_peak_co2_kg": 0.0,
+              "catch_peak_elec_kwh": 34816.2253,
+              "catch_day_co2_kg": 0.0,
+              "catch_day_elec_kwh": 401736.2936,
+              "out_peak_co2_state_kg": 0.0,
+              "out_peak_co2_const_kg": 0.0,
+              "out_peak_elec_kwh": 909515.3996,
+              "out_day_co2_state_kg": 0.0,
+              "out_day_co2_const_kg": 0.0,
+              "out_day_elec_kwh": 11992539.8145
+            }
+          }
+        }
+      },
+      "eco_3ch_protected": {
+        "outer_iters_executed": 8,
+        "strict_fp_converged": false,
+        "msa_step_converged": false,
+        "final_raw_fp_residual": 0.28668,
+        "final_damped_step": 0.06027,
+        "alphas_final": {
+          "berlin_mitte_c01": 0.76213
+        },
+        "E_micro_peak_kg": 121.9525,
+        "E_sumo_whole_peak_kg": 1279.0975,
+        "E_catchment_3km_peak_kg": 53410.6733,
+        "E_whole_peak_kg": 1196102.6161,
+        "E_whole_day_kg": 15836127.3232,
+        "E_whole_day_with_uba_pt_kg": 18384593.183,
+        "E_whole_day_const_speed_kg": 16022977.2127,
+        "calibrated_outside": {
+          "outside_peak_co2_cal_glob_kg": 1202108.3036,
+          "outside_day_co2_cal_glob_kg": 15955480.285,
+          "catchment_3km_peak_co2_cal_glob_kg": 53850.5892,
+          "outside_peak_co2_cal_rc_kg": 1159257.8269,
+          "outside_day_co2_cal_rc_kg": 15394809.1097,
+          "catchment_3km_peak_co2_cal_rc_kg": 52023.1054
+        },
+        "outer_trace": [
+          {
+            "outer_k": 0,
+            "lambda_k": 1.0,
+            "alphas_in": {
+              "berlin_mitte_c01": 1.0
+            },
+            "alphas_raw_out": {
+              "berlin_mitte_c01": 0.75
+            },
+            "alphas_damped_next": {
+              "berlin_mitte_c01": 0.75
+            },
+            "raw_fp_residual": 0.25,
+            "damped_step": 0.25,
+            "fc_applied": {
+              "berlin_mitte_c01": 0.97473
+            },
+            "fv_applied": {
+              "berlin_mitte_c01": 1.0
+            },
+            "transfers_raw": {
+              "berlin_mitte_c01": {
+                "transfer_mode": "multiseed_median_Qx_ratio",
+                "flow_cap_factor_raw": 0.97473,
+                "freespeed_factor_raw": 1.0,
+                "base_Qx_median": 11.08,
+                "trt_Qx_median": 10.8,
+                "left_ratio_median": 1.0012,
+                "n_seeds": 3,
+                "n_collapsed_base": 1,
+                "n_collapsed_trt": 0,
+                "co2_micro_mean_kg": 155.0282,
+                "co2_whole_mean_kg": 1579.3004,
+                "co2_whole_sd_kg": 3.0096,
+                "bus_co2_mean_kg": 287.8078
+              }
+            },
+            "E_day_pt_kg": 18427081.54,
+            "matsim_wall_s": 3437.58
+          },
+          {
+            "outer_k": 1,
+            "lambda_k": 0.5946,
+            "alphas_in": {
+              "berlin_mitte_c01": 0.75
+            },
+            "alphas_raw_out": {
+              "berlin_mitte_c01": 0.58333
+            },
+            "alphas_damped_next": {
+              "berlin_mitte_c01": 0.6509
+            },
+            "raw_fp_residual": 0.16667,
+            "damped_step": 0.0991,
+            "fc_applied": {
+              "berlin_mitte_c01": 0.88226
+            },
+            "fv_applied": {
+              "berlin_mitte_c01": 1.0
+            },
+            "transfers_raw": {
+              "berlin_mitte_c01": {
+                "transfer_mode": "multiseed_median_Qx_ratio",
+                "flow_cap_factor_raw": 0.81921,
+                "freespeed_factor_raw": 1.0,
+                "base_Qx_median": 11.08,
+                "trt_Qx_median": 9.0769,
+                "left_ratio_median": 0.7154,
+                "n_seeds": 3,
+                "n_collapsed_base": 1,
+                "n_collapsed_trt": 0,
+                "co2_micro_mean_kg": 108.8951,
+                "co2_whole_mean_kg": 1163.3505,
+                "co2_whole_sd_kg": 2.0377,
+                "bus_co2_mean_kg": 213.3588
+              }
+            },
+            "E_day_pt_kg": 18363362.73,
+            "matsim_wall_s": 3435.48
+          },
+          {
+            "outer_k": 2,
+            "lambda_k": 0.43869,
+            "alphas_in": {
+              "berlin_mitte_c01": 0.6509
+            },
+            "alphas_raw_out": {
+              "berlin_mitte_c01": 0.45
+            },
+            "alphas_damped_next": {
+              "berlin_mitte_c01": 0.56277
+            },
+            "raw_fp_residual": 0.2009,
+            "damped_step": 0.08813,
+            "fc_applied": {
+              "berlin_mitte_c01": 0.83937
+            },
+            "fv_applied": {
+              "berlin_mitte_c01": 1.0
+            },
+            "transfers_raw": {
+              "berlin_mitte_c01": {
+                "transfer_mode": "multiseed_median_Qx_ratio",
+                "flow_cap_factor_raw": 0.7845,
+                "freespeed_factor_raw": 1.0,
+                "base_Qx_median": 11.08,
+                "trt_Qx_median": 8.6923,
+                "left_ratio_median": 0.6833,
+                "n_seeds": 3,
+                "n_collapsed_base": 1,
+                "n_collapsed_trt": 0,
+                "co2_micro_mean_kg": 103.9473,
+                "co2_whole_mean_kg": 1015.87,
+                "co2_whole_sd_kg": 0.4272,
+                "bus_co2_mean_kg": 184.6816
+              }
+            },
+            "E_day_pt_kg": 18395818.33,
+            "matsim_wall_s": 3418.61
+          },
+          {
+            "outer_k": 3,
+            "lambda_k": 0.35355,
+            "alphas_in": {
+              "berlin_mitte_c01": 0.56277
+            },
+            "alphas_raw_out": {
+              "berlin_mitte_c01": 1.17857
+            },
+            "alphas_damped_next": {
+              "berlin_mitte_c01": 0.78049
+            },
+            "raw_fp_residual": 0.6158,
+            "damped_step": 0.21772,
+            "fc_applied": {
+              "berlin_mitte_c01": 0.78421
+            },
+            "fv_applied": {
+              "berlin_mitte_c01": 1.0
+            },
+            "transfers_raw": {
+              "berlin_mitte_c01": {
+                "transfer_mode": "multiseed_median_Qx_ratio",
+                "flow_cap_factor_raw": 0.68334,
+                "freespeed_factor_raw": 1.0,
+                "base_Qx_median": 11.08,
+                "trt_Qx_median": 7.5714,
+                "left_ratio_median": 0.5748,
+                "n_seeds": 3,
+                "n_collapsed_base": 1,
+                "n_collapsed_trt": 0,
+                "co2_micro_mean_kg": 84.7749,
+                "co2_whole_mean_kg": 868.2529,
+                "co2_whole_sd_kg": 1.816,
+                "bus_co2_mean_kg": 158.2498
+              }
+            },
+            "E_day_pt_kg": 18376793.78,
+            "matsim_wall_s": 3409.4
+          },
+          {
+            "outer_k": 4,
+            "lambda_k": 0.29907,
+            "alphas_in": {
+              "berlin_mitte_c01": 0.78049
+            },
+            "alphas_raw_out": {
+              "berlin_mitte_c01": 0.54762
+            },
+            "alphas_damped_next": {
+              "berlin_mitte_c01": 0.71084
+            },
+            "raw_fp_residual": 0.23287,
+            "damped_step": 0.06964,
+            "fc_applied": {
+              "berlin_mitte_c01": 0.7911
+            },
+            "fv_applied": {
+              "berlin_mitte_c01": 1.0
+            },
+            "transfers_raw": {
+              "berlin_mitte_c01": {
+                "transfer_mode": "multiseed_median_Qx_ratio",
+                "flow_cap_factor_raw": 0.80726,
+                "freespeed_factor_raw": 1.0,
+                "base_Qx_median": 11.08,
+                "trt_Qx_median": 8.9444,
+                "left_ratio_median": 0.7685,
+                "n_seeds": 3,
+                "n_collapsed_base": 1,
+                "n_collapsed_trt": 0,
+                "co2_micro_mean_kg": 117.0412,
+                "co2_whole_mean_kg": 1212.4864,
+                "co2_whole_sd_kg": 2.3395,
+                "bus_co2_mean_kg": 221.3247
+              }
+            },
+            "E_day_pt_kg": 18359791.63,
+            "matsim_wall_s": 3427.56
+          },
+          {
+            "outer_k": 5,
+            "lambda_k": 0.26085,
+            "alphas_in": {
+              "berlin_mitte_c01": 0.71084
+            },
+            "alphas_raw_out": {
+              "berlin_mitte_c01": 0.90476
+            },
+            "alphas_damped_next": {
+              "berlin_mitte_c01": 0.76143
+            },
+            "raw_fp_residual": 0.19392,
+            "damped_step": 0.05058,
+            "fc_applied": {
+              "berlin_mitte_c01": 0.79008
+            },
+            "fv_applied": {
+              "berlin_mitte_c01": 1.0
+            },
+            "transfers_raw": {
+              "berlin_mitte_c01": {
+                "transfer_mode": "multiseed_median_Qx_ratio",
+                "flow_cap_factor_raw": 0.7872,
+                "freespeed_factor_raw": 1.0,
+                "base_Qx_median": 11.08,
+                "trt_Qx_median": 8.7222,
+                "left_ratio_median": 0.7075,
+                "n_seeds": 3,
+                "n_collapsed_base": 1,
+                "n_collapsed_trt": 0,
+                "co2_micro_mean_kg": 106.5457,
+                "co2_whole_mean_kg": 1098.8143,
+                "co2_whole_sd_kg": 2.361,
+                "bus_co2_mean_kg": 198.175
+              }
+            },
+            "E_day_pt_kg": 18353159.98,
+            "matsim_wall_s": 3445.58
+          },
+          {
+            "outer_k": 6,
+            "lambda_k": 0.23237,
+            "alphas_in": {
+              "berlin_mitte_c01": 0.76143
+            },
+            "alphas_raw_out": {
+              "berlin_mitte_c01": 1.02381
+            },
+            "alphas_damped_next": {
+              "berlin_mitte_c01": 0.8224
+            },
+            "raw_fp_residual": 0.26238,
+            "damped_step": 0.06097,
+            "fc_applied": {
+              "berlin_mitte_c01": 0.80179
+            },
+            "fv_applied": {
+              "berlin_mitte_c01": 1.0
+            },
+            "transfers_raw": {
+              "berlin_mitte_c01": {
+                "transfer_mode": "multiseed_median_Qx_ratio",
+                "flow_cap_factor_raw": 0.84048,
+                "freespeed_factor_raw": 1.0,
+                "base_Qx_median": 11.08,
+                "trt_Qx_median": 9.3125,
+                "left_ratio_median": 0.7673,
+                "n_seeds": 3,
+                "n_collapsed_base": 1,
+                "n_collapsed_trt": 0,
+                "co2_micro_mean_kg": 114.1051,
+                "co2_whole_mean_kg": 1173.0872,
+                "co2_whole_sd_kg": 2.3781,
+                "bus_co2_mean_kg": 214.6611
+              }
+            },
+            "E_day_pt_kg": 18380700.47,
+            "matsim_wall_s": 3440.1
+          },
+          {
+            "outer_k": 7,
+            "lambda_k": 0.21022,
+            "alphas_in": {
+              "berlin_mitte_c01": 0.8224
+            },
+            "alphas_raw_out": {
+              "berlin_mitte_c01": 0.53571
+            },
+            "alphas_damped_next": {
+              "berlin_mitte_c01": 0.76213
+            },
+            "raw_fp_residual": 0.28668,
+            "damped_step": 0.06027,
+            "fc_applied": {
+              "berlin_mitte_c01": 0.801
+            },
+            "fv_applied": {
+              "berlin_mitte_c01": 1.0
+            },
+            "transfers_raw": {
+              "berlin_mitte_c01": {
+                "transfer_mode": "multiseed_median_Qx_ratio",
+                "flow_cap_factor_raw": 0.79802,
+                "freespeed_factor_raw": 1.0,
+                "base_Qx_median": 11.08,
+                "trt_Qx_median": 8.8421,
+                "left_ratio_median": 0.8052,
+                "n_seeds": 3,
+                "n_collapsed_base": 1,
+                "n_collapsed_trt": 0,
+                "co2_micro_mean_kg": 121.9525,
+                "co2_whole_mean_kg": 1279.0975,
+                "co2_whole_sd_kg": 1.5003,
+                "bus_co2_mean_kg": 230.5782
+              }
+            },
+            "E_day_pt_kg": 18384593.18,
+            "matsim_wall_s": 3407.49
+          }
+        ],
+        "matsim_metrics": {
+          "iteration": 40,
+          "behavior_combination": "R1D0M0",
+          "n_link_hour_records": 1189628,
+          "pt_completed_legs": 69866,
+          "pt_total_travel_s": 64158349.0,
+          "mode_legs": {
+            "pt": 69866,
+            "car": 131437,
+            "truck": 2944,
+            "freight": 511,
+            "ride": 10838,
+            "walk": 345559,
+            "bike": 26884
+          }
+        },
+        "matsim_eval": {
+          "corridor_peak_car_traversals": 4500.0,
+          "corridor_peak_vkt_km": 622.19,
+          "corridor_peak_mean_speed_kmh": 8.17,
+          "per_corridor_peak": {
+            "berlin_mitte_c01": {
+              "peak_traversals": 4500.0,
+              "peak_vkt_km": 622.19,
+              "peak_mean_speed_kmh": 8.17
+            }
+          },
+          "catchment_3km_peak_co2_state_kg": 53288.7208,
+          "catchment_3km_peak_elec_kwh": 568.9993,
+          "catchment_3km_peak_vkt_km": 107827.75,
+          "catchment_3km_day_co2_state_kg": 592794.6484,
+          "outside_peak_co2_state_kg": 1195980.6636,
+          "outside_peak_co2_const_kg": 1207240.764,
+          "outside_peak_kinematic_bias_kg": -11260.1005,
+          "outside_peak_elec_kwh": 14971.3619,
+          "outside_peak_vkt_km": 5928370.89,
+          "outside_peak_vht_h": 176091.75,
+          "outside_day_co2_state_kg": 15836005.3707,
+          "outside_day_co2_const_kg": 16022855.2602,
+          "outside_day_elec_kwh": 197895.1901,
+          "city_day_total_vkt_km": 77995247.3,
+          "city_day_total_vht_h": 2356389.33,
+          "pt_day_pkm": 39207167.07,
+          "pt_day_co2_shortrun_kg": 0.0,
+          "pt_day_co2_uba_longrun_kg": 2548465.8598,
+          "mode_legs": {
+            "pt": 69866,
+            "car": 131437,
+            "truck": 2944,
+            "freight": 511,
+            "ride": 10838,
+            "walk": 345559,
+            "bike": 26884
+          },
+          "car_activity": {
+            "iteration": "40",
+            "started_car_episodes": "53331",
+            "ended_car_episodes": "53329",
+            "active_car_episodes_at_end": "2",
+            "executed_car_km": "794190.677929968",
+            "ended_car_time_s": "86519094.000000000",
+            "mean_ended_car_time_s": "1622.364829642",
+            "car_stuck_events": "2",
+            "all_stuck_events": "158"
+          },
+          "multi_fleet_outside": {
+            "berlin_2022_official": {
+              "catch_peak_co2_kg": 53288.7208,
+              "catch_peak_elec_kwh": 568.9993,
+              "catch_day_co2_kg": 592794.6484,
+              "catch_day_elec_kwh": 6427.0394,
+              "out_peak_co2_state_kg": 1195980.6636,
+              "out_peak_co2_const_kg": 1207240.764,
+              "out_peak_elec_kwh": 14971.3619,
+              "out_day_co2_state_kg": 15836005.3707,
+              "out_day_co2_const_kg": 16022855.2602,
+              "out_day_elec_kwh": 197895.1901
+            },
+            "berlin_2030_bev25": {
+              "catch_peak_co2_kg": 40637.3769,
+              "catch_peak_elec_kwh": 8621.201,
+              "catch_day_co2_kg": 452058.3034,
+              "catch_day_elec_kwh": 97379.3841,
+              "out_peak_co2_state_kg": 912037.5906,
+              "out_peak_co2_const_kg": 920626.1822,
+              "out_peak_elec_kwh": 226838.817,
+              "out_day_co2_state_kg": 12076310.0083,
+              "out_day_co2_const_kg": 12218822.9654,
+              "out_day_elec_kwh": 2998411.9707
+            },
+            "berlin_2035_bev50": {
+              "catch_peak_co2_kg": 27091.1084,
+              "catch_peak_elec_kwh": 17242.4019,
+              "catch_day_co2_kg": 301366.8517,
+              "catch_day_elec_kwh": 194758.7682,
+              "out_peak_co2_state_kg": 608013.1282,
+              "out_peak_co2_const_kg": 613737.81,
+              "out_peak_elec_kwh": 453677.634,
+              "out_day_co2_state_kg": 8050715.7552,
+              "out_day_co2_const_kg": 8145709.9989,
+              "out_day_elec_kwh": 5996823.9413
+            },
+            "bev_only": {
+              "catch_peak_co2_kg": 0.0,
+              "catch_peak_elec_kwh": 34484.8038,
+              "catch_day_co2_kg": 0.0,
+              "catch_day_elec_kwh": 389517.5365,
+              "out_peak_co2_state_kg": 0.0,
+              "out_peak_co2_const_kg": 0.0,
+              "out_peak_elec_kwh": 907355.2679,
+              "out_day_co2_state_kg": 0.0,
+              "out_day_co2_const_kg": 0.0,
+              "out_day_elec_kwh": 11993647.8826
+            }
+          }
+        }
+      }
+    },
+    "A": {
+      "no_eco": {
+        "d0_per_corridor": {
+          "berlin_mitte_c01": 6700.0
+        },
+        "E_micro_peak_kg": 131.0839,
+        "E_sumo_whole_peak_kg": 1854.7944,
+        "E_catchment_3km_peak_kg": 53578.9414,
+        "E_whole_peak_kg": 1191657.8783,
+        "E_whole_day_kg": 15809946.1356,
+        "E_whole_day_with_uba_pt_kg": 18353444.1466,
+        "E_whole_day_const_speed_kg": 15993530.828,
+        "calibrated_outside": {
+          "outside_peak_co2_cal_glob_kg": 1197507.2141,
+          "outside_day_co2_cal_glob_kg": 15921735.8204,
+          "catchment_3km_peak_co2_cal_glob_kg": 54028.1789,
+          "outside_peak_co2_cal_rc_kg": 1154285.2887,
+          "outside_day_co2_cal_rc_kg": 15361586.9251,
+          "catchment_3km_peak_co2_cal_rc_kg": 52227.6659
+        },
+        "matsim_metrics": {
+          "iteration": 40,
+          "behavior_combination": "R1D1M1",
+          "n_link_hour_records": 1185453,
+          "pt_completed_legs": 69788,
+          "pt_total_travel_s": 64033282.0,
+          "mode_legs": {
+            "pt": 69788,
+            "car": 130877,
+            "truck": 2944,
+            "freight": 511,
+            "ride": 11061,
+            "walk": 345209,
+            "bike": 26949
+          }
+        },
+        "matsim_eval": {
+          "corridor_peak_car_traversals": 6700.0,
+          "corridor_peak_vkt_km": 971.536,
+          "corridor_peak_mean_speed_kmh": 5.16,
+          "per_corridor_peak": {
+            "berlin_mitte_c01": {
+              "peak_traversals": 6700.0,
+              "peak_vkt_km": 971.536,
+              "peak_mean_speed_kmh": 5.16
+            }
+          },
+          "catchment_3km_peak_co2_state_kg": 53447.8575,
+          "catchment_3km_peak_elec_kwh": 569.1984,
+          "catchment_3km_peak_vkt_km": 105192.13,
+          "catchment_3km_day_co2_state_kg": 612675.0756,
+          "outside_peak_co2_state_kg": 1191526.7944,
+          "outside_peak_co2_const_kg": 1203181.2931,
+          "outside_peak_kinematic_bias_kg": -11654.4986,
+          "outside_peak_elec_kwh": 14928.6431,
+          "outside_peak_vkt_km": 5914256.84,
+          "outside_peak_vht_h": 175269.61,
+          "outside_day_co2_state_kg": 15809815.0517,
+          "outside_day_co2_const_kg": 15993399.7441,
+          "outside_day_elec_kwh": 197616.8136,
+          "city_day_total_vkt_km": 77902395.78,
+          "city_day_total_vht_h": 2350380.19,
+          "pt_day_pkm": 39130738.63,
+          "pt_day_co2_shortrun_kg": 0.0,
+          "pt_day_co2_uba_longrun_kg": 2543498.011,
+          "mode_legs": {
+            "pt": 69788,
+            "car": 130877,
+            "truck": 2944,
+            "freight": 511,
+            "ride": 11061,
+            "walk": 345209,
+            "bike": 26949
+          },
+          "car_activity": {
+            "iteration": "40",
+            "started_car_episodes": "52771",
+            "ended_car_episodes": "52769",
+            "active_car_episodes_at_end": "2",
+            "executed_car_km": "793157.276449903",
+            "ended_car_time_s": "86280229.000000000",
+            "mean_ended_car_time_s": "1635.055221816",
+            "car_stuck_events": "2",
+            "all_stuck_events": "158"
+          },
+          "multi_fleet_outside": {
+            "berlin_2022_official": {
+              "catch_peak_co2_kg": 53447.8575,
+              "catch_peak_elec_kwh": 569.1984,
+              "catch_day_co2_kg": 612675.0756,
+              "catch_day_elec_kwh": 6624.0438,
+              "out_peak_co2_state_kg": 1191526.7944,
+              "out_peak_co2_const_kg": 1203181.2931,
+              "out_peak_elec_kwh": 14928.6431,
+              "out_day_co2_state_kg": 15809815.0517,
+              "out_day_co2_const_kg": 15993399.7441,
+              "out_day_elec_kwh": 197616.8136
+            },
+            "berlin_2030_bev25": {
+              "catch_peak_co2_kg": 40758.7356,
+              "catch_peak_elec_kwh": 8624.2174,
+              "catch_day_co2_kg": 467218.9213,
+              "catch_day_elec_kwh": 100364.3004,
+              "out_peak_co2_state_kg": 908641.122,
+              "out_peak_co2_const_kg": 917530.4734,
+              "out_peak_elec_kwh": 226191.5629,
+              "out_day_co2_state_kg": 12056337.578,
+              "out_day_co2_const_kg": 12196360.5047,
+              "out_day_elec_kwh": 2994194.1451
+            },
+            "berlin_2035_bev50": {
+              "catch_peak_co2_kg": 27172.0138,
+              "catch_peak_elec_kwh": 17248.4349,
+              "catch_day_co2_kg": 311473.7617,
+              "catch_day_elec_kwh": 200728.6009,
+              "out_peak_co2_state_kg": 605748.8578,
+              "out_peak_co2_const_kg": 611674.044,
+              "out_peak_elec_kwh": 452383.1257,
+              "out_day_co2_state_kg": 8037401.0213,
+              "out_day_co2_const_kg": 8130735.3107,
+              "out_day_elec_kwh": 5988388.2903
+            },
+            "bev_only": {
+              "catch_peak_co2_kg": 0.0,
+              "catch_peak_elec_kwh": 34496.8697,
+              "catch_day_co2_kg": 0.0,
+              "catch_day_elec_kwh": 401457.2017,
+              "out_peak_co2_state_kg": 0.0,
+              "out_peak_co2_const_kg": 0.0,
+              "out_peak_elec_kwh": 904766.2514,
+              "out_day_co2_state_kg": 0.0,
+              "out_day_co2_const_kg": 0.0,
+              "out_day_elec_kwh": 11976776.5805
+            }
+          }
+        }
+      },
+      "eco_ead": {
+        "outer_iters_executed": 8,
+        "strict_fp_converged": false,
+        "msa_step_converged": true,
+        "final_raw_fp_residual": 0.06147,
+        "final_damped_step": 0.01292,
+        "alphas_final": {
+          "berlin_mitte_c01": 0.90668
+        },
+        "E_micro_peak_kg": 64.7187,
+        "E_sumo_whole_peak_kg": 3045.2098,
+        "E_catchment_3km_peak_kg": 50507.1363,
+        "E_whole_peak_kg": 1190659.7489,
+        "E_whole_day_kg": 15758600.6639,
+        "E_whole_day_with_uba_pt_kg": 18304037.9579,
+        "E_whole_day_const_speed_kg": 15943155.6775,
+        "calibrated_outside": {
+          "outside_peak_co2_cal_glob_kg": 1195828.232,
+          "outside_day_co2_cal_glob_kg": 15871155.7236,
+          "catchment_3km_peak_co2_cal_glob_kg": 50969.9365,
+          "outside_peak_co2_cal_rc_kg": 1153147.2058,
+          "outside_day_co2_cal_rc_kg": 15313627.913,
+          "catchment_3km_peak_co2_cal_rc_kg": 49293.6198
+        },
+        "outer_trace": [
+          {
+            "outer_k": 0,
+            "lambda_k": 1.0,
+            "alphas_in": {
+              "berlin_mitte_c01": 1.0
+            },
+            "alphas_raw_out": {
+              "berlin_mitte_c01": 0.65672
+            },
+            "alphas_damped_next": {
+              "berlin_mitte_c01": 0.65672
+            },
+            "raw_fp_residual": 0.34328,
+            "damped_step": 0.34328,
+            "fc_applied": {
+              "berlin_mitte_c01": 0.43667
+            },
+            "fv_applied": {
+              "berlin_mitte_c01": 1.0
+            },
+            "transfers_raw": {
+              "berlin_mitte_c01": {
+                "transfer_mode": "multiseed_median_Qx_ratio",
+                "flow_cap_factor_raw": 0.43667,
+                "freespeed_factor_raw": 1.0,
+                "base_Qx_median": 11.08,
+                "trt_Qx_median": 6.1956,
+                "left_ratio_median": 0.3142,
+                "n_seeds": 3,
+                "n_collapsed_base": 1,
+                "n_collapsed_trt": 3,
+                "co2_micro_mean_kg": 79.3632,
+                "co2_whole_mean_kg": 3332.9052,
+                "co2_whole_sd_kg": 1173.8785,
+                "bus_co2_mean_kg": 362.568
+              }
+            },
+            "E_day_pt_kg": 18285381.21,
+            "matsim_wall_s": 3123.96
+          },
+          {
+            "outer_k": 1,
+            "lambda_k": 0.5946,
+            "alphas_in": {
+              "berlin_mitte_c01": 0.65672
+            },
+            "alphas_raw_out": {
+              "berlin_mitte_c01": 1.16418
+            },
+            "alphas_damped_next": {
+              "berlin_mitte_c01": 0.95846
+            },
+            "raw_fp_residual": 0.50746,
+            "damped_step": 0.30174,
+            "fc_applied": {
+              "berlin_mitte_c01": 0.59628
+            },
+            "fv_applied": {
+              "berlin_mitte_c01": 1.0
+            },
+            "transfers_raw": {
+              "berlin_mitte_c01": {
+                "transfer_mode": "multiseed_median_Qx_ratio",
+                "flow_cap_factor_raw": 0.7051,
+                "freespeed_factor_raw": 1.0,
+                "base_Qx_median": 11.08,
+                "trt_Qx_median": 7.8125,
+                "left_ratio_median": 0.6584,
+                "n_seeds": 3,
+                "n_collapsed_base": 1,
+                "n_collapsed_trt": 0,
+                "co2_micro_mean_kg": 96.5737,
+                "co2_whole_mean_kg": 1056.4479,
+                "co2_whole_sd_kg": 85.7964,
+                "bus_co2_mean_kg": 184.4584
+              }
+            },
+            "E_day_pt_kg": 18352583.73,
+            "matsim_wall_s": 3109.12
+          },
+          {
+            "outer_k": 2,
+            "lambda_k": 0.43869,
+            "alphas_in": {
+              "berlin_mitte_c01": 0.95846
+            },
+            "alphas_raw_out": {
+              "berlin_mitte_c01": 1.34328
+            },
+            "alphas_damped_next": {
+              "berlin_mitte_c01": 1.12728
+            },
+            "raw_fp_residual": 0.38483,
+            "damped_step": 0.16882,
+            "fc_applied": {
+              "berlin_mitte_c01": 0.62921
+            },
+            "fv_applied": {
+              "berlin_mitte_c01": 1.0
+            },
+            "transfers_raw": {
+              "berlin_mitte_c01": {
+                "transfer_mode": "multiseed_median_Qx_ratio",
+                "flow_cap_factor_raw": 0.67134,
+                "freespeed_factor_raw": 1.0,
+                "base_Qx_median": 11.08,
+                "trt_Qx_median": 9.1962,
+                "left_ratio_median": 0.5127,
+                "n_seeds": 3,
+                "n_collapsed_base": 1,
+                "n_collapsed_trt": 2,
+                "co2_micro_mean_kg": 105.9772,
+                "co2_whole_mean_kg": 2663.7111,
+                "co2_whole_sd_kg": 1554.014,
+                "bus_co2_mean_kg": 330.3261
+              }
+            },
+            "E_day_pt_kg": 18289488.94,
+            "matsim_wall_s": 3122.58
+          },
+          {
+            "outer_k": 3,
+            "lambda_k": 0.35355,
+            "alphas_in": {
+              "berlin_mitte_c01": 1.12728
+            },
+            "alphas_raw_out": {
+              "berlin_mitte_c01": 0.98507
+            },
+            "alphas_damped_next": {
+              "berlin_mitte_c01": 1.077
+            },
+            "raw_fp_residual": 0.1422,
+            "damped_step": 0.05028,
+            "fc_applied": {
+              "berlin_mitte_c01": 0.64432
+            },
+            "fv_applied": {
+              "berlin_mitte_c01": 1.0
+            },
+            "transfers_raw": {
+              "berlin_mitte_c01": {
+                "transfer_mode": "multiseed_median_Qx_ratio",
+                "flow_cap_factor_raw": 0.67196,
+                "freespeed_factor_raw": 1.0,
+                "base_Qx_median": 11.08,
+                "trt_Qx_median": 12.3125,
+                "left_ratio_median": 0.2327,
+                "n_seeds": 3,
+                "n_collapsed_base": 1,
+                "n_collapsed_trt": 3,
+                "co2_micro_mean_kg": 90.0449,
+                "co2_whole_mean_kg": 3828.2899,
+                "co2_whole_sd_kg": 1489.1615,
+                "bus_co2_mean_kg": 423.1829
+              }
+            },
+            "E_day_pt_kg": 18328221.0,
+            "matsim_wall_s": 3079.25
+          },
+          {
+            "outer_k": 4,
+            "lambda_k": 0.29907,
+            "alphas_in": {
+              "berlin_mitte_c01": 1.077
+            },
+            "alphas_raw_out": {
+              "berlin_mitte_c01": 0.45
+            },
+            "alphas_damped_next": {
+              "berlin_mitte_c01": 0.88948
+            },
+            "raw_fp_residual": 0.627,
+            "damped_step": 0.18752,
+            "fc_applied": {
+              "berlin_mitte_c01": 0.62334
+            },
+            "fv_applied": {
+              "berlin_mitte_c01": 1.0
+            },
+            "transfers_raw": {
+              "berlin_mitte_c01": {
+                "transfer_mode": "multiseed_median_Qx_ratio",
+                "flow_cap_factor_raw": 0.57416,
+                "freespeed_factor_raw": 1.0,
+                "base_Qx_median": 11.08,
+                "trt_Qx_median": 9.25,
+                "left_ratio_median": 0.3135,
+                "n_seeds": 3,
+                "n_collapsed_base": 1,
+                "n_collapsed_trt": 3,
+                "co2_micro_mean_kg": 91.5606,
+                "co2_whole_mean_kg": 3133.4816,
+                "co2_whole_sd_kg": 1003.393,
+                "bus_co2_mean_kg": 361.5354
+              }
+            },
+            "E_day_pt_kg": 18320196.66,
+            "matsim_wall_s": 3132.59
+          },
+          {
+            "outer_k": 5,
+            "lambda_k": 0.26085,
+            "alphas_in": {
+              "berlin_mitte_c01": 0.88948
+            },
+            "alphas_raw_out": {
+              "berlin_mitte_c01": 1.0597
+            },
+            "alphas_damped_next": {
+              "berlin_mitte_c01": 0.93388
+            },
+            "raw_fp_residual": 0.17022,
+            "damped_step": 0.0444,
+            "fc_applied": {
+              "berlin_mitte_c01": 0.66834
+            },
+            "fv_applied": {
+              "berlin_mitte_c01": 1.0
+            },
+            "transfers_raw": {
+              "berlin_mitte_c01": {
+                "transfer_mode": "multiseed_median_Qx_ratio",
+                "flow_cap_factor_raw": 0.79587,
+                "freespeed_factor_raw": 1.0,
+                "base_Qx_median": 11.08,
+                "trt_Qx_median": 8.8182,
+                "left_ratio_median": 0.7228,
+                "n_seeds": 3,
+                "n_collapsed_base": 1,
+                "n_collapsed_trt": 0,
+                "co2_micro_mean_kg": 124.7914,
+                "co2_whole_mean_kg": 1497.683,
+                "co2_whole_sd_kg": 134.2548,
+                "bus_co2_mean_kg": 250.5343
+              }
+            },
+            "E_day_pt_kg": 18294626.52,
+            "matsim_wall_s": 3107.67
+          },
+          {
+            "outer_k": 6,
+            "lambda_k": 0.23237,
+            "alphas_in": {
+              "berlin_mitte_c01": 0.93388
+            },
+            "alphas_raw_out": {
+              "berlin_mitte_c01": 0.76119
+            },
+            "alphas_damped_next": {
+              "berlin_mitte_c01": 0.89376
+            },
+            "raw_fp_residual": 0.17269,
+            "damped_step": 0.04013,
+            "fc_applied": {
+              "berlin_mitte_c01": 0.61929
+            },
+            "fv_applied": {
+              "berlin_mitte_c01": 1.0
+            },
+            "transfers_raw": {
+              "berlin_mitte_c01": {
+                "transfer_mode": "multiseed_median_Qx_ratio",
+                "flow_cap_factor_raw": 0.45726,
+                "freespeed_factor_raw": 1.0,
+                "base_Qx_median": 11.08,
+                "trt_Qx_median": 5.0664,
+                "left_ratio_median": 0.605,
+                "n_seeds": 3,
+                "n_collapsed_base": 1,
+                "n_collapsed_trt": 2,
+                "co2_micro_mean_kg": 101.9308,
+                "co2_whole_mean_kg": 2402.769,
+                "co2_whole_sd_kg": 1356.3376,
+                "bus_co2_mean_kg": 305.8705
+              }
+            },
+            "E_day_pt_kg": 18284073.0,
+            "matsim_wall_s": 3123.42
+          },
+          {
+            "outer_k": 7,
+            "lambda_k": 0.21022,
+            "alphas_in": {
+              "berlin_mitte_c01": 0.89376
+            },
+            "alphas_raw_out": {
+              "berlin_mitte_c01": 0.95522
+            },
+            "alphas_damped_next": {
+              "berlin_mitte_c01": 0.90668
+            },
+            "raw_fp_residual": 0.06147,
+            "damped_step": 0.01292,
+            "fc_applied": {
+              "berlin_mitte_c01": 0.61282
+            },
+            "fv_applied": {
+              "berlin_mitte_c01": 1.0
+            },
+            "transfers_raw": {
+              "berlin_mitte_c01": {
+                "transfer_mode": "multiseed_median_Qx_ratio",
+                "flow_cap_factor_raw": 0.5885,
+                "freespeed_factor_raw": 1.0,
+                "base_Qx_median": 11.08,
+                "trt_Qx_median": 10.2917,
+                "left_ratio_median": 0.2482,
+                "n_seeds": 3,
+                "n_collapsed_base": 1,
+                "n_collapsed_trt": 3,
+                "co2_micro_mean_kg": 64.7187,
+                "co2_whole_mean_kg": 3045.2098,
+                "co2_whole_sd_kg": 593.0904,
+                "bus_co2_mean_kg": 324.4773
+              }
+            },
+            "E_day_pt_kg": 18304037.96,
+            "matsim_wall_s": 3093.28
+          }
+        ],
+        "matsim_metrics": {
+          "iteration": 40,
+          "behavior_combination": "R1D1M1",
+          "n_link_hour_records": 1182578,
+          "pt_completed_legs": 69845,
+          "pt_total_travel_s": 64082104.0,
+          "mode_legs": {
+            "pt": 69845,
+            "car": 130849,
+            "truck": 2944,
+            "freight": 511,
+            "ride": 11072,
+            "walk": 345152,
+            "bike": 26852
+          }
+        },
+        "matsim_eval": {
+          "corridor_peak_car_traversals": 6400.0,
+          "corridor_peak_vkt_km": 930.156,
+          "corridor_peak_mean_speed_kmh": 2.27,
+          "per_corridor_peak": {
+            "berlin_mitte_c01": {
+              "peak_traversals": 6400.0,
+              "peak_vkt_km": 930.156,
+              "peak_mean_speed_kmh": 2.27
+            }
+          },
+          "catchment_3km_peak_co2_state_kg": 50442.4176,
+          "catchment_3km_peak_elec_kwh": 540.7861,
+          "catchment_3km_peak_vkt_km": 107191.88,
+          "catchment_3km_day_co2_state_kg": 600868.8026,
+          "outside_peak_co2_state_kg": 1190595.0302,
+          "outside_peak_co2_const_kg": 1200854.5558,
+          "outside_peak_kinematic_bias_kg": -10259.5256,
+          "outside_peak_elec_kwh": 14888.564,
+          "outside_peak_vkt_km": 5888175.36,
+          "outside_peak_vht_h": 175400.33,
+          "outside_day_co2_state_kg": 15758535.9452,
+          "outside_day_co2_const_kg": 15943090.9588,
+          "outside_day_elec_kwh": 197063.671,
+          "city_day_total_vkt_km": 77843589.46,
+          "city_day_total_vht_h": 2341802.5,
+          "pt_day_pkm": 39160573.75,
+          "pt_day_co2_shortrun_kg": 0.0,
+          "pt_day_co2_uba_longrun_kg": 2545437.294,
+          "mode_legs": {
+            "pt": 69845,
+            "car": 130849,
+            "truck": 2944,
+            "freight": 511,
+            "ride": 11072,
+            "walk": 345152,
+            "bike": 26852
+          },
+          "car_activity": {
+            "iteration": "40",
+            "started_car_episodes": "52743",
+            "ended_car_episodes": "52741",
+            "active_car_episodes_at_end": "2",
+            "executed_car_km": "792563.832089937",
+            "ended_car_time_s": "85969593.000000000",
+            "mean_ended_car_time_s": "1630.033427504",
+            "car_stuck_events": "2",
+            "all_stuck_events": "158"
+          },
+          "multi_fleet_outside": {
+            "berlin_2022_official": {
+              "catch_peak_co2_kg": 50442.4176,
+              "catch_peak_elec_kwh": 540.7861,
+              "catch_day_co2_kg": 600868.8026,
+              "catch_day_elec_kwh": 6505.5714,
+              "out_peak_co2_state_kg": 1190595.0302,
+              "out_peak_co2_const_kg": 1200854.5558,
+              "out_peak_elec_kwh": 14888.564,
+              "out_day_co2_state_kg": 15758535.9452,
+              "out_day_co2_const_kg": 15943090.9588,
+              "out_day_elec_kwh": 197063.671
+            },
+            "berlin_2030_bev25": {
+              "catch_peak_co2_kg": 38466.8137,
+              "catch_peak_elec_kwh": 8193.7283,
+              "catch_day_co2_kg": 458215.5766,
+              "catch_day_elec_kwh": 98569.2641,
+              "out_peak_co2_state_kg": 907930.5805,
+              "out_peak_co2_const_kg": 915756.1543,
+              "out_peak_elec_kwh": 225584.3025,
+              "out_day_co2_state_kg": 12017232.6252,
+              "out_day_co2_const_kg": 12157995.2626,
+              "out_day_elec_kwh": 2985813.1971
+            },
+            "berlin_2035_bev50": {
+              "catch_peak_co2_kg": 25644.0906,
+              "catch_peak_elec_kwh": 16387.4566,
+              "catch_day_co2_kg": 305471.6337,
+              "catch_day_elec_kwh": 197138.5281,
+              "out_peak_co2_state_kg": 605275.1839,
+              "out_peak_co2_const_kg": 610491.1967,
+              "out_peak_elec_kwh": 451168.605,
+              "out_day_co2_state_kg": 8011331.5386,
+              "out_day_co2_const_kg": 8105159.0834,
+              "out_day_elec_kwh": 5971626.3942
+            },
+            "bev_only": {
+              "catch_peak_co2_kg": 0.0,
+              "catch_peak_elec_kwh": 32774.9132,
+              "catch_day_co2_kg": 0.0,
+              "catch_day_elec_kwh": 394277.0563,
+              "out_peak_co2_state_kg": 0.0,
+              "out_peak_co2_const_kg": 0.0,
+              "out_peak_elec_kwh": 902337.21,
+              "out_day_co2_state_kg": 0.0,
+              "out_day_co2_const_kg": 0.0,
+              "out_day_elec_kwh": 11943252.7883
+            }
+          }
+        }
+      },
+      "eco_3ch_protected": {
+        "outer_iters_executed": 8,
+        "strict_fp_converged": false,
+        "msa_step_converged": false,
+        "final_raw_fp_residual": 0.3243,
+        "final_damped_step": 0.06817,
+        "alphas_final": {
+          "berlin_mitte_c01": 1.22627
+        },
+        "E_micro_peak_kg": 205.0284,
+        "E_sumo_whole_peak_kg": 2154.3935,
+        "E_catchment_3km_peak_kg": 43316.9073,
+        "E_whole_peak_kg": 1192773.2097,
+        "E_whole_day_kg": 15723820.3418,
+        "E_whole_day_with_uba_pt_kg": 18270653.1713,
+        "E_whole_day_const_speed_kg": 15906691.4454,
+        "calibrated_outside": {
+          "outside_peak_co2_cal_glob_kg": 1197280.895,
+          "outside_day_co2_cal_glob_kg": 15831531.6449,
+          "catchment_3km_peak_co2_cal_glob_kg": 43557.1127,
+          "outside_peak_co2_cal_rc_kg": 1154385.588,
+          "outside_day_co2_cal_rc_kg": 15278278.2372,
+          "catchment_3km_peak_co2_cal_rc_kg": 42190.4039
+        },
+        "outer_trace": [
+          {
+            "outer_k": 0,
+            "lambda_k": 1.0,
+            "alphas_in": {
+              "berlin_mitte_c01": 1.0
+            },
+            "alphas_raw_out": {
+              "berlin_mitte_c01": 1.1194
+            },
+            "alphas_damped_next": {
+              "berlin_mitte_c01": 1.1194
+            },
+            "raw_fp_residual": 0.1194,
+            "damped_step": 0.1194,
+            "fc_applied": {
+              "berlin_mitte_c01": 0.97473
+            },
+            "fv_applied": {
+              "berlin_mitte_c01": 1.0
+            },
+            "transfers_raw": {
+              "berlin_mitte_c01": {
+                "transfer_mode": "multiseed_median_Qx_ratio",
+                "flow_cap_factor_raw": 0.97473,
+                "freespeed_factor_raw": 1.0,
+                "base_Qx_median": 11.08,
+                "trt_Qx_median": 10.8,
+                "left_ratio_median": 1.0012,
+                "n_seeds": 3,
+                "n_collapsed_base": 1,
+                "n_collapsed_trt": 0,
+                "co2_micro_mean_kg": 155.0282,
+                "co2_whole_mean_kg": 1579.3004,
+                "co2_whole_sd_kg": 3.0096,
+                "bus_co2_mean_kg": 287.8078
+              }
+            },
+            "E_day_pt_kg": 18275748.41,
+            "matsim_wall_s": 3092.17
+          },
+          {
+            "outer_k": 1,
+            "lambda_k": 0.5946,
+            "alphas_in": {
+              "berlin_mitte_c01": 1.1194
+            },
+            "alphas_raw_out": {
+              "berlin_mitte_c01": 1.40299
+            },
+            "alphas_damped_next": {
+              "berlin_mitte_c01": 1.28802
+            },
+            "raw_fp_residual": 0.28358,
+            "damped_step": 0.16862,
+            "fc_applied": {
+              "berlin_mitte_c01": 1.02839
+            },
+            "fv_applied": {
+              "berlin_mitte_c01": 1.0
+            },
+            "transfers_raw": {
+              "berlin_mitte_c01": {
+                "transfer_mode": "multiseed_median_Qx_ratio",
+                "flow_cap_factor_raw": 1.06498,
+                "freespeed_factor_raw": 1.0,
+                "base_Qx_median": 11.08,
+                "trt_Qx_median": 11.8,
+                "left_ratio_median": 1.1212,
+                "n_seeds": 3,
+                "n_collapsed_base": 1,
+                "n_collapsed_trt": 0,
+                "co2_micro_mean_kg": 174.0129,
+                "co2_whole_mean_kg": 1784.6144,
+                "co2_whole_sd_kg": 5.0175,
+                "bus_co2_mean_kg": 319.2972
+              }
+            },
+            "E_day_pt_kg": 18298316.8,
+            "matsim_wall_s": 3081.85
+          },
+          {
+            "outer_k": 2,
+            "lambda_k": 0.43869,
+            "alphas_in": {
+              "berlin_mitte_c01": 1.28802
+            },
+            "alphas_raw_out": {
+              "berlin_mitte_c01": 1.08955
+            },
+            "alphas_damped_next": {
+              "berlin_mitte_c01": 1.20095
+            },
+            "raw_fp_residual": 0.19847,
+            "damped_step": 0.08707,
+            "fc_applied": {
+              "berlin_mitte_c01": 1.05981
+            },
+            "fv_applied": {
+              "berlin_mitte_c01": 1.0
+            },
+            "transfers_raw": {
+              "berlin_mitte_c01": {
+                "transfer_mode": "multiseed_median_Qx_ratio",
+                "flow_cap_factor_raw": 1.1,
+                "freespeed_factor_raw": 1.0,
+                "base_Qx_median": 11.08,
+                "trt_Qx_median": 14.1333,
+                "left_ratio_median": 1.3036,
+                "n_seeds": 3,
+                "n_collapsed_base": 1,
+                "n_collapsed_trt": 0,
+                "co2_micro_mean_kg": 208.6065,
+                "co2_whole_mean_kg": 2151.8372,
+                "co2_whole_sd_kg": 10.9181,
+                "bus_co2_mean_kg": 376.8776
+              }
+            },
+            "E_day_pt_kg": 18306023.41,
+            "matsim_wall_s": 3096.6
+          },
+          {
+            "outer_k": 3,
+            "lambda_k": 0.35355,
+            "alphas_in": {
+              "berlin_mitte_c01": 1.20095
+            },
+            "alphas_raw_out": {
+              "berlin_mitte_c01": 1.13433
+            },
+            "alphas_damped_next": {
+              "berlin_mitte_c01": 1.1774
+            },
+            "raw_fp_residual": 0.06663,
+            "damped_step": 0.02356,
+            "fc_applied": {
+              "berlin_mitte_c01": 1.07402
+            },
+            "fv_applied": {
+              "berlin_mitte_c01": 1.0
+            },
+            "transfers_raw": {
+              "berlin_mitte_c01": {
+                "transfer_mode": "multiseed_median_Qx_ratio",
+                "flow_cap_factor_raw": 1.1,
+                "freespeed_factor_raw": 1.0,
+                "base_Qx_median": 11.08,
+                "trt_Qx_median": 12.4333,
+                "left_ratio_median": 1.1757,
+                "n_seeds": 3,
+                "n_collapsed_base": 1,
+                "n_collapsed_trt": 0,
+                "co2_micro_mean_kg": 186.3353,
+                "co2_whole_mean_kg": 1973.9131,
+                "co2_whole_sd_kg": 35.823,
+                "bus_co2_mean_kg": 347.4871
+              }
+            },
+            "E_day_pt_kg": 18337159.23,
+            "matsim_wall_s": 3081.05
+          },
+          {
+            "outer_k": 4,
+            "lambda_k": 0.29907,
+            "alphas_in": {
+              "berlin_mitte_c01": 1.1774
+            },
+            "alphas_raw_out": {
+              "berlin_mitte_c01": 0.98507
+            },
+            "alphas_damped_next": {
+              "berlin_mitte_c01": 1.11988
+            },
+            "raw_fp_residual": 0.19232,
+            "damped_step": 0.05752,
+            "fc_applied": {
+              "berlin_mitte_c01": 1.08179
+            },
+            "fv_applied": {
+              "berlin_mitte_c01": 1.0
+            },
+            "transfers_raw": {
+              "berlin_mitte_c01": {
+                "transfer_mode": "multiseed_median_Qx_ratio",
+                "flow_cap_factor_raw": 1.1,
+                "freespeed_factor_raw": 1.0,
+                "base_Qx_median": 11.08,
+                "trt_Qx_median": 13.2222,
+                "left_ratio_median": 1.1976,
+                "n_seeds": 3,
+                "n_collapsed_base": 1,
+                "n_collapsed_trt": 0,
+                "co2_micro_mean_kg": 188.7618,
+                "co2_whole_mean_kg": 1904.5888,
+                "co2_whole_sd_kg": 2.9875,
+                "bus_co2_mean_kg": 338.4153
+              }
+            },
+            "E_day_pt_kg": 18319341.08,
+            "matsim_wall_s": 3110.13
+          },
+          {
+            "outer_k": 5,
+            "lambda_k": 0.26085,
+            "alphas_in": {
+              "berlin_mitte_c01": 1.11988
+            },
+            "alphas_raw_out": {
+              "berlin_mitte_c01": 1.49254
+            },
+            "alphas_damped_next": {
+              "berlin_mitte_c01": 1.21709
+            },
+            "raw_fp_residual": 0.37266,
+            "damped_step": 0.09721,
+            "fc_applied": {
+              "berlin_mitte_c01": 1.08654
+            },
+            "fv_applied": {
+              "berlin_mitte_c01": 1.0
+            },
+            "transfers_raw": {
+              "berlin_mitte_c01": {
+                "transfer_mode": "multiseed_median_Qx_ratio",
+                "flow_cap_factor_raw": 1.1,
+                "freespeed_factor_raw": 1.0,
+                "base_Qx_median": 11.08,
+                "trt_Qx_median": 12.4815,
+                "left_ratio_median": 1.1168,
+                "n_seeds": 3,
+                "n_collapsed_base": 1,
+                "n_collapsed_trt": 0,
+                "co2_micro_mean_kg": 174.758,
+                "co2_whole_mean_kg": 1794.5869,
+                "co2_whole_sd_kg": 4.0302,
+                "bus_co2_mean_kg": 320.7717
+              }
+            },
+            "E_day_pt_kg": 18279410.18,
+            "matsim_wall_s": 3085.53
+          },
+          {
+            "outer_k": 6,
+            "lambda_k": 0.23237,
+            "alphas_in": {
+              "berlin_mitte_c01": 1.21709
+            },
+            "alphas_raw_out": {
+              "berlin_mitte_c01": 1.55
+            },
+            "alphas_damped_next": {
+              "berlin_mitte_c01": 1.29445
+            },
+            "raw_fp_residual": 0.33291,
+            "damped_step": 0.07736,
+            "fc_applied": {
+              "berlin_mitte_c01": 1.08967
+            },
+            "fv_applied": {
+              "berlin_mitte_c01": 1.0
+            },
+            "transfers_raw": {
+              "berlin_mitte_c01": {
+                "transfer_mode": "multiseed_median_Qx_ratio",
+                "flow_cap_factor_raw": 1.1,
+                "freespeed_factor_raw": 1.0,
+                "base_Qx_median": 11.08,
+                "trt_Qx_median": 12.625,
+                "left_ratio_median": 1.1743,
+                "n_seeds": 3,
+                "n_collapsed_base": 1,
+                "n_collapsed_trt": 0,
+                "co2_micro_mean_kg": 186.1478,
+                "co2_whole_mean_kg": 1978.5221,
+                "co2_whole_sd_kg": 13.6057,
+                "bus_co2_mean_kg": 354.2094
+              }
+            },
+            "E_day_pt_kg": 18293497.41,
+            "matsim_wall_s": 3099.49
+          },
+          {
+            "outer_k": 7,
+            "lambda_k": 0.21022,
+            "alphas_in": {
+              "berlin_mitte_c01": 1.29445
+            },
+            "alphas_raw_out": {
+              "berlin_mitte_c01": 0.97015
+            },
+            "alphas_damped_next": {
+              "berlin_mitte_c01": 1.22627
+            },
+            "raw_fp_residual": 0.3243,
+            "damped_step": 0.06817,
+            "fc_applied": {
+              "berlin_mitte_c01": 1.09184
+            },
+            "fv_applied": {
+              "berlin_mitte_c01": 1.0
+            },
+            "transfers_raw": {
+              "berlin_mitte_c01": {
+                "transfer_mode": "multiseed_median_Qx_ratio",
+                "flow_cap_factor_raw": 1.1,
+                "freespeed_factor_raw": 1.0,
+                "base_Qx_median": 11.08,
+                "trt_Qx_median": 13.4062,
+                "left_ratio_median": 1.2849,
+                "n_seeds": 3,
+                "n_collapsed_base": 1,
+                "n_collapsed_trt": 0,
+                "co2_micro_mean_kg": 205.0284,
+                "co2_whole_mean_kg": 2154.3935,
+                "co2_whole_sd_kg": 18.2581,
+                "bus_co2_mean_kg": 378.2667
+              }
+            },
+            "E_day_pt_kg": 18270653.17,
+            "matsim_wall_s": 3100.02
+          }
+        ],
+        "matsim_metrics": {
+          "iteration": 40,
+          "behavior_combination": "R1D1M1",
+          "n_link_hour_records": 1184248,
+          "pt_completed_legs": 69909,
+          "pt_total_travel_s": 64117237.0,
+          "mode_legs": {
+            "pt": 69909,
+            "car": 130874,
+            "truck": 2944,
+            "freight": 511,
+            "ride": 11072,
+            "walk": 345287,
+            "bike": 26898
+          }
+        },
+        "matsim_eval": {
+          "corridor_peak_car_traversals": 6500.0,
+          "corridor_peak_vkt_km": 950.716,
+          "corridor_peak_mean_speed_kmh": 7.5,
+          "per_corridor_peak": {
+            "berlin_mitte_c01": {
+              "peak_traversals": 6500.0,
+              "peak_vkt_km": 950.716,
+              "peak_mean_speed_kmh": 7.5
+            }
+          },
+          "catchment_3km_peak_co2_state_kg": 43111.8789,
+          "catchment_3km_peak_elec_kwh": 465.2342,
+          "catchment_3km_peak_vkt_km": 98831.04,
+          "catchment_3km_day_co2_state_kg": 594301.0923,
+          "outside_peak_co2_state_kg": 1192568.1813,
+          "outside_peak_co2_const_kg": 1203705.2575,
+          "outside_peak_kinematic_bias_kg": -11137.0762,
+          "outside_peak_elec_kwh": 14960.5726,
+          "outside_peak_vkt_km": 5965236.08,
+          "outside_peak_vht_h": 174843.89,
+          "outside_day_co2_state_kg": 15723615.3134,
+          "outside_day_co2_const_kg": 15906486.417,
+          "outside_day_elec_kwh": 196683.4742,
+          "city_day_total_vkt_km": 77844757.83,
+          "city_day_total_vht_h": 2335359.58,
+          "pt_day_pkm": 39182043.53,
+          "pt_day_co2_shortrun_kg": 0.0,
+          "pt_day_co2_uba_longrun_kg": 2546832.8295,
+          "mode_legs": {
+            "pt": 69909,
+            "car": 130874,
+            "truck": 2944,
+            "freight": 511,
+            "ride": 11072,
+            "walk": 345287,
+            "bike": 26898
+          },
+          "car_activity": {
+            "iteration": "40",
+            "started_car_episodes": "52768",
+            "ended_car_episodes": "52766",
+            "active_car_episodes_at_end": "2",
+            "executed_car_km": "792564.769699923",
+            "ended_car_time_s": "85728471.000000000",
+            "mean_ended_car_time_s": "1624.691486942",
+            "car_stuck_events": "2",
+            "all_stuck_events": "158"
+          },
+          "multi_fleet_outside": {
+            "berlin_2022_official": {
+              "catch_peak_co2_kg": 43111.8789,
+              "catch_peak_elec_kwh": 465.2342,
+              "catch_day_co2_kg": 594301.0923,
+              "catch_day_elec_kwh": 6441.0413,
+              "out_peak_co2_state_kg": 1192568.1813,
+              "out_peak_co2_const_kg": 1203705.2575,
+              "out_peak_elec_kwh": 14960.5726,
+              "out_day_co2_state_kg": 15723615.3134,
+              "out_day_co2_const_kg": 15906486.417,
+              "out_day_elec_kwh": 196683.4742
+            },
+            "berlin_2030_bev25": {
+              "catch_peak_co2_kg": 32876.6227,
+              "catch_peak_elec_kwh": 7049.003,
+              "catch_day_co2_kg": 453207.1045,
+              "catch_day_elec_kwh": 97591.5343,
+              "out_peak_co2_state_kg": 909435.2224,
+              "out_peak_co2_const_kg": 917929.9477,
+              "out_peak_elec_kwh": 226675.342,
+              "out_day_co2_state_kg": 11990602.4343,
+              "out_day_co2_const_kg": 12130080.6898,
+              "out_day_elec_kwh": 2980052.6396
+            },
+            "berlin_2035_bev50": {
+              "catch_peak_co2_kg": 21917.3605,
+              "catch_peak_elec_kwh": 14098.006,
+              "catch_day_co2_kg": 302132.7073,
+              "catch_day_elec_kwh": 195183.0686,
+              "out_peak_co2_state_kg": 606278.2318,
+              "out_peak_co2_const_kg": 611940.3639,
+              "out_peak_elec_kwh": 453350.684,
+              "out_day_co2_state_kg": 7993578.3979,
+              "out_day_co2_const_kg": 8086549.8401,
+              "out_day_elec_kwh": 5960105.2793
+            },
+            "bev_only": {
+              "catch_peak_co2_kg": 0.0,
+              "catch_peak_elec_kwh": 28196.012,
+              "catch_day_co2_kg": 0.0,
+              "catch_day_elec_kwh": 390366.1371,
+              "out_peak_co2_state_kg": 0.0,
+              "out_peak_co2_const_kg": 0.0,
+              "out_peak_elec_kwh": 906701.3681,
+              "out_day_co2_state_kg": 0.0,
+              "out_day_co2_const_kg": 0.0,
+              "out_day_elec_kwh": 11920210.5585
+            }
+          }
+        }
+      }
+    }
+  }
+}

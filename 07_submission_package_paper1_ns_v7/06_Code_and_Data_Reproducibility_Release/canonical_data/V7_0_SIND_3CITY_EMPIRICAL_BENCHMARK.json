@@ -1,0 +1,53 @@
+{
+  "schema": "v7_0_sind_3city_empirical_v1",
+  "cities": {
+    "Changchun": {
+      "status": "ok",
+      "csv_file": "Veh_smoothed_tracks.csv",
+      "frames_parsed": 1523,
+      "n_valid_tracks": 5,
+      "n_stopping_tracks": 4,
+      "n_rolling_tracks": 1,
+      "stop_fraction": 0.8,
+      "median_speed_mps": 2.751,
+      "p95_accel_mps2": 2.087,
+      "p05_decel_mps2": -1.606,
+      "stopping_co2_median_gpkm": 413.43,
+      "rolling_co2_median_gpkm": 375.41,
+      "empirical_stop_penalty_pct": 10.13,
+      "theoretical_stop_avoidance_saving_pct": 9.2
+    },
+    "Chongqing": {
+      "status": "ok",
+      "csv_file": "Veh_smoothed_tracks.csv",
+      "frames_parsed": 448,
+      "n_valid_tracks": 0,
+      "n_stopping_tracks": 0,
+      "n_rolling_tracks": 0,
+      "stop_fraction": 0.0,
+      "median_speed_mps": null,
+      "p95_accel_mps2": null,
+      "p05_decel_mps2": null,
+      "stopping_co2_median_gpkm": null,
+      "rolling_co2_median_gpkm": null,
+      "empirical_stop_penalty_pct": null,
+      "theoretical_stop_avoidance_saving_pct": null
+    },
+    "Tianjin": {
+      "status": "ok",
+      "csv_file": "Veh_smoothed_tracks.csv",
+      "frames_parsed": 1674,
+      "n_valid_tracks": 0,
+      "n_stopping_tracks": 0,
+      "n_rolling_tracks": 0,
+      "stop_fraction": 0.0,
+      "median_speed_mps": 0.0,
+      "p95_accel_mps2": 0.0,
+      "p05_decel_mps2": 0.0,
+      "stopping_co2_median_gpkm": null,
+      "rolling_co2_median_gpkm": null,
+      "empirical_stop_penalty_pct": null,
+      "theoretical_stop_avoidance_saving_pct": null
+    }
+  }
+}

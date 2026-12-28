@@ -1,0 +1,273 @@
+{
+  "status": "bounded_reference_execution_closure_complete_model_decisions_required",
+  "unit": "/home/zhengliang/Nature_Emissions_Central/repo/Nature_Emissions/05_experiment_runs/phase7_common_reference_execution_closure_20261017",
+  "finalizer_task": "t6242",
+  "exact_cross_branch_identity_merge": true,
+  "identity_counts": {
+    "persons": 52263,
+    "legs": 509829,
+    "physical_requests": 83814,
+    "physical_vehicles": 23343,
+    "passenger_legs": 69351,
+    "repeated_passenger_legs": 8371,
+    "prospective_units": 212,
+    "initial_anchor_residuals": 13,
+    "vehicle_transition_residuals": 32
+  },
+  "roads": {
+    "access_shards": 17,
+    "class_conflict_endpoints": 108,
+    "conditional_incident_access_options_available": 84,
+    "no_supported_incident_access_option": 24,
+    "native_class_disconnected_requests": 14,
+    "actual_requests_resolved": 0,
+    "conditional_access_adopted": false,
+    "new_tests": 6
+  },
+  "services": {
+    "unsupported_stops": 4072,
+    "unresolved_bus_routes": 10135,
+    "unresolved_departures": 24772,
+    "selected_passenger_legs_on_unresolved_services": 5172,
+    "unreachable_route_first_pairs": 24,
+    "new_supported_routes": 0,
+    "ordered_occurrence_legs": 8371,
+    "source_first_egress_options": 95384,
+    "ordered_occurrence_interface_ready": true,
+    "new_tests": 8,
+    "choice": "Virtual PT stops and source-supported physical access/external service domain require a model decision; no timetable-as-realized-bus substitution."
+  },
+  "activity": {
+    "new_native_event_observer": true,
+    "new_common_network_time_provider": true,
+    "native_tripinfo_terminal_feed": true,
+    "new_tests": 17,
+    "parked_native_body_reinsertion_rejected": true,
+    "initial_anchors_resolved": 0,
+    "vehicle_transitions_resolved": 0,
+    "source_hot_co2_measured": false,
+    "physical_source_parking_model_adopted": false,
+    "ride_reference_adopted": false,
+    "choice": "Finite physical source/access/parking storage, continuous vehicle lifecycle and ignition semantics remain explicit choices. Native pending time is not physical queue emissions."
+  },
+  "prospective_design": {
+    "logical_shards": 16,
+    "legal_alternatives": 177055,
+    "potential_shared_components": 1,
+    "known_development_units": 10,
+    "response_use_unknown_units": 202,
+    "independent_units_certified": 0,
+    "new_tests": 8,
+    "shared_route_continuity_proves_traffic_interaction": false,
+    "independent_site_evaluation_impossible": false,
+    "response_values_read": false,
+    "choice": "Use dependence-aware whole-site prospective evaluation. Conservative all-route connectivity is not a measured spillback or a proof of impossible holdout evaluation."
+  },
+  "tasks": {
+    "accepted": [
+      {
+        "id": "t6194",
+        "status": "done",
+        "node": "311linux",
+        "exit_code": 0,
+        "description": "Six new source-supported conditional access tests; no traffic",
+        "log_path": "/tmp/sched_t6194.log"
+      },
+      {
+        "id": "t6195",
+        "status": "done",
+        "node": "311linux",
+        "exit_code": 0,
+        "description": "Prepare17 retained road-access families and14 class-graph requests only",
+        "log_path": "/tmp/sched_t6195.log"
+      },
+      {
+        "id": "t6218",
+        "status": "done",
+        "node": "311linux",
+        "exit_code": 0,
+        "description": "17 logical source-road access families;108 retained endpoint identities; no adoption",
+        "log_path": "/tmp/sched_t6218.log"
+      },
+      {
+        "id": "t6219",
+        "status": "done",
+        "node": "311linux",
+        "exit_code": 0,
+        "description": "Native class-graph reachability for14 supported-endpoint missing paths; no rerouting",
+        "log_path": "/tmp/sched_t6219.log"
+      },
+      {
+        "id": "t6225",
+        "status": "done",
+        "node": "311linux",
+        "exit_code": 0,
+        "description": "Exact17 access-shard and14 graph-request reduction; retain122 canonical requests",
+        "log_path": "/tmp/sched_t6225.log"
+      },
+      {
+        "id": "t6192",
+        "status": "done",
+        "node": "311linux",
+        "exit_code": 0,
+        "description": "Retained bus-access and stop-occurrence source input closure only",
+        "log_path": "/tmp/sched_t6192.log"
+      },
+      {
+        "id": "t6196",
+        "status": "done",
+        "node": "311linux",
+        "exit_code": 0,
+        "description": "Inspect actual native passenger facility semantics; no engines",
+        "log_path": "/tmp/sched_t6196.log"
+      },
+      {
+        "id": "t6209",
+        "status": "done",
+        "node": "311linux",
+        "exit_code": 0,
+        "description": "First eight retained unreachable bus services; no adopted remap or traffic",
+        "log_path": "/tmp/sched_t6209.log"
+      },
+      {
+        "id": "t6215",
+        "status": "done",
+        "node": "311linux",
+        "exit_code": 0,
+        "description": "Retained unreachable bus services group 1; candidate only",
+        "log_path": "/tmp/sched_t6215.log"
+      },
+      {
+        "id": "t6216",
+        "status": "done",
+        "node": "311linux",
+        "exit_code": 0,
+        "description": "Retained unreachable bus services group 2; candidate only",
+        "log_path": "/tmp/sched_t6216.log"
+      },
+      {
+        "id": "t6222",
+        "status": "done",
+        "node": "311linux",
+        "exit_code": 0,
+        "description": "Eight new actual-boarding/loop-occurrence cases only",
+        "log_path": "/tmp/sched_t6222.log"
+      },
+      {
+        "id": "t6233",
+        "status": "done",
+        "node": "311linux",
+        "exit_code": 0,
+        "description": "Exact4072 stop/24 unreachable/8371 passenger subset merge and handoff",
+        "log_path": "/tmp/sched_t6233.log"
+      },
+      {
+        "id": "t6193",
+        "status": "done",
+        "node": "311linux",
+        "exit_code": 0,
+        "description": "Input-only route/person interaction preparation with eight new grouping tests; no response values or traffic",
+        "log_path": "/tmp/sched_t6193.log"
+      },
+      {
+        "id": "t6204",
+        "status": "done",
+        "node": "311linux",
+        "exit_code": 0,
+        "description": "Input-only whole-route/person incidence logical shards 0,1,2,3; preserve exact request keys",
+        "log_path": "/tmp/sched_t6204.log"
+      },
+      {
+        "id": "t6205",
+        "status": "done",
+        "node": "311linux",
+        "exit_code": 0,
+        "description": "Input-only whole-route/person incidence logical shards 4,5,6,7; preserve exact request keys",
+        "log_path": "/tmp/sched_t6205.log"
+      },
+      {
+        "id": "t6206",
+        "status": "done",
+        "node": "311linux",
+        "exit_code": 0,
+        "description": "Input-only whole-route/person incidence logical shards 8,9,10,11; preserve exact request keys",
+        "log_path": "/tmp/sched_t6206.log"
+      },
+      {
+        "id": "t6207",
+        "status": "done",
+        "node": "311linux",
+        "exit_code": 0,
+        "description": "Input-only whole-route/person incidence logical shards 12,13,14,15; preserve exact request keys",
+        "log_path": "/tmp/sched_t6207.log"
+      },
+      {
+        "id": "t6217",
+        "status": "done",
+        "node": "311linux",
+        "exit_code": 0,
+        "description": "Merge sixteen exact accepted input-only interaction shards and propagate known development use; no responses",
+        "log_path": "/tmp/sched_t6217.log"
+      },
+      {
+        "id": "t6229",
+        "status": "done",
+        "node": "311linux",
+        "exit_code": 0,
+        "description": "Nature_Emissions input-only new native activity observer and prospective network-time targeted cases; no traffic engine or prior suite",
+        "log_path": "/tmp/sched_t6229.log"
+      },
+      {
+        "id": "t6230",
+        "status": "done",
+        "node": "311linux",
+        "exit_code": 0,
+        "description": "Nature_Emissions retained13 initial anchors and32 vehicle transitions only; source-supported sidecar no reprojection or demand edits",
+        "log_path": "/tmp/sched_t6230.log"
+      },
+      {
+        "id": "t6240",
+        "status": "done",
+        "node": "311linux",
+        "exit_code": 0,
+        "description": "Nature_Emissions ONE new supported parked-body next-leg rejection case only; retain accepted16 no rerun no engine",
+        "log_path": "/tmp/sched_t6240.log"
+      }
+    ],
+    "cancelled_before_launch": [
+      {
+        "id": "t6202",
+        "status": "cancelled",
+        "node": null,
+        "started_at": null
+      },
+      {
+        "id": "t6203",
+        "status": "cancelled",
+        "node": null,
+        "started_at": null
+      }
+    ]
+  },
+  "collection": {
+    "analysis_and_archive_host": "311linux",
+    "local_intermediate_data": false,
+    "automatic_result_sync": false,
+    "merge_by_explicit_task_attempt_identity": true,
+    "failed_or_cancelled_attempts_pooled": false
+  },
+  "scientific_state": {
+    "new_traffic_engines": 0,
+    "new_scientific_seeds": 0,
+    "emission_effects_evaluated": false,
+    "T105_complete": false,
+    "T107_complete": false,
+    "T115_ready": false,
+    "common_human_ready": false,
+    "population_expansion": false,
+    "closed_branch_restart": false
+  },
+  "changed_judgment": "Repeating the approved source mapping/routing cannot complete the current full-source physical model. Bounded access alternatives, native activity/cost APIs, source stop-order service execution and interaction evidence are now explicit; the next step is a substantive reference-domain and continuous-vehicle model decision.",
+  "next_step": "End this input unit. Define and review one executable conditional reference population/domain, modal-service boundary and persistent source/parking vehicle lifecycle from these exact assets before any human. Preserve full original inputs and all unresolved records; no automatic domain reduction, access remap or external service adoption.",
+  "elapsed_s": 2.134326219558716
+}

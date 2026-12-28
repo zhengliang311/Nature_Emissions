@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edges>
+  <edge id="l_n_r6_c5_n_r7_c5" from="n_r6_c5" to="n_r7_c5" priority="1" numLanes="1" speed="13.89" />
+  <edge id="l_n_r6_c6_n_r7_c6" from="n_r6_c6" to="n_r7_c6" priority="1" numLanes="1" speed="13.89" />
+  <edge id="l_n_r6_c7_n_r7_c7" from="n_r6_c7" to="n_r7_c7" priority="1" numLanes="1" speed="13.89" />
+  <edge id="l_n_r6_c8_n_r7_c8" from="n_r6_c8" to="n_r7_c8" priority="1" numLanes="1" speed="13.89" />
+  <edge id="l_n_r6_c9_n_r7_c9" from="n_r6_c9" to="n_r7_c9" priority="1" numLanes="1" speed="13.89" />
+  <edge id="l_n_r7_c4_n_r7_c5" from="n_r7_c4" to="n_r7_c5" priority="1" numLanes="1" speed="13.89" />
+  <edge id="l_n_r7_c5_n_r7_c6" from="n_r7_c5" to="n_r7_c6" priority="2" numLanes="1" speed="13.89" />
+  <edge id="l_n_r7_c5_n_r7_c4" from="n_r7_c5" to="n_r7_c4" priority="1" numLanes="1" speed="13.89" />
+  <edge id="l_n_r7_c5_n_r8_c5" from="n_r7_c5" to="n_r8_c5" priority="1" numLanes="1" speed="13.89" />
+  <edge id="l_n_r7_c5_n_r6_c5" from="n_r7_c5" to="n_r6_c5" priority="1" numLanes="1" speed="13.89" />
+  <edge id="l_n_r7_c6_n_r7_c7" from="n_r7_c6" to="n_r7_c7" priority="3" numLanes="1" speed="13.89" />
+  <edge id="l_n_r7_c6_n_r7_c5" from="n_r7_c6" to="n_r7_c5" priority="2" numLanes="1" speed="13.89" />
+  <edge id="l_n_r7_c6_n_r8_c6" from="n_r7_c6" to="n_r8_c6" priority="1" numLanes="1" speed="13.89" />
+  <edge id="l_n_r7_c6_n_r6_c6" from="n_r7_c6" to="n_r6_c6" priority="1" numLanes="1" speed="13.89" />
+  <edge id="l_n_r7_c7_n_r7_c8" from="n_r7_c7" to="n_r7_c8" priority="3" numLanes="1" speed="13.89" />
+  <edge id="l_n_r7_c7_n_r7_c6" from="n_r7_c7" to="n_r7_c6" priority="2" numLanes="1" speed="13.89" />
+  <edge id="l_n_r7_c7_n_r8_c7" from="n_r7_c7" to="n_r8_c7" priority="1" numLanes="1" speed="13.89" />
+  <edge id="l_n_r7_c7_n_r6_c7" from="n_r7_c7" to="n_r6_c7" priority="1" numLanes="1" speed="13.89" />
+  <edge id="l_n_r7_c8_n_r7_c9" from="n_r7_c8" to="n_r7_c9" priority="2" numLanes="1" speed="13.89" />
+  <edge id="l_n_r7_c8_n_r7_c7" from="n_r7_c8" to="n_r7_c7" priority="2" numLanes="1" speed="13.89" />
+  <edge id="l_n_r7_c8_n_r8_c8" from="n_r7_c8" to="n_r8_c8" priority="1" numLanes="1" speed="13.89" />
+  <edge id="l_n_r7_c8_n_r6_c8" from="n_r7_c8" to="n_r6_c8" priority="1" numLanes="1" speed="13.89" />
+  <edge id="l_n_r7_c9_n_r7_c10" from="n_r7_c9" to="n_r7_c10" priority="1" numLanes="1" speed="13.89" />
+  <edge id="l_n_r7_c9_n_r7_c8" from="n_r7_c9" to="n_r7_c8" priority="2" numLanes="1" speed="13.89" />
+  <edge id="l_n_r7_c9_n_r8_c9" from="n_r7_c9" to="n_r8_c9" priority="1" numLanes="1" speed="13.89" />
+  <edge id="l_n_r7_c9_n_r6_c9" from="n_r7_c9" to="n_r6_c9" priority="1" numLanes="1" speed="13.89" />
+  <edge id="l_n_r7_c10_n_r7_c9" from="n_r7_c10" to="n_r7_c9" priority="1" numLanes="1" speed="13.89" />
+  <edge id="l_n_r8_c5_n_r7_c5" from="n_r8_c5" to="n_r7_c5" priority="1" numLanes="1" speed="13.89" />
+  <edge id="l_n_r8_c6_n_r7_c6" from="n_r8_c6" to="n_r7_c6" priority="1" numLanes="1" speed="13.89" />
+  <edge id="l_n_r8_c7_n_r7_c7" from="n_r8_c7" to="n_r7_c7" priority="1" numLanes="1" speed="13.89" />
+  <edge id="l_n_r8_c8_n_r7_c8" from="n_r8_c8" to="n_r7_c8" priority="1" numLanes="1" speed="13.89" />
+  <edge id="l_n_r8_c9_n_r7_c9" from="n_r8_c9" to="n_r7_c9" priority="1" numLanes="1" speed="13.89" />
+</edges>

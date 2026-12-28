@@ -1,0 +1,61 @@
+{
+  "schema": "stage8_preregistration_midband_lock3",
+  "frozen_utc": "2026-12-20T02:21:46.616243+00:00",
+  "registry_sha256": "d0d5da3e1ecbc34288ccfd4425d840f22fd0acba7f4dcd7abaa23a815ed86784",
+  "corridor_out_root_existed_count": 0,
+  "prospective_hypotheses": {
+    "M1_transition": "Evaluate empirically whether eco_ead penalty and insertion-backlog incidence undergo a sharp jump or smooth increase across max_rho0 in [0.485, 0.640].",
+    "M2_improvement_I": "eco_3ch_protected reduces complete-boundary (withInternal='true') whole-corridor CO2 relative to eco_ead (I > 0) across mid-band corridors.",
+    "M3_net_N": "Report complete-boundary net CO2 vs no_eco (N = -dW_3ch) honestly across all mid-band corridors without suppressing adverse signs."
+  },
+  "predictions": [
+    {
+      "corridor_id": "berlin_mid_c01",
+      "max_rho0": 0.6298,
+      "P0_pcol_ead": 0.2004,
+      "P0_pcol_3ch": 0.0925,
+      "pred_I_positive": 1,
+      "pred_3ch_backlog_le_ead": 1
+    },
+    {
+      "corridor_id": "berlin_mid_c02",
+      "max_rho0": 0.606,
+      "P0_pcol_ead": 0.2,
+      "P0_pcol_3ch": 0.0923,
+      "pred_I_positive": 1,
+      "pred_3ch_backlog_le_ead": 1
+    },
+    {
+      "corridor_id": "berlin_mid_c03",
+      "max_rho0": 0.5711,
+      "P0_pcol_ead": 0.1995,
+      "P0_pcol_3ch": 0.0921,
+      "pred_I_positive": 1,
+      "pred_3ch_backlog_le_ead": 1
+    },
+    {
+      "corridor_id": "berlin_mid_c04",
+      "max_rho0": 0.548,
+      "P0_pcol_ead": 0.1991,
+      "P0_pcol_3ch": 0.092,
+      "pred_I_positive": 1,
+      "pred_3ch_backlog_le_ead": 1
+    },
+    {
+      "corridor_id": "berlin_mid_c05",
+      "max_rho0": 0.5095,
+      "P0_pcol_ead": 0.1985,
+      "P0_pcol_3ch": 0.0917,
+      "pred_I_positive": 1,
+      "pred_3ch_backlog_le_ead": 1
+    },
+    {
+      "corridor_id": "berlin_mid_c06",
+      "max_rho0": 0.4913,
+      "P0_pcol_ead": 0.1982,
+      "P0_pcol_3ch": 0.0916,
+      "pred_I_positive": 1,
+      "pred_3ch_backlog_le_ead": 1
+    }
+  ]
+}

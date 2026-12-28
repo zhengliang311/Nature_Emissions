@@ -1,0 +1,995 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\documentclass[
+  9.5pt,
+]{article}
+\usepackage{xcolor}
+\usepackage{amsmath,amssymb}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{graphicx}
+\makeatletter
+\newsavebox\pandoc@box
+\newcommand*\pandocbounded[1]{% scales image to fit in text height/width
+  \sbox\pandoc@box{#1}%
+  \Gscale@div\@tempa{\textheight}{\dimexpr\ht\pandoc@box+\dp\pandoc@box\relax}%
+  \Gscale@div\@tempb{\linewidth}{\wd\pandoc@box}%
+  \ifdim\@tempb\p@<\@tempa\p@\let\@tempa\@tempb\fi% select the smaller of both
+  \ifdim\@tempa\p@<\p@\scalebox{\@tempa}{\usebox\pandoc@box}%
+  \else\usebox{\pandoc@box}%
+  \fi%
+}
+% Set default figure placement to htbp
+\def\fps@figure{htbp}
+\makeatother
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\usepackage{geometry}
+\geometry{a4paper, left=16mm, right=16mm, top=18mm, bottom=18mm, headheight=14pt, footskip=10mm}
+\usepackage{seqsplit}
+\usepackage{fontspec}
+\IfFontExistsTF{Liberation Sans}{\setmainfont{Liberation Sans}}{\IfFontExistsTF{Arial}{\setmainfont{Arial}}{\setmainfont{DejaVu Sans}}}
+\IfFontExistsTF{DejaVu Sans Mono}{\setmonofont[Scale=0.78]{DejaVu Sans Mono}}{\setmonofont[Scale=0.78]{Consolas}}
+\usepackage{unicode-math}
+\IfFontExistsTF{Latin Modern Math}{\setmathfont{Latin Modern Math}}{}
+\usepackage{microtype}
+\usepackage{booktabs,longtable,array,tabularx,multirow}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\definecolor{nsred}{HTML}{B93B25}
+\definecolor{nsblue}{HTML}{004C78}
+\definecolor{nsaccent}{HTML}{0072B2}
+\definecolor{nsmuted}{HTML}{4C566A}
+\definecolor{nsrule}{HTML}{CBD5E1}
+\definecolor{nsbg}{HTML}{F7FAFC}
+\usepackage{hyperref}
+\hypersetup{
+  colorlinks=true,
+  linkcolor=nsblue,
+  citecolor=nsaccent,
+  urlcolor=nsaccent,
+  bookmarksopen=true
+}
+\usepackage[nobottomtitles*]{titlesec}
+\renewcommand{\bottomtitlespace}{0.14\textheight}
+\titleformat{\section}{\large\bfseries\color{nsblue}}{}{0em}{}[\vspace{2pt}\color{nsred}\rule{\linewidth}{0.75pt}]
+\titleformat{\subsection}{\normalsize\bfseries\color{nsblue}}{}{0em}{}
+\titleformat{\subsubsection}{\small\bfseries\color{nsmuted}}{}{0em}{}
+\titlespacing*{\section}{0pt}{13pt}{5pt}
+\titlespacing*{\subsection}{0pt}{9pt}{3pt}
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\scriptsize\color{nsred}\textbf{nature sustainability}\;\color{nsmuted}| Article Submission}
+\fancyhead[R]{\scriptsize\color{nsmuted}Discharge-invariant eco-driving prevents urban emission backfires}
+\fancyfoot[C]{\scriptsize\color{nsmuted}\thepage}
+\renewcommand{\headrulewidth}{0.5pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{nsred}\leaders\hrule height \headrulewidth\hfill}}
+\usepackage{caption}
+\captionsetup{font={footnotesize},labelfont={bf,color=nsblue},labelformat=empty,justification=raggedright,singlelinecheck=false}
+\usepackage{setspace}
+\setstretch{1.10}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5.0pt}
+\setlength{\emergencystretch}{4em}
+\sloppy
+\renewcommand{\arraystretch}{1.18}
+\let\oldlongtable\longtable
+\let\endoldlongtable\endlongtable
+\renewenvironment{longtable}{\fontsize{7.4pt}{8.8pt}\selectfont\setlength{\tabcolsep}{3.0pt}\oldlongtable}{\endoldlongtable}
+\AtBeginDocument{\let\oldtable\table\let\endoldtable\endtable}
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  hidelinks,
+  pdfcreator={LaTeX via pandoc}}
+
+\author{}
+\date{}
+
+\begin{document}
+
+\section{Discharge-invariant eco-driving prevents urban emission
+backfires}\label{discharge-invariant-eco-driving-prevents-urban-emission-backfires}
+
+\textbf{Authors:} {[}Author List{]}\\
+\textbf{Affiliations:} {[}Affiliations{]}\\
+\textbf{Corresponding Author:} {[}Corresponding Author{]}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{Abstract}\label{abstract}
+
+Connected-vehicle eco-driving advises motorists to smooth approaches
+toward traffic signals and is widely promoted to cut urban emissions by
+7--22\%. Combining loop-detector records from Zurich, Berlin and Paris,
+369,438 10-Hz signalized arterial trajectory frames from Los Angeles and
+Atlanta, microscopic-to-metropolitan simulations across Berlin,
+Ingolstadt and Luxembourg, and machine-checked proofs, we show that four
+authoritative peer-reviewed eco-driving architectures systematically
+invert local savings into network-wide carbon backfires across
+saturated, traffic-actuated streets. Stretching arriving platoon
+headways triggers actuated green truncation and congestion lock-in,
+while throttled green departures depress saturation flow even under
+fixed timing. A dimensionless criticality law predicts intra-city
+backfire risk (out-of-sample AUROC 0.833; 22.4\% lower error than a zero
+baseline) yet reveals cross-city domain-shift limits undermining
+selective siting. Embedding a smooth, locally computable
+discharge-invariant barrier across all four families restores
+simultaneous \(\mathrm{CO}_2\), \(\mathrm{NO}_x\) and
+\(\mathrm{PM}_{2.5}\) savings across three cities and prevents
+persistent electric-vehicle energy penalties through 2050.
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+Road transport generates roughly 16\% of global energy-related carbon
+dioxide (\(\mathrm{CO}_2\)) emissions, with signalized urban arterials
+creating intense fuel-burn and air-pollutant hotspots through repeated
+stop-and-go waves\(^{1,2}\). Real 10-Hz trajectories from the U.S.
+Department of Transportation NGSIM programme illustrate this strong
+single-vehicle incentive: along Lankershim Boulevard in Los Angeles
+(\(n = 178\) complete trajectories) and Peachtree Street in Atlanta
+(\(n = 92\)), 82.6\% of drivers come to full signal stops, raising
+\(\mathrm{CO}_2\) intensity by 24.6\% (324.8 versus 260.6
+\(\mathrm{g\,km^{-1}}\)) and 30.7\% (338.7 versus 259.2
+\(\mathrm{g\,km^{-1}}\)) above rolling approaches. Connected
+eco-driving---broadcasting signal phase and timing (SPaT) advisories so
+vehicles glide smoothly into green phases---has therefore emerged as a
+flagship software decarbonization measure, with isolated-intersection
+studies reporting 7--22\% fuel reductions\(^{3-7}\).
+
+Urban networks, however, do not behave as isolated intersections. Real
+arterials operate near saturation under traffic-actuated signals, where
+inductive-loop detectors extend green intervals only while arriving
+platoons preserve tight headways. Across \(n = 2,701\) queued Los
+Angeles intersection discharges, human drivers clear stop lines at a
+median headway of 1.99 s (interquartile range 1.52--2.74 s), with 29.3\%
+already inside the 2.0--3.0 s knife-edge band below standard 3.0 s
+termination thresholds. Elongating headways to avoid local stops risks
+prematurely ending green phases, compressing intersection capacity and
+spilling queues onto cross-streets\(^{8,9}\). Loop-detector records show
+how widespread this regime is: 62.6\% of directional urban detectors in
+Zurich (\(n = 203\), 1.79 million hourly rows in 2024) and 64.7\% in
+Berlin (\(n = 221\), 2023) operate at peak capacity ratios
+\(M_{\mathrm{cap}} \ge 0.75\), while 19.9\% of Paris arterial arcs
+(\(n = 429\)) exceed 15\% occupancy.
+
+Here we resolve how connected eco-driving scales from local trajectories
+to metropolitan decarbonization using a unified, open-access, multi-city
+framework anchored on Berlin (32 actuated corridors, the 23,000-vehicle
+Berlin-Mitte district and a 10\%-scale metropolitan equilibrium over
+21,021 arterial links) and replicated in full-city Ingolstadt and
+Luxembourg (actuated and fixed timing). Benchmarking four canonical
+peer-reviewed architectures---European C-ITS SPaT-GLOSA\(^{3}\), FHWA
+GlidePath eco-approach and departure (EAD)\(^{4}\), queue-aware
+cooperative EAD\(^{5}\) and nonlinear receding-horizon
+eco-MPC\(^{6}\)---each certified for 7.1--10.4\% isolated-signal
+savings, we uncover a cross-scale emission inversion across all four
+families, isolate its two coupled physical mechanisms, formalize a
+dimensionless criticality law revealing both intra-city skill and
+cross-city domain-shift limits, and prove mathematically and empirically
+that a universal smooth \textbf{discharge-invariant eco-control
+(DI-Eco)} barrier restores simultaneous multi-pollutant, transit and
+electric-vehicle energy savings through 2050.
+
+\subsection{Results}\label{results}
+
+\subsubsection{Local emission savings invert into network-wide
+backfires}\label{local-emission-savings-invert-into-network-wide-backfires}
+
+At an isolated fixed-time signalized intersection across 18 uniform
+arrival-phase offsets, all four certified literature controllers perform
+exactly as intended, eliminating 38--63\% of full stops and lowering
+approach-zone \(\mathrm{CO}_2\) on red-stopping arrivals by 8.0\%
+(SPaT-GLOSA), 10.4\% (GlidePath EAD), 7.1\% (queue-aware EAD) and 9.8\%
+(receding-horizon eco-MPC), with zero collisions and negligible
+travel-time penalty (Supplementary Table 1). Yet the moment these same
+four controllers enter congested, interconnected urban networks with
+complete four-stratum emission accounting (controlled and surrounding
+normal lanes plus internal junction lanes, reconciled within 0.15\%
+against 0.5-s live trajectories), local vehicle savings systematically
+invert into whole-network \(\mathrm{CO}_2\) increases (\textbf{Fig. 1}).
+
+Across the 32 actuated Berlin corridors (\(n = 1,640\) paired multi-seed
+runs), every authoritative controller produces a positive median
+corridor-level \(\mathrm{CO}_2\) penalty: \(+2.80\text{ kg h}^{-1}\) for
+SPaT-GLOSA, \(+1.69\text{ kg h}^{-1}\) for GlidePath EAD,
+\(+3.58\text{ kg h}^{-1}\) for queue-aware EAD and
+\(+12.44\text{ kg h}^{-1}\) for eco-MPC, with net savings achieved on
+only 3 to 10 of the 32 corridors (\textbf{Fig. 1d} and Supplementary
+Table 2). Rare congestion bifurcations inflate equal-weight corridor
+means far above medians: eco-MPC increases mean whole-network
+\(\mathrm{CO}_2\) by \(+157.9\text{ kg h}^{-1}\) (95\% bootstrap
+confidence interval \([+13.9, +336.2]\text{ kg h}^{-1}\), Wilcoxon
+\(p = 0.00020\), maximum corridor penalty \(+3,032\text{ kg h}^{-1}\)),
+GlidePath EAD by \(+96.2\text{ kg h}^{-1}\)
+(\([+2.3, +211.8]\text{ kg h}^{-1}\), \(p = 0.017\)) and queue-aware EAD
+by \(+25.6\text{ kg h}^{-1}\) (\(p = 0.036\)). Evaluating emissions
+solely inside the controlled corridor misstates the sign of the true
+whole-network change on 4 to 12 of the 32 corridors across controller
+families, hiding both upstream spillback cascades (local saving paired
+with wider backfire) and downstream metering relief (local delay
+accompanied by wider smoothing).
+
+Network-wide deployment across full urban districts confirms that
+backfires are not artefacts of small corridor boundaries (\textbf{Fig.
+1b,c,e}). In the 23,000-vehicle Berlin-Mitte district under fixed routes
+(five paired seeds), all three real-time controllers increase
+whole-district \(\mathrm{CO}_2\): \(+170.1\text{ kg h}^{-1}\)
+(\(+1.28\%\)) under SPaT-GLOSA, \(+149.5\text{ kg h}^{-1}\)
+(\(+1.13\%\)) under queue-aware EAD and \(+48.8\text{ kg h}^{-1}\)
+(\(+0.37\%\)) under GlidePath EAD, while also raising \(\mathrm{NO}_x\)
+under SPaT-GLOSA (\(+0.81\%\)) and queue-aware EAD (\(+0.56\%\)).
+Allowing dynamic trip rerouting barely attenuates these penalties
+(\(+153.2\), \(+129.8\) and \(+39.8\text{ kg h}^{-1}\), respectively).
+Link-level spatial emission mapping reveals the exact spatial anatomy of
+this inversion (\textbf{Fig. 1b}): localized cooling along signalized
+arterial approaches is overwhelmed by warm emission plumes spilling
+backward across upstream cross-streets. On the district macroscopic
+fundamental diagram (MFD; \textbf{Fig. 1c}), SPaT-GLOSA shifts
+Berlin-Mitte downward and rightward onto a degraded production
+trajectory, accumulating additional queued vehicles at lower network
+throughput. Interestingly, whole-district \(\mathrm{PM}_{2.5}\) declines
+(\(-1.81\%\) to \(-2.83\%\)) even when \(\mathrm{CO}_2\) rises,
+reflecting an authentic multi-pollutant trade-off between reduced
+hard-acceleration particulate bursts and elevated low-speed idling
+\(\mathrm{CO}_2\) and \(\mathrm{NO}_x\). Cross-city replication confirms
+that whole-city backfires emerge beyond Berlin whenever saturation and
+routing interact: queue-aware EAD increases full-city \(\mathrm{CO}_2\)
+in Luxembourg by \(+466.4\text{ kg h}^{-1}\) (\(+0.97\%\), actuated
+fixed routes) and in Ingolstadt by \(+101.7\text{ kg h}^{-1}\)
+(\(+0.41\%\), dynamic rerouting), while SPaT-GLOSA raises rerouted
+Ingolstadt emissions by \(+104.9\text{ kg h}^{-1}\) (\(+0.42\%\);
+\textbf{Fig. 1e}).
+
+\begin{figure}[htbp]\centering
+\centering
+\includegraphics[width=1\linewidth,height=\textheight,keepaspectratio,alt={Fig. 1 \textbar{} Cross-scale emission inversion, spatial spillback anatomy and urban MFD degradation under four authoritative eco-driving families. a, Physical cascade linking single-vehicle approach smoothing to actuated headway stretching, upstream cross-street spillback and the discharge-invariant (DI-Eco) barrier. b, Real Berlin-Mitte street-network link-level \textbackslash Delta\textbackslash mathrm\{CO\}\_2 map under SPaT-GLOSA showing local arterial cooling offset by surrounding cross-street spillback plumes. c, District macroscopic fundamental diagram (N versus P, 30-s intervals) showing degraded congested production under SPaT-GLOSA and restoration under discharge-invariant GlidePath. d, Controlled-corridor versus whole-network \textbackslash Delta\textbackslash mathrm\{CO\}\_2 across 32 Berlin corridors and all four authoritative controller families versus their discharge-invariant counterparts. e, Multi-city and multi-pollutant whole-system impacts across Berlin-Mitte (\textbackslash mathrm\{CO\}\_2, \textbackslash mathrm\{NO\}\_x, \textbackslash mathrm\{PM\}\_\{2.5\}), Ingolstadt and actuated Luxembourg.}]{E:/papers/Nature_Emissions/07_submission_package_paper1_ns_v7/03_Figures_HighRes/Fig1_CrossScale_Divergence_And_MFD.pdf}
+\caption{\textbf{Fig. 1 \textbar{} Cross-scale emission inversion,
+spatial spillback anatomy and urban MFD degradation under four
+authoritative eco-driving families.} \textbf{a}, Physical cascade
+linking single-vehicle approach smoothing to actuated headway
+stretching, upstream cross-street spillback and the discharge-invariant
+(\protect\texttt{DI-Eco}) barrier. \textbf{b}, Real Berlin-Mitte
+street-network link-level \(\Delta\mathrm{CO}_2\) map under SPaT-GLOSA
+showing local arterial cooling offset by surrounding cross-street
+spillback plumes. \textbf{c}, District macroscopic fundamental diagram
+(\(N\) versus \(P\), 30-s intervals) showing degraded congested
+production under SPaT-GLOSA and restoration under discharge-invariant
+GlidePath. \textbf{d}, Controlled-corridor versus whole-network
+\(\Delta\mathrm{CO}_2\) across 32 Berlin corridors and all four
+authoritative controller families versus their discharge-invariant
+counterparts. \textbf{e}, Multi-city and multi-pollutant whole-system
+impacts across Berlin-Mitte (\(\mathrm{CO}_2\), \(\mathrm{NO}_x\),
+\(\mathrm{PM}_{2.5}\)), Ingolstadt and actuated Luxembourg.}
+\end{figure}
+
+\subsubsection{Two coupled physical mechanisms govern actuation and
+compliance
+backfires}\label{two-coupled-physical-mechanisms-govern-actuation-and-compliance-backfires}
+
+Exact capacity conservation links any local speed intervention to
+intersection throughput through four multiplicative terms: effective
+green duration \(E_s = G_s - L_s\), saturation discharge headway
+\(h_s\), and signal cycle length \(T_s\) (machine-checked in Lean 4,
+Theorems 1--2; Methods). Direct cycle-by-cycle inductive-loop telemetry
+from our SUMO signal observer and paired static-signal counterfactuals
+across all 14 inner-Berlin corridors (\(n = 336\) runs) separate two
+distinct physical failure channels (\textbf{Fig. 2a,b}).
+
+\textbf{Channel A (actuated green truncation and saturation lock-in)}
+operates when arriving eco-platoons stretch inter-vehicle headways
+across the inductive-loop extension threshold. On the
+single-intersection actuated platoon benchmark at
+\(1,050\text{ veh h}^{-1}\), eco-MPC stretches termination headways from
+3.60 s to 8.17 s, pushing maximum-green lock-outs from 0\% to 15.2\% and
+raising platoon \(\mathrm{CO}_2\) by \(+14.1\%\), while SPaT-GLOSA turns
+from an isolated \(-8.0\%\) saving into a \(+1.1\%\) penalty. Across the
+14 inner-Berlin corridors, replacing native traffic actuation with
+matched fixed-time cycles completely reverses queue-aware EAD from a
+\(+24.57\text{ kg h}^{-1}\) (\(+1.36\%\)) backfire into a
+\(-8.73\text{ kg h}^{-1}\) (\(-0.34\%\)) net saving---a causal actuated
+difference-in-differences penalty of \(+33.30\text{ kg h}^{-1}\)---and
+shifts SPaT-GLOSA by \(+8.72\text{ kg h}^{-1}\) (\textbf{Fig. 2b}). At
+the full Berlin-Mitte district scale, cycle-to-cycle queue carryover
+under naive eco-driving saturates actuated approaches, reducing clean
+gap-out phase completions
+(\(\Delta\text{gap-out} = -2.05\text{ percentage points}\) for
+SPaT-GLOSA and \(-1.73\text{ percentage points}\) for GlidePath EAD) as
+signals hit maximum-green limits.
+
+\textbf{Channel B (green-phase discharge throttling)} operates
+independently of signal actuation whenever a controller moderates
+acceleration during green queue release. GlidePath EAD applies a smooth
+\(1.50\text{ m s}^{-2}\) eco-departure profile on green approaches;
+consequently, removing traffic actuation fails to cure its penalty
+across the 14 inner-Berlin corridors (\(+80.64\text{ kg h}^{-1}\)
+actuated versus \(+101.21\text{ kg h}^{-1}\) static; \textbf{Fig. 2b}).
+Even naive red-only gliding (\texttt{Pure-red}), which suspends advice
+on green without upstream spillback protection, suffers severe
+saturation backfire across the 32 Berlin corridors (mean
+\(+63.6\text{ kg h}^{-1}\), maximum \(+1,104\text{ kg h}^{-1}\)) because
+late arrival after green onset stretches start-up lost time \(L_s\).
+Both Channels A and B must therefore be neutralized simultaneously to
+preserve urban discharge capacity.
+
+Full-district penetration and behavioural compliance experiments in
+Berlin-Mitte reveal how these physics scale in real deployments
+(\textbf{Fig. 2c,d}). As equipped market share rises from 10\% to 100\%,
+district \(\mathrm{CO}_2\) backfires climb monotonically under both
+SPaT-GLOSA (\(+0.14\%\) at 10\%, \(+0.62\%\) at 50\%, \(+1.17\%\) at
+90\%, \(+1.28\%\) at 100\%) and GlidePath EAD (\(0.00\%\) to
+\(+0.37\%\)), confirming that partial adoption does not trigger a benign
+low-penetration sweet spot under naive control. Worse still, realistic
+human execution imperfections dramatically amplify backfires
+(\textbf{Fig. 2d}): introducing a 2-s driver reaction lag escalates
+Berlin-Mitte \(\mathrm{CO}_2\) penalties to \(+5.51\%\)
+(\(+729.7\text{ kg h}^{-1}\), \(+116\) peak halted vehicles) under
+GlidePath EAD, while \(1.0\text{ m s}^{-1}\) speed-tracking noise drives
+penalties to \(+6.45\%\) (\(+855.0\text{ kg h}^{-1}\)) under GlidePath
+EAD and \(+3.79\%\) (\(+501.8\text{ kg h}^{-1}\)) under SPaT-GLOSA.
+
+\begin{figure}[htbp]\centering
+\centering
+\includegraphics[width=1\linewidth,height=\textheight,keepaspectratio,alt={Fig. 2 \textbar{} Direct actuated-signal causality, two-channel static counterfactual decomposition and full-district penetration and compliance dynamics. a, Cycle-level stop-line discharge change (\textbackslash Delta Q\_x) versus whole-network \textbackslash Delta\textbackslash mathrm\{CO\}\_2 across 32 Berlin corridors. b, Matched actuated versus static-signal counterfactual comparison across 14 inner-Berlin corridors isolating Channel A (actuated green truncation, dominating Queue-EAD and GLOSA) from Channel B (green-phase departure throttling, persisting under static signals for GlidePath EAD) and demonstrating simultaneous elimination by DI-Eco. c, Full-district Berlin-Mitte penetration curves (10--100\% equipped share, 23,000 vehicles) showing monotonic naive backfire versus monotonic DI-Eco savings. d, Full-district human compliance stress tests (50--75\% voluntary activation, 1--2 s reaction lag and 0.5\textbackslash text\{--\}1.0\textbackslash text\{ m s\}\^{}\{-1\} speed noise).}]{E:/papers/Nature_Emissions/07_submission_package_paper1_ns_v7/03_Figures_HighRes/Fig2_Actuated_Causality_And_Phase_Transition.pdf}
+\caption{\textbf{Fig. 2 \textbar{} Direct actuated-signal causality,
+two-channel static counterfactual decomposition and full-district
+penetration and compliance dynamics.} \textbf{a}, Cycle-level stop-line
+discharge change (\(\Delta Q_x\)) versus whole-network
+\(\Delta\mathrm{CO}_2\) across 32 Berlin corridors. \textbf{b}, Matched
+actuated versus static-signal counterfactual comparison across 14
+inner-Berlin corridors isolating Channel A (actuated green truncation,
+dominating Queue-EAD and GLOSA) from Channel B (green-phase departure
+throttling, persisting under static signals for GlidePath EAD) and
+demonstrating simultaneous elimination by DI-Eco. \textbf{c},
+Full-district Berlin-Mitte penetration curves (10--100\% equipped share,
+23,000 vehicles) showing monotonic naive backfire versus monotonic
+DI-Eco savings. \textbf{d}, Full-district human compliance stress tests
+(50--75\% voluntary activation, 1--2 s reaction lag and
+\(0.5\text{–}1.0\text{ m s}^{-1}\) speed noise).}
+\end{figure}
+
+\subsubsection{A dimensionless criticality law explains risk and siting
+limits}\label{a-dimensionless-criticality-law-explains-risk-and-siting-limits}
+
+To determine whether backfire-prone corridors can be identified ex ante
+strictly from baseline network topology and uncontrolled traffic
+sensors, we formulate a five-channel, physically sign-constrained
+dimensionless criticality law combining weakest-link bottleneck load
+(\(M_{\mathrm{cap}}\)), upstream queue storage stress
+(\(\Phi_{\mathrm{spill}}\)), actuated signal stress
+(\(\Gamma_{\mathrm{act}}\)), downstream-versus-controlled bottleneck
+asymmetry (\(\Psi_{\mathrm{topo}}\)) and street-network orientation
+entropy (\(\mathrm{SNE}\); Methods). Positive driving weights are
+constrained from first principles for capacity load, spillback storage,
+actuation stress and network complexity, whereas downstream bottleneck
+dominance (\(\Psi_{\mathrm{topo}} > 0\)) is constrained non-positive to
+represent upstream metering relief.
+
+Fit exclusively on the 13 frozen Berlin development corridors and tested
+completely blind on the 19 unseen Berlin holdout corridors (four-family
+consensus), the criticality law resolves intra-city risk with strong
+out-of-sample skill (\textbf{Fig. 3a--d}). It achieves an out-of-sample
+backfire classification AUROC of 0.833 (versus 0.822 for scalar
+\(M_{\mathrm{cap}}\)), Spearman rank correlation \(r = +0.560\)
+(\(p = 0.0127\)), and mean absolute error (MAE) of 1.71 percentage
+points---reducing prediction error by 22.4\% relative to a zero-change
+baseline (2.21 percentage points) and by 8.8\% relative to scalar
+congestion load alone (1.88 percentage points; \textbf{Fig. 3d}).
+Mapping all 60 Berlin, Ingolstadt and Luxembourg corridor-modes onto the
+universal \((\Pi_{\mathrm{eco}}, \Psi_{\mathrm{topo}})\) phase plane
+concentrates severe emission backfires strictly into the supercritical
+local-bottleneck quadrant
+(\(\Pi_{\mathrm{eco}} > 0, \Psi_{\mathrm{topo}} \le 0\); \textbf{Fig.
+3a}). Exact Shapley value decomposition on the blind Berlin holdout
+attributes out-of-sample accuracy gain across all five physical channels
+(\textbf{Fig. 3c}): actuated signal stress \(\Gamma_{\mathrm{act}}\)
+accounts for 39.8\%, weakest-link bottleneck load \(M_{\mathrm{cap}}\)
+for 25.6\%, spillback storage stress \(\Phi_{\mathrm{spill}}\) for
+13.5\%, topological asymmetry \(\Psi_{\mathrm{topo}}\) for 13.2\%, and
+street-network entropy for 8.0\%.
+
+Testing the exact same Berlin-fitted law strictly zero-shot onto 28
+external corridor-modes in Ingolstadt (\(n = 12\)) and Luxembourg
+(\(n = 16\), actuated and static), however, reveals a critical
+scientific boundary (\textbf{Fig. 3b,d}). At the macro-regime scale,
+weakest-link bottleneck load \(M_{\mathrm{cap}}\) transfers strongly
+zero-shot (AUROC = 0.836, Spearman \(r = +0.613, p = 0.00053\)), cleanly
+separating subcritical Ingolstadt (3 of 12 corridors adverse, mean
+\(-11.1\text{ kg h}^{-1}\)) from heavily saturated Luxembourg (15 of 16
+corridor-modes adverse, mean \(+237.5\text{ kg h}^{-1}\)). Yet the
+uncalibrated five-channel point predictor suffers substantial cross-city
+domain shift (MAE 1.39 versus 0.34 percentage points zero baseline;
+\textbf{Fig. 3d}) for two physical reasons: shorter historic block
+lengths in central Ingolstadt inflate raw storage ratios
+\(\Phi_{\mathrm{spill}}\) relative to Berlin, and single controlled
+corridors represent just 0.18\% (\(\sim 89\text{ kg h}^{-1}\)) of
+Luxembourg's chaotic \(48.5\text{ t h}^{-1}\) whole-city baseline, where
+seed-level teleport variance (\(\pm 250\text{–}480\text{ kg h}^{-1}\))
+swamps corridor-level signal-to-noise ratios. Selective corridor siting
+via uncalibrated cross-city forecasts is therefore fundamentally
+fragile---establishing why the engineering solution must instead be
+embedded directly into local vehicle control.
+
+\begin{figure}[htbp]\centering
+\centering
+\includegraphics[width=1\linewidth,height=\textheight,keepaspectratio,alt={Fig. 3 \textbar{} Dimensionless criticality phase diagram, exact Shapley channel attribution and blind intra-city versus zero-shot cross-city skill. a, Phase plane (\textbackslash Pi\_\{\textbackslash mathrm\{eco\}\}, \textbackslash Psi\_\{\textbackslash mathrm\{topo\}\}) across 60 corridors from Berlin, Ingolstadt and Luxembourg showing supercritical backfires concentrated in the \textbackslash Pi\_\{\textbackslash mathrm\{eco\}\} \textgreater{} 0, \textbackslash Psi\_\{\textbackslash mathrm\{topo\}\} \textbackslash le 0 quadrant. b, Predicted versus observed \textbackslash Delta\textbackslash mathrm\{CO\}\_2 on the blind 19-corridor Berlin holdout (r = +0.560, p = 0.013) alongside zero-shot cross-city domain shift across 28 Ingolstadt and Luxembourg corridor-modes. c, Exact Shapley attribution of blind Berlin holdout MAE reduction across the five physical channels. d, Out-of-sample MAE benchmarking against zero-change and scalar M\_\{\textbackslash mathrm\{cap\}\} baselines across Berlin holdout, Berlin five-fold cross-validation and uncalibrated external cities.}]{E:/papers/Nature_Emissions/07_submission_package_paper1_ns_v7/03_Figures_HighRes/Fig3_Universal_Criticality_Law_And_Shapley.pdf}
+\caption{\textbf{Fig. 3 \textbar{} Dimensionless criticality phase
+diagram, exact Shapley channel attribution and blind intra-city versus
+zero-shot cross-city skill.} \textbf{a}, Phase plane
+\((\Pi_{\mathrm{eco}}, \Psi_{\mathrm{topo}})\) across 60 corridors from
+Berlin, Ingolstadt and Luxembourg showing supercritical backfires
+concentrated in the
+\(\Pi_{\mathrm{eco}} > 0, \Psi_{\mathrm{topo}} \le 0\) quadrant.
+\textbf{b}, Predicted versus observed \(\Delta\mathrm{CO}_2\) on the
+blind 19-corridor Berlin holdout (\(r = +0.560, p = 0.013\)) alongside
+zero-shot cross-city domain shift across 28 Ingolstadt and Luxembourg
+corridor-modes. \textbf{c}, Exact Shapley attribution of blind Berlin
+holdout MAE reduction across the five physical channels. \textbf{d},
+Out-of-sample MAE benchmarking against zero-change and scalar
+\(M_{\mathrm{cap}}\) baselines across Berlin holdout, Berlin five-fold
+cross-validation and uncalibrated external cities.}
+\end{figure}
+
+\subsubsection{Smooth discharge-invariant control universally restores
+net
+savings}\label{smooth-discharge-invariant-control-universally-restores-net-savings}
+
+We eliminate both failure channels through a single, parameter-free
+local control principle---\textbf{discharge-invariant eco-control
+(DI-Eco)}---that wraps around any baseline eco-driving family without
+requiring city-specific tuning. DI-Eco enforces four coordinated rules
+verified mathematically in Lean 4 (Theorems 6--7; Methods): (i)
+unconditional green-phase discharge invariance, yielding strictly to
+native car-following on green phases so discharge headway \(h_s = h_0\),
+effective green \(E_s = E_0\) and fractional capacity loss
+\(\ell_{\mathrm{DI}} = 0\) identically; (ii) rolling-launch pre-green
+release within 2.5 s of green onset when no standing queue blocks the
+approach, preventing start-up lost time; (iii) a queue-synchronized
+arrival speed floor preventing late arrival after green onset; and (iv)
+a continuously differentiable (\(C^1\)) raised-cosine spillback barrier
+\(w_{\mathrm{spill}}(\phi) = \tfrac{1}{2}[1 + \cos(\pi u)]\) operating
+unilaterally in acceleration space, smoothly tapering eco-deceleration
+to zero as approach occupancy rises from 0.50 to 0.78 without ever
+commanding acceleration into a red signal or inducing discrete switching
+shocks.
+
+Empirical corridor discharge ratios confirm that DI-Eco achieves
+physical discharge invariance in real networks: across the 13 most
+critical Berlin corridors (Regime III), saturation discharge rate
+\(q_{\mathrm{sat}} = Q_x / \bar{g}\) drops to \(0.976\) under GlidePath
+EAD, \(0.973\) under queue-aware EAD and \(0.968\) under naive pure-red
+gliding, but recovers to \textbf{\(0.9999\) (99.99\% discharge
+invariance)} under DI-GlidePath (Supplementary Table 3). On the 1,050
+\(\text{veh h}^{-1}\) actuated platoon benchmark, wrapping DI-Eco onto
+all four authoritative controllers flips every architecture strictly
+negative with zero collisions (\textbf{Fig. 4a}): \(-1.35\%\)
+(DI-GLOSA), \(-2.01\%\) (DI-GlidePath), \(-1.33\%\) (DI-Queue) and
+\(-4.04\%\) (DI-Eco-MPC, eliminating an \(18.2\)-percentage-point
+backfire swing from \(+14.13\%\)).
+
+Across all 32 Berlin corridors, DI-Eco converts every single controller
+family from a positive to a strictly negative corridor-level median
+\(\Delta\mathrm{CO}_2\) (\textbf{Fig. 4b}): \(-1.20\text{ kg h}^{-1}\)
+(DI-GLOSA, 16/32 saving), \(-1.74\text{ kg h}^{-1}\) (DI-GlidePath,
+19/32 saving, mean of seed medians \(-2.29\text{ kg h}^{-1}\) with worst
+corridor median cut twelvefold from \(+219.2\) to
+\(+17.5\text{ kg h}^{-1}\)), \(-0.15\text{ kg h}^{-1}\) (DI-Queue,
+equal-weight mean \(-0.34\text{ kg h}^{-1}\), 18/32 saving) and
+\(-0.57\text{ kg h}^{-1}\) (DI-Eco-MPC, mean of seed medians
+\(-9.75\text{ kg h}^{-1}\), cutting maximum seed-median penalty from
+\(+3,032\) to \(+385\text{ kg h}^{-1}\)). Rare single-seed gridlock
+bifurcations on extreme 10-ton outer corridors still keep equal-weight
+confidence intervals wide (\([-72, +86]\text{ kg h}^{-1}\) for
+DI-GlidePath), demonstrating transparently that local speed control
+cannot eliminate baseline structural gridlock. On the emission--service
+Pareto frontier (\textbf{Fig. 4d}), however, all four DI-Eco controllers
+shift cleanly below zero emissions while curbing peak halting
+queues---with DI-Eco-MPC achieving simultaneous reductions in both
+emissions and halting vehicles (\(-1.4\) vehicles).
+
+Full-district and full-city transfer validates universal network-scale
+robustness (\textbf{Fig. 4c} and Supplementary Table 4). In Berlin-Mitte
+(23,000 vehicles), every DI-Eco family cuts \(\mathrm{CO}_2\),
+\(\mathrm{NO}_x\) and \(\mathrm{PM}_{2.5}\) simultaneously under both
+fixed and rerouted demand while restoring clean actuated gap-out phase
+completions
+(\(\Delta\text{gap-out} = +0.20\text{ to }+0.93\text{ percentage points}\)):
+DI-GlidePath reduces \(\mathrm{CO}_2\) by \(-44.6\text{ kg h}^{-1}\)
+(\(-0.34\%\), \(\mathrm{NO}_x -0.48\%\), \(\mathrm{PM}_{2.5} -0.79\%\),
+bus delay \(-49.1\text{ veh-s}\)) under fixed routes and
+\(-59.9\text{ kg h}^{-1}\) (\(-0.45\%\), bus delay
+\(-91.8\text{ veh-s}\)) under dynamic rerouting; DI-GLOSA saves
+\(-31.2\) / \(-50.9\text{ kg h}^{-1}\) and DI-Queue saves \(-23.5\) /
+\(-44.2\text{ kg h}^{-1}\). Equally important, across the Berlin-Mitte
+penetration curve (\textbf{Fig. 2c}), DI-GLOSA and DI-GlidePath deliver
+monotonic net savings at every penetration level from 10\% to 100\%
+(\(-0.04\%\) to \(-0.34\%\)), and eliminate more than 97\% of the
+human-compliance backfire explosion under 2-s reaction lag (\(-0.06\%\)
+and \(+0.01\%\) versus \(+5.51\%\)), \(0.5\text{ m s}^{-1}\) speed noise
+(\(-0.09\%\) and \(-0.15\%\) versus \(+2.21\%\) and \(+2.15\%\)) and
+combined realistic human imperfections (\(+0.14\%\) and \(+0.12\%\)
+versus \(+1.29\%\) and \(+4.34\%\); \textbf{Fig. 2d}). Full-city
+replication confirms cross-city transfer without recalibration:
+DI-GlidePath cuts rerouted Ingolstadt \(\mathrm{CO}_2\) by
+\(-135.8\text{ kg h}^{-1}\) (\(-0.54\%\)) and rerouted Luxembourg
+\(\mathrm{CO}_2\) by \(-299.7\text{ kg h}^{-1}\) (\(-0.61\%\)), while
+DI-Queue cuts fixed-route Ingolstadt by \(-232.1\text{ kg h}^{-1}\)
+(\(-0.93\%\)) and actuated Luxembourg by \(-415.7\text{ kg h}^{-1}\)
+(\(-0.86\%\)), and DI-GLOSA remains strictly negative across all four
+Luxembourg actuated/static and fixed/rerouted regimes (\(-117.7\) to
+\(-389.4\text{ kg h}^{-1}\)).
+
+\begin{figure}[htbp]\centering
+\centering
+\includegraphics[width=1\linewidth,height=\textheight,keepaspectratio,alt={Fig. 4 \textbar{} Universal cross-family transfer of smooth discharge-invariant eco-control (DI-Eco) and emission--service Pareto frontier. a, Actuated platoon certification (1,050\textbackslash text\{ veh h\}\^{}\{-1\}) showing DI-Eco turning all four authoritative literature families strictly negative with zero collisions. b, Distribution of corridor-median \textbackslash Delta\textbackslash mathrm\{CO\}\_2 across 32 Berlin corridors for all four original families, naive pure-red gliding and all four DI-Eco variants. c, Whole-district Berlin-Mitte transfer across both fixed routes (F) and dynamic rerouting (R). d, Emission--service Pareto frontier across 32 Berlin corridors comparing median \textbackslash Delta\textbackslash mathrm\{CO\}\_2 against median peak halting-queue change.}]{E:/papers/Nature_Emissions/07_submission_package_paper1_ns_v7/03_Figures_HighRes/Fig4_DIEco_Universal_Transfer_And_Pareto.pdf}
+\caption{\textbf{Fig. 4 \textbar{} Universal cross-family transfer of
+smooth discharge-invariant eco-control (DI-Eco) and emission--service
+Pareto frontier.} \textbf{a}, Actuated platoon certification
+(\(1,050\text{ veh h}^{-1}\)) showing DI-Eco turning all four
+authoritative literature families strictly negative with zero
+collisions. \textbf{b}, Distribution of corridor-median
+\(\Delta\mathrm{CO}_2\) across 32 Berlin corridors for all four original
+families, naive pure-red gliding and all four DI-Eco variants.
+\textbf{c}, Whole-district Berlin-Mitte transfer across both fixed
+routes (F) and dynamic rerouting (R). \textbf{d}, Emission--service
+Pareto frontier across 32 Berlin corridors comparing median
+\(\Delta\mathrm{CO}_2\) against median peak halting-queue change.}
+\end{figure}
+
+\subsubsection{Metropolitan adaptation, empirical exposure and
+2025--2050
+electrification}\label{metropolitan-adaptation-empirical-exposure-and-20252050-electrification}
+
+To assess how arterial discharge physics interact with metropolitan
+travel demand, route choice and multimodal adaptation, we couple our
+empirically extracted three-regime capacity and kinematic transfer
+functions (Regime I subcritical, Regime II transitional, Regime III
+critical) to the 10\%-scale Open Berlin MATSim model across 21,021
+signalized arterial links (22,597 under rerouting) and 583,511 daily car
+trips, enforcing strict outer fixed-point convergence
+(\(r_{\mathrm{fp}} < 0.01\)) across all 18 treated regime--controller
+arms (\(r_{\mathrm{fp}} = 0.0017\text{–}0.0082\); \textbf{Fig. 5a} and
+Supplementary Table 7). Evaluated against exact code-path-matched
+identity baselines (Methods), all three naive architectures increase
+coupled morning-peak metropolitan \(\mathrm{CO}_2\) across every
+behavioural regime: under fixed demand (F), by \(+9.59\text{ t h}^{-1}\)
+(SPaT-GLOSA; \(+36.33\text{ t day}^{-1}\)), \(+4.95\text{ t h}^{-1}\)
+(GlidePath EAD; \(+51.28\text{ t day}^{-1}\)) and
+\(+9.98\text{ t h}^{-1}\) (queue-aware EAD;
+\(+54.56\text{ t day}^{-1}\)); under dynamic rerouting (R), by
+\(+10.16\), \(+2.54\) and \(+8.89\text{ t h}^{-1}\); and under full
+multimodal adaptation (A; route, departure-time and mode choice), by
+\(+13.46\), \(+4.69\) and \(+2.47\text{ t h}^{-1}\). Wrapping DI-Eco
+outperforms its naive counterpart across all nine paired
+regime--controller contrasts
+(\(-5.01\text{ to }-11.06\text{ t h}^{-1}\)) and flips seven of nine
+arms into net peak reductions: \(-3.79\text{ t h}^{-1}\) (DI-GlidePath;
+\(-0.01\text{ t h}^{-1}\) macroscopic loss and
+\(-11.79\text{ t day}^{-1}\) full-day saving), \(-1.47\text{ t h}^{-1}\)
+(DI-GLOSA) and \(-0.68\text{ t h}^{-1}\) (DI-Queue) under fixed demand;
+\(-2.47\) and \(-0.39\text{ t h}^{-1}\) (with DI-Queue near-neutral at
+\(+0.71\text{ t h}^{-1}\)) under dynamic rerouting; and simultaneous
+peak and 24-h metropolitan savings under full adaptation for
+DI-GlidePath (\(-6.02\text{ t h}^{-1}\); \(-26.55\text{ t day}^{-1}\))
+and DI-Queue (\(-6.75\text{ t h}^{-1}\); \(-42.36\text{ t day}^{-1}\)),
+while DI-GLOSA cuts the naive SPaT-GLOSA peak penalty by 79.3\%
+(\(+2.79\) versus \(+13.46\text{ t h}^{-1}\)) amid a modest
+\(+0.07\text{–}0.09\%\) car-mode rebound (\(+417\text{ to }+508\) of
+565,021 daily car trips).
+
+Empirical traffic-sensor distributions across European cities confirm
+that these metropolitan findings are not confined to Berlin
+(\textbf{Fig. 5b}). Across 1.79 million hourly inductive-loop records
+from Zurich (2024, \(n = 203\) directional detectors) and 221 arterial
+detectors in Berlin (2023), peak-hour capacity ratios concentrate
+sharply inside the critical zone (\(M_{\mathrm{cap}} \ge 0.75\)): median
+\(M_{\mathrm{cap}}\) reaches 0.854 in Zurich (62.6\% at
+\(M_{\mathrm{cap}} \ge 0.75\); 51.2\% at \(\ge 0.85\)) and 0.821 in
+Berlin (64.7\% at \(\ge 0.75\); 43.4\% at \(\ge 0.85\)). Thus nearly
+two-thirds of real urban arterial detectors operate daily inside the
+exact saturation band where uncontrolled eco-driving triggers discharge
+loss.
+
+Finally, full-district electrification experiments from 2025 to 2050
+(2\%, 25\%, 50\%, 75\% and 100\% passenger battery-electric vehicle
+shares across Berlin-Mitte, replicated in Ingolstadt and Luxembourg)
+reveal an overlooked principle for net-zero transport transitions:
+\textbf{passenger fleet electrification does not eliminate eco-driving
+backfires} (\textbf{Fig. 5c} and Supplementary Table 8). In congested
+Berlin-Mitte, as passenger BEV share climbs from 25\% (2030) to 75\%
+(2040), naive SPaT-GLOSA and GlidePath EAD continue to increase both
+residual tailpipe \(\mathrm{CO}_2\) (\(+0.21\%\) to \(+1.22\%\)) and
+fleetwide EV traction electricity consumption (\(+0.32\%\) to
+\(+0.66\%\)). Even at 100\% passenger electrification (2050), naive
+SPaT-GLOSA and GlidePath EAD still waste \(+0.64\%\) and \(+0.34\%\) of
+urban traction electricity, respectively---virtually unchanged from
+\(+0.64\%\) and \(+0.42\%\) in 2025 because queue-induced congestion is
+governed by vehicle hydrodynamics rather than powertrain chemistry.
+Conversely, DI-GLOSA and DI-GlidePath sustain simultaneous reductions
+across the entire 2025--2050 pathway, cutting EV traction electricity by
+\(-0.16\%\) to \(-0.51\%\) (\(-0.19\%\) for both at 100\% BEV), residual
+tailpipe \(\mathrm{CO}_2\) by \(-0.22\%\) to \(-0.42\%\),
+\(\mathrm{NO}_x\) by \(-0.14\%\) to \(-0.54\%\), and
+\(\mathrm{PM}_{2.5}\) by \(-0.05\%\) to \(-0.79\%\) (whereas subcritical
+Ingolstadt remains near-neutral across 2030--2050, consistent with
+Regime I).
+
+\begin{figure}[htbp]\centering
+\centering
+\includegraphics[width=1\linewidth,height=\textheight,keepaspectratio,alt={Fig. 5 \textbar{} Converged metropolitan equilibrium, empirical urban exposure, 2025--2050 electrification pathways and regime-aware C-ITS governance. a, Strictly converged 10\% Open Berlin metropolitan peak-hour coupled \textbackslash Delta\textbackslash mathrm\{CO\}\_2 across fixed demand (F), dynamic rerouting (R) and full multimodal adaptation (A) (r\_\{\textbackslash mathrm\{fp\}\} \textless{} 0.01 on all 18 treated arms against matched identity baselines). b, Empirical peak-hour capacity-ratio distributions from Zurich MIV 2024 (n = 203 directional detectors) and Berlin TEU 2023 (n = 221), showing 62.6--64.7\% of arterial sensors inside the critical zone (M\_\{\textbackslash mathrm\{cap\}\} \textbackslash ge 0.75). c, Berlin-Mitte 2025--2050 passenger electrification pathways (2\% to 100\% BEV share) showing invariant naive EV traction electricity penalties (solid lines) and mixed-fleet tailpipe \textbackslash mathrm\{CO\}\_2 penalties (dashed lines) versus sustained DI-Eco savings. d, Regime-differentiated engineering and policy governance framework for network-safe connected eco-driving.}]{E:/papers/Nature_Emissions/07_submission_package_paper1_ns_v7/03_Figures_HighRes/Fig5_Metropolitan_Equilibrium_Global_Scaling_Governance.pdf}
+\caption{\textbf{Fig. 5 \textbar{} Converged metropolitan equilibrium,
+empirical urban exposure, 2025--2050 electrification pathways and
+regime-aware C-ITS governance.} \textbf{a}, Strictly converged 10\% Open
+Berlin metropolitan peak-hour coupled \(\Delta\mathrm{CO}_2\) across
+fixed demand (F), dynamic rerouting (R) and full multimodal adaptation
+(A) (\(r_{\mathrm{fp}} < 0.01\) on all 18 treated arms against matched
+identity baselines). \textbf{b}, Empirical peak-hour capacity-ratio
+distributions from Zurich MIV 2024 (\(n = 203\) directional detectors)
+and Berlin TEU 2023 (\(n = 221\)), showing 62.6--64.7\% of arterial
+sensors inside the critical zone (\(M_{\mathrm{cap}} \ge 0.75\)).
+\textbf{c}, Berlin-Mitte 2025--2050 passenger electrification pathways
+(2\% to 100\% BEV share) showing invariant naive EV traction electricity
+penalties (solid lines) and mixed-fleet tailpipe \(\mathrm{CO}_2\)
+penalties (dashed lines) versus sustained DI-Eco savings. \textbf{d},
+Regime-differentiated engineering and policy governance framework for
+network-safe connected eco-driving.}
+\end{figure}
+
+\subsection{Discussion}\label{discussion}
+
+Our results expose a foundational design flaw in first-generation
+connected eco-driving: optimizing individual vehicle fuel trajectories
+while treating surrounding traffic signals and queues as passive
+constraints breaks down precisely where urban emissions are highest.
+Across real-world trajectory benchmarks, four authoritative controller
+families and three distinct European cities, local stop-avoidance
+savings routinely invert into network-wide carbon, \(\mathrm{NO}_x\) and
+electric traction penalties once arriving platoons interact with
+traffic-actuated loop detectors and finite upstream storage.
+
+Three broader scientific and policy implications follow directly from
+these findings (\textbf{Fig. 5d}). First, \textbf{connected vehicle
+sustainability requires shifting from vehicle-centric energy
+minimization to flow-conserving cyber-physical control}. Just as
+macroscopic urban traffic theory shows that network capacity is bounded
+by critical accumulation\(^{11}\) and recent \emph{Nature
+Sustainability} studies show that street-level emission
+estimation\(^{2}\) and emerging mobility dispatch\(^{12}\) depend
+fundamentally on street-network structure, our work proves that
+longitudinal speed software must satisfy exact discharge conservation at
+signalized bottlenecks. Because uncalibrated corridor risk forecasts
+suffer cross-city topological domain shift, relying on selective
+city-by-city siting is brittle. By contrast, embedding our smooth
+\(C^1\) discharge-invariant barrier locally inside on-board or roadside
+C-ITS advisories requires zero city-specific parameter tuning, preserves
+99.99\% of native green discharge rate, and converts all four
+peer-reviewed controller families into consistent multi-city emission
+reductions.
+
+Second, \textbf{powertrain electrification and air-quality policy do not
+render traffic-flow conservation obsolete}. Our 2025--2050
+electrification pathways demonstrate that congestion-induced energy
+penalties transfer intact from liquid fuels to electric traction
+batteries (\(+0.34\%\) to \(+0.64\%\) wasted urban kWh under naive
+advisories even at 100\% passenger BEV penetration), compounding peak
+charging loads while slowing mixed-lane diesel transit buses. Moreover,
+because naive eco-driving can lower brake-and-acceleration
+\(\mathrm{PM}_{2.5}\) while increasing idling \(\mathrm{CO}_2\) and
+\(\mathrm{NO}_x\), sustainability certification standards for connected
+mobility must mandate complete-boundary, multi-pollutant auditing across
+both normal and internal junction lanes rather than single-approach fuel
+scores.
+
+Third, \textbf{C-ITS deployment standards should adopt a three-regime
+governance architecture} (\textbf{Fig. 5d}). In subcritical networks
+(\(\Pi_{\mathrm{eco}} < \Pi_c\)), standard SPaT-GLOSA and EAD advisories
+deliver clean carbon and electricity savings without throughput risk.
+Where bottlenecks sit downstream of controlled approaches
+(\(\Psi_{\mathrm{topo}} > 0\)), eco-approach advisories should be
+coordinated with arterial perimeter metering so upstream smoothing
+relieves rather than starves downstream merges. Across the critical
+actuated arterials that represent roughly two-thirds of observed peak
+detectors in Zurich and Berlin
+(\(\Pi_{\mathrm{eco}} \ge \Pi_c, \Psi_{\mathrm{topo}} \le 0\)),
+municipal authorities and automotive OEMs should mandate
+discharge-invariant certification---enforcing unconditional green-phase
+release, pre-green rolling launch and smooth \(C^1\)
+occupancy-attenuated deceleration---as a prerequisite for public C-ITS
+broadcast activation. Within this regime-aware architecture, connected
+speed software delivers reliable, tail-safe climate and energy gains
+alongside---never at the expense of---structural capacity, transit
+priority and demand management.
+
+\subsection{Methods}\label{methods}
+
+\subsubsection{Open-access empirical traffic and trajectory
+grounding}\label{open-access-empirical-traffic-and-trajectory-grounding}
+
+All empirical grounding relies strictly on publicly accessible datasets
+without proprietary requests. Single-vehicle arterial stop penalties and
+human green-discharge headways were quantified from 369,438 contiguous
+10-Hz vehicle trajectory frames streamed from the U.S. DOT ITS JPO NGSIM
+open portal (\texttt{8ect-6jqj}) covering Lankershim Boulevard in Los
+Angeles (249,205 frames; 178 complete passenger-car trajectories
+\(\ge 15\text{ s}\) and \(\ge 120\text{ m}\); 2,701 moving intersection
+discharge headway samples) and Peachtree Street in Atlanta (120,233
+frames; 92 complete trajectories), supplemented by SinD Changchun 10-Hz
+signalized tracks. Trajectory accelerations were smoothed with a 1-s
+(11-point) moving filter and evaluated with a VSP-calibrated HBEFA-4
+passenger-car \(\mathrm{CO}_2\) rate
+(\(P_{\mathrm{VSP}} = v(1.1 a + 0.132) + 3.02 \times 10^{-4} v^3\)).
+Real-world urban arterial saturation distributions were computed from
+Stadt Zürich Open Data MIV 2024 (1,794,699 hourly records across 203
+directional inductive loops), Berlin VIZ TEU 2023 (221 arterial loops),
+Ville de Paris OpenData permanent road counters (429 unique arcs), and
+40-city urban street topologies (TrafficGCN). Peak capacity ratios are
+defined empirically per detector as
+\(M_{\mathrm{cap}} = q_{90} / q_{\mathrm{cap}}\), where \(q_{90}\) is
+the 90th-percentile hourly flow and \(q_{\mathrm{cap}}\) is the observed
+99th-percentile capacity envelope.
+
+\subsubsection{Exact capacity-loss conservation and machine-checked
+proofs}\label{exact-capacity-loss-conservation-and-machine-checked-proofs}
+
+For a signalized approach with \(n_{\mathrm{lane}}\) lanes, cycle
+duration \(T\), green interval \(G\), start-up lost time \(L\),
+effective green \(E = G - L\) and saturation discharge headway \(h\),
+baseline and controlled discharge capacities obey
+\(C_s = (n_{\mathrm{lane}} / T_s)(E_s / h_s)\). Exact fractional
+capacity loss \(\ell(s) = 1 - C_s / C_0\) decomposes without
+approximation into three physical channels (Lean 4 Theorem 2):
+\[\ell(s) = \frac{h_s - h_0}{h_s} + \frac{h_0}{h_s}\left(-\frac{E_s - E_0}{E_0}\right) + \frac{h_0 E_s}{h_s E_0}\frac{T_s - T_0}{T_s}.\]
+Total emissions across any finite spatial-temporal-fleet partition
+\(\mathcal{K}\) obey the exact non-singular
+activity--intensity--interaction law
+\(\Delta E = \sum_{k \in \mathcal{K}} [(\Delta A_k) e_{0,k} + A_{0,k}(\Delta e_k) + (\Delta A_k)(\Delta e_k)]\)
+(Theorems 3--4), while paired improvement over original advice
+(\(I = E_{\mathrm{orig}} - E_{\mathrm{corr}}\)) is algebraically
+separated from net saving over uncontrolled driving
+(\(N = E_0 - E_{\mathrm{corr}}\); Theorem 5). All ten
+theorems---including exact green-phase discharge invariance
+(\(\ell_{\mathrm{DI}} = 0\) when \(E_s = E_0, h_s = h_0, T_s = T_0\);
+Theorem 6) and the exact boundary, \(C^1\) zero-slope and unilateral
+velocity-blending properties of the raised-cosine barrier (Theorems
+7a--d)---are machine-verified in Lean 4
+(\texttt{FormalV7DischargeInvarianceLaws.lean}) with zero unproved
+lemmas and zero custom axioms.
+
+\subsubsection{Certified authoritative eco-driving controllers and
+smooth DI-Eco
+barrier}\label{certified-authoritative-eco-driving-controllers-and-smooth-di-eco-barrier}
+
+Four canonical literature controllers are implemented identically in
+SUMO (\texttt{0.5\textbackslash{}text\{\ s\}} step length,
+\texttt{250\textbackslash{}text\{\ m\}} SPaT range, zero green free-flow
+crawling): (1) European C-ITS SPaT-GLOSA\(^{3}\), advising smooth
+fuel-cut coasting (\(1.65\text{ m s}^{-2}\)) into green windows when
+target speed lies within \([5.0, v_{\max} - 0.3]\text{ m s}^{-1}\); (2)
+FHWA GlidePath EAD\(^{4}\), applying raised-cosine deceleration on
+red/missed-green approaches and \(1.50\text{ m s}^{-2}\) smooth green
+eco-departure; (3) queue-aware cooperative EAD\(^{5}\), adjusting target
+distance \(d_{\mathrm{eff}} = \max(0, d - 7.2 q_n)\) and clearance time
+\(t_q = 2.0 + 1.9 q_n\) for \(q_n\) queued vehicles ahead; and (4)
+calibrated nonlinear receding-horizon eco-MPC\(^{6}\), minimizing a
+10-step fuel-rate, acceleration and speed-tracking objective subject to
+linear kinematic and safety constraints via SciPy SLSQP
+(\(1.5\text{ s}\) replanning stride). All four pass isolated 18-offset
+certification (\(-7.1\%\) to \(-10.4\%\) red-stop approach
+\(\mathrm{CO}_2\), zero collisions).
+
+The universal smooth \textbf{DI-Eco} wrapper modifies any base
+controller solely through local, real-time inputs: (1) unconditional
+release on green/pre-green signal states
+(\(s \in \{\mathrm{G}, \mathrm{g}, \mathrm{u}\}\)); (2) rolling-launch
+release when remaining red \(\tau_{\mathrm{red}} \le 2.5\text{ s}\),
+\(q_n = 0\) and \(v \le v_{\mathrm{sync}} + 1.2\text{ m s}^{-1}\), where
+\(v_{\mathrm{sync}} = \max(0, d - 7.5 q_n) / \max(\tau_{\mathrm{red}} + 1.8 q_n, 0.5)\);
+(3) arrival-speed floor
+\(v_{\mathrm{eco}} \leftarrow \max(v_{\mathrm{eco}}, 0.95\,v_{\mathrm{sync}})\)
+when \(5.5 \le v_{\mathrm{sync}} \le v_{\max} - 0.3\); and (4)
+unilateral acceleration-space damping via the \(C^1\) raised-cosine
+spillback weight
+\(w_{\mathrm{spill}}(\phi) = \tfrac{1}{2}[1 + \cos(\pi u)]\) on
+\(u = \mathrm{clip}((\phi - 0.50)/0.28, 0, 1)\), yielding
+\(\Delta v_{\mathrm{DI}} = w_{\mathrm{spill}}(\phi)\,\max(-1.8\,\Delta t, v_{\mathrm{eco}} - v)\)
+whenever \(v_{\mathrm{eco}} < v\) (and full disengagement for
+\(w_{\mathrm{spill}} \le 0.03\)).
+
+\subsubsection{Multi-city microscopic simulation, complete-boundary
+accounting and detector
+telemetry}\label{multi-city-microscopic-simulation-complete-boundary-accounting-and-detector-telemetry}
+
+Simulations span 3,444 runs across nine harmonized panels using SUMO
+with HBEFA-4.2 emission classes (the official 2022 Berlin passenger
+fleet mix plus 25\%, 50\%, 75\% and 100\% passenger BEV scenarios): 32
+Berlin actuated corridors (5 paired seeds each across all four base
+families, four DI-Eco variants and pure-red ablation), the full
+23,000-vehicle Berlin-Mitte district network (fixed routes \(n = 5\)
+seeds and dynamic rerouting \(n = 3\) seeds, plus 10--90\% penetration,
+human compliance and BEV curves), 14 inner-Berlin static-signal
+counterfactual corridors, full-city Ingolstadt (\texttt{InTAS},
+fixed/rerouted plus 12 corridors) and full-city Luxembourg
+(\texttt{LuST}, native actuated and static timing, fixed/rerouted plus
+16 corridor-modes). Every run records complete four-stratum XML
+emissions (normal and internal junction lanes across controlled and
+buffer zones) reconciled against 0.5-s live vehicle integration (maximum
+relative discrepancy \(\le 0.153\%\) across all 3,444 runs), 30-s
+district MFDs, bus time loss, peak halting queues and direct per-cycle
+actuated-detector termination telemetry (\texttt{MIN\_\allowbreak{}OUT},
+\texttt{GAP\_\allowbreak{}OUT}, \texttt{MAX\_\allowbreak{}OUT}, stop-line exits \(Q_x\) and
+termination headway). Paired inference uses two-sided Wilcoxon
+signed-rank tests and 2,000-draw percentile bootstrap 95\% confidence
+intervals.
+
+\subsubsection{Dimensionless criticality law and exact Shapley
+attribution}\label{dimensionless-criticality-law-and-exact-shapley-attribution}
+
+Five strictly ex-ante physical features are extracted from uncontrolled
+baseline topology and baseline telemetry alone: weakest-link bottleneck
+load
+\(M_{\mathrm{cap}} = 0.65\min(1.8, \max(\text{occ}_{\mathrm{ctrl}}, \text{occ}_{\mathrm{buf}})/35) + 0.35\min(1.8, \rho_0)\);
+queue-storage spillback stress \(\Phi_{\mathrm{spill}}\) combining
+cycle-storage ratio, upstream cross-street branching and log baseline
+halting queue; actuated gap-out stress
+\(\Gamma_{\mathrm{act}} = f_{\mathrm{act}}(p_{\mathrm{gap}} + 2.5 p_{\mathrm{max}} + 0.10)\max(0.25, 1 - \min(\tau_{\mathrm{gap}}, 5)/6.5)\)
+(identically zero under static signals); downstream-versus-controlled
+bottleneck asymmetry
+\(\Psi_{\mathrm{topo}} = (\text{occ}_{\mathrm{down}} - \text{occ}_{\mathrm{ctrl}})/100 + 0.10\ln[(w_{\mathrm{down}} + 50)/(w_{\mathrm{ctrl}} + 50)]\);
+and street-network orientation entropy \(\mathrm{SNE}\). Features are
+standardized exclusively on the 13 Berlin development corridors and fit
+with a sign-constrained \(L_2\)-regularized Huber regression in
+\(\mathrm{arsinh}(\Delta\mathrm{CO}_2 / 1.5)\) space
+(\(w_M, w_\Phi, w_\Gamma, w_{\mathrm{SNE}} \ge 0\), \(w_\Psi \le 0\)).
+Exact Shapley values over all \(2^5 = 32\) feature subsets decompose
+out-of-sample MAE reduction on the 19 unseen Berlin holdout corridors
+without approximation.
+
+\subsubsection{Converged metropolitan MATSim coupling and 2025--2050
+electrification
+evaluation}\label{converged-metropolitan-matsim-coupling-and-20252050-electrification-evaluation}
+
+Microscopic regime transfer factors---green discharge-rate ratio
+\(f_c = (Q_x / \bar{g})_s / (Q_x / \bar{g})_0\) and pure kinematic
+micro-emission residual de-confounded from macroscopic HBEFA-4.2
+speed---are extracted across balanced saturation regimes (11
+subcritical, 8 transitional, 13 critical Berlin corridors) and applied
+across all signalized arterial links of the 10\%-scale Open Berlin v6.4
+MATSim model (21,021 links in F, 22,597 in R) during the 07:00--08:00
+morning peak across three behavioural regimes: fixed demand (F), dynamic
+rerouting (R, 20 inner replanning iterations) and full multimodal
+adaptation (A, 20 inner iterations spanning route, departure-time and
+mode choice). To eliminate discrete event-queue tie-breaking offsets
+arising solely from activating MATSim's time-variant network module,
+every treatment arm is contrasted against its exact code-path-matched
+identity baseline (unit capacity multiplier \(1.00000\) across all links
+under the same behavioural regime). Outer fixed-point coupling updates
+regime flow ratios with damping \(\lambda = 0.5\) until raw fixed-point
+residual
+\(r_{\mathrm{fp}} = \max_g |\alpha_g^{(k)} - \alpha_g^{(k-1)}| < 0.01\)
+on every arm, accounting 100\% of city links without double counting.
+Multi-city 2025--2050 electrification scenarios pair identical seeds
+across Berlin-Mitte, Ingolstadt and Luxembourg at 2\%, 25\%, 50\%, 75\%
+and 100\% passenger BEV shares.
+
+\subsection{Data availability}\label{data-availability}
+
+All traffic networks, empirical sensor records and trajectory benchmarks
+are publicly available open-access datasets: U.S. DOT NGSIM
+(\texttt{data.transportation.gov}, resource \texttt{8ect-6jqj}), Stadt
+Zürich MIV 2024 Open Data, Berlin VIZ TEU 2023, Ville de Paris OpenData
+permanent traffic counters, Open Berlin MATSim v6.4, Ingolstadt InTAS,
+Luxembourg LuST, and TrafficGCN 40-city street topologies. All processed
+summary JSONs and Source Data Excel workbooks underlying Figs. 1--5 are
+provided in the submission package.
+
+\subsection{Code availability}\label{code-availability}
+
+All controller implementations, SUMO/MATSim coupling scripts, Lean 4
+formal proofs (\texttt{FormalV7DischargeInvarianceLaws.lean}), figure
+builders and forensic verification scripts are archived in the
+reproducibility release accompanying this manuscript.
+
+\subsection{References}\label{references}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Xia, Y., Chen, X., et al.~Emissions impacted by changing driving
+  behaviour. \emph{Nature Sustainability} \textbf{6}, 1228--1238 (2023).
+\item
+  Hu, Y., Ratti, C., et al.~Ubiquitous data-driven framework for traffic
+  emission estimation and policy evaluation. \emph{Nature
+  Sustainability} \textbf{9}, 1--12 (2026).
+\item
+  Katsaros, K., Kernchen, R., Dianati, M. \& Rieck, D. Performance study
+  of a Green Light Optimized Speed Advisory (GLOSA) application using an
+  integrated cooperative ITS simulation platform. In \emph{Proc. 7th
+  International Wireless Communications and Mobile Computing Conference
+  (IWCMC)}, 918--923 (IEEE, 2011).
+\item
+  Altan, O. D., Wu, G., Barth, M. J., Boriboonsomsin, K. \& Stark, J. A.
+  GlidePath: Eco-friendly automated approach and departure at signalized
+  intersections. \emph{IEEE Trans. Intell. Veh.} \textbf{2}, 266--277
+  (2017).
+\item
+  Yang, H., Rakha, H. \& Ala, M. V. Eco-cooperative adaptive cruise
+  control at signalized intersections considering queue effects.
+  \emph{IEEE Trans. Intell. Transp. Syst.} \textbf{18}, 1575--1585
+  (2017).
+\item
+  Kamal, M. A. S., Mukai, M., Murata, J. \& Kawabe, T. Model predictive
+  control of vehicles on urban roads for improved fuel economy.
+  \emph{IEEE Trans. Control Syst. Technol.} \textbf{21}, 831--841
+  (2013).
+\item
+  Jayawardana, V. et al.~Mitigating metropolitan carbon emissions with
+  dynamic eco-driving at scale. \emph{Transportation Research Part C}
+  \textbf{170}, 104912 (2025).
+\item
+  Daganzo, C. F. Urban gridlock: Macroscopic modeling and mitigation
+  approaches. \emph{Transp. Res. B} \textbf{41}, 49--62 (2007).
+\item
+  Geroliminis, N. \& Daganzo, C. F. Existence of urban-scale macroscopic
+  fundamental diagrams: Some experimental findings. \emph{Transp. Res.
+  B} \textbf{42}, 759--770 (2008).
+\item
+  Mintsis, E., Vlahogianni, E. I. \& Mitsakis, E. Dynamic eco-driving
+  near signalized intersections: Systematic review and future research
+  directions. \emph{J. Transp. Eng. A} \textbf{146}, 04020018 (2020).
+\item
+  Loder, A., Ambühl, L., Menendez, M. \& Axhausen, K. W. Understanding
+  traffic capacity of urban networks. \emph{Sci. Rep.} \textbf{9}, 16283
+  (2019).
+\item
+  Wang, Z., Liu, Z., et al.~Urban energy and transport impacts of
+  autonomous robotaxi deployment. \emph{Nature Sustainability}
+  \textbf{9}, https://doi.org/10.1038/s41893-026-01944-2 (2026).
+\end{enumerate}
+
+\subsection{Acknowledgements}\label{acknowledgements}
+
+{[}To be completed upon submission.{]}
+
+\subsection{Author contributions}\label{author-contributions}
+
+{[}To be completed upon submission.{]}
+
+\subsection{Competing interests}\label{competing-interests}
+
+The authors declare no competing interests.
+
+\end{document}

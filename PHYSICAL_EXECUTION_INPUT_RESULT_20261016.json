@@ -1,0 +1,233 @@
+{
+  "status": "physical_execution_input_unit_complete_common_human_not_ready",
+  "unit": "/home/zhengliang/Nature_Emissions_Central/repo/Nature_Emissions/05_experiment_runs/phase7_common_physical_execution_inputs_20261016",
+  "finalizer_task": "t5805",
+  "roads": {
+    "status": "complete_native_road_request_templates_physical_access_remaining",
+    "counts": {
+      "legs": 83814,
+      "ready_for_native_request": 83692,
+      "unresolved_path": 122,
+      "unsupported_endpoint_legs": 108,
+      "corridor_candidate_legs": 1437,
+      "physical_access_unresolved": 122,
+      "unresolved_mode_car": 114,
+      "no_class_permitted_lane": 108,
+      "unresolved_mode_truck": 6,
+      "unresolved_mode_bike": 2
+    },
+    "logical_shards": 64,
+    "exact_identity_coverage": true,
+    "tests": 8,
+    "database": "roads/analysis/attempt_1/road_execution.sqlite",
+    "changed_dependency": "Approved source/physical positions and selected legal routes now form actual class-preserving native request packets, with loaded distinct from inserted; all complete leg identities remain callable."
+  },
+  "services": {
+    "status": "complete_physical_service_inputs_no_traffic",
+    "counts": {
+      "routes": 19098,
+      "bus_routes": 16876,
+      "unsupported_physical_stop_access": 10111,
+      "stop_occurrences": 376524,
+      "selected_passenger_legs": 69351,
+      "legal_physical_bus_execution_input": 6741,
+      "legal_bus_departures": 33867,
+      "new_geometry_stop_visits": 87,
+      "source_nonroad_service_reused": 2222,
+      "unreachable_physical_stop_pair": 24
+    },
+    "departures": 78106,
+    "anchor_counts": {
+      "stops": 14333,
+      "supported_stops": 10261,
+      "newly_supported_stops": 36,
+      "ambiguous_physical_anchor_stops": 36,
+      "unsupported_stops": 4072
+    },
+    "passenger_legs": 69351,
+    "ambiguous_passenger_legs": 8371,
+    "logical_shards": 128,
+    "scheduler_worker_groups": 32,
+    "tests": {
+      "new_interface_cases": 8,
+      "new_reducer_cases": 2,
+      "artificial_source_stop_observations": 49,
+      "observations_are_real_traffic": false
+    },
+    "changed_dependency": "Source-supported stop anchors, legal whole-service paths, source departure identities and actual bus callback interfaces are constructed. Actual buses and service feasibility have not been simulated."
+  },
+  "activity": {
+    "status": "source_initialization_and_canonical_A_join_complete_ready_for_parent_merge",
+    "source_counts": {
+      "legs": 509829,
+      "physical_legs": 83814,
+      "motorized_legs": 57090,
+      "bicycle_legs": 26724,
+      "mode_walk": 345646,
+      "mode_car": 53635,
+      "vehicles": 23343,
+      "motorized_vehicles": 13044,
+      "persons": 52263,
+      "mode_pt": 69351,
+      "mode_bike": 26724,
+      "bicycles": 10299,
+      "mode_ride": 11018,
+      "ride_legs": 11018,
+      "source_ride_driver_relations": 0,
+      "transitions": 32,
+      "transition_same_source_facility": 0,
+      "transition_same_source_coordinate": 0,
+      "mode_freight": 511,
+      "mode_truck": 2944
+    },
+    "canonical_join_counts": {
+      "physical_leg_keys_joined": 83814,
+      "physical_legs_with_unresolved_endpoint": 108,
+      "physical_route_unresolved": 122,
+      "vehicles_joined": 23343,
+      "vehicles_with_supported_initial_anchor": 23330,
+      "vehicles_with_unresolved_initial_anchor": 13,
+      "transitions_retained": 32,
+      "transitions_stationary_in_canonical_reference": 0,
+      "transitions_unresolved": 32
+    },
+    "new_tests": {
+      "task": "t5620",
+      "status": "passed",
+      "tests": 14,
+      "failures": 0,
+      "errors": 0,
+      "started": 1792164111.4678025,
+      "ended": 1792164111.8208048,
+      "traffic_engines_started": 0,
+      "prior26cases_rerun": false
+    },
+    "source_semantic_finding": "Native ride is network-routed using networkTravelTime but absent from QSim mainMode. QNetsimEngineDepartureHandler declines non-main modes; DefaultTeleportationEngine schedules new departure plus getExpectedTravelTime. No physical driver/vehicle or real operator emissions follows from vehicleRefId.",
+    "declared_reference_model": "REFERENCE_MODEL_DECLARATION.json proposes source epoch0 and first source origin as conditional initial parking; source_nonphysical_network_time requires an explicit choice and a prospective common-network time provider. Motor engine state is unknown, not automatically off or assigned idle CO2.",
+    "changed_dependency": "Complete prospective initialization now shares A's canonical physical access; source loading/insertion/parking measurement connections and native ride traveler semantics are callable. The branch no longer requires invented ride drivers for a declared source-semantic traveler clock, but does not establish a full physical operator account.",
+    "remaining_choices": [
+      "13 vehicle first-origin anchors and A's122 unresolved request routes remain; do not drop them or change class permissions by default.",
+      "32 physical vehicle transitions still lack stationary canonical correspondence or source-supported relocation; native vehicleBehavior=teleport is not adopted.",
+      "Before a separately defined common human, supply actual physical source/parking representation and engine/emission observations. Callable hooks and native request loading do not supply those observations.",
+      "Declare whether source-semantic nonphysical ride is the conditional reference endpoint. Real operator activity/CO2 remains unidentified, not zero, and is not actual Berlin fleet evidence.",
+      "Supply prospective ride network-time receipts from new common service/cost evaluation; never replay stored experienced route time."
+    ]
+  },
+  "integration": {
+    "status": "complete_parent_activity_road_identity_and_callback_integration",
+    "task": "t5803",
+    "persons": 52263,
+    "legs": 509829,
+    "vehicles": 23343,
+    "physical_keys": 83814,
+    "passenger_keys": 69351,
+    "duplicates_or_missing_keys": 0,
+    "verbatim_canonical_endpoint_join": true,
+    "new_callback_fixture": {
+      "person": "bb_00005f6f",
+      "leg": 1,
+      "prefix_walk_legs": 1,
+      "native_add_calls": 2,
+      "unrepresented_source_wait_s": 2,
+      "scope": "Actual source identities with declared walk timing and artificial native callbacks; no traffic or measured source activity"
+    },
+    "completed_merge_reused_from_task": "t5801",
+    "new_fixture_task": "t5803"
+  },
+  "prospective_design": {
+    "status": "prospective_source_inputs_prepared_independence_unresolved",
+    "task": "t5585",
+    "counts": {
+      "catalogue_groups": 266,
+      "catalogue_member_links": 500,
+      "native_representatives_present": 266,
+      "whole_source_units": 212,
+      "development_excluded_units": 10,
+      "independence_unknown_units": 202,
+      "independent_units_certified": 0
+    },
+    "response_values_read": false,
+    "models_fit": false,
+    "deployments_selected": false,
+    "r2": "Micro-informed may later use new-site fixed-demand micro information before city responses, with preparation cost reported. Adapted city emissions/exposure and target labels are forbidden features. No final split, feature values, predictions or fitted models.",
+    "r3": "Uniform/local-benefit/predicted-system-benefit share controller, policy, fleet, panel and ex-ante equipment/installation budget basis. Actual exposure and preparation costs reported separately. Every distinct joint layout requires direct evaluation with matched human; single-site sums cannot supply joint outcomes. Numeric budget and tie/selection details remain unset; no layout selected."
+  },
+  "collection": {
+    "processing_and_archive_host": "311linux",
+    "bus_server_relay": "GPU1",
+    "bus_collected_files": 259,
+    "bus_archive_bytes": 33568259,
+    "bus_collect_task": "t5800",
+    "bus_unpack_and_reduce_task": "t5804",
+    "verified_worker_nodes": [
+      "node002",
+      "node004",
+      "node005",
+      "node006",
+      "node007"
+    ],
+    "worker_groups_by_node": {
+      "node002": 13,
+      "node004": 7,
+      "node005": 7,
+      "node006": 3,
+      "node007": 2
+    },
+    "central_bus_slot0_reused": true,
+    "accepted_attempt_identity_verified": true,
+    "failed_or_unqualified_attempts_pooled": false,
+    "local_intermediate_transfer": false
+  },
+  "implementation_failures_retained": [
+    {
+      "tasks": [
+        "t5583",
+        "t5584"
+      ],
+      "reason": "Incorrect empty-attribute permission parsing in new request builder; seven passed cases reused, failed case passedt5598; correctedslot0=t5601/attempt2."
+    },
+    {
+      "tasks": [
+        "t5599"
+      ],
+      "reason": "CLI option registered afterparse; no constructor/output. Originalsource/logretained."
+    },
+    {
+      "tasks": [
+        "t5625",
+        "t5626",
+        "t5627",
+        "t5628",
+        "t5629"
+      ],
+      "reason": "Preflight used absent moduleversionattribute; corrected established distributionmetadata check passedt5763-t5767 onallfive nodes. No scientific run began."
+    },
+    {
+      "tasks": [
+        "t5801"
+      ],
+      "reason": "Complete merge/identity stages retained; source-identity fixture wrongly requiredcaratleg0. Correctedwalk-prefix fixturet5803 reused database."
+    }
+  ],
+  "scientific_state": {
+    "new_traffic_engines": 0,
+    "new_scientific_seeds": 0,
+    "emission_effects_evaluated": false,
+    "actual_physical_bus_reports": 0,
+    "source_queue_or_parking_physically_measured": false,
+    "ride_nonphysical_reference_semantics_adopted": false,
+    "two_traffic_valid_controls_available": false,
+    "T105_complete": false,
+    "T107_complete": false,
+    "T115_ready": false,
+    "population_expansion": false,
+    "closed_branches_restarted": false
+  },
+  "next_decisive_step": "Define source-supported access/domain treatment for remaining unavailable road/bus activity and vehicle transitions, adopt an explicit ride reference choice, and construct actual source/parking representation with a prospective common-network service-time provider. Then separately define a bounded common-human feasibility/accounting run.",
+  "next_order": [
+    "Close physical access, vehicle/source/parking and service execution choices without rerunning this completed construction.",
+    "One separately specified common-human feasibility and accounting unit.",
+    "Bounded connected-traffic validation of both fixed controllers, independent of effect sign.",
+    "One-corridorF/R/A, representativeR1, independentmicro-informedR2 and directly evaluated equal-resourceR3."
+  ]
+}

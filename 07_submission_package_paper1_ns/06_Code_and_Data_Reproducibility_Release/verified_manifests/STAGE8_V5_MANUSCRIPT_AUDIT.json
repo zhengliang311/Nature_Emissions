@@ -1,0 +1,111 @@
+{
+  "code_formula_alignment": {
+    "all_passed": true,
+    "checks": [
+      {
+        "name": "frozen_stage1_2_sha256",
+        "ok": true,
+        "detail": "86509c486368dcc805b92964ee0f497b3fa8bae9c9c66a551ea6aa76737049d3"
+      },
+      {
+        "name": "green_phase_release_contrast",
+        "ok": true,
+        "detail": "orig=(11.2, green_ead_tail_glide), protected=(None, green_3ch_full_native)"
+      },
+      {
+        "name": "pregreen_4p5s_release",
+        "ok": true,
+        "detail": "3ch=(None, red_ch3_pregreen_close_native), pure_red=(None, red_fast_native)"
+      },
+      {
+        "name": "platoon_gap_guard_2p6s",
+        "ok": true,
+        "detail": "3ch=(None, red_ch3_platoon_cohesion_native), pure_red=(11.2, red_greenwave_fuelcut)"
+      },
+      {
+        "name": "lean4_formal_proofs_no_sorry",
+        "ok": true,
+        "detail": "E:\\papers\\Nature_Emissions\\scripts\\stage8_v5_remediation\\FormalCapacityAndEmissionLaws.lean"
+      }
+    ]
+  },
+  "main_manuscript": {
+    "file": "E:\\papers\\Nature_Emissions\\07_submission_package_paper1_ns\\01_Main_Manuscript\\NS_Main_Manuscript_Submission.md",
+    "jargon_hits": [],
+    "code_var_hits": [],
+    "overclaim_hits": [],
+    "ns_limits": {
+      "title": "Local and network emission effects of eco-driving can diverge",
+      "title_words": 9,
+      "title_words_ok": true,
+      "title_chars": 61,
+      "title_chars_ok": true,
+      "abstract_words": 150,
+      "abstract_ok": true,
+      "main_text_words": 3487,
+      "main_text_ok": true,
+      "methods_words": 1157,
+      "n_references": 37,
+      "refs_ok": true
+    },
+    "passed": true
+  },
+  "supplementary_information": {
+    "file": "E:\\papers\\Nature_Emissions\\07_submission_package_paper1_ns\\02_Supplementary_Information\\NS_Supplementary_Information.md",
+    "jargon_hits": [],
+    "code_var_hits": [],
+    "overclaim_hits": [],
+    "passed": true
+  },
+  "source_data": {
+    "n_workbooks": 9,
+    "sheets_summary": {
+      "Source_Data_Extended_Data_Fig1.xlsx": {
+        "Panel_a_TEU_Validation": 5,
+        "Panel_b_XML_Live_Parity": 10,
+        "Panel_c_Boundary_Parity": 29
+      },
+      "Source_Data_Extended_Data_Fig2.xlsx": {
+        "Matched_Scope_EcoMPC": 59
+      },
+      "Source_Data_Extended_Data_Fig3.xlsx": {
+        "Panel_a_Single_vs_6Signal": 10,
+        "Panel_b_Phase2D_15seed": 53
+      },
+      "Source_Data_Extended_Data_Fig4.xlsx": {
+        "Panel_a_WSG_Calibration": 10,
+        "Panel_b_Leipzig_LA_Sensitivity": 39
+      },
+      "Source_Data_Fig1.xlsx": {
+        "Panel_c_M01_Nested_Boundaries": 5,
+        "Panel_a_32_Berlin_Corridors": 35
+      },
+      "Source_Data_Fig2.xlsx": {
+        "Panels_abd_Berlin26_Complete": 29,
+        "Panel_c_CrossCity_Complete": 15
+      },
+      "Source_Data_Fig3.xlsx": {
+        "Panel_a_Berlin14_Static5_DiD": 17,
+        "Panel_b_LuST8_Signal_DiD": 19,
+        "Panel_c_M01_FourChannel_Telemet": 8,
+        "Panel_d_Blind13_Ablations_MPC": 14
+      },
+      "Source_Data_Fig4.xlsx": {
+        "Panel_a_Outer6_Prereg_Pred": 9,
+        "Panel_b_32Site_Transition": 35,
+        "Panel_c_Penetration_Compliance": 39,
+        "Panel_d_BEV_and_MOVESTAR": 19
+      },
+      "Source_Data_Fig5.xlsx": {
+        "Panel_a_Applicability_I_vs_N": 35,
+        "Panel_b_1pct_6Seed_and_10pctF": 23,
+        "Panel_c_10pct_Convergence": 9,
+        "Panel_d_CrossCity_Synthesis": 11
+      }
+    },
+    "empty_sheets": [],
+    "hardcoded_private_paths": [],
+    "passed": true
+  },
+  "all_passed": true
+}

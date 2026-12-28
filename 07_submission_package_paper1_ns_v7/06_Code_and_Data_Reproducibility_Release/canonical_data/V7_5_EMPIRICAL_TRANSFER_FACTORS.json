@@ -1,0 +1,577 @@
+{
+  "schema": "v7_5_empirical_transfer_factors_v2",
+  "regime_corridors": {
+    "regime_I_subcritical": [
+      "berlin_mitte_c03",
+      "berlin_mitte_c04",
+      "berlin_mitte_c05",
+      "berlin_mitte_c06",
+      "berlin_mitte_c07",
+      "berlin_mitte_c08",
+      "berlin_mitte_c10",
+      "berlin_mitte_c11",
+      "berlin_mitte_c12",
+      "berlin_mitte_c13",
+      "berlin_mitte_c14"
+    ],
+    "regime_II_transitional": [
+      "berlin_mid_c02",
+      "berlin_mid_c04",
+      "berlin_mid_c06",
+      "berlin_mitte_c02",
+      "berlin_mitte_c09",
+      "berlin_sat_c09",
+      "berlin_sat_c10",
+      "berlin_sat_c11"
+    ],
+    "regime_III_critical": [
+      "berlin_mid_c01",
+      "berlin_mid_c03",
+      "berlin_mid_c05",
+      "berlin_mitte_c01",
+      "berlin_sat_c01",
+      "berlin_sat_c02",
+      "berlin_sat_c03",
+      "berlin_sat_c04",
+      "berlin_sat_c05",
+      "berlin_sat_c06",
+      "berlin_sat_c07",
+      "berlin_sat_c08",
+      "berlin_sat_c12"
+    ]
+  },
+  "strategies": {
+    "glosa_std": {
+      "regime_I_subcritical": {
+        "n_corridors": 11,
+        "fc": 1.01,
+        "fc_iqr": [
+          1.0059,
+          1.0144
+        ],
+        "fv": 0.9976,
+        "micro_co2_mult": 1.0234,
+        "raw_ctrl_co2_per_km_ratio": 1.0253,
+        "fc_alpha_slope": 0.0
+      },
+      "regime_II_transitional": {
+        "n_corridors": 8,
+        "fc": 1.0056,
+        "fc_iqr": [
+          1.0039,
+          1.0078
+        ],
+        "fv": 0.998,
+        "micro_co2_mult": 1.0221,
+        "raw_ctrl_co2_per_km_ratio": 1.0221,
+        "fc_alpha_slope": 0.0
+      },
+      "regime_III_critical": {
+        "n_corridors": 13,
+        "fc": 0.9949,
+        "fc_iqr": [
+          0.9974,
+          1.0083
+        ],
+        "fv": 1.0018,
+        "micro_co2_mult": 1.0117,
+        "raw_ctrl_co2_per_km_ratio": 1.0161,
+        "fc_alpha_slope": -0.001
+      }
+    },
+    "glidepath_ead": {
+      "regime_I_subcritical": {
+        "n_corridors": 11,
+        "fc": 1.0126,
+        "fc_iqr": [
+          1.0075,
+          1.0147
+        ],
+        "fv": 0.9981,
+        "micro_co2_mult": 1.0066,
+        "raw_ctrl_co2_per_km_ratio": 1.0074,
+        "fc_alpha_slope": 0.0
+      },
+      "regime_II_transitional": {
+        "n_corridors": 8,
+        "fc": 1.0069,
+        "fc_iqr": [
+          1.0021,
+          1.0114
+        ],
+        "fv": 0.9943,
+        "micro_co2_mult": 1.0025,
+        "raw_ctrl_co2_per_km_ratio": 1.0073,
+        "fc_alpha_slope": 0.0
+      },
+      "regime_III_critical": {
+        "n_corridors": 13,
+        "fc": 0.9757,
+        "fc_iqr": [
+          0.9915,
+          1.007
+        ],
+        "fv": 0.9909,
+        "micro_co2_mult": 1.0027,
+        "raw_ctrl_co2_per_km_ratio": 1.0154,
+        "fc_alpha_slope": -0.0049
+      }
+    },
+    "queue_ead": {
+      "regime_I_subcritical": {
+        "n_corridors": 11,
+        "fc": 1.0072,
+        "fc_iqr": [
+          1.0025,
+          1.0131
+        ],
+        "fv": 0.9975,
+        "micro_co2_mult": 1.023,
+        "raw_ctrl_co2_per_km_ratio": 1.0242,
+        "fc_alpha_slope": 0.0
+      },
+      "regime_II_transitional": {
+        "n_corridors": 8,
+        "fc": 1.0018,
+        "fc_iqr": [
+          0.9981,
+          1.0048
+        ],
+        "fv": 1.003,
+        "micro_co2_mult": 1.0217,
+        "raw_ctrl_co2_per_km_ratio": 1.0203,
+        "fc_alpha_slope": 0.0
+      },
+      "regime_III_critical": {
+        "n_corridors": 13,
+        "fc": 0.9734,
+        "fc_iqr": [
+          0.9977,
+          1.0034
+        ],
+        "fv": 0.9806,
+        "micro_co2_mult": 0.9997,
+        "raw_ctrl_co2_per_km_ratio": 1.0129,
+        "fc_alpha_slope": -0.0053
+      }
+    },
+    "glosa_di": {
+      "regime_I_subcritical": {
+        "n_corridors": 11,
+        "fc": 1.0003,
+        "fc_iqr": [
+          0.9983,
+          1.0014
+        ],
+        "fv": 0.9998,
+        "micro_co2_mult": 0.9938,
+        "raw_ctrl_co2_per_km_ratio": 0.9933,
+        "fc_alpha_slope": 0.0
+      },
+      "regime_II_transitional": {
+        "n_corridors": 8,
+        "fc": 0.9998,
+        "fc_iqr": [
+          0.996,
+          1.0035
+        ],
+        "fv": 1.0055,
+        "micro_co2_mult": 1.0029,
+        "raw_ctrl_co2_per_km_ratio": 1.0,
+        "fc_alpha_slope": 0.0
+      },
+      "regime_III_critical": {
+        "n_corridors": 13,
+        "fc": 0.9944,
+        "fc_iqr": [
+          0.999,
+          1.0034
+        ],
+        "fv": 1.0006,
+        "micro_co2_mult": 0.9937,
+        "raw_ctrl_co2_per_km_ratio": 0.9919,
+        "fc_alpha_slope": -0.0011
+      }
+    },
+    "glidepath_di": {
+      "regime_I_subcritical": {
+        "n_corridors": 11,
+        "fc": 0.9987,
+        "fc_iqr": [
+          0.9943,
+          1.0009
+        ],
+        "fv": 1.0001,
+        "micro_co2_mult": 0.9939,
+        "raw_ctrl_co2_per_km_ratio": 0.994,
+        "fc_alpha_slope": 0.0
+      },
+      "regime_II_transitional": {
+        "n_corridors": 7,
+        "fc": 0.9975,
+        "fc_iqr": [
+          0.9914,
+          1.004
+        ],
+        "fv": 0.9926,
+        "micro_co2_mult": 0.9881,
+        "raw_ctrl_co2_per_km_ratio": 0.9934,
+        "fc_alpha_slope": 0.0
+      },
+      "regime_III_critical": {
+        "n_corridors": 13,
+        "fc": 0.9999,
+        "fc_iqr": [
+          0.9971,
+          1.0027
+        ],
+        "fv": 0.9989,
+        "micro_co2_mult": 0.9883,
+        "raw_ctrl_co2_per_km_ratio": 0.9892,
+        "fc_alpha_slope": -0.0
+      }
+    },
+    "queue_di": {
+      "regime_I_subcritical": {
+        "n_corridors": 11,
+        "fc": 0.9975,
+        "fc_iqr": [
+          0.9952,
+          0.9992
+        ],
+        "fv": 1.0004,
+        "micro_co2_mult": 0.9978,
+        "raw_ctrl_co2_per_km_ratio": 0.9967,
+        "fc_alpha_slope": 0.0
+      },
+      "regime_II_transitional": {
+        "n_corridors": 7,
+        "fc": 0.9983,
+        "fc_iqr": [
+          0.9946,
+          0.9999
+        ],
+        "fv": 1.0,
+        "micro_co2_mult": 0.998,
+        "raw_ctrl_co2_per_km_ratio": 0.9966,
+        "fc_alpha_slope": 0.0
+      },
+      "regime_III_critical": {
+        "n_corridors": 13,
+        "fc": 0.9917,
+        "fc_iqr": [
+          0.9879,
+          1.0004
+        ],
+        "fv": 0.9933,
+        "micro_co2_mult": 0.9939,
+        "raw_ctrl_co2_per_km_ratio": 0.9945,
+        "fc_alpha_slope": -0.0017
+      }
+    },
+    "eco_2ch_pure_red": {
+      "regime_I_subcritical": {
+        "n_corridors": 11,
+        "fc": 1.006,
+        "fc_iqr": [
+          1.0019,
+          1.0097
+        ],
+        "fv": 0.9999,
+        "micro_co2_mult": 0.9883,
+        "raw_ctrl_co2_per_km_ratio": 0.989,
+        "fc_alpha_slope": 0.0
+      },
+      "regime_II_transitional": {
+        "n_corridors": 7,
+        "fc": 1.0056,
+        "fc_iqr": [
+          1.0019,
+          1.006
+        ],
+        "fv": 1.0061,
+        "micro_co2_mult": 0.9918,
+        "raw_ctrl_co2_per_km_ratio": 0.9882,
+        "fc_alpha_slope": 0.0
+      },
+      "regime_III_critical": {
+        "n_corridors": 13,
+        "fc": 0.9682,
+        "fc_iqr": [
+          1.0,
+          1.0051
+        ],
+        "fv": 0.9618,
+        "micro_co2_mult": 0.9752,
+        "raw_ctrl_co2_per_km_ratio": 1.0022,
+        "fc_alpha_slope": -0.0064
+      }
+    }
+  },
+  "glosa_std": {
+    "regime_I_subcritical": {
+      "n_corridors": 11,
+      "fc": 1.01,
+      "fc_iqr": [
+        1.0059,
+        1.0144
+      ],
+      "fv": 0.9976,
+      "micro_co2_mult": 1.0234,
+      "raw_ctrl_co2_per_km_ratio": 1.0253,
+      "fc_alpha_slope": 0.0
+    },
+    "regime_II_transitional": {
+      "n_corridors": 8,
+      "fc": 1.0056,
+      "fc_iqr": [
+        1.0039,
+        1.0078
+      ],
+      "fv": 0.998,
+      "micro_co2_mult": 1.0221,
+      "raw_ctrl_co2_per_km_ratio": 1.0221,
+      "fc_alpha_slope": 0.0
+    },
+    "regime_III_critical": {
+      "n_corridors": 13,
+      "fc": 0.9949,
+      "fc_iqr": [
+        0.9974,
+        1.0083
+      ],
+      "fv": 1.0018,
+      "micro_co2_mult": 1.0117,
+      "raw_ctrl_co2_per_km_ratio": 1.0161,
+      "fc_alpha_slope": -0.001
+    }
+  },
+  "glidepath_ead": {
+    "regime_I_subcritical": {
+      "n_corridors": 11,
+      "fc": 1.0126,
+      "fc_iqr": [
+        1.0075,
+        1.0147
+      ],
+      "fv": 0.9981,
+      "micro_co2_mult": 1.0066,
+      "raw_ctrl_co2_per_km_ratio": 1.0074,
+      "fc_alpha_slope": 0.0
+    },
+    "regime_II_transitional": {
+      "n_corridors": 8,
+      "fc": 1.0069,
+      "fc_iqr": [
+        1.0021,
+        1.0114
+      ],
+      "fv": 0.9943,
+      "micro_co2_mult": 1.0025,
+      "raw_ctrl_co2_per_km_ratio": 1.0073,
+      "fc_alpha_slope": 0.0
+    },
+    "regime_III_critical": {
+      "n_corridors": 13,
+      "fc": 0.9757,
+      "fc_iqr": [
+        0.9915,
+        1.007
+      ],
+      "fv": 0.9909,
+      "micro_co2_mult": 1.0027,
+      "raw_ctrl_co2_per_km_ratio": 1.0154,
+      "fc_alpha_slope": -0.0049
+    }
+  },
+  "queue_ead": {
+    "regime_I_subcritical": {
+      "n_corridors": 11,
+      "fc": 1.0072,
+      "fc_iqr": [
+        1.0025,
+        1.0131
+      ],
+      "fv": 0.9975,
+      "micro_co2_mult": 1.023,
+      "raw_ctrl_co2_per_km_ratio": 1.0242,
+      "fc_alpha_slope": 0.0
+    },
+    "regime_II_transitional": {
+      "n_corridors": 8,
+      "fc": 1.0018,
+      "fc_iqr": [
+        0.9981,
+        1.0048
+      ],
+      "fv": 1.003,
+      "micro_co2_mult": 1.0217,
+      "raw_ctrl_co2_per_km_ratio": 1.0203,
+      "fc_alpha_slope": 0.0
+    },
+    "regime_III_critical": {
+      "n_corridors": 13,
+      "fc": 0.9734,
+      "fc_iqr": [
+        0.9977,
+        1.0034
+      ],
+      "fv": 0.9806,
+      "micro_co2_mult": 0.9997,
+      "raw_ctrl_co2_per_km_ratio": 1.0129,
+      "fc_alpha_slope": -0.0053
+    }
+  },
+  "glosa_di": {
+    "regime_I_subcritical": {
+      "n_corridors": 11,
+      "fc": 1.0003,
+      "fc_iqr": [
+        0.9983,
+        1.0014
+      ],
+      "fv": 0.9998,
+      "micro_co2_mult": 0.9938,
+      "raw_ctrl_co2_per_km_ratio": 0.9933,
+      "fc_alpha_slope": 0.0
+    },
+    "regime_II_transitional": {
+      "n_corridors": 8,
+      "fc": 0.9998,
+      "fc_iqr": [
+        0.996,
+        1.0035
+      ],
+      "fv": 1.0055,
+      "micro_co2_mult": 1.0029,
+      "raw_ctrl_co2_per_km_ratio": 1.0,
+      "fc_alpha_slope": 0.0
+    },
+    "regime_III_critical": {
+      "n_corridors": 13,
+      "fc": 0.9944,
+      "fc_iqr": [
+        0.999,
+        1.0034
+      ],
+      "fv": 1.0006,
+      "micro_co2_mult": 0.9937,
+      "raw_ctrl_co2_per_km_ratio": 0.9919,
+      "fc_alpha_slope": -0.0011
+    }
+  },
+  "glidepath_di": {
+    "regime_I_subcritical": {
+      "n_corridors": 11,
+      "fc": 0.9987,
+      "fc_iqr": [
+        0.9943,
+        1.0009
+      ],
+      "fv": 1.0001,
+      "micro_co2_mult": 0.9939,
+      "raw_ctrl_co2_per_km_ratio": 0.994,
+      "fc_alpha_slope": 0.0
+    },
+    "regime_II_transitional": {
+      "n_corridors": 7,
+      "fc": 0.9975,
+      "fc_iqr": [
+        0.9914,
+        1.004
+      ],
+      "fv": 0.9926,
+      "micro_co2_mult": 0.9881,
+      "raw_ctrl_co2_per_km_ratio": 0.9934,
+      "fc_alpha_slope": 0.0
+    },
+    "regime_III_critical": {
+      "n_corridors": 13,
+      "fc": 0.9999,
+      "fc_iqr": [
+        0.9971,
+        1.0027
+      ],
+      "fv": 0.9989,
+      "micro_co2_mult": 0.9883,
+      "raw_ctrl_co2_per_km_ratio": 0.9892,
+      "fc_alpha_slope": -0.0
+    }
+  },
+  "queue_di": {
+    "regime_I_subcritical": {
+      "n_corridors": 11,
+      "fc": 0.9975,
+      "fc_iqr": [
+        0.9952,
+        0.9992
+      ],
+      "fv": 1.0004,
+      "micro_co2_mult": 0.9978,
+      "raw_ctrl_co2_per_km_ratio": 0.9967,
+      "fc_alpha_slope": 0.0
+    },
+    "regime_II_transitional": {
+      "n_corridors": 7,
+      "fc": 0.9983,
+      "fc_iqr": [
+        0.9946,
+        0.9999
+      ],
+      "fv": 1.0,
+      "micro_co2_mult": 0.998,
+      "raw_ctrl_co2_per_km_ratio": 0.9966,
+      "fc_alpha_slope": 0.0
+    },
+    "regime_III_critical": {
+      "n_corridors": 13,
+      "fc": 0.9917,
+      "fc_iqr": [
+        0.9879,
+        1.0004
+      ],
+      "fv": 0.9933,
+      "micro_co2_mult": 0.9939,
+      "raw_ctrl_co2_per_km_ratio": 0.9945,
+      "fc_alpha_slope": -0.0017
+    }
+  },
+  "eco_2ch_pure_red": {
+    "regime_I_subcritical": {
+      "n_corridors": 11,
+      "fc": 1.006,
+      "fc_iqr": [
+        1.0019,
+        1.0097
+      ],
+      "fv": 0.9999,
+      "micro_co2_mult": 0.9883,
+      "raw_ctrl_co2_per_km_ratio": 0.989,
+      "fc_alpha_slope": 0.0
+    },
+    "regime_II_transitional": {
+      "n_corridors": 7,
+      "fc": 1.0056,
+      "fc_iqr": [
+        1.0019,
+        1.006
+      ],
+      "fv": 1.0061,
+      "micro_co2_mult": 0.9918,
+      "raw_ctrl_co2_per_km_ratio": 0.9882,
+      "fc_alpha_slope": 0.0
+    },
+    "regime_III_critical": {
+      "n_corridors": 13,
+      "fc": 0.9682,
+      "fc_iqr": [
+        1.0,
+        1.0051
+      ],
+      "fv": 0.9618,
+      "micro_co2_mult": 0.9752,
+      "raw_ctrl_co2_per_km_ratio": 1.0022,
+      "fc_alpha_slope": -0.0064
+    }
+  }
+}

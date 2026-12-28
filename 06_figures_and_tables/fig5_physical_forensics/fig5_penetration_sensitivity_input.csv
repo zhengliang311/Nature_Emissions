@@ -1,0 +1,3 @@
+behavior_variant,strategy_key,penetration_rate,micro_route_slice_delta_CO2_pct_vs_human,delta_tailpipe_proxy_pct,real_road_amf_pct_proxy,delta_car_trip_count,delta_car_distance_pct,delta_mean_car_moving_excess_time_s,cross_scale_direction
+B3,trip_wide_mild_eco_weaker_p025,0.25,-0.373775,0.196092,-0.524624,35,0.182111,4.30473,benefit_reversed
+B3,trip_wide_mild_eco_weaker_p100,1.0,-0.686596,0.158806,-0.231294,178,0.146183,1.471301,benefit_reversed

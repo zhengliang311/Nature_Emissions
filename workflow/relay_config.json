@@ -1,0 +1,44 @@
+{
+  "project_name": "Nature_Emissions",
+  "wsl_project_root": "E:\\papers\\Nature_Emissions",
+  "codex_model": "gpt-6.3-astra",
+  "codex_effort": "ultra",
+  "codex_project": {
+    "codex_project_id": "01a05ac6-e4da-7c62-9d00-17514bc704e9",
+    "codex_project_title": "Nature_Emissions",
+    "root_path": "E:\\papers\\Nature_Emissions"
+  },
+  "web_expected_model": "6.3 Astra Pro",
+  "web_aliases": {
+    "default": "Nature_Emissions-code-gpt",
+    "diagnosis": "Nature_Emissions-code-gpt",
+    "plan": "Nature_Emissions-code-gpt",
+    "brainstorm": "Nature_Emissions-code-gpt"
+  },
+  "model_routing": {
+    "antigravity": {
+      "harness_and_triage": "Neon",
+      "code_and_experiments": "Neon Harness + Codex gpt-6.3-astra (ultra)",
+      "analysis_writing_push": "Neon"
+    },
+    "codex_audit": {
+      "purpose": "code_project_data_verification",
+      "model": "gpt-6.3-astra",
+      "deep_effort": "ultra",
+      "quick_effort": "xhigh"
+    },
+    "web_reviewers": {
+      "diagnosis_and_strategy": {
+        "provider": "chatgpt_web",
+        "expected_model": "6.3 Astra Pro",
+        "effort": "max"
+      },
+      "paper_review": {
+        "provider": "gemini_web",
+        "expected_model": null
+      }
+    }
+  },
+  "updated_at": "2026-12-28T16:38:12+0800",
+  "web_alias": "Nature_Emissions-code-gpt"
+}
