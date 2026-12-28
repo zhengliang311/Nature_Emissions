@@ -1199,6 +1199,7 @@ class LiveLedger:
         self.transitions = {}
         self.previous = {}
         self.planned_next_lane = {}
+        self.planned_via_lane = {}
         self.bus_delay = self.bus_mass = 0.
         self.invalid = self.unobserved_arrivals = 0
         self.unresolved_transitions = 0
@@ -1286,7 +1287,8 @@ class LiveLedger:
                 if self.parked_lanes.pop(vid, None) or vid in departing:
                     continue
                 if previous and previous.lane != current.lane:
-                    self.transitions[vid] = self._segments(previous, current, hint_lane=self.planned_next_lane.get(vid))
+                    hint = tuple(h for h in (self.planned_next_lane.get(vid), self.planned_via_lane.get(vid)) if h)
+                    self.transitions[vid] = self._segments(previous, current, hint_lane=hint or None)
             rates = tuple(r[k] for k in self.rates)
             if not all(math.isfinite(x) and x != tc.INVALID_DOUBLE_VALUE for x in rates):
                 self.invalid += 1
@@ -1314,13 +1316,14 @@ class LiveLedger:
         self.previous = vehicles
         # Snapshot the next longitudinal connection (external to_lane and internal via_lane) after lane changes.
         self.planned_next_lane.clear()
+        self.planned_via_lane.clear()
         for vid, v in vehicles.items():
             if self.net["lane_lengths"][v.lane] - v.pos <= max(v.allowed, v.speed) * self.dt + 10.:
                 links = api.getNextLinks(vid)
                 if links:
-                    to_lane = links[0][0]
-                    via_lane = links[0][4] if len(links[0]) > 4 else ""
-                    self.planned_next_lane[vid] = (to_lane, via_lane) if via_lane else (to_lane,)
+                    self.planned_next_lane[vid] = links[0][0]
+                    if len(links[0]) > 4 and links[0][4]:
+                        self.planned_via_lane[vid] = links[0][4]
         if names:
             waiting = len(sim.getPendingVehicles())
             for name in names:
