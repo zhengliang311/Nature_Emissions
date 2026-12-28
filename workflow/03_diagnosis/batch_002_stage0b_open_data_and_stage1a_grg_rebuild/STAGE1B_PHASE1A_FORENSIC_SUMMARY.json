@@ -1,0 +1,1440 @@
+build-stage1b-phase1b jobs=975 arms=15
+{
+  "calibration": {
+    "seeds": [
+      1001,
+      1002,
+      1003,
+      1004,
+      1005
+    ],
+    "per_corridor": {
+      "berlin_mitte_c01": {
+        "grg_v8": {
+          "eligible_red_steps": 298938,
+          "commanded_steps": 31945,
+          "empirical_advisory_rate": 0.10686162348045414
+        },
+        "pure_red_v8": {
+          "eligible_red_steps": 278134,
+          "commanded_steps": 55255,
+          "empirical_advisory_rate": 0.19866323426837423
+        },
+        "seed_count": 5,
+        "withhold_keep_prob": 0.5379033713711453,
+        "catchment_sha256": "966e4537ef0c8ba93a37aede2927b8a5fe053188b9820bd1e325f5682e4530d1"
+      },
+      "berlin_mitte_c02": {
+        "grg_v8": {
+          "eligible_red_steps": 344966,
+          "commanded_steps": 64261,
+          "empirical_advisory_rate": 0.1862821263544813
+        },
+        "pure_red_v8": {
+          "eligible_red_steps": 343787,
+          "commanded_steps": 71775,
+          "empirical_advisory_rate": 0.2087775279460829
+        },
+        "seed_count": 5,
+        "withhold_keep_prob": 0.89225180596347,
+        "catchment_sha256": "12ee2ac0958ca87314b0363cb671efd772d75a4deeb9e6669ca8fa68af8a545a"
+      },
+      "berlin_mitte_c03": {
+        "grg_v8": {
+          "eligible_red_steps": 500855,
+          "commanded_steps": 104348,
+          "empirical_advisory_rate": 0.20833973904623093
+        },
+        "pure_red_v8": {
+          "eligible_red_steps": 490842,
+          "commanded_steps": 121841,
+          "empirical_advisory_rate": 0.24822855419870346
+        },
+        "seed_count": 5,
+        "withhold_keep_prob": 0.8393060972327056,
+        "catchment_sha256": "c25a3737154e0c8abc7efea6879c5dc7595db6145dbd7f99652a31887ba00b1c"
+      },
+      "berlin_mitte_c04": {
+        "grg_v8": {
+          "eligible_red_steps": 222576,
+          "commanded_steps": 63842,
+          "empirical_advisory_rate": 0.2868323628782978
+        },
+        "pure_red_v8": {
+          "eligible_red_steps": 225670,
+          "commanded_steps": 66649,
+          "empirical_advisory_rate": 0.2953383258740639
+        },
+        "seed_count": 5,
+        "withhold_keep_prob": 0.9711992577644895,
+        "catchment_sha256": "ec82e36960d72eae1f7c542fa178034ee92a97cf899c2441ffd24f891b1a5431"
+      },
+      "berlin_mitte_c05": {
+        "grg_v8": {
+          "eligible_red_steps": 209185,
+          "commanded_steps": 56049,
+          "empirical_advisory_rate": 0.2679398618447785
+        },
+        "pure_red_v8": {
+          "eligible_red_steps": 206488,
+          "commanded_steps": 62242,
+          "empirical_advisory_rate": 0.30143156018751693
+        },
+        "seed_count": 5,
+        "withhold_keep_prob": 0.8888912019633789,
+        "catchment_sha256": "668c8ae74f8c1184a9a7aca484618cffee0a90e31e13c1bb041b0dff51dbe913"
+      },
+      "berlin_mitte_c06": {
+        "grg_v8": {
+          "eligible_red_steps": 265473,
+          "commanded_steps": 53932,
+          "empirical_advisory_rate": 0.2031543697475826
+        },
+        "pure_red_v8": {
+          "eligible_red_steps": 262219,
+          "commanded_steps": 73207,
+          "empirical_advisory_rate": 0.2791826679226143
+        },
+        "seed_count": 5,
+        "withhold_keep_prob": 0.7276754365134668,
+        "catchment_sha256": "ff9298593f90c28307e834762433058b2ffe9023d1aab3521e611c7fb8c788c4"
+      },
+      "berlin_mitte_c07": {
+        "grg_v8": {
+          "eligible_red_steps": 284019,
+          "commanded_steps": 53473,
+          "empirical_advisory_rate": 0.18827261556445168
+        },
+        "pure_red_v8": {
+          "eligible_red_steps": 286210,
+          "commanded_steps": 75166,
+          "empirical_advisory_rate": 0.26262534502637924
+        },
+        "seed_count": 5,
+        "withhold_keep_prob": 0.7168866947915509,
+        "catchment_sha256": "5fa08d204daf6c990e7f19d55fbbbc03267743e47a1d1ab73f751f7c58e0ea02"
+      },
+      "berlin_sat_c01": {
+        "grg_v8": {
+          "eligible_red_steps": 467007,
+          "commanded_steps": 54159,
+          "empirical_advisory_rate": 0.11597042442618632
+        },
+        "pure_red_v8": {
+          "eligible_red_steps": 466077,
+          "commanded_steps": 86799,
+          "empirical_advisory_rate": 0.18623317606318268
+        },
+        "seed_count": 5,
+        "withhold_keep_prob": 0.6227162467918254,
+        "catchment_sha256": "6df7da70506f952d2aaea563c39883e91534df783fd3d11558d66bffdae03e5e"
+      },
+      "berlin_sat_c02": {
+        "grg_v8": {
+          "eligible_red_steps": 396369,
+          "commanded_steps": 47551,
+          "empirical_advisory_rate": 0.11996649586622567
+        },
+        "pure_red_v8": {
+          "eligible_red_steps": 398023,
+          "commanded_steps": 79287,
+          "empirical_advisory_rate": 0.19920205616258357
+        },
+        "seed_count": 5,
+        "withhold_keep_prob": 0.6022352287785228,
+        "catchment_sha256": "fbead739e53afe8beb2d0e1bc3bf82784f2a13cae35cf60270b8318a0ebdfd9d"
+      },
+      "berlin_sat_c03": {
+        "grg_v8": {
+          "eligible_red_steps": 289199,
+          "commanded_steps": 61733,
+          "empirical_advisory_rate": 0.2134620105878651
+        },
+        "pure_red_v8": {
+          "eligible_red_steps": 296000,
+          "commanded_steps": 81195,
+          "empirical_advisory_rate": 0.27430743243243244
+        },
+        "seed_count": 5,
+        "withhold_keep_prob": 0.7781852963114486,
+        "catchment_sha256": "1a1e6e6a0fd2d9b309bf0757dbf8c89cdb267500d1eee425c72e9a9921f3d215"
+      },
+      "berlin_sat_c04": {
+        "grg_v8": {
+          "eligible_red_steps": 322899,
+          "commanded_steps": 36345,
+          "empirical_advisory_rate": 0.11255841609915175
+        },
+        "pure_red_v8": {
+          "eligible_red_steps": 275104,
+          "commanded_steps": 41536,
+          "empirical_advisory_rate": 0.15098290101198092
+        },
+        "seed_count": 5,
+        "withhold_keep_prob": 0.7455043938400675,
+        "catchment_sha256": "e30dd403b931827540452ad076ebbabc71b5fc78e6e86b7ee14375e51f746516"
+      },
+      "berlin_sat_c05": {
+        "grg_v8": {
+          "eligible_red_steps": 204680,
+          "commanded_steps": 32648,
+          "empirical_advisory_rate": 0.1595075239398085
+        },
+        "pure_red_v8": {
+          "eligible_red_steps": 197126,
+          "commanded_steps": 44044,
+          "empirical_advisory_rate": 0.22343069914673863
+        },
+        "seed_count": 5,
+        "withhold_keep_prob": 0.7139015567196142,
+        "catchment_sha256": "f0da236b18e3731627f72466289edc0399ccb9a8e5040fa22b31980dfc46261f"
+      },
+      "berlin_sat_c06": {
+        "grg_v8": {
+          "eligible_red_steps": 300517,
+          "commanded_steps": 31920,
+          "empirical_advisory_rate": 0.10621695278470103
+        },
+        "pure_red_v8": {
+          "eligible_red_steps": 299810,
+          "commanded_steps": 52647,
+          "empirical_advisory_rate": 0.17560121410226476
+        },
+        "seed_count": 5,
+        "withhold_keep_prob": 0.6048759590172511,
+        "catchment_sha256": "176785fe4212418a6bb4069803ca77983f320ebc25650f91ed1748d143e7e720"
+      }
+    },
+    "global_pooled": {
+      "grg_v8": {
+        "eligible_red_steps": 4106683,
+        "commanded_steps": 692206,
+        "empirical_advisory_rate": 0.1685559854510319
+      },
+      "pure_red_v8": {
+        "eligible_red_steps": 4025490,
+        "commanded_steps": 911643,
+        "empirical_advisory_rate": 0.22646758531259548
+      },
+      "seed_count": 5,
+      "withhold_keep_prob": 0.7442830514502655,
+      "corridor_seed_count": 65
+    },
+    "per_corridor_keep_prob": {
+      "berlin_mitte_c01": 0.5379033713711453,
+      "berlin_mitte_c02": 0.89225180596347,
+      "berlin_mitte_c03": 0.8393060972327056,
+      "berlin_mitte_c04": 0.9711992577644895,
+      "berlin_mitte_c05": 0.8888912019633789,
+      "berlin_mitte_c06": 0.7276754365134668,
+      "berlin_mitte_c07": 0.7168866947915509,
+      "berlin_sat_c01": 0.6227162467918254,
+      "berlin_sat_c02": 0.6022352287785228,
+      "berlin_sat_c03": 0.7781852963114486,
+      "berlin_sat_c04": 0.7455043938400675,
+      "berlin_sat_c05": 0.7139015567196142,
+      "berlin_sat_c06": 0.6048759590172511
+    },
+    "global_pooled_keep_prob": 0.7442830514502655
+  },
+  "phase1a_audit": {
+    "total_runs": 195,
+    "rec_fw_pass": 154,
+    "rec_cc_pass": 154,
+    "rec_failures": [
+      {
+        "cid": "berlin_mitte_c07",
+        "arm": "no_eco",
+        "seed": 1001,
+        "fw_ok": false,
+        "cc_ok": false,
+        "cc_co2_err": 1.7899879508305438e-07,
+        "cc_split_self": {
+          "co2_kg": 0.0007019190980445806,
+          "nox_g": 0.005299321376099691,
+          "pm10_g": 0.0008244335751291887,
+          "co_g": 4.560363188105895e-05,
+          "net_elec_kwh": 1.2072459974077325e-09
+        },
+        "cc_split_lane": {
+          "co2_kg": 1.6707250428144978e-07,
+          "nox_g": 9.558048458173793e-07,
+          "pm10_g": 2.4857266064762463e-07,
+          "co_g": 6.459535423116547e-08,
+          "net_elec_kwh": 2.2505218637192165e-13
+        },
+        "cc_zone_max": 1.2119863436380464e-07
+      },
+      {
+        "cid": "berlin_mitte_c07",
+        "arm": "no_eco",
+        "seed": 1002,
+        "fw_ok": false,
+        "cc_ok": false,
+        "cc_co2_err": 1.687257212440264e-07,
+        "cc_split_self": {
+          "co2_kg": 0.003142371297719407,
+          "nox_g": 0.0010445323085472556,
+          "pm10_g": 0.0040378163019565705,
+          "co_g": 0.003045461519077736,
+          "net_elec_kwh": 3.450903952256088e-05
+        },
+        "cc_split_lane": {
+          "co2_kg": 6.077689485124119e-07,
+          "nox_g": 2.558522501348657e-07,
+          "pm10_g": 1.0291570717460855e-06,
+          "co_g": 8.645673593668851e-07,
+          "net_elec_kwh": 1.414838154108847e-08
+        },
+        "cc_zone_max": 1.749159747947188e-07
+      },
+      {
+        "cid": "berlin_mitte_c07",
+        "arm": "no_eco",
+        "seed": 1003,
+        "fw_ok": false,
+        "cc_ok": false,
+        "cc_co2_err": 1.6995170185619473e-07,
+        "cc_split_self": {
+          "co2_kg": 0.0007626088688828751,
+          "nox_g": 7.69113036914122e-05,
+          "pm10_g": 0.002116917382155693,
+          "co_g": 0.0005812967211264265,
+          "net_elec_kwh": 0.0002961625223198019
+        },
+        "cc_split_lane": {
+          "co2_kg": 1.7894276761306322e-07,
+          "nox_g": 4.409423625831345e-08,
+          "pm10_g": 5.57826336137941e-07,
+          "co_g": 1.830323924101908e-07,
+          "net_elec_kwh": 1.0859004210269184e-07
+        },
+        "cc_zone_max": 1.0179181901024482e-07
+      },
+      {
+        "cid": "berlin_mitte_c07",
+        "arm": "no_eco",
+        "seed": 1004,
+        "fw_ok": false,
+        "cc_ok": false,
+        "cc_co2_err": 1.8008489500235102e-07,
+        "cc_split_self": {
+          "co2_kg": 0.0010665823997721131,
+          "nox_g": 0.00020436909911781696,
+          "pm10_g": 0.0011414729393508605,
+          "co_g": 0.0021611112887095405,
+          "net_elec_kwh": 0.0024081530633366494
+        },
+        "cc_split_lane": {
+          "co2_kg": 2.4462393641845494e-07,
+          "nox_g": 9.624720547518747e-08,
+          "pm10_g": 3.316797488135668e-07,
+          "co_g": 6.393578136480224e-07,
+          "net_elec_kwh": 5.193769909946167e-08
+        },
+        "cc_zone_max": 9.351311502273278e-08
+      },
+      {
+        "cid": "berlin_mitte_c07",
+        "arm": "grg_v8",
+        "seed": 1001,
+        "fw_ok": false,
+        "cc_ok": false,
+        "cc_co2_err": 1.7665541095008445e-07,
+        "cc_split_self": {
+          "co2_kg": 0.0028299478478974794,
+          "nox_g": 0.0007271947732804461,
+          "pm10_g": 0.0023706900502984546,
+          "co_g": 0.00561907209308969,
+          "net_elec_kwh": 2.3801996366447404e-05
+        },
+        "cc_split_lane": {
+          "co2_kg": 5.473993170805672e-07,
+          "nox_g": 1.782135818916179e-07,
+          "pm10_g": 6.331499936188787e-07,
+          "co_g": 1.3149039730026733e-06,
+          "net_elec_kwh": 1.2896319281270098e-07
+        },
+        "cc_zone_max": 1.3335946518343583e-07
+      },
+      {
+        "cid": "berlin_mitte_c07",
+        "arm": "grg_v8",
+        "seed": 1003,
+        "fw_ok": false,
+        "cc_ok": false,
+        "cc_co2_err": 1.8199287163365737e-07,
+        "cc_split_self": {
+          "co2_kg": 0.0015137903958499317,
+          "nox_g": 0.0005979805206688928,
+          "pm10_g": 0.0013283064927565172,
+          "co_g": 0.0027583311613842048,
+          "net_elec_kwh": 6.410647542276698e-05
+        },
+        "cc_split_lane": {
+          "co2_kg": 3.141584849002855e-07,
+          "nox_g": 1.6269773502017618e-07,
+          "pm10_g": 3.741467179121236e-07,
+          "co_g": 7.39524265122376e-07,
+          "net_elec_kwh": 1.2884738959433488e-07
+        },
+        "cc_zone_max": 4.0879729299048336e-07
+      },
+      {
+        "cid": "berlin_mitte_c07",
+        "arm": "pure_red_v8",
+        "seed": 1003,
+        "fw_ok": false,
+        "cc_ok": false,
+        "cc_co2_err": 2.072753185602639e-07,
+        "cc_split_self": {
+          "co2_kg": 0.0011321066169414802,
+          "nox_g": 0.00023087081822907238,
+          "pm10_g": 0.0015347960423641384,
+          "co_g": 0.0021085737483582806,
+          "net_elec_kwh": 7.070135189411065e-05
+        },
+        "cc_split_lane": {
+          "co2_kg": 2.634472066515355e-07,
+          "nox_g": 9.223024853734511e-08,
+          "pm10_g": 4.4546384349454536e-07,
+          "co_g": 5.887003530888385e-07,
+          "net_elec_kwh": 3.367696941137842e-07
+        },
+        "cc_zone_max": 3.2461882341070814e-07
+      },
+      {
+        "cid": "berlin_mitte_c07",
+        "arm": "pure_red_v8",
+        "seed": 1005,
+        "fw_ok": false,
+        "cc_ok": false,
+        "cc_co2_err": 1.8780902270573788e-07,
+        "cc_split_self": {
+          "co2_kg": 0.0028124957648637122,
+          "nox_g": 0.0006955957380680313,
+          "pm10_g": 0.002709192158676874,
+          "co_g": 0.004054161028935739,
+          "net_elec_kwh": 9.863383537118347e-05
+        },
+        "cc_split_lane": {
+          "co2_kg": 5.554680673804203e-07,
+          "nox_g": 1.9008868473855378e-07,
+          "pm10_g": 7.418149318373161e-07,
+          "co_g": 1.0828169680039046e-06,
+          "net_elec_kwh": 7.648792406612247e-08
+        },
+        "cc_zone_max": 1.1367507649153548e-07
+      },
+      {
+        "cid": "berlin_sat_c01",
+        "arm": "no_eco",
+        "seed": 1001,
+        "fw_ok": false,
+        "cc_ok": false,
+        "cc_co2_err": 1.480726424392777e-07,
+        "cc_split_self": {
+          "co2_kg": 0.00019006581497003355,
+          "nox_g": 8.418594925831074e-05,
+          "pm10_g": 0.00056006560664839,
+          "co_g": 6.057657449375296e-05,
+          "net_elec_kwh": 0.010027525802550218
+        },
+        "cc_split_lane": {
+          "co2_kg": 2.355001624588145e-08,
+          "nox_g": 2.3381495987629456e-08,
+          "pm10_g": 1.5071140884878285e-08,
+          "co_g": 1.458808347283729e-08,
+          "net_elec_kwh": 1.7972213382357514e-07
+        },
+        "cc_zone_max": 1.2622509237204469e-07
+      },
+      {
+        "cid": "berlin_sat_c01",
+        "arm": "no_eco",
+        "seed": 1005,
+        "fw_ok": false,
+        "cc_ok": false,
+        "cc_co2_err": 1.5086266331434114e-07,
+        "cc_split_self": {
+          "co2_kg": 0.00017635383106476803,
+          "nox_g": 0.0014311391239352827,
+          "pm10_g": 0.00047658719179096597,
+          "co_g": 3.400483397886565e-05,
+          "net_elec_kwh": 0.004117950344517839
+        },
+        "cc_split_lane": {
+          "co2_kg": 1.9878378091945e-08,
+          "nox_g": 1.678882419493209e-08,
+          "pm10_g": 1.2950103477332834e-08,
+          "co_g": 1.2365293765048245e-08,
+          "net_elec_kwh": 1.5655184051064208e-07
+        },
+        "cc_zone_max": 9.256755560298539e-08
+      },
+      {
+        "cid": "berlin_sat_c01",
+        "arm": "grg_v8",
+        "seed": 1002,
+        "fw_ok": false,
+        "cc_ok": false,
+        "cc_co2_err": 1.4708723781789436e-07,
+        "cc_split_self": {
+          "co2_kg": 0.00031347553110140625,
+          "nox_g": 4.601727163729458e-05,
+          "pm10_g": 0.000287719865696164,
+          "co_g": 0.0026438170101242588,
+          "net_elec_kwh": 2.6931961711720412e-05
+        },
+        "cc_split_lane": {
+          "co2_kg": 2.522358266430669e-08,
+          "nox_g": 1.5240374057404283e-08,
+          "pm10_g": 1.3844571811740572e-08,
+          "co_g": 2.2128608524194317e-08,
+          "net_elec_kwh": 6.765540624069923e-08
+        },
+        "cc_zone_max": 1.4410250899642411e-07
+      },
+      {
+        "cid": "berlin_sat_c02",
+        "arm": "no_eco",
+        "seed": 1002,
+        "fw_ok": false,
+        "cc_ok": false,
+        "cc_co2_err": 1.796570898097352e-07,
+        "cc_split_self": {
+          "co2_kg": 0.00025463228233418893,
+          "nox_g": 8.087783311933282e-05,
+          "pm10_g": 0.00022786943391796477,
+          "co_g": 0.00038174266026811543,
+          "net_elec_kwh": 0.0031058147432201128
+        },
+        "cc_split_lane": {
+          "co2_kg": 3.7131871350669675e-08,
+          "nox_g": 3.1721527026018605e-08,
+          "pm10_g": 3.844149075987901e-08,
+          "co_g": 4.035868541958015e-08,
+          "net_elec_kwh": 6.509529438387325e-08
+        },
+        "cc_zone_max": 1.270309583331236e-07
+      },
+      {
+        "cid": "berlin_sat_c03",
+        "arm": "no_eco",
+        "seed": 1001,
+        "fw_ok": false,
+        "cc_ok": false,
+        "cc_co2_err": 1.8318477563326368e-07,
+        "cc_split_self": {
+          "co2_kg": 0.0070146891767512735,
+          "nox_g": 0.016260236589881263,
+          "pm10_g": 0.009526860912403503,
+          "co_g": 0.005249035999993055,
+          "net_elec_kwh": 0.06895724955185921
+        },
+        "cc_split_lane": {
+          "co2_kg": 8.166440895447973e-07,
+          "nox_g": 1.5367389920057556e-06,
+          "pm10_g": 6.526187244788148e-07,
+          "co_g": 5.708465872125979e-07,
+          "net_elec_kwh": 9.394208752454542e-06
+        },
+        "cc_zone_max": 1.6990293984708538e-07
+      },
+      {
+        "cid": "berlin_sat_c03",
+        "arm": "no_eco",
+        "seed": 1002,
+        "fw_ok": false,
+        "cc_ok": false,
+        "cc_co2_err": 1.7575648200886494e-07,
+        "cc_split_self": {
+          "co2_kg": 0.0012091128459713974,
+          "nox_g": 0.0004872796818923251,
+          "pm10_g": 0.003935401308184036,
+          "co_g": 0.001213484650340534,
+          "net_elec_kwh": 0.18485655063508913
+        },
+        "cc_split_lane": {
+          "co2_kg": 1.5525086382760034e-07,
+          "nox_g": 6.096109914972091e-08,
+          "pm10_g": 2.743837006306583e-07,
+          "co_g": 1.3777918429947558e-07,
+          "net_elec_kwh": 2.834419440932611e-05
+        },
+        "cc_zone_max": 1.3861105840131333e-07
+      },
+      {
+        "cid": "berlin_sat_c03",
+        "arm": "no_eco",
+        "seed": 1003,
+        "fw_ok": false,
+        "cc_ok": false,
+        "cc_co2_err": 2.9228525005432595e-07,
+        "cc_split_self": {
+          "co2_kg": 5.751275888374817e-06,
+          "nox_g": 7.98550667020694e-06,
+          "pm10_g": 0.0014896782163668113,
+          "co_g": 9.9637313826106e-06,
+          "net_elec_kwh": 0.21478714004477512
+        },
+        "cc_split_lane": {
+          "co2_kg": 1.4856672120986239e-08,
+          "nox_g": 1.0557232903961872e-08,
+          "pm10_g": 1.0981566689388672e-07,
+          "co_g": 1.251732223492151e-08,
+          "net_elec_kwh": 4.043848030285961e-05
+        },
+        "cc_zone_max": 1.5679311864750176e-07
+      },
+      {
+        "cid": "berlin_sat_c03",
+        "arm": "no_eco",
+        "seed": 1004,
+        "fw_ok": false,
+        "cc_ok": false,
+        "cc_co2_err": 2.462714490312472e-07,
+        "cc_split_self": {
+          "co2_kg": 0.0015544435762971257,
+          "nox_g": 0.0006032540108265284,
+          "pm10_g": 0.004555102884486857,
+          "co_g": 0.0005158985424685547,
+          "net_elec_kwh": 0.039219673819279315
+        },
+        "cc_split_lane": {
+          "co2_kg": 1.7286421407558288e-07,
+          "nox_g": 5.880294823458806e-08,
+          "pm10_g": 3.0136658428693945e-07,
+          "co_g": 6.75309541327109e-08,
+          "net_elec_kwh": 7.923536267925222e-06
+        },
+        "cc_zone_max": 5.164695317153244e-07
+      },
+      {
+        "cid": "berlin_sat_c03",
+        "arm": "no_eco",
+        "seed": 1005,
+        "fw_ok": false,
+        "cc_ok": false,
+        "cc_co2_err": 1.7267127576932418e-07,
+        "cc_split_self": {
+          "co2_kg": 0.0028540673633765776,
+          "nox_g": 0.0006099234193934086,
+          "pm10_g": 0.004989940121838341,
+          "co_g": 0.0017027692408021265,
+          "net_elec_kwh": 0.2858541079780218
+        },
+        "cc_split_lane": {
+          "co2_kg": 3.244729534924827e-07,
+          "nox_g": 6.275344329198177e-08,
+          "pm10_g": 3.2990770881409233e-07,
+          "co_g": 1.8512303030764646e-07,
+          "net_elec_kwh": 4.644552241236089e-05
+        },
+        "cc_zone_max": 2.1065188821778727e-07
+      },
+      {
+        "cid": "berlin_sat_c03",
+        "arm": "grg_v8",
+        "seed": 1001,
+        "fw_ok": false,
+        "cc_ok": false,
+        "cc_co2_err": 1.9280697778112921e-07,
+        "cc_split_self": {
+          "co2_kg": 0.0003893442187431979,
+          "nox_g": 9.92304556778019e-05,
+          "pm10_g": 0.001051400428861599,
+          "co_g": 0.0016932588301076564,
+          "net_elec_kwh": 0.005694470954956432
+        },
+        "cc_split_lane": {
+          "co2_kg": 1.6998585483409878e-08,
+          "nox_g": 1.501678520514207e-08,
+          "pm10_g": 8.435357024818297e-08,
+          "co_g": 1.517485626865552e-08,
+          "net_elec_kwh": 8.254088070849343e-07
+        },
+        "cc_zone_max": 1.5921465034824705e-07
+      },
+      {
+        "cid": "berlin_sat_c03",
+        "arm": "grg_v8",
+        "seed": 1002,
+        "fw_ok": false,
+        "cc_ok": false,
+        "cc_co2_err": 1.5782029485531047e-07,
+        "cc_split_self": {
+          "co2_kg": 0.002662113515495279,
+          "nox_g": 0.0009997252812770743,
+          "pm10_g": 0.00715101879757279,
+          "co_g": 0.0015529454735855454,
+          "net_elec_kwh": 0.3108906732841809
+        },
+        "cc_split_lane": {
+          "co2_kg": 2.928082402688279e-07,
+          "nox_g": 9.594291672824967e-08,
+          "pm10_g": 4.754678151775719e-07,
+          "co_g": 1.7346999709270706e-07,
+          "net_elec_kwh": 5.770879277680389e-05
+        },
+        "cc_zone_max": 1.4941106500008561e-07
+      },
+      {
+        "cid": "berlin_sat_c03",
+        "arm": "grg_v8",
+        "seed": 1003,
+        "fw_ok": false,
+        "cc_ok": false,
+        "cc_co2_err": 2.575278471011295e-07,
+        "cc_split_self": {
+          "co2_kg": 0.0022447924132591927,
+          "nox_g": 0.0005122560700499074,
+          "pm10_g": 0.003190172126848441,
+          "co_g": 0.00041567301191774324,
+          "net_elec_kwh": 0.00043669556682771337
+        },
+        "cc_split_lane": {
+          "co2_kg": 2.7343735293801294e-07,
+          "nox_g": 6.27504905057524e-08,
+          "pm10_g": 2.329683058158326e-07,
+          "co_g": 6.327164637553494e-08,
+          "net_elec_kwh": 1.0077721578584836e-07
+        },
+        "cc_zone_max": 1.499358056101076e-07
+      },
+      {
+        "cid": "berlin_sat_c03",
+        "arm": "grg_v8",
+        "seed": 1004,
+        "fw_ok": false,
+        "cc_ok": false,
+        "cc_co2_err": 1.7427585560277368e-07,
+        "cc_split_self": {
+          "co2_kg": 0.001279574701408804,
+          "nox_g": 0.0003829655737208521,
+          "pm10_g": 0.00419617755499305,
+          "co_g": 0.0004093556889782365,
+          "net_elec_kwh": 0.31853816292872544
+        },
+        "cc_split_lane": {
+          "co2_kg": 1.6494177352570024e-07,
+          "nox_g": 5.5354769244250994e-08,
+          "pm10_g": 2.9337162348099284e-07,
+          "co_g": 4.632120900116827e-08,
+          "net_elec_kwh": 4.172532504259229e-05
+        },
+        "cc_zone_max": 1.8175464827001816e-07
+      },
+      {
+        "cid": "berlin_sat_c03",
+        "arm": "grg_v8",
+        "seed": 1005,
+        "fw_ok": false,
+        "cc_ok": false,
+        "cc_co2_err": 3.317698927638936e-07,
+        "cc_split_self": {
+          "co2_kg": 0.004119930246408352,
+          "nox_g": 0.00434191102304793,
+          "pm10_g": 0.003368652500854314,
+          "co_g": 0.005022889391590233,
+          "net_elec_kwh": 4.583180963548023e-11
+        },
+        "cc_split_lane": {
+          "co2_kg": 4.793638975515535e-07,
+          "nox_g": 4.0245010660203435e-07,
+          "pm10_g": 2.353816525191194e-07,
+          "co_g": 5.526799339951467e-07,
+          "net_elec_kwh": 4.57163371804697e-14
+        },
+        "cc_zone_max": 1.8282457172052059e-07
+      },
+      {
+        "cid": "berlin_sat_c03",
+        "arm": "pure_red_v8",
+        "seed": 1001,
+        "fw_ok": false,
+        "cc_ok": false,
+        "cc_co2_err": 1.5606565939057872e-07,
+        "cc_split_self": {
+          "co2_kg": 0.0021909239570472626,
+          "nox_g": 0.0022026567976664883,
+          "pm10_g": 0.004933526242668576,
+          "co_g": 0.0017493200266699188,
+          "net_elec_kwh": 0.08785314916461974
+        },
+        "cc_split_lane": {
+          "co2_kg": 2.5545045081232156e-07,
+          "nox_g": 2.138582199404933e-07,
+          "pm10_g": 3.393256596210545e-07,
+          "co_g": 2.0038409652455205e-07,
+          "net_elec_kwh": 1.5050343854775314e-05
+        },
+        "cc_zone_max": 1.49113828171264e-07
+      },
+      {
+        "cid": "berlin_sat_c03",
+        "arm": "pure_red_v8",
+        "seed": 1003,
+        "fw_ok": false,
+        "cc_ok": false,
+        "cc_co2_err": 1.6420238552424264e-07,
+        "cc_split_self": {
+          "co2_kg": 6.247329406485291e-05,
+          "nox_g": 4.263935736701253e-05,
+          "pm10_g": 0.0025100489143363046,
+          "co_g": 1.7511376463768395e-05,
+          "net_elec_kwh": 0.20004973392219116
+        },
+        "cc_split_lane": {
+          "co2_kg": 2.1909590930045757e-08,
+          "nox_g": 1.6138767161205807e-08,
+          "pm10_g": 1.8072647139802596e-07,
+          "co_g": 1.3677653042027375e-08,
+          "net_elec_kwh": 3.703418784062118e-05
+        },
+        "cc_zone_max": 1.4562979698905948e-07
+      },
+      {
+        "cid": "berlin_sat_c03",
+        "arm": "pure_red_v8",
+        "seed": 1004,
+        "fw_ok": false,
+        "cc_ok": false,
+        "cc_co2_err": 2.1100465382534609e-07,
+        "cc_split_self": {
+          "co2_kg": 0.003405164565100453,
+          "nox_g": 0.0011903668973323226,
+          "pm10_g": 0.005677573840149414,
+          "co_g": 0.005465745367832958,
+          "net_elec_kwh": 0.19666775519162083
+        },
+        "cc_split_lane": {
+          "co2_kg": 3.812583191343853e-07,
+          "nox_g": 1.148241263833324e-07,
+          "pm10_g": 3.794320549796395e-07,
+          "co_g": 5.933782139738043e-07,
+          "net_elec_kwh": 2.5958782407469e-05
+        },
+        "cc_zone_max": 1.916084908409348e-07
+      },
+      {
+        "cid": "berlin_sat_c03",
+        "arm": "pure_red_v8",
+        "seed": 1005,
+        "fw_ok": false,
+        "cc_ok": false,
+        "cc_co2_err": 3.9861117702016513e-07,
+        "cc_split_self": {
+          "co2_kg": 0.003483582439186659,
+          "nox_g": 0.0013219980785924162,
+          "pm10_g": 0.00590229846588878,
+          "co_g": 0.0036910595910057535,
+          "net_elec_kwh": 0.36898056335196766
+        },
+        "cc_split_lane": {
+          "co2_kg": 4.05587880603434e-07,
+          "nox_g": 1.368051761595127e-07,
+          "pm10_g": 3.976363119094973e-07,
+          "co_g": 3.94777128484304e-07,
+          "net_elec_kwh": 4.414304162435225e-05
+        },
+        "cc_zone_max": 2.5969300384410614e-07
+      },
+      {
+        "cid": "berlin_sat_c04",
+        "arm": "no_eco",
+        "seed": 1001,
+        "fw_ok": false,
+        "cc_ok": false,
+        "cc_co2_err": 1.3908047874755606e-07,
+        "cc_split_self": {
+          "co2_kg": 0.012713805614419661,
+          "nox_g": 0.01163916222176425,
+          "pm10_g": 0.03981675517849805,
+          "co_g": 0.045175965456244825,
+          "net_elec_kwh": 0.00017554378178659657
+        },
+        "cc_split_lane": {
+          "co2_kg": 8.518265644429085e-07,
+          "nox_g": 6.054899114378318e-07,
+          "pm10_g": 1.0735553841252386e-06,
+          "co_g": 1.3328127542551315e-06,
+          "net_elec_kwh": 9.537564309937286e-08
+        },
+        "cc_zone_max": 6.697697127012123e-07
+      },
+      {
+        "cid": "berlin_sat_c04",
+        "arm": "no_eco",
+        "seed": 1002,
+        "fw_ok": false,
+        "cc_ok": false,
+        "cc_co2_err": 4.591546081496829e-07,
+        "cc_split_self": {
+          "co2_kg": 0.007343246488363068,
+          "nox_g": 0.00782750321416103,
+          "pm10_g": 0.02989728984320441,
+          "co_g": 0.01830208535976867,
+          "net_elec_kwh": 0.05101680980930932
+        },
+        "cc_split_lane": {
+          "co2_kg": 5.690283283379771e-07,
+          "nox_g": 4.31670181521893e-07,
+          "pm10_g": 8.454873304610362e-07,
+          "co_g": 5.648077588716927e-07,
+          "net_elec_kwh": 3.708044213649761e-06
+        },
+        "cc_zone_max": 1.878361587399199e-06
+      },
+      {
+        "cid": "berlin_sat_c04",
+        "arm": "no_eco",
+        "seed": 1003,
+        "fw_ok": false,
+        "cc_ok": false,
+        "cc_co2_err": 1.4800578486343356e-07,
+        "cc_split_self": {
+          "co2_kg": 0.007845355648208468,
+          "nox_g": 0.008073977838745573,
+          "pm10_g": 0.02709703410851907,
+          "co_g": 0.024041975742112826,
+          "net_elec_kwh": 5.016943908795603e-05
+        },
+        "cc_split_lane": {
+          "co2_kg": 6.432426380999981e-07,
+          "nox_g": 4.6507373522124873e-07,
+          "pm10_g": 7.253918961986873e-07,
+          "co_g": 7.051015548262145e-07,
+          "net_elec_kwh": 4.8390681987514064e-08
+        },
+        "cc_zone_max": 3.7576754802401813e-07
+      },
+      {
+        "cid": "berlin_sat_c04",
+        "arm": "no_eco",
+        "seed": 1004,
+        "fw_ok": false,
+        "cc_ok": false,
+        "cc_co2_err": 3.758860936419557e-07,
+        "cc_split_self": {
+          "co2_kg": 0.007376166841415779,
+          "nox_g": 0.021352928807026515,
+          "pm10_g": 0.02846790608330892,
+          "co_g": 0.016895043601813958,
+          "net_elec_kwh": 0.00047469664509461725
+        },
+        "cc_split_lane": {
+          "co2_kg": 8.153542507431024e-07,
+          "nox_g": 2.8749181279618305e-06,
+          "pm10_g": 8.473214269404731e-07,
+          "co_g": 5.100895510262248e-07,
+          "net_elec_kwh": 9.892963685403906e-08
+        },
+        "cc_zone_max": 1.718473017926988e-06
+      },
+      {
+        "cid": "berlin_sat_c04",
+        "arm": "no_eco",
+        "seed": 1005,
+        "fw_ok": false,
+        "cc_ok": false,
+        "cc_co2_err": 1.5084852939028556e-07,
+        "cc_split_self": {
+          "co2_kg": 0.01083911735723707,
+          "nox_g": 0.008711328678217565,
+          "pm10_g": 0.030171876149715594,
+          "co_g": 0.050758069037954406,
+          "net_elec_kwh": 3.5339875086052925e-05
+        },
+        "cc_split_lane": {
+          "co2_kg": 8.536934851519151e-07,
+          "nox_g": 5.278770204329514e-07,
+          "pm10_g": 7.982618244483415e-07,
+          "co_g": 1.467967042288441e-06,
+          "net_elec_kwh": 9.922646250212006e-08
+        },
+        "cc_zone_max": 7.412543351699164e-07
+      },
+      {
+        "cid": "berlin_sat_c04",
+        "arm": "grg_v8",
+        "seed": 1001,
+        "fw_ok": false,
+        "cc_ok": false,
+        "cc_co2_err": 1.5649952864683794e-07,
+        "cc_split_self": {
+          "co2_kg": 0.005799514354812029,
+          "nox_g": 0.00221290359974915,
+          "pm10_g": 0.02246336747112125,
+          "co_g": 0.029703855446887126,
+          "net_elec_kwh": 0.014380099288816896
+        },
+        "cc_split_lane": {
+          "co2_kg": 5.222539988773691e-07,
+          "nox_g": 1.7479304548793738e-07,
+          "pm10_g": 6.138300892205056e-07,
+          "co_g": 9.101635648663108e-07,
+          "net_elec_kwh": 1.279114155265804e-06
+        },
+        "cc_zone_max": 5.870182799362557e-07
+      },
+      {
+        "cid": "berlin_sat_c04",
+        "arm": "grg_v8",
+        "seed": 1002,
+        "fw_ok": false,
+        "cc_ok": false,
+        "cc_co2_err": 7.435474728806462e-07,
+        "cc_split_self": {
+          "co2_kg": 0.019276566042766785,
+          "nox_g": 0.007669725516784917,
+          "pm10_g": 0.03342331820696187,
+          "co_g": 0.06987095515450904,
+          "net_elec_kwh": 0.0009794096271072855
+        },
+        "cc_split_lane": {
+          "co2_kg": 1.3858536382476003e-06,
+          "nox_g": 3.939982457820464e-07,
+          "pm10_g": 9.434641779433311e-07,
+          "co_g": 2.366951540474503e-06,
+          "net_elec_kwh": 4.2825974996637714e-08
+        },
+        "cc_zone_max": 1.0196404421131214e-06
+      },
+      {
+        "cid": "berlin_sat_c04",
+        "arm": "grg_v8",
+        "seed": 1003,
+        "fw_ok": false,
+        "cc_ok": false,
+        "cc_co2_err": 9.701263894773683e-08,
+        "cc_split_self": {
+          "co2_kg": 0.008173963685649507,
+          "nox_g": 0.004078442889999948,
+          "pm10_g": 0.022845278245349564,
+          "co_g": 0.042943700852483814,
+          "net_elec_kwh": 2.127392117713614e-09
+        },
+        "cc_split_lane": {
+          "co2_kg": 4.1637881520627546e-07,
+          "nox_g": 1.6483667690341522e-07,
+          "pm10_g": 7.1753843451962e-07,
+          "co_g": 1.4893047570429809e-06,
+          "net_elec_kwh": 1.0818506610362935e-10
+        },
+        "cc_zone_max": 7.431112952525349e-07
+      },
+      {
+        "cid": "berlin_sat_c04",
+        "arm": "grg_v8",
+        "seed": 1004,
+        "fw_ok": false,
+        "cc_ok": false,
+        "cc_co2_err": 1.6859830950287266e-07,
+        "cc_split_self": {
+          "co2_kg": 0.00598019185882793,
+          "nox_g": 0.0019176439929533338,
+          "pm10_g": 0.01992182684008831,
+          "co_g": 0.032100247421564934,
+          "net_elec_kwh": 0.002122263776830888
+        },
+        "cc_split_lane": {
+          "co2_kg": 5.31904636305384e-07,
+          "nox_g": 1.4664160996027618e-07,
+          "pm10_g": 5.746898548035191e-07,
+          "co_g": 9.88339912009637e-07,
+          "net_elec_kwh": 6.406257749043956e-08
+        },
+        "cc_zone_max": 4.98719572444261e-07
+      },
+      {
+        "cid": "berlin_sat_c04",
+        "arm": "grg_v8",
+        "seed": 1005,
+        "fw_ok": false,
+        "cc_ok": false,
+        "cc_co2_err": 6.341583194418986e-06,
+        "cc_split_self": {
+          "co2_kg": 0.24346032283241015,
+          "nox_g": 0.030992274334064457,
+          "pm10_g": 0.00908275415858624,
+          "co_g": 0.029003357861941817,
+          "net_elec_kwh": 0.00016079807642855484
+        },
+        "cc_split_lane": {
+          "co2_kg": 6.558041058631721e-06,
+          "nox_g": 1.8280714318959401e-06,
+          "pm10_g": 6.027802612066155e-07,
+          "co_g": 3.674486803655725e-07,
+          "net_elec_kwh": 4.528760055125913e-08
+        },
+        "cc_zone_max": 6.23175714524685e-06
+      },
+      {
+        "cid": "berlin_sat_c04",
+        "arm": "pure_red_v8",
+        "seed": 1001,
+        "fw_ok": false,
+        "cc_ok": false,
+        "cc_co2_err": 1.1832129740441322e-07,
+        "cc_split_self": {
+          "co2_kg": 0.005054076420118697,
+          "nox_g": 0.010128568402100782,
+          "pm10_g": 0.019048376526702375,
+          "co_g": 0.013749502929449294,
+          "net_elec_kwh": 1.1596710221509598e-05
+        },
+        "cc_split_lane": {
+          "co2_kg": 3.4916687663357434e-07,
+          "nox_g": 5.532495437468588e-07,
+          "pm10_g": 5.140257625784294e-07,
+          "co_g": 4.105307971289981e-07,
+          "net_elec_kwh": 3.5248548201496845e-08
+        },
+        "cc_zone_max": 2.9345258176342017e-07
+      },
+      {
+        "cid": "berlin_sat_c04",
+        "arm": "pure_red_v8",
+        "seed": 1002,
+        "fw_ok": false,
+        "cc_ok": false,
+        "cc_co2_err": 1.4366756354660539e-07,
+        "cc_split_self": {
+          "co2_kg": 0.008862687398573401,
+          "nox_g": 0.01327776646409201,
+          "pm10_g": 0.03397101455338289,
+          "co_g": 0.017751925050975382,
+          "net_elec_kwh": 0.0021605277021333642
+        },
+        "cc_split_lane": {
+          "co2_kg": 7.121364042485883e-07,
+          "nox_g": 6.740952537215237e-07,
+          "pm10_g": 8.631694739864173e-07,
+          "co_g": 6.337544786939313e-07,
+          "net_elec_kwh": 5.424015064449478e-08
+        },
+        "cc_zone_max": 4.31523938433944e-07
+      },
+      {
+        "cid": "berlin_sat_c04",
+        "arm": "pure_red_v8",
+        "seed": 1003,
+        "fw_ok": false,
+        "cc_ok": false,
+        "cc_co2_err": 1.6222469993232732e-07,
+        "cc_split_self": {
+          "co2_kg": 0.00821269048288493,
+          "nox_g": 0.012346590369921594,
+          "pm10_g": 0.036776124653383764,
+          "co_g": 0.020142159483533765,
+          "net_elec_kwh": 0.0015651352210065406
+        },
+        "cc_split_lane": {
+          "co2_kg": 7.03542084456253e-07,
+          "nox_g": 7.587838359198598e-07,
+          "pm10_g": 1.0401210657637684e-06,
+          "co_g": 5.989948507054458e-07,
+          "net_elec_kwh": 1.1783029391471094e-07
+        },
+        "cc_zone_max": 5.158293939955268e-07
+      },
+      {
+        "cid": "berlin_sat_c04",
+        "arm": "pure_red_v8",
+        "seed": 1004,
+        "fw_ok": false,
+        "cc_ok": false,
+        "cc_co2_err": 1.8685099027901774e-07,
+        "cc_split_self": {
+          "co2_kg": 0.008305169127106018,
+          "nox_g": 0.007583655856625305,
+          "pm10_g": 0.027716757366379872,
+          "co_g": 0.019023010795074746,
+          "net_elec_kwh": 0.0009665349552999713
+        },
+        "cc_split_lane": {
+          "co2_kg": 7.383298939562713e-07,
+          "nox_g": 8.624032096310924e-07,
+          "pm10_g": 1.0308254657463223e-06,
+          "co_g": 6.339817999039533e-07,
+          "net_elec_kwh": 7.970761227631376e-08
+        },
+        "cc_zone_max": 3.8868435752994657e-07
+      },
+      {
+        "cid": "berlin_sat_c04",
+        "arm": "pure_red_v8",
+        "seed": 1005,
+        "fw_ok": false,
+        "cc_ok": false,
+        "cc_co2_err": 2.909857550581886e-07,
+        "cc_split_self": {
+          "co2_kg": 0.005289849447726414,
+          "nox_g": 0.0031661483956253885,
+          "pm10_g": 0.02148993335330942,
+          "co_g": 0.022375199865858463,
+          "net_elec_kwh": 0.00014581347471089772
+        },
+        "cc_split_lane": {
+          "co2_kg": 4.471048784536564e-07,
+          "nox_g": 2.1321374942903908e-07,
+          "pm10_g": 6.387464577131127e-07,
+          "co_g": 6.757736939148997e-07,
+          "net_elec_kwh": 9.735860039658813e-08
+        },
+        "cc_zone_max": 3.37864724727414e-07
+      }
+    ],
+    "invalid_nonzero": 0,
+    "missing_arr_nonzero": 0,
+    "unres_trans_nonzero": 0,
+    "collisions_by_arm": {
+      "no_eco": 0,
+      "grg_v8": 0,
+      "pure_red_v8": 0
+    },
+    "teleports_by_arm": {
+      "no_eco": 0,
+      "grg_v8": 0,
+      "pure_red_v8": 0
+    },
+    "per_corridor": {
+      "berlin_mitte_c01": {
+        "base_cat_co2_mean": 1513.92,
+        "base_cdr_mean": 0.9658,
+        "grg_cdr_mean": 1.0,
+        "pr_cdr_mean": 0.9789,
+        "grg_dcat_mean": -447.42,
+        "grg_dcat_max": 1.38,
+        "pr_dcat_mean": -139.27,
+        "pr_dcat_max": 1332.6,
+        "grg_dsys_mean": -602.7,
+        "pr_dsys_mean": -245.38,
+        "grg_minus_pr_cat_mean": -308.14,
+        "grg_adv_rate": 0.1068,
+        "pr_adv_rate": 0.1974,
+        "grg_tt_ratio": 0.7414,
+        "pr_tt_ratio": 0.8983
+      },
+      "berlin_mitte_c02": {
+        "base_cat_co2_mean": 1555.24,
+        "base_cdr_mean": 1.0,
+        "grg_cdr_mean": 1.0,
+        "pr_cdr_mean": 1.0,
+        "grg_dcat_mean": -4.61,
+        "grg_dcat_max": 3.72,
+        "pr_dcat_mean": -5.39,
+        "pr_dcat_max": -3.9,
+        "grg_dsys_mean": -4.62,
+        "pr_dsys_mean": -6.09,
+        "grg_minus_pr_cat_mean": 0.78,
+        "grg_adv_rate": 0.1863,
+        "pr_adv_rate": 0.2088,
+        "grg_tt_ratio": 0.9993,
+        "pr_tt_ratio": 0.9995
+      },
+      "berlin_mitte_c03": {
+        "base_cat_co2_mean": 1549.02,
+        "base_cdr_mean": 1.0,
+        "grg_cdr_mean": 1.0,
+        "pr_cdr_mean": 1.0,
+        "grg_dcat_mean": -2.83,
+        "grg_dcat_max": 3.31,
+        "pr_dcat_mean": -8.45,
+        "pr_dcat_max": -5.39,
+        "grg_dsys_mean": 4.22,
+        "pr_dsys_mean": -4.15,
+        "grg_minus_pr_cat_mean": 5.61,
+        "grg_adv_rate": 0.2084,
+        "pr_adv_rate": 0.2482,
+        "grg_tt_ratio": 1.0012,
+        "pr_tt_ratio": 0.9996
+      },
+      "berlin_mitte_c04": {
+        "base_cat_co2_mean": 879.76,
+        "base_cdr_mean": 1.0,
+        "grg_cdr_mean": 1.0,
+        "pr_cdr_mean": 1.0,
+        "grg_dcat_mean": -3.63,
+        "grg_dcat_max": -0.74,
+        "pr_dcat_mean": -3.08,
+        "pr_dcat_max": -0.0,
+        "grg_dsys_mean": -4.52,
+        "pr_dsys_mean": -5.69,
+        "grg_minus_pr_cat_mean": -0.55,
+        "grg_adv_rate": 0.2869,
+        "pr_adv_rate": 0.2953,
+        "grg_tt_ratio": 0.9992,
+        "pr_tt_ratio": 0.9985
+      },
+      "berlin_mitte_c05": {
+        "base_cat_co2_mean": 953.62,
+        "base_cdr_mean": 1.0,
+        "grg_cdr_mean": 1.0,
+        "pr_cdr_mean": 1.0,
+        "grg_dcat_mean": -0.67,
+        "grg_dcat_max": 8.76,
+        "pr_dcat_mean": -2.84,
+        "pr_dcat_max": 5.11,
+        "grg_dsys_mean": -0.47,
+        "pr_dsys_mean": 0.14,
+        "grg_minus_pr_cat_mean": 2.17,
+        "grg_adv_rate": 0.268,
+        "pr_adv_rate": 0.3014,
+        "grg_tt_ratio": 1.0002,
+        "pr_tt_ratio": 1.0005
+      },
+      "berlin_mitte_c06": {
+        "base_cat_co2_mean": 657.49,
+        "base_cdr_mean": 1.0,
+        "grg_cdr_mean": 1.0,
+        "pr_cdr_mean": 1.0,
+        "grg_dcat_mean": -5.0,
+        "grg_dcat_max": -4.32,
+        "pr_dcat_mean": -7.96,
+        "pr_dcat_max": -6.85,
+        "grg_dsys_mean": -5.75,
+        "pr_dsys_mean": -9.51,
+        "grg_minus_pr_cat_mean": 2.96,
+        "grg_adv_rate": 0.2032,
+        "pr_adv_rate": 0.2792,
+        "grg_tt_ratio": 0.9988,
+        "pr_tt_ratio": 0.9981
+      },
+      "berlin_mitte_c07": {
+        "base_cat_co2_mean": 1378.43,
+        "base_cdr_mean": 1.0,
+        "grg_cdr_mean": 1.0,
+        "pr_cdr_mean": 1.0,
+        "grg_dcat_mean": -2.76,
+        "grg_dcat_max": 2.34,
+        "pr_dcat_mean": -4.6,
+        "pr_dcat_max": 0.09,
+        "grg_dsys_mean": -2.55,
+        "pr_dsys_mean": -4.25,
+        "grg_minus_pr_cat_mean": 1.83,
+        "grg_adv_rate": 0.1883,
+        "pr_adv_rate": 0.2626,
+        "grg_tt_ratio": 0.9996,
+        "pr_tt_ratio": 0.9995
+      },
+      "berlin_sat_c01": {
+        "base_cat_co2_mean": 2195.05,
+        "base_cdr_mean": 1.0,
+        "grg_cdr_mean": 1.0,
+        "pr_cdr_mean": 1.0,
+        "grg_dcat_mean": -5.35,
+        "grg_dcat_max": 1.34,
+        "pr_dcat_mean": -14.98,
+        "pr_dcat_max": -7.24,
+        "grg_dsys_mean": -7.15,
+        "pr_dsys_mean": -15.91,
+        "grg_minus_pr_cat_mean": 9.63,
+        "grg_adv_rate": 0.116,
+        "pr_adv_rate": 0.1862,
+        "grg_tt_ratio": 1.0007,
+        "pr_tt_ratio": 0.9999
+      },
+      "berlin_sat_c02": {
+        "base_cat_co2_mean": 2465.49,
+        "base_cdr_mean": 1.0,
+        "grg_cdr_mean": 0.9938,
+        "pr_cdr_mean": 0.9943,
+        "grg_dcat_mean": 237.63,
+        "grg_dcat_max": 1233.01,
+        "pr_dcat_mean": 251.32,
+        "pr_dcat_max": 1290.19,
+        "grg_dsys_mean": 448.26,
+        "pr_dsys_mean": 415.03,
+        "grg_minus_pr_cat_mean": -13.69,
+        "grg_adv_rate": 0.12,
+        "pr_adv_rate": 0.1992,
+        "grg_tt_ratio": 1.0582,
+        "pr_tt_ratio": 1.0548
+      },
+      "berlin_sat_c03": {
+        "base_cat_co2_mean": 1351.38,
+        "base_cdr_mean": 0.9976,
+        "grg_cdr_mean": 0.9981,
+        "pr_cdr_mean": 0.9963,
+        "grg_dcat_mean": -29.33,
+        "grg_dcat_max": 7.81,
+        "pr_dcat_mean": -29.1,
+        "pr_dcat_max": 19.92,
+        "grg_dsys_mean": -43.7,
+        "pr_dsys_mean": 89.61,
+        "grg_minus_pr_cat_mean": -0.23,
+        "grg_adv_rate": 0.2136,
+        "pr_adv_rate": 0.2744,
+        "grg_tt_ratio": 0.9942,
+        "pr_tt_ratio": 1.014
+      },
+      "berlin_sat_c04": {
+        "base_cat_co2_mean": 3450.86,
+        "base_cdr_mean": 0.9682,
+        "grg_cdr_mean": 0.9345,
+        "pr_cdr_mean": 0.9465,
+        "grg_dcat_mean": 876.35,
+        "grg_dcat_max": 3794.22,
+        "pr_dcat_mean": 1326.96,
+        "pr_dcat_max": 4006.11,
+        "grg_dsys_mean": 2324.34,
+        "pr_dsys_mean": 1136.76,
+        "grg_minus_pr_cat_mean": -450.61,
+        "grg_adv_rate": 0.1133,
+        "pr_adv_rate": 0.1499,
+        "grg_tt_ratio": 1.2542,
+        "pr_tt_ratio": 1.1286
+      },
+      "berlin_sat_c05": {
+        "base_cat_co2_mean": 1920.67,
+        "base_cdr_mean": 1.0,
+        "grg_cdr_mean": 1.0,
+        "pr_cdr_mean": 1.0,
+        "grg_dcat_mean": -3.69,
+        "grg_dcat_max": 3.08,
+        "pr_dcat_mean": -9.83,
+        "pr_dcat_max": -3.88,
+        "grg_dsys_mean": -3.68,
+        "pr_dsys_mean": -9.37,
+        "grg_minus_pr_cat_mean": 6.13,
+        "grg_adv_rate": 0.1595,
+        "pr_adv_rate": 0.2233,
+        "grg_tt_ratio": 0.9997,
+        "pr_tt_ratio": 0.9987
+      },
+      "berlin_sat_c06": {
+        "base_cat_co2_mean": 1667.89,
+        "base_cdr_mean": 0.9916,
+        "grg_cdr_mean": 0.9938,
+        "pr_cdr_mean": 1.0,
+        "grg_dcat_mean": -83.08,
+        "grg_dcat_max": 212.98,
+        "pr_dcat_mean": -126.52,
+        "pr_dcat_max": 0.74,
+        "grg_dsys_mean": -87.88,
+        "pr_dsys_mean": -220.84,
+        "grg_minus_pr_cat_mean": 43.44,
+        "grg_adv_rate": 0.1062,
+        "pr_adv_rate": 0.1756,
+        "grg_tt_ratio": 0.9633,
+        "pr_tt_ratio": 0.9083
+      }
+    },
+    "headline_13_corridors": {
+      "grg_eq_mean_dcat_kg": 40.43,
+      "grg_eq_median_dcat_kg": -3.69,
+      "grg_worst_pair_dcat_kg": 3794.22,
+      "grg_wins_corridors_vs_base": 11,
+      "pr_eq_mean_dcat_kg": 94.33,
+      "pr_eq_median_dcat_kg": -7.96,
+      "pr_worst_pair_dcat_kg": 4006.11,
+      "pr_wins_corridors_vs_base": 11,
+      "grg_minus_pr_eq_mean_dcat_kg": -53.9,
+      "grg_minus_pr_eq_median_dcat_kg": 1.83,
+      "grg_wins_corridors_vs_pr": 5,
+      "phase1b_manifest_lines": 975
+    }
+  }
+}
