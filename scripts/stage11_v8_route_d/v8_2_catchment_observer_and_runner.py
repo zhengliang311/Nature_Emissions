@@ -333,6 +333,7 @@ def _lane_distances(net, previous, current, dt, hint_lane=None):
     # SUMO records longitudinal movement in laneData before changing lanes.
     if net["lane_edges"][start] == end_edge:
         return [(start, max(0., current.pos - previous.pos))]
+    hints = (hint_lane,) if isinstance(hint_lane, str) else tuple(h for h in (hint_lane or ()) if h)
     lengths = net["lane_lengths"]
     target = current.speed * dt
     remaining = max(0., lengths[start] - previous.pos)
@@ -348,11 +349,11 @@ def _lane_distances(net, previous, current, dt, hint_lane=None):
                     best = candidate
                 if lane == end and (exact is None or candidate < exact):
                     exact = candidate
-                if (lane == hint_lane or hint_lane in path) and (hinted is None or candidate < hinted):
+                if hints and (lane in hints or any(h in path for h in hints)) and (hinted is None or candidate < hinted):
                     hinted = candidate
             elif len(path) < 6 and lane not in path:
                 distance_to_exit = distance + lengths[lane]
-                if (best is None or (hint_lane and not hinted)
+                if (best is None or (hints and not hinted)
                         or distance_to_exit + current.pos <= target + max(tolerance, best[0] + 1e-6)):
                     queue.append((path + (lane,), distance_to_exit))
     if best is None:
@@ -1311,13 +1312,15 @@ class LiveLedger:
         # SUMO duration is arrival - departure, or cutoff - departure if still running.
         vehicle_seconds = (len(speeds) + parked) * self.dt
         self.previous = vehicles
-        # Snapshot the next longitudinal connection after this tick's lane changes.
+        # Snapshot the next longitudinal connection (external to_lane and internal via_lane) after lane changes.
         self.planned_next_lane.clear()
         for vid, v in vehicles.items():
             if self.net["lane_lengths"][v.lane] - v.pos <= max(v.allowed, v.speed) * self.dt + 10.:
                 links = api.getNextLinks(vid)
                 if links:
-                    self.planned_next_lane[vid] = links[0][0]
+                    to_lane = links[0][0]
+                    via_lane = links[0][4] if len(links[0]) > 4 else ""
+                    self.planned_next_lane[vid] = (to_lane, via_lane) if via_lane else (to_lane,)
         if names:
             waiting = len(sim.getPendingVehicles())
             for name in names:
