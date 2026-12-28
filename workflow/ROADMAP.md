@@ -4,8 +4,8 @@
 
 - **Repository & Active Branches**:
   - Public/Remote GitHub URL: `https://github.com/zhengliang311/Nature_Emissions`
-  - Clean GitHub publish branch: `main` (verified pushed SHA recorded immediately below after push)
-  - Local full-history branch: `master` (HEAD prior to V8 init: `11a2fbbf0afbd05ba5b36fcae042f1ca63d8faeb`; never rewrite `master` history; large `162.6 MB` `04_simulation_assets/sumo/berlin_mitte_best/berlin.net.xml` excluded only from GitHub `main` with source pointer)
+  - Clean GitHub publish branch: `main` (verified pushed SHA: `18c35e180bcc834b56ed0f72caaad4a02997c603` at `https://github.com/zhengliang311/Nature_Emissions/tree/main`)
+  - Local full-history branch: `master` (HEAD: `c2e79acf886e95a306f7715e6d3314497dc469a2`; never rewrite `master` history; large `162.6 MB` `04_simulation_assets/sumo/berlin_mitte_best/berlin.net.xml` excluded only from GitHub `main` with source pointer)
   - Compute topology: **ALL new HPC / Linux CPU compute dispatches MUST use Scheduleurm Slurm leases (`slurm_node001`–`slurm_node006`, zero direct SSH bypass, exclude `cpu1`/`cpu2`)**; archival/analysis on `311linux` (`scheduleurm-311linux`); never disturb running jobs from other projects.
 - **Original Conception & Genesis Docs**:
   - `V18.pdf` (2025-12-09): Linear-extrapolation fallacy, Capacity–Smoothness Trade-off ($\tau(S) = \tau_0 + f(S)$, $\Delta C \approx -\Delta\tau/\tau_0^2$), 3 regimes (low-leverage / metastable / bifurcation), spatial-temporal decoupling, MFD hysteresis & patient-zero forensics.
