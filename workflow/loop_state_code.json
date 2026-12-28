@@ -1,15 +1,85 @@
 {
   "schema_version": 4,
   "loop_id": "loop_53626cb183",
-  "state_version": 2,
+  "state_version": 4,
   "project_name": "Nature_Emissions",
   "wsl_project_root": "E:\\papers\\Nature_Emissions",
   "roadmap_md": "E:\\papers\\Nature_Emissions\\workflow\\ROADMAP.md",
   "status": "running",
-  "current_round": 1,
-  "rounds_since_human_ack": 0,
+  "current_round": 2,
+  "rounds_since_human_ack": 1,
   "open_issues": [],
-  "rounds": [],
+  "rounds": [
+    {
+      "round": 1,
+      "batch": "03_diagnosis/batch_001_v7_forensic_and_v8_ns_rebirth",
+      "verdict": "needs_major_revision",
+      "p0_count": 6,
+      "p1_count": 3,
+      "ledger_p0_count": 0,
+      "ledger_p1_count": 0,
+      "unresolved_prev_count": 0,
+      "resolved_ids": [],
+      "added_issues": [],
+      "new_issues_count": 0,
+      "new_direction_proposed": false,
+      "disagreement_status": "minor",
+      "goal_achieved": false,
+      "roadmap_updated": true,
+      "strategic_fork": true,
+      "commit_sha": "bf9bc2f6c2a3d8ea40973f8e464b67faf6678fd5",
+      "tests_verified": null,
+      "tier1_verdict": "needs_major_revision",
+      "tier2_verdict": "adopt_route_d",
+      "evidence_files": [
+        {
+          "path": "E:\\papers\\Nature_Emissions\\workflow\\03_diagnosis\\batch_001_v7_forensic_and_v8_ns_rebirth\\02_codex_audit.md",
+          "name": "02_codex_audit.md",
+          "size_bytes": 50994,
+          "sha256": "20541bf20d25761a55435894d66539da812e69af28ba9cedba4c7809994a7d25",
+          "sha256_asserted": false,
+          "in_active_batch": true,
+          "cross_batch_violation": false,
+          "verified": true
+        },
+        {
+          "path": "E:\\papers\\Nature_Emissions\\workflow\\03_diagnosis\\batch_001_v7_forensic_and_v8_ns_rebirth\\03_web_diagnosis.md",
+          "name": "03_web_diagnosis.md",
+          "size_bytes": 56918,
+          "sha256": "3639ef1c43ccd6f0be884213a8f6a41aa692bfb3ae9de44577f1c615815d5e5e",
+          "sha256_asserted": false,
+          "in_active_batch": true,
+          "cross_batch_violation": false,
+          "verified": true
+        },
+        {
+          "path": "E:\\papers\\Nature_Emissions\\workflow\\03_diagnosis\\batch_001_v7_forensic_and_v8_ns_rebirth\\04_triage_decision.md",
+          "name": "04_triage_decision.md",
+          "size_bytes": 9200,
+          "sha256": "543dc1313589130ff9bcf74e93c10e7a6cfa4db5d09a49c998857b2c66f9cc89",
+          "sha256_asserted": false,
+          "in_active_batch": true,
+          "cross_batch_violation": false,
+          "verified": true
+        },
+        {
+          "path": "E:\\papers\\Nature_Emissions\\02_execution_plan\\PAPER1_V8_NS_MASTER_PLAN_AND_SLURM_PIPELINE_20261228.md",
+          "name": "PAPER1_V8_NS_MASTER_PLAN_AND_SLURM_PIPELINE_20261228.md",
+          "size_bytes": 39018,
+          "sha256": "1e5facae9ace3c2eefc6f2a81b4e2485bb579bffc93927393772d3b95b171878",
+          "sha256_asserted": false,
+          "in_active_batch": false,
+          "cross_batch_violation": false,
+          "verified": true
+        }
+      ],
+      "summary": "",
+      "recorded_at": "2026-12-28T18:52:42+0800",
+      "review_kind": "auto",
+      "p0_escalation_stage": "normal",
+      "perf_detour_stage": "normal"
+    }
+  ],
   "loop_type": "code",
   "steps": {
     "triage_and_plan": {
@@ -107,8 +177,59 @@
     "roadmap_anchor": "workflow/ROADMAP.md",
     "note": "Antigravity (Gemini) drives breakthroughs & owns final decisions; GPT (Codex Tier-1 + ChatGPT 6.3 Astra Pro Tier-2) guards rigor against cheating, leakage, and shortcuts. Concrete P0 bugs/leaks/ledger mismatches MUST be fixed; overly conservative scope cuts may be overruled with written rationale. Every round cross-checks workflow/ROADMAP.md and may explicitly propose a ROADMAP_UPDATE if an initial framing proved too vague or flawed."
   },
-  "updated_at": "2026-12-28T16:38:53+0800",
+  "updated_at": "2026-12-28T18:55:36+0800",
   "last_seen_skill_name": "research-relay-workflow",
   "last_seen_skill_sha256": "33edf3fe7690f7455904b23df1b8d4949bf9ae8646151f25e3476419e10e511c",
-  "active_batch": "03_diagnosis/batch_001_v7_forensic_and_v8_ns_rebirth"
+  "active_batch": "03_diagnosis/batch_002_stage0b_open_data_and_stage1a_grg_rebuild",
+  "codex_reviews": [
+    {
+      "round": 1,
+      "reason": "milestone",
+      "status": "due"
+    }
+  ],
+  "last_stop_reasons": [
+    "strategic fork requires human decision"
+  ],
+  "p0_escalation": {
+    "triggered": false,
+    "stage": "normal",
+    "loop_type": "code",
+    "primary_coder": "neon_harness_codex_astra_ultra",
+    "max_carbon_p0_attempts": 0,
+    "max_astra_p0_attempts": 2,
+    "consecutive_p0_rounds": 1,
+    "failed_carbon_cycles": 0,
+    "astra_failed_cycles": 0,
+    "triggers": [],
+    "reasons": [],
+    "stuck_p0_ids": [],
+    "recommended_fixer": "codex_workspace_write",
+    "recommended_model": "gpt-6.3-astra",
+    "recommended_effort": "ultra",
+    "recommended_sandbox": "workspace-write",
+    "harness_owner": "Neon",
+    "escalate_to_web_or_human": false,
+    "trigger_strategic_fork": false,
+    "command": "python \"$env:USERPROFILE\\.aris\\relay-dir\\loop_controller.py\" run-codex \"E:\\papers\\Nature_Emissions\" --loop-type code --sandbox workspace-write --model gpt-6.3-astra --effort ultra --prompt-file \"<neon_astra_harness_prompt.md>\" -o \"<codex_astra_fix_report.md>\""
+  },
+  "perf_detour": {
+    "triggered": false,
+    "stage": "normal",
+    "loop_type": "code",
+    "threshold_seconds": 1200.0,
+    "warning_seconds": 600.0,
+    "bloat_ratio_threshold": 3.0,
+    "max_detour_attempts": 2,
+    "baseline_local_test_seconds": null,
+    "latest_local_test_seconds": null,
+    "latest_local_test_cmd": null,
+    "bloat_ratio": null,
+    "detour_attempts_used": 0,
+    "triggers": [],
+    "reasons": [],
+    "irreducible_waived": false,
+    "profile_command": null,
+    "resume_main_loop": true
+  }
 }

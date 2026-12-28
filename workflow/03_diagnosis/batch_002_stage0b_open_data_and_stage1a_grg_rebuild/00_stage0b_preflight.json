@@ -1,0 +1,117 @@
+{
+  "local": {
+    "sumo": "D:\\Sumo\\bin\\sumo.EXE",
+    "python": "D:\\miniconda3\\python.EXE",
+    "modules": {
+      "libsumo": true,
+      "traci": true,
+      "pytest": true,
+      "scipy": true,
+      "numpy": true,
+      "pandas": true,
+      "fastsim": false,
+      "matplotlib": true
+    }
+  },
+  "hamburg_frost": {
+    "things_count": {
+      "count": 19994,
+      "sample": [
+        {
+          "@iot.id": 1,
+          "name": "infrastructure health",
+          "description": "infrastructure health"
+        },
+        {
+          "@iot.id": 34,
+          "name": "193_4",
+          "description": "Connection of lanes subject to the individual signal heads"
+        },
+        {
+          "@iot.id": 35,
+          "name": "193_3",
+          "description": "Connection of lanes subject to the individual signal heads"
+        }
+      ]
+    },
+    "datastreams_sample": {
+      "count": 79706,
+      "sample": [
+        {
+          "name": "http health check",
+          "description": "Daten zum Zustand der HH iot Infrastruktur, HTTP Endpoint",
+          "phenomenonTime": "2026-12-28T10:54:05.543538Z/2026-12-28T10:54:05.543538Z"
+        },
+        {
+          "name": "mqtt health check",
+          "description": "Daten zum Zustand der HH iot Infrastruktur, MQTT Endpoint",
+          "phenomenonTime": "2026-12-28T10:54:05.543538Z/2026-12-28T10:54:05.543538Z"
+        },
+        {
+          "name": "Cycle second at 2032_8",
+          "description": "Current second in the traffic signal cycle",
+          "phenomenonTime": "2026-12-04T04:46:00Z/2026-12-28T10:57:00Z"
+        },
+        {
+          "name": "Primary signal heads at 193_11",
+          "description": "Datastream to broadcast the lane connection's signal value of a signal group",
+          "phenomenonTime": "2026-12-04T01:01:53Z/2026-12-28T10:56:42Z"
+        },
+        {
+          "name": "Signal program ID at 193_29",
+          "description": "A unique ID (name) of the current signal program of the traffic light. It is not the control program",
+          "phenomenonTime": "2026-12-04T04:01:11Z/2026-12-28T09:01:03Z"
+        },
+        {
+          "name": "Primary signal heads at 2032_2",
+          "description": "Datastream to broadcast the lane connection's signal value of a signal group",
+          "phenomenonTime": "2026-12-04T04:00:31Z/2026-12-28T10:57:09Z"
+        }
+      ]
+    },
+    "car_detector_ds": {
+      "count": 6400,
+      "sample": [
+        {
+          "@iot.id": 40,
+          "name": "Signal change request - car at 193_4_1",
+          "description": "Datastream to broadcast the lane connection's detector occupation level value"
+        },
+        {
+          "@iot.id": 47,
+          "name": "Signal change request - car at 193_1_1",
+          "description": "Datastream to broadcast the lane connection's detector occupation level value"
+        },
+        {
+          "@iot.id": 62,
+          "name": "Signal change request - car at 353_2_1",
+          "description": "Datastream to broadcast the lane connection's detector occupation level value",
+          "phenomenonTime": "2026-12-04T04:44:54Z/2026-12-28T10:57:21Z"
+        },
+        {
+          "@iot.id": 67,
+          "name": "Signal change request - car at 353_9_2",
+          "description": "Datastream to broadcast the lane connection's detector occupation level value"
+        },
+        {
+          "@iot.id": 69,
+          "name": "Signal change request - car at 353_10_1",
+          "description": "Datastream to broadcast the lane connection's detector occupation level value",
+          "phenomenonTime": "2026-12-04T07:24:19Z/2026-12-28T10:56:21Z"
+        },
+        {
+          "@iot.id": 98,
+          "name": "Signal change request - car at 353_17_1",
+          "description": "Datastream to broadcast the lane connection's detector occupation level value",
+          "phenomenonTime": "2026-12-04T04:45:54Z/2026-12-28T10:57:20Z"
+        }
+      ]
+    },
+    "obs_probe_error": "'@iot.id'"
+  },
+  "hpc": {
+    "error": "rc=1",
+    "stderr": "per_b_runtime_20261016/lib/python3.11/subprocess.py\", line 548, in run\n    with Popen(*popenargs, **kwargs) as process:\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/zhengliang01/scheduleurm_work/paper_b_runtime_20261016/lib/python3.11/subprocess.py\", line 1026, in __init__\n    self._execute_child(args, executable, preexec_fn, close_fds,\n  File \"/home/zhengliang01/scheduleurm_work/paper_b_runtime_20261016/lib/python3.11/subprocess.py\", line 1955, in _execute_child\n    raise child_exception_type(errno_num, err_msg, err_filename)\nFileNotFoundError: [Errno 2] No such file or directory: 'git'",
+    "stdout": ""
+  }
+}

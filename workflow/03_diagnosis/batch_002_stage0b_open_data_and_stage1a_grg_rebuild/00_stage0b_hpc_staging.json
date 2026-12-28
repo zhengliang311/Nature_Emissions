@@ -1,0 +1,22 @@
+{
+  "munich": {
+    "sha": "3504e14e43895a7f13c72b4d0a5461885c259607",
+    "total_mb": 24.4,
+    "sumocfgs": [
+      "munich_scenario.sumocfg"
+    ]
+  },
+  "bologna": {
+    "sha": "79d2e1837a9683617393c69aaf754c6bc812e3f8",
+    "n_files": 40,
+    "total_mb": 11.58,
+    "sumocfgs": [
+      "bologna\\acosta\\run.sumocfg",
+      "bologna\\acosta_persontrips\\run.sumocfg",
+      "bologna\\joined\\run.sumocfg",
+      "bologna\\pasubio\\run.sumocfg"
+    ]
+  },
+  "bundle_mb": 12.06,
+  "hpc_du": "12M\t/home/zhengliang01/scheduleurm_work/Nature_Emissions_stage7/04_simulation_assets/sumo_v8_prospective/bologna_dlr\n24M\t/home/zhengliang01/scheduleurm_work/Nature_Emissions_stage7/04_simulation_assets/sumo_v8_prospective/munich-sumo-scenario"
+}
