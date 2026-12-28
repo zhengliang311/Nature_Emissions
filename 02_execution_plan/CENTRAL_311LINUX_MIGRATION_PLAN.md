@@ -127,7 +127,7 @@ verified central copy exists. It should keep:
 Confirmed working 311linux entry point:
 
 ```text
-ssh -p 24856 zhengliang@<REDACTED_INTERNAL_SSH_HOST>
+ssh -p 24856 zhengliang@tf290q6n.zjz-service.cn
 ```
 
 Live check on 2026-07-01:
@@ -156,7 +156,7 @@ The old local SSH alias `server3112080` still points to the previous Windows
 entry:
 
 ```text
-HostName <REDACTED_INTERNAL_SSH_HOST>
+HostName tf290q6n.zjz-service.cn
 Port 22974
 User erzhu419
 ```
@@ -305,7 +305,7 @@ job output.
 
 ## Immediate Execution Sequence
 
-Connectivity is now confirmed through `zhengliang@<REDACTED_INTERNAL_SSH_HOST>`
+Connectivity is now confirmed through `zhengliang@tf290q6n.zjz-service.cn`
 on port `24856`. Execute:
 
 1. `prepare_311linux_project_root.sh` on 311linux.

@@ -1,0 +1,23 @@
+{
+  "hpc": {
+    "error": "rc=255 stderr=Connection to tf290q6n.zjz-service.cn closed by remote host.\nclient_loop: send disconnect: Unknown error"
+  },
+  "gpu1": {
+    "n_hourly": 0,
+    "n_nce": 0,
+    "nce_times": {},
+    "hourly": {}
+  },
+  "gpu2": {
+    "n_hourly": 0,
+    "n_nce": 0,
+    "nce_times": {},
+    "hourly": {}
+  },
+  "311linux": {
+    "n_hourly": 0,
+    "n_nce": 0,
+    "nce_times": {},
+    "hourly": {}
+  }
+}
