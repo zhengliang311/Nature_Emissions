@@ -1,0 +1,892 @@
+"""Stage 4 functional fixtures. Numerical experiments below are synthetic."""
+import ast
+import itertools
+import json
+import subprocess
+import sys
+from pathlib import Path
+
+import numpy as np
+import pytest
+from openpyxl import load_workbook
+from PIL import Image
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[3]))
+from scripts.stage11_v8_route_d import v8_8_stage4_sustainability_and_figures as s
+from scripts.stage11_v8_route_d.v8_1_controllers_and_qualification import V8_STRATEGIES
+
+FOCAL = "glidepath_ead_v8"
+ARMS = [FOCAL, "pure_red_v8", "grg_v8", "grg_h_v8"]
+SITES = ["s1", "s2", "v1", "v2"]
+OUTLIER = 8123.75
+
+
+def cli(name, **kwargs):
+    return s.main([name, *(part for k, v in kwargs.items() for part in ("--" + k.replace("_", "-"), str(v)))])
+
+
+def put(root, name, data):
+    path = root / name
+    if path.suffix == ".csv":
+        s.write_table(path, data)
+    else:
+        path.write_text(json.dumps(data), encoding="utf-8")
+    return path
+
+
+def exposure():
+    def units(values):
+        return dict(units=[dict(q90_over_q995=x) for x in values])
+    return dict(zurich=units([.6, .9, None]), berlin=units([.91, .92]),
+                paris=dict(arc_share=dict(ge_25_pct=.25), arc_median_occupancy_pct=dict(n=4),
+                           record_share=dict(ge_25_pct=.8)),
+                nyc=dict(units=[dict(q90_over_q995=.5 + i / 8, borough=b)
+                                for i, b in enumerate(s.BOROUGHS)]))
+
+
+def stage1():
+    corridors, seeds = [f"c{i}" for i in range(13)], list(range(5))
+    summary = dict(gate_verdict="FORK2_ELIGIBLE", focal_arm=FOCAL, arms=list(V8_STRATEGIES), corridors=corridors, seeds=seeds,
+                   n_runs=len(corridors)*len(seeds)*len(V8_STRATEGIES), pairwise={})
+    rows = []
+    for j, a in enumerate(V8_STRATEGIES):
+        changes = []
+        for i, seed in itertools.product(range(13), seeds):
+            delta = (i - 5)*j + seed if j else 0
+            if a == "queue_di_v7" and (i, seed) == (9, 3):
+                delta = OUTLIER
+            changes.append(delta)
+            row = dict(strategy=a, corridor_id=corridors[i], seed=seed, catchment_sha256=corridors[i],
+                       cohort_due_count=500, accounting_integrity_ok=True, completed_demand_ratio=1-j/500,
+                       total_travel_time_s=10000 + j, fixed_window_catchment_total_co2_kg=500+delta/2)
+            for key, mass in zip(("core", "catchment_ring", "catchment_total", "outside", "system_total"),
+                                 (200+delta/4, 400+.75*delta, 600+delta, 600-delta/50, 1200+.98*delta)):
+                row[f"complete_clearance_{key}_co2_kg"] = mass
+            rows.append(row)
+        if j:
+            summary["pairwise"][a] = dict(no_eco=dict(n_pairs=len(changes), max_paired_delta_kg=max(changes),
+                                                      catchment_complete=dict(equal_corridor_mean=np.mean(changes))))
+    return summary, rows
+
+
+def stage3b(root):
+    # Each fleet uses its own matched untreated km. Effects are deliberately signed.
+    design, cells, conditions = [], [], []
+    for i, site in enumerate(SITES):
+        for k in range(2):
+            design.append(dict(corridor_id=site, seed=k, regime=s.REGIMES[i//2], ice_vkt_km=100, bev_vkt_km=200))
+    for j, a in enumerate([s.BASE, *ARMS]):
+        for profile, f in (("default", 0), ("bev_only", 1), ("berlin_2022_official", .0165)):
+            changes = []
+            for unit in design:
+                c, seed = unit["corridor_id"], unit["seed"]
+                ice = (-2 if c.startswith("s") else 6) * j
+                if a == "grg_h_v8":
+                    ice = -3
+                if a == "pure_red_v8":
+                    ice += (1 if c.endswith("1") else -1) + seed
+                d, w = ice/10*(1-f), -j*f*2
+                row = dict(strategy=a, fleet_profile=profile, bev_share=f, corridor_id=c, seed=seed,
+                           safety_ok=True, catchment_sha256=c, cohort_due_count=10,
+                           co2_kg=20+d, gross_elec_kwh=20+w, regen_elec_kwh=3, net_elec_kwh=17+w,
+                           delta_co2_kg=d, delta_net_elec_kwh=w)
+                changes.append((d, w))
+                cells.append(row)
+            d, w = np.mean(changes, axis=0)
+            conditions.append(dict(strategy=a, fleet_profile=profile, compliance=1., cmd_latency_s=.5,
+                                   speed_noise_std=0., mean_delta_co2_kg=d, mean_delta_net_elec_kwh=w,
+                                   n_pairs=len(design)))
+    put(root, "STAGE3B_ELECTRIFICATION_TABLE.csv", cells)
+    put(root, "STAGE3B_EXPOSURE.csv", design)
+    return dict(status="PASS", conditions=conditions, safety_ok=True,
+                nominal_passenger_bev_shares=dict(default=0., bev_only=1., berlin_2022_official=.0165),
+                activity=[dict(vkt_km=1e9, activation=.5, exposure="berlin"),
+                          dict(vkt_km=2e9, activation=.25, exposure="zurich")])
+
+
+def stage2c():
+    rows, policies = [], {}
+    for arm in ARMS[1:]:
+        for i, c in enumerate(SITES):
+            rows.append(dict(city="Munich" if i % 2 else "Bologna", corridor_id=c, strategy=arm,
+                             certified=i % 2 == 0, R_upper95=.75+.13*i, scalar_upper95=.7 if i < 2 else .91,
+                             cdr=1-i/80, supported=True, system_complete=i-3,
+                             catchment_complete=i*7-8, catchment_complete_scalar=i*2-1,
+                             catchment_complete_zero=0, catchment_complete_physical=i*6-7))
+        if arm.startswith("grg"):
+            policies["certified_" + arm] = dict(n_deployed=2, n_eligible=4, covered_vkt_share=.45,
+                                                certified_ids=SITES[::2], catchment_co2_delta_kg=-.5,
+                                                system_co2_delta_kg=-1)
+    policies["no_eco"] = dict(n_deployed=0, n_eligible=4, covered_vkt_share=0,
+                              catchment_co2_delta_kg=0, system_co2_delta_kg=0)
+    return dict(verdict="PREDICTION_GATES_NOT_MET", policies=policies, overlap_clusters=[SITES]), rows
+
+
+@pytest.fixture
+def inputs(tmp_path):
+    one, runs = stage1()
+    prospective, table = stage2c()
+    put(tmp_path, "runs.csv", runs)
+    return dict(stage0b_exposure=put(tmp_path, "exposure.json", exposure()),
+                stage1b_summary=put(tmp_path, "one.json", one),
+                stage2c_summary=put(tmp_path, "two.json", prospective),
+                stage2c_table=put(tmp_path, "decisions.csv", table),
+                stage3b_summary=put(tmp_path, "fleet.json", stage3b(tmp_path)), out_dir=tmp_path)
+
+
+def test_grammar_and_optional_stages(inputs, tmp_path):
+    for file in (s.__file__, __file__):
+        ast.parse(Path(file).read_text(encoding="utf-8"), feature_version=(3, 10))
+    del inputs["stage2c_summary"], inputs["stage2c_table"]
+    d = exposure()
+    del d["nyc"]["units"][-1]
+    put(tmp_path, "exposure.json", d)
+    fleet = s.read_json(inputs["stage3b_summary"])
+    del fleet["activity"]
+    put(tmp_path, "fleet.json", fleet)
+    assert cli("compute-sustainability-ledger", **inputs, n_draws=50) == 0
+    out = s.ledger(tmp_path / s.SUSTAINABILITY)
+    assert out["missing_exposures"] == ["nyc/Staten Island"]
+    assert set(out["effects"]) == set(ARMS)
+    assert sum(r["vkt_km"] for r in out["activity"]) == pytest.approx(1e9)
+
+
+def test_full_pathways_bounds_signed_energy_and_omega(inputs, tmp_path):
+    assert cli("compute-sustainability-ledger", **inputs) == 0
+    out = s.ledger(tmp_path / s.SUSTAINABILITY)
+    rows = s.ledger(tmp_path / s.PATHWAYS)
+    assert (out["seed"], out["n_draws"]) == (20261229, 10000)
+    assert len(rows) == 26*9*6 and not out["missing_exposures"]
+    assert out["exposure_vertices"]["paris"]["omega_obs"] == .25
+    assert out["exposure_vertices"]["zurich"]["n"] == 2
+    assert out["effects"]["certified_grg_v8"]["stable"]["ice_g_km"] == pytest.approx(-3)
+    for r in rows:
+        assert float(r["exposure_min_mt"]) <= float(r["operational_mt"]) + 1e-12
+        assert float(r["exposure_max_mt"]) >= float(r["operational_mt"]) - 1e-12
+        if r["strategy"] != FOCAL:
+            continue
+        f, eta, intensity = [float(r[k]) for k in ("bev_fraction", "eta", "intensity_g_co2e_kwh")]
+        power = (-.01)*f/eta
+        assert float(r["tailpipe_mt"]) == pytest.approx(.004*(1-f))
+        assert float(r["grid_twh"]) == pytest.approx(power)
+        for field, delta in (("operational_mt", 4), ("exposure_min_mt", -2), ("exposure_max_mt", 6)):
+            assert float(r[field]) == pytest.approx(.001*((1-f)*delta + power*intensity))
+    assert min(float(r["intensity_g_co2e_kwh"]) for r in rows) < 0
+    roots = s.indexed(s.ledger(tmp_path / s.OMEGA), "strategy", "exposure")
+    assert len(roots) == 6*8
+    r = roots[FOCAL, "paris"]
+    assert float(r["omega_star_median"]) == .25 and int(r["n_exceed"]) == 0
+    assert float(roots[FOCAL, "berlin"]["probability_exceed"]) == 1
+    assert roots["grg_h_v8", "berlin"]["probability_exceed"] == ""
+    r = roots["pure_red_v8", "paris"]
+    assert 0 < float(r["probability_exceed"]) < 1
+    assert float(r["probability_exceed"]) == int(r["n_exceed"]) / 10000
+    assert float(r["omega_star_ci025"]) < float(r["omega_star_ci975"])
+
+
+@pytest.mark.parametrize("key,field,hold", [
+    ("stage0b_exposure", "status", "INTEGRITY_HOLD"),
+    ("stage1b_summary", "gate_verdict", "INTEGRITY_HOLD"),
+    ("stage2c_summary", "verdict", "CENSORED_HOLD"),
+    ("stage3a_summary", "status", "INTEGRITY_HOLD"),
+    ("stage3b_summary", "status", "CENSORED_HOLD")])
+def test_upstream_holds(inputs, tmp_path, key, field, hold):
+    inputs[key] = put(tmp_path, "held.json", {field: hold})
+    assert cli("compute-sustainability-ledger", **inputs) != 0
+    out = s.read_json(tmp_path / s.SUSTAINABILITY)
+    assert out["verdict"] == "INTEGRITY_HOLD" and hold in out["reason"]
+    assert not (tmp_path / s.PATHWAYS).exists() and not (tmp_path / s.OMEGA).exists()
+
+
+def test_missing_distance_is_not_a_zero_effect(inputs, tmp_path):
+    design = s.ledger(tmp_path / "STAGE3B_EXPOSURE.csv")
+    design[0]["ice_vkt_km"] = ""
+    put(tmp_path, "STAGE3B_EXPOSURE.csv", design)
+    assert cli("compute-sustainability-ledger", **inputs) != 0
+    hold = s.read_json(tmp_path / s.SUSTAINABILITY)
+    assert hold["verdict"] == "INTEGRITY_HOLD" and "distance ice_vkt_km for s1/0" in hold["reason"]
+
+
+def test_real_fastsim(tmp_path):
+    fs = pytest.importorskip("fastsim")
+    assert cli("verify-fastsim-drive-cycles", out_dir=tmp_path) == 0
+    out = s.ledger(tmp_path / "STAGE4_FASTSIM_VERIFICATION.json")
+    assert out["fastsim_version"] == fs.__version__ and fs.__version__.startswith("3.")
+    assert len(out["cycles"]) == 3 and len({r["distance_m"] for r in out["cycles"]}) == 1
+    for cycle in out["cycles"]:
+        for method in ("fastsim", "sumo"):
+            r = cycle[method]
+            assert r["bev_net_wh"] == pytest.approx(r["bev_gross_wh"] - r["bev_regen_wh"])
+            assert r["bev_regen_wh"] > 0
+    for comparison in out["comparisons"]:
+        for key in ("ice_co2_g", "ice_fuel_g", "bev_gross_wh", "bev_regen_wh", "bev_net_wh"):
+            pair = comparison[key]
+            assert pair["sign_concordant"]
+            assert pair["spread"] == abs(pair["fastsim_delta"] - pair["sumo_delta"])
+
+
+@pytest.mark.parametrize("prose,hold,ok", [
+    ("[claim:C1] −4.2% per completed trip. SUMO PMx_abs measures PM₁₀.", False, True),
+    ("−4.2001% [C1] per completed trip.", False, True),
+    ("[claim:C1] −4.2% per completed trip.", True, False),
+    ("[claim:C1] −4.2% per vehicle.", False, False),
+    ("[claim:C1] +4.2% per completed trip.", False, False),
+    ("[claim:C1] −4.2% per completed trip. HBEFA4 PM₂.₅.", False, False),
+    ("[claim:C1] −4.2% per completed trip. SUMO PMx_abs measures PM2.5.", False, False),
+    ("[claim:C1] −4.2% per completed trip. pytest run-shard t503 v8_1.", False, False),
+    ("[claim:C1] −4.2% per completed trip.\n[claim:C1] 5% per completed trip.", False, False),
+    ("[claim:unmapped] −4.2% per completed trip.", False, False)])
+def test_auditor(tmp_path, prose, hold, ok):
+    put(tmp_path, "data.json", dict(rate=[-.042], status="INTEGRITY_HOLD" if hold else "PASS"))
+    path = put(tmp_path, "claim.json", dict(C1=["data.json", "rate.0", 100, .001, 0, "per completed trip"]))
+    md = tmp_path / "paper.md"
+    md.write_text(prose, encoding="utf-8")
+    result = tmp_path / "audit.json"
+    assert cli("audit-manuscript-claims", manuscript_md=md, ledger_map_json=path, out_json=result) == int(not ok)
+    report = s.read_json(result)
+    assert report["verdict"] == ("AUDIT_PASS" if ok else "AUDIT_FAIL")
+    if not ok:
+        assert report["issues"][0]["line"] == (2 if "\n" in prose else 1)
+        assert report["issues"][0]["reason"]
+
+
+def audit_result(tmp_path, prose, expected=-4.2):
+    put(tmp_path, "result.json", dict(rate=expected))
+    claims = put(tmp_path, "claims.json", dict(C1=["result.json", "rate", 1, .001, 0, "per completed trip"]))
+    paper, output = tmp_path / "results.md", tmp_path / "audit.json"
+    paper.write_text(prose, encoding="utf-8")
+    code = cli("audit-manuscript-claims", manuscript_md=paper, ledger_map_json=claims, out_json=output)
+    report = s.read_json(output)
+    assert report["verdict"] == ("AUDIT_FAIL" if report["issues"] else "AUDIT_PASS")
+    assert code == int(bool(report["issues"]))
+    return report["issues"]
+
+
+@pytest.mark.parametrize("negation", ["not", "rather than", "instead of", "except", "**not**"])
+def test_auditor_negated_denominator(tmp_path, negation):
+    issues = audit_result(tmp_path, f"[claim:C1] −4.2% per vehicle, {negation} per completed trip.")
+    assert "Negated denominator" in issues[0]["reason"]
+
+
+@pytest.mark.parametrize("literal", ["−4.2 × 10²", "-4.2e2", "-4.2 * 10^2"])
+def test_auditor_scientific_notation(tmp_path, literal):
+    prose = f"[claim:C1] {literal}% per completed trip."
+    assert "Value -420.0 differs" in audit_result(tmp_path, prose)[0]["reason"]
+    assert not audit_result(tmp_path, prose, -420)
+
+
+@pytest.mark.parametrize("extra,reason", [
+    ("The headline reduction was 87.6%.", "Unmapped quantitative claim"),
+    ("The headline reduction was __87.6%__.", "Unmapped quantitative claim"),
+    ("Savings reached 12.5 Mt CO₂e.", "Unmapped quantitative claim"),
+    ("<!-- claim:C9 --> 87.6% per completed trip.", "Unknown claim ID")])
+def test_auditor_unmapped_results(tmp_path, extra, reason):
+    mapped = "<!-- claim:C1 --> −4.2% per completed trip, not per vehicle."
+    assert not audit_result(tmp_path, mapped)
+    issues = audit_result(tmp_path, mapped + "\n" + extra)
+    assert issues[0]["line"] == 2 and reason in issues[0]["reason"]
+    assert audit_result(tmp_path, mapped + " " + extra)
+
+
+@pytest.mark.parametrize("label", ["PM2.5", "**PM**_2.5", "*PM*₂.₅", "`PM`<sub>2.5</sub>", "PM\n₂.₅"])
+def test_auditor_wrapped_particulate_labels(tmp_path, label):
+    source = "[claim:C1] −4.2% per completed trip. HBEFA4 emissions include\n"
+    issues = audit_result(tmp_path, source + label)
+    assert issues[0]["line"] == 2 and "Incorrect PM2.5" in issues[0]["reason"]
+    assert not audit_result(tmp_path, source + "SUMO PMx_abs as **PM**<sub>10</sub>.")
+
+
+def test_auditor_mapped_headlines_and_separate_ambient_measurement(tmp_path):
+    prose = ("__−4.2%__ [C1] per completed trip. SUMO reports PMx_abs as\n"
+             "**PM**<sub>10</sub>.\n\nThe ambient monitor reports PM₂.₅.")
+    assert not audit_result(tmp_path, prose)
+
+
+def figure_inputs(root, args):
+    sites = {}
+    for j, site in enumerate(SITES):
+        cells = {}
+        for seed in range(5):
+            cells[seed] = {f"cell{i:02}_fixture": dict(catchment_complete_co2_kg=500+(j-1)*i*(seed+1),
+                                                        total_travel_time_s=2000+i*i*seed,
+                                                        queue_veh_s=1000+i*i*(j-1)*seed)
+                           for i in range(1, 14)}
+        sites[site] = dict(cells_by_seed=cells, n_pairs=5, temporal_counts=dict(
+            gap_out_events=j, slot_loss_events=j+1, precedence_signal_before_queue=j,
+            precedence_slot_before_queue=j))
+    slices = []
+    for mode, axis, k in itertools.product(("static", "actuated"), ("penetration", "epsilon"), range(1, 6)):
+        slices.append(dict(mode=mode, axis=axis, strategy=FOCAL if axis == "penetration" else s.BASE,
+                           p=k/5, epsilon=k/25, corridor_id="c1", demand=[.7, .85, 1., 1.15],
+                           delta_co2_kg=[-4, -k, k, k*3], collapse_probability=[0, 0, k/5, 1],
+                           d_crit_anal=1.2-.08*k, d_crit_emp=1.1-.04*k, d_zero_CO2=1.14-.03*k, supported=True))
+    horizons, series = [], []
+    for seed in (1, 2, 3):
+        case = dict(seed=seed, strategy=FOCAL, behavior="A", pt_g_pkm=0, coupling_mode="two_way_closed_loop")
+        horizons.append(dict(**case, horizon="full_day", paired_loop_converged=True, delta_i_kg=-2*seed,
+                             delta_f_kg=3*seed, delta_r_kg=2*seed, delta_a_kg=seed, AMF=-.5,
+                             network_kg=5*seed, rerouting_kg=-seed, departure_mode_kg=-seed))
+        for t in range(144):
+            series.append(dict(**case, bin_15m=t, delta_kg=seed if t == 32 else 0, sham_limit_kg=.1))
+    macro = dict(status="COMPLETE", seeds=[1, 2, 3], horizons=horizons, fixed_window_bins=[28, 29, 30, 31])
+    args["stage3a_summary"] = put(root, "macro.json", macro)
+    assert cli("compute-sustainability-ledger", **args, n_draws=100) == 0
+    # A portable synthetic comparison fixture keeps plotting independent of FASTSim installation.
+    check = dict(comparisons=[dict(cycle=cycle, **{m: dict(fastsim_delta=k*sign, sumo_delta=(k+.2)*sign)
+                                                    for k, m in enumerate(("ice_fuel_g", "ice_co2_g", "bev_gross_wh",
+                                                                           "bev_regen_wh", "bev_net_wh"), 1)})
+                              for cycle, sign in (("glide", -1), ("stop", 1))])
+    # Retain an ICE disagreement while all BEV directions agree.
+    check["comparisons"][0]["ice_co2_g"]["fastsim_delta"] = 2
+    check["verdict"] = "DIRECTIONAL_DISAGREEMENT"
+    files = dict(stage1b_runs="runs.csv", stage4_ledger=s.SUSTAINABILITY, stage4_pathways=s.PATHWAYS,
+                 stage1c_summary=put(root, "causal.json", dict(focal_arm=FOCAL, per_site=sites)).name,
+                 stage2ab_summary=put(root, "phase.json", dict(boundary_gate=dict(slices=slices))).name,
+                 stage3a_series=put(root, "series.csv", series).name,
+                 fastsim=put(root, "cycles.json", check).name)
+    ramps = [dict(cycle=t, initial=init, valid=True, queue=30 + j*max(0, 60-t) + seed,
+                  strategy=FOCAL, seed=seed) for j, init in enumerate(("free", "pre_congested"))
+             for seed in (1, 2) for t in range(1, 91)]
+    files["stage2a_hysteresis"] = put(root, "ramps.csv", ramps).name
+    grid = [dict(**{k: line[k] for k in ("mode", "axis", "strategy", "p", "epsilon", "corridor_id")},
+                 d=d, seed=seed, delta_co2_kg=carbon, collapse=seed < 5*prob, valid_pair=True)
+            for line in slices for seed in range(5) for d, carbon, prob in
+            zip(line["demand"], line["delta_co2_kg"], line["collapse_probability"])]
+    put(root, "STAGE2A_SURFACE_GRID.csv", grid)
+    files.update({k: v.name for k, v in args.items() if k != "out_dir"})
+    return put(root, "figures.json", files)
+
+
+def empirical_panels(root, manifest):
+    files = s.read_json(manifest)
+    tracks = [dict(vehicle_id="car", location="Lankershim", eligible=ok, all_checks_passed=True,
+                   pre_frame=20, post_frame=21, pre_m=9, post_m=11 if ok else 9999, stop_line_m=10,
+                   crossing_time_s=2.05) for ok in (True, False)]
+    simulated = [dict(vehicle_id="sim", corridor_id="s1", seed=1, strategy=arm, t_s=t, crossing_time_s=2.,
+                      distance_m=(t-2)*speed, previously_queued=True)
+                 for arm, speed in ((s.BASE, 10), (FOCAL, 8)) for t in (1., 2., 3.)]
+    mfd = [dict(strategy=arm, seed=seed, corridor_id="c1", t_s=t*30, N_running=x, P_veh_km_h=y*seed)
+           for arm in (FOCAL, "grg_v8") for seed in (1, 2)
+           for t, (x, y) in enumerate(((0, 0), (4, 6), (7, 4), (4, 2), (0, 0)), 1)]
+    phases = [dict(tl_id="tl", phase_index=0, end_s=30+i*90, detector_source="native_inductloop",
+                   termination=cause, termination_evidence={"loop": dict(time_since_last_detection=4-i*2, max_gap_s=3)})
+              for i, cause in enumerate(("GAP_OUT_CONFIRMED", "MAX_OUT"))]
+    bins = {"[0,1)": dict(n_risk=100, n_events=1), "[1,2)": dict(n_risk=25, n_events=5)}
+    bins.update({label: dict(n_risk=50, n_events=3) for label in ("[2,3)", "[3,4)", "[4,5)", "[5,10)", ">=10")})
+    model = dict(bins=bins, n_risk=375, n_events=21)
+    hamburg = dict(covered_days=14, hazard_sensitivity=dict(nonlinear_bins_0_10s=model))
+    links = [dict(strategy=arm, x0=0, y0=0, x1=2, y1=1, delta_kg=kg)
+             for arm, kg in ((FOCAL, 3), ("grg_h_v8", 9999))]
+    for name, value in dict(stage0b_ngsim=tracks, stage1c_trajectories=simulated, stage1b_mfd=mfd,
+                            stage1c_detectors=dict(phases=phases), stage0b_hamburg=hamburg, links=links,
+                            basemap=[dict(layer="Cordon", x0=0, y0=0, x1=3, y1=1)]).items():
+        files[name] = put(root, name + (".csv" if isinstance(value, list) else ".json"), value).name
+    put(root, manifest.name, files)
+
+
+@pytest.mark.filterwarnings("error::UserWarning")
+def test_figures_and_source_data(inputs, tmp_path, monkeypatch):
+    from matplotlib.backends.backend_agg import RendererAgg
+    manifest = figure_inputs(tmp_path, inputs)
+    empirical_panels(tmp_path, manifest)
+    dest = tmp_path / "art"
+    save = s.Figure.save
+    verified = []
+
+    def inspect(fig, root):
+        rendered = set()
+        draw_text = RendererAgg.draw_text
+
+        def capture(renderer, gc, x, y, text, prop, angle, ismath=False, mtext=None):
+            if mtext is not None:
+                rendered.add(mtext)
+            return draw_text(renderer, gc, x, y, text, prop, angle, ismath, mtext)
+
+        with monkeypatch.context() as context:
+            context.setattr(RendererAgg, "draw_text", capture)
+            fig.fig.canvas.draw()
+        renderer = fig.fig.canvas.get_renderer()
+        boxes = []
+        assert rendered
+        for t in rendered:
+            box = t.get_window_extent(renderer)
+            if not box.width or not box.height:
+                continue
+            assert box.x0 >= 0 and box.y0 >= 0 and box.x1 <= fig.fig.bbox.x1 and box.y1 <= fig.fig.bbox.y1
+            for previous, other in boxes:
+                assert not box.overlaps(other), (fig.i, previous, t.get_text())
+            boxes.append((t.get_text(), box))
+        if fig.i == 4:
+            ax = fig.fig.axes[0]
+            actual = [float(v) for artist in ax.collections for v in artist.get_offsets()[:, 0]]
+            assert len(actual) == 19*13*5 and len(ax.get_yticklabels()) == 19
+            assert ax.get_xlim()[1] > max(actual) == OUTLIER
+            assert ax.get_xlim()[0] < min(actual)
+        if fig.i == 1:
+            assert len(fig.fig.axes[-1].lines) == 2  # One MFD for each focal seed.
+            assert len(fig.fig.axes[-1].texts) == 2  # Time arrows.
+        if fig.i == 5:
+            assert len(fig.fig.axes[5].get_yticklabels()) == 6
+            assert all(len(fig.fig.axes[i].collections) == 9 for i in (2, 3))
+            assert fig.fig.axes[-1].lines[0].get_ydata() == pytest.approx([1, 20, 6, 6, 6, 6, 6])
+        if fig.i == 6:
+            points = {c.get_label(): c.get_offsets() for c in fig.fig.axes[0].collections}
+            assert set(points) == {"ICE fuel", "ICE CO₂", "BEV gross", "BEV regen", "BEV net"}
+            assert np.prod(points["ICE CO₂"][0]) < 0 < np.prod(points["BEV net"][0])
+        save(fig, root)
+        verified.append(fig.i)
+
+    monkeypatch.setattr(s.Figure, "save", inspect)
+    assert cli("build-source-data-and-figures", inputs_json=manifest, out_dir=dest) == 0
+    assert verified == list(range(1, 7))
+    assert len(list(dest.iterdir())) == 18
+    for i, name in enumerate(s.FIGURES, 1):
+        book = load_workbook(dest / f"Source_Data_Fig{i}.xlsx", read_only=True)
+        try:
+            assert len(book.sheetnames) >= 5
+            for j, sheet in enumerate(book):
+                assert sheet.title == f"Fig {i}{chr(97+j)}" and sheet.max_row >= 3
+            def panel(title):
+                sheet = next(w for w in book if title in w["A1"].value)
+                fields, *rows = sheet.iter_rows(min_row=2, values_only=True)
+                return [dict(zip(fields, r)) for r in rows]
+
+            if i == 1:
+                for title in ("Street-level", "Transport service", "MFD trajectories"):
+                    assert {r["strategy"] for r in panel(title)} == {FOCAL}
+                tracks = panel("Queued stop-line")
+                assert {r["source"] for r in tracks} == {s.BASE, FOCAL, "NGSIM"}
+                assert [r["distance_m"] for r in tracks if r["source"] == "NGSIM"] == [-1, 1]
+            if i == 2:
+                for row in panel("Factorial contributions"):
+                    total = sum(row[k] for k in ("direct_kg", "signal_kg", "storage_kg", "interaction_kg"))
+                    assert total == pytest.approx(row["total_kg"])
+                detectors = panel("Detector evidence")
+                assert [r["gap_s"] - r["max_gap_s"] for r in detectors] == [1, -1]
+                assert {r["termination"] for r in detectors} == {"GAP_OUT_CONFIRMED", "MAX_OUT"}
+            if i == 5:
+                time_course = panel("Metropolitan time course")
+                assert len(time_course) == 3 * 144
+                assert [r["hour"] for r in time_course if r["intervention"]] == [7, 7.25, 7.5, 7.75] * 3
+                assert [r["hazard"] for r in panel("Hamburg")] == pytest.approx([.01, .2] + [.06]*5)
+            if i == 6:
+                assert [r["metric"] for r in panel("drive-cycle") if not r["sign_concordant"]] == ["ice_co2_g"]
+            if i == 4:
+                fields, *rows = book.worksheets[0].iter_rows(min_row=2, values_only=True)
+                assert len(rows) == 19*13*5
+                assert set(r[fields.index("strategy")] for r in rows) == set(V8_STRATEGIES)
+                assert max(r[fields.index("delta_kg")] for r in rows) == OUTLIER
+        finally:
+            book.close()
+        pdf = (dest / f"Fig{i}_{name}.pdf").read_bytes()
+        assert pdf.startswith(b"%PDF") and pdf.rstrip().endswith(b"%%EOF")
+        with Image.open(dest / f"Fig{i}_{name}.png") as image:
+            assert image.info["dpi"][0] == pytest.approx(300, abs=.1)
+            assert image.size == (2160, 2700)
+            image.load()
+
+
+def test_omission_and_held_figure_input(inputs, tmp_path):
+    manifest = figure_inputs(tmp_path, inputs)
+    dest = tmp_path / "art"
+    summary = s.read_json(inputs["stage1b_summary"])
+    runs = s.ledger(tmp_path / "runs.csv")
+    with pytest.raises(ValueError, match="19-arm"):
+        s.tournament(dict(summary, arms=summary["arms"][:-1]), runs)
+    with pytest.raises(ValueError, match="missing"):
+        s.tournament(summary, runs[:-1])
+    put(tmp_path, "causal.json", dict(gate_verdict="CENSORED_HOLD"))
+    assert cli("build-source-data-and-figures", inputs_json=manifest, out_dir=dest) != 0
+    assert not dest.exists()
+
+
+def test_figure1_preserves_queued_trajectory_and_excludes_unqueued():
+    rows = [dict(vehicle_id=vid, crossing_time_s=10., t_s=t, distance_m=5*(t-10), previously_queued=queued)
+            for vid, queued in (("queued", True), ("moving", False)) for t in (8, 9, 10, 11)]
+    tracks = s.crossing_tracks(rows, [], FOCAL)
+    assert [r["relative_s"] for r in tracks] == [-2., -1., 0., 1.]
+    assert {r["vehicle_id"] for r in tracks} == {"queued"}
+
+
+def test_figure2_averages_paired_seeds_then_sites():
+    sites = {}
+    for cid, n, delta in (("a", 10, 8.5), ("b", 5, -12.5)):
+        cells = {seed: {f"cell{i:02}_fixture": dict(catchment_complete_co2_kg=100+(delta if i == 5 else 0),
+                                                   total_travel_time_s=500, queue_veh_s=300)
+                        for i in range(1, 14)} for seed in range(n)}
+        sites[cid] = dict(cells_by_seed=cells, n_pairs=n, temporal_counts=dict(
+            gap_out_events=0, slot_loss_events=0, precedence_signal_before_queue=0, precedence_slot_before_queue=0))
+    fig = s.mechanism(dict(per_site=sites))
+    ax = fig.fig.axes[1]
+    assert np.mean(ax.collections[0].get_offsets()[:, 1]) == pytest.approx(1.5)
+    assert ax.lines[0].get_ydata()[0] == pytest.approx(-2.)
+    fields, *rows = fig.book.worksheets[1].iter_rows(min_row=2, values_only=True)
+    assert {r[fields.index("equal_site_mean_catchment_complete_co2_kg")]
+            for r in rows if r[fields.index("cell")] == 5} == {-2.}
+
+
+@pytest.mark.parametrize("source", ["summary", "slice", "csv"])
+def test_figure3_rejects_invalid_9999_kg_observation(source):
+    line = dict(axis="penetration", strategy=FOCAL, corridor_id="c1", mode="actuated", p=1., epsilon=0.,
+                demand=[1.], delta_co2_kg=[9999.], collapse_probability=[0])
+    data = dict(stage2ab_summary=dict(boundary_gate=dict(slices=[line])))
+    if source == "summary":
+        line.update(supported=False, unsupported_reason="invalid_pair")
+    elif source == "slice":
+        line["valid_pair"] = False
+    else:
+        data["stage2a_surface_grid"] = [dict(valid_pair="False", delta_co2_kg="9999")]
+    with pytest.raises(ValueError, match="Invalid Stage 2A/B surface pair"):
+        s.boundary(data, FOCAL)
+
+
+def test_figure3_incomplete_slice_requires_pair_evidence():
+    summary = dict(boundary_gate=dict(slices=[dict(unsupported_reason="incomplete_demand_grid")]))
+    with pytest.raises(ValueError, match="verify pairs"):
+        s.surface_slices(summary)
+
+
+def test_declared_effects_need_complete_controller_site_and_seed_panel(inputs, tmp_path):
+    fleet = s.read_json(inputs["stage3b_summary"])
+    rows = s.paired_effects(fleet, tmp_path / "STAGE3B_ELECTRIFICATION_TABLE.csv",
+                            tmp_path / "STAGE3B_EXPOSURE.csv", [])
+    separate = tmp_path / "summary_only"
+    separate.mkdir()
+    inputs["stage3b_summary"] = put(separate, "fleet.json", dict(fleet, corridors=SITES, regime_effects=rows))
+    assert cli("compute-sustainability-ledger", **inputs, n_draws=12) == 0
+    for altered, reason in (
+            ([r for r in rows if r["strategy"] == FOCAL], "controller families"),
+            ([r for r in rows if r["strategy"] != "grg_h_v8"], "grg_h_v8"),
+            (rows[:-1], "site or seed"),
+            ([dict(r, corridor_id="foreign") if r["corridor_id"] == "s1" else r for r in rows], "catchment IDs")):
+        put(separate, "fleet.json", dict(fleet, corridors=SITES, regime_effects=altered))
+        assert cli("compute-sustainability-ledger", **inputs, n_draws=12) != 0
+        assert reason in s.read_json(tmp_path / s.SUSTAINABILITY)["reason"]
+
+
+def test_stage2c_predictions_require_exact_deployment_identities(inputs, tmp_path):
+    summary, table = stage2c()
+    for r in table:
+        if r["strategy"] == "grg_v8":
+            r["certified"] = r["corridor_id"].startswith("s")
+    summary["policies"]["certified_grg_v8"].update(catchment_co2_delta_kg=-2.25, system_co2_delta_kg=-1.25)
+    put(tmp_path, "decisions.csv", table)
+    predictions = {"predictions_sha256": "upstream", "arms": {}}
+    summary["locked_predictions_sha256"] = "upstream"
+    for arm in s.CERTIFIED_ARMS:
+        info = summary["policies"]["certified_" + arm]
+        info.pop("certified_ids")
+        predictions["arms"][arm] = dict(predictions={r["corridor_id"]: dict(certified=r["certified"])
+                                                     for r in table if r["strategy"] == arm})
+    put(tmp_path, "two.json", summary)
+    inputs["stage2c_predictions"] = put(tmp_path, "predictions.json", predictions)
+    assert cli("compute-sustainability-ledger", **inputs, n_draws=12) == 0
+    effects = s.ledger(tmp_path / s.SUSTAINABILITY)["effects"]["certified_grg_v8"]
+    assert [effects[r]["ice_g_km"] for r in s.REGIMES] == pytest.approx([-6., 0.])
+    for r in table:
+        if r["strategy"] == "grg_v8":
+            r["certified"] = r["corridor_id"].startswith("v")
+    assert sum(r["certified"] for r in table if r["strategy"] == "grg_v8") == 2
+    # Even matching the aggregate carbon contrasts cannot validate a different set of sites.
+    summary["policies"]["certified_grg_v8"].update(catchment_co2_delta_kg=4.75, system_co2_delta_kg=-.25)
+    put(tmp_path, "two.json", summary)
+    put(tmp_path, "decisions.csv", table)
+    assert cli("compute-sustainability-ledger", **inputs, n_draws=12) != 0
+    assert "certified site identities" in s.read_json(tmp_path / s.SUSTAINABILITY)["reason"]
+
+
+def test_missing_stage2c_policy_and_counts_only_are_rejected():
+    summary, table = stage2c()
+    info = summary["policies"].pop("certified_grg_h_v8")
+    with pytest.raises(ValueError, match="Missing Stage 2C policy"):
+        s.certified_masks(summary, table, {})
+    del info["certified_ids"]
+    summary["policies"]["certified_grg_h_v8"] = info
+    with pytest.raises(ValueError, match="predictions"):
+        s.certified_masks(summary, table, {})
+
+
+def test_selected_focal_controller_must_be_present(inputs, tmp_path):
+    one = s.ledger(inputs["stage1b_summary"])
+    del one["focal_arm"]
+    put(tmp_path, "one.json", one)
+    # The fixture's largest Stage 1B original is eco_mpc_v8, absent from the fleet panel.
+    assert cli("compute-sustainability-ledger", **inputs, n_draws=12) != 0
+    assert "eco_mpc_v8" in s.read_json(tmp_path / s.SUSTAINABILITY)["reason"]
+    inputs["stage1c_summary"] = put(tmp_path, "causal.json", dict(focal_arm=FOCAL))
+    assert cli("compute-sustainability-ledger", **inputs, n_draws=12) == 0
+    assert s.ledger(tmp_path / s.SUSTAINABILITY)["focal_arm"] == FOCAL
+
+
+def test_figure5_rejects_corrupt_cumulative_and_exposure_even_if_ordered(inputs, tmp_path):
+    assert cli("compute-sustainability-ledger", **inputs, n_draws=25) == 0
+    stage, rows = s.ledger(tmp_path / s.SUSTAINABILITY), s.ledger(tmp_path / s.PATHWAYS)
+    rows.reverse()
+    s.reconcile_pathways(stage, s.indexed(rows, "strategy", "grid", "ev", "year"))
+    row = next(r for r in rows if r["year"] == "2044" and r["strategy"] == FOCAL)
+    for field, shift in (("cumulative_mt", 1.), ("exposure_min_mt", -.1), ("exposure_max_mt", .1)):
+        old = row[field]
+        row[field] = float(old) + shift
+        with pytest.raises(ValueError, match=field):
+            s.climate(dict(stage4_ledger=stage, stage4_pathways=rows), FOCAL, [])
+        row[field] = old
+
+
+def native_fleet(tmp_path, *, include_ice=True, residual=0.):
+    root = tmp_path / "original"
+    root.mkdir()
+    fleet = stage3b(tmp_path)
+    rows = s.ledger(tmp_path / "STAGE3B_ELECTRIFICATION_TABLE.csv")
+    if not include_ice:
+        del fleet["nominal_passenger_bev_shares"]["default"]
+        rows = [r for r in rows if r["fleet_profile"] != "default"]
+        fleet["conditions"] = [r for r in fleet["conditions"] if r["fleet_profile"] != "default"]
+    for condition in fleet["conditions"]:
+        if condition["strategy"] != s.BASE:
+            condition["mean_delta_co2_kg"] += residual
+    for row in rows:
+        if row["strategy"] != s.BASE:
+            for field in ("co2_kg", "delta_co2_kg"):
+                row[field] = float(row[field]) + residual
+        local = {k: float(row[k]) for k in ("co2_kg", "gross_elec_kwh", "regen_elec_kwh", "net_elec_kwh")}
+        totals = {k: v*2 for k, v in local.items()}
+        row.update({"system_" + k: v for k, v in totals.items()})
+        profile, arm = row["fleet_profile"], row["strategy"]
+        folder = "ice_only" if profile == "default" else profile
+        path = root / "runs" / row["corridor_id"] / f"{folder}_c1.0_l0.5_n0.0"
+        path.mkdir(parents=True, exist_ok=True)
+        window = dict(start_s=0, end_s=45, reconciliation=dict(within_0_2_percent_v2=True),
+                      service_ledger=dict(cohort_conservation_ok=True),
+                      emissions_live=dict(catchment_total=local, system_total=totals),
+                      mfd_anomalies_count=0, mfd_30s_series=[
+                          dict(begin_s=a, t_s=b, P_veh_km_h=8000) for a, b in ((0, 30), (30, 45))])
+        put(path, arm + "_seed" + row["seed"] + ".json", dict(strategy=arm, fleet_profile=profile,
+            catchment_sha256=row["catchment_sha256"], seed=int(row["seed"]), complete_clearance=window))
+    return fleet, put(root, "STAGE3B_ELECTRIFICATION_TABLE.csv", rows)
+
+
+def test_native_system_denominators(tmp_path):
+    fleet, path = native_fleet(tmp_path)
+    decisions = [dict(corridor_id=c, scalar_upper95=.7 if c.startswith("s") else .91) for c in SITES]
+    effects = s.paired_effects(fleet, path, None, decisions)
+    assert len(effects) == 4*2*4
+    obs = next(r for r in effects if r["strategy"] == FOCAL and r["regime"] == "stable")
+    assert obs["ice_g_km"] == pytest.approx(-4.)
+    assert obs["bev_kwh_km"] == pytest.approx(-.04)
+    with pytest.raises(ValueError, match="baseline pressure"):
+        s.paired_effects(fleet, path, None, decisions[:-1])
+
+
+@pytest.mark.parametrize("arm,zone", [(FOCAL, "system_total"), (FOCAL, "catchment_total"), (s.BASE, "system_total")])
+def test_tampered_native_emissions_rejected(inputs, tmp_path, arm, zone):
+    fleet, path = native_fleet(tmp_path)
+    inputs["stage3b_summary"] = put(path.parent, "fleet.json", fleet)
+    target = path.parent / "runs" / "s1" / "ice_only_c1.0_l0.5_n0.0" / f"{arm}_seed0.json"
+    run = s.ledger(target)
+    run["complete_clearance"]["emissions_live"][zone]["co2_kg"] = 130.
+    put(target.parent, target.name, run)
+    assert cli("compute-sustainability-ledger", **inputs, n_draws=10) != 0
+    hold = s.read_json(tmp_path / s.SUSTAINABILITY)
+    assert hold["verdict"] == "INTEGRITY_HOLD" and f"Native {zone} co2_kg mismatch" in hold["reason"]
+
+
+def test_catchment_delta_tampering_with_unchanged_mean(inputs, tmp_path):
+    path = tmp_path / "STAGE3B_ELECTRIFICATION_TABLE.csv"
+    rows = s.ledger(path)
+    for r, delta in zip([r for r in rows if r["strategy"] == FOCAL][:2], (31, -31)):
+        r["delta_co2_kg"] = float(r["delta_co2_kg"]) + delta
+    put(tmp_path, path.name, rows)
+    assert cli("compute-sustainability-ledger", **inputs, n_draws=10) != 0
+    assert "Paired delta mismatch" in s.read_json(tmp_path / s.SUSTAINABILITY)["reason"]
+
+
+def test_native_treatment_checked_even_with_external_distance(tmp_path):
+    fleet, path = native_fleet(tmp_path)
+    exposure_path = tmp_path / "STAGE3B_EXPOSURE.csv"
+    folder = path.parent / "runs" / "s1" / "bev_only_c1.0_l0.5_n0.0"
+    target = folder / "grg_h_v8_seed0.json"
+    run = s.ledger(target)
+    run["complete_clearance"]["emissions_live"]["system_total"]["co2_kg"] = 130.
+    put(folder, target.name, run)
+    with pytest.raises(ValueError, match="Native system_total co2_kg mismatch"):
+        s.paired_effects(fleet, path, exposure_path, [])
+
+
+@pytest.mark.parametrize("include_ice,residual", [(True, .075), (False, .075), (False, 0.)])
+def test_native_berlin_interpolation_and_nonpassenger_tailpipe(inputs, tmp_path, include_ice, residual):
+    fleet, path = native_fleet(tmp_path, include_ice=include_ice, residual=residual)
+    fleet["activity"] = [dict(vkt_km=1e9, exposure="berlin", activation=1.,
+                              bev_fraction=dict(low_ev=0., central_ev=.4, rapid_ev=1.))]
+    inputs["stage3b_summary"] = put(path.parent, "fleet.json", fleet)
+    assert cli("compute-sustainability-ledger", **inputs, n_draws=32) == 0
+    output = s.ledger(tmp_path / s.SUSTAINABILITY)
+    nonpc = 1000 * (2*residual) / 100
+    for kind, pc in (("stable", -4.), ("vulnerable", 12.)):
+        r = output["effects"][FOCAL][kind]
+        assert r["ice_nonpc_g_km"] == pytest.approx(nonpc)
+        assert r["ice_pc_g_km"] == pytest.approx(pc)
+        assert r["ice_g_km"] == pytest.approx(pc + nonpc)
+    for row in s.ledger(tmp_path / s.PATHWAYS):
+        if row["strategy"] == FOCAL:
+            f = float(row["bev_fraction"])
+            assert float(row["tailpipe_mt"]) == pytest.approx(.001*(12*(1-f) + nonpc))
+    assert {"certified_grg_v8", "certified_grg_h_v8"} <= output["effects"].keys()
+
+
+def test_native_without_ice_or_stage2c(inputs, tmp_path):
+    fleet, path = native_fleet(tmp_path, include_ice=False)
+    inputs["stage3b_summary"] = put(path.parent, "fleet.json", fleet)
+    del inputs["stage2c_summary"], inputs["stage2c_table"]
+    assert cli("compute-sustainability-ledger", **inputs, n_draws=32) == 0
+    result = s.ledger(tmp_path / s.SUSTAINABILITY)
+    assert set(result["effects"]) == set(ARMS)
+    assert result["effects"][FOCAL]["pooled"]["ice_pc_g_km"] == pytest.approx(4.)
+    assert all(r["n_identified"] == 0 and r["omega_star_median"] is None for r in result["breakeven"])
+    s.reconcile_pathways(result, s.indexed(s.ledger(tmp_path / s.PATHWAYS), "strategy", "grid", "ev", "year"))
+
+
+def test_nonpositive_draws_remain_in_probability_bounds():
+    samples = [np.array([[-1., 0, 0], [1., 0, 0], [-1., 0, 0]]), np.array([[1., 0, 0], [2., 0, 0], [0., 0, 0]])]
+    result, = s.breakeven("example", samples, {"city": dict(n=3, omega_obs=.75)})
+    assert result["n_draws"] == 3 and result["n_identified"] == 1
+    assert result["probability_lower"] == 1/3 and result["probability_upper"] == 1
+    assert result["n_exceed"] == 1
+
+
+def test_region_specific_weights_and_bounds():
+    vertices = {"A": dict(omega_obs=.2), "B": dict(omega_obs=.9)}
+    fleet = dict(activity=[
+        dict(exposure="A", vkt_km=1e9, activation=dict(stable=.5, vulnerable=1), eta=.85,
+             bev_fraction=dict(central_ev=.1)),
+        dict(exposure="B", vkt_km=3e9, activation=.4, eta=.95, bev_fraction=dict(central_ev=.9))])
+    activity, _ = s.activity_table(fleet, vertices)
+    effects = np.array([[-3., .01, 0], [6., -.02, 0]])
+    draws = np.repeat(effects[:, None, :], 3, axis=1)
+    specs = [dict(year=2025, grids={"grid": 100.}, fleets={"central_ev": .2})]
+    row, = s.pathways("arm", effects, draws, vertices, activity, specs)
+    tail = .001 * (.9*(-3*.4 + 6*.2) + .1*1.2*(-3*.1 + 6*.9))
+    power = .1*(.4*.01 - .2*.02)/.85 + .9*1.2*(.1*.01 - .9*.02)/.95
+    assert row["operational_mt"] == pytest.approx(tail + .1*power)
+    assert row["exposure_min_mt"] == pytest.approx(row["operational_mt"])
+    assert row["exposure_max_mt"] > row["operational_mt"]
+
+
+def test_opposite_regional_energy_signs_do_not_cancel_the_charging_interval():
+    vertices = {"A": dict(omega_obs=0.), "B": dict(omega_obs=1.)}
+    fleet = dict(activity=[dict(exposure=c, vkt_km=1e9, activation=1., eta=eta)
+                           for c, eta in (("A", .85), ("B", .95))])
+    activity, _ = s.activity_table(fleet, vertices)
+    effects = np.array([[0., .005, 0.], [0., -.005, 0.]])
+    draws = effects[:, None, :] * np.linspace(.5, 1.5, 10000)[None, :, None]
+    specs = [dict(year=2025, grids={"grid": 100.}, intensity_range=[-200., 150.], fleets={"ev": 1.})]
+    row, = s.pathways("arm", effects, draws, vertices, activity, specs)
+    extreme = .005*(1/.85 - 1/.95)*.1
+    assert row["operational_mt"] == pytest.approx(.00006192, abs=1e-9)
+    assert row["charging_min_mt"] == pytest.approx(-extreme)
+    assert row["charging_max_mt"] == pytest.approx(extreme)
+    assert row["operational_low_mt"] < row["operational_mt"] < row["operational_high_mt"]
+    assert row["operational_low_mt"] == pytest.approx(-2*extreme*1.475)
+    assert row["operational_high_mt"] == pytest.approx(2*extreme*1.475)
+
+
+def test_signed_energy_exposure_and_cumulative_percentiles_use_joint_draws():
+    vertices = {"A": dict(omega_obs=.2), "B": dict(omega_obs=.9)}
+    fleet = dict(activity=[dict(exposure="A", vkt_km=1e9, activation=1., eta=.9)])
+    activity, _ = s.activity_table(fleet, vertices)
+    x = np.linspace(-1., 1., 10000)
+    samples = np.array([[4*x, .03*x, .1+x], [-2*x, -.02*x, .3-x]]).transpose(0, 2, 1)
+    specs = [dict(year=y, grids={"grid": g}, fleets={"ev": .5}) for y, g in ((2025, 100.), (2026, -100.))]
+    rows = list(s.pathways("arm", samples.mean(axis=1), samples, vertices, activity, specs))
+    cumulative = 0.
+    for row, intensity in zip(rows, (100., -100.)):
+        w = .5*(.8*.03*x - .2*.02*x)/.9
+        stable = .001*(2*x + .1+x + intensity*.5*.03*x/.9)
+        vulnerable = .001*(-x + .3-x - intensity*.5*.02*x/.9)
+        observed = .8*stable + .2*vulnerable
+        other = .1*stable + .9*vulnerable
+        cumulative += observed
+        for key, unit, draws in (("grid", "twh", w), ("bootstrap", "mt", observed),
+                                 ("cumulative", "mt", cumulative), ("exposure_min", "mt", np.minimum(observed, other)),
+                                 ("exposure_max", "mt", np.maximum(observed, other))):
+            pair = [row[f"{key}_ci{q}_{unit}"] for q in ("025", "975")]
+            assert pair == pytest.approx(np.percentile(draws, [2.5, 97.5]))
+        assert row["grid_ci025_twh"] < 0 < row["grid_ci975_twh"]
+
+
+def test_ice_disagreement_returns_failure_and_keeps_comparisons(tmp_path, monkeypatch):
+    # Exercise the real comparison and CLI. Only the ICE direction differs.
+    monkeypatch.setitem(sys.modules, "fastsim", type("Fixture", (), {"__version__": "3.fixture"}))
+    monkeypatch.setattr(s, "_urban_cycles", lambda: {"baseline": [0.], "variant": [1.]})
+    monkeypatch.setattr(s, "_fastsim_totals", lambda fs, v: dict(ice_co2_g=2+v[0], bev_net_wh=v[0]))
+    monkeypatch.setattr(s, "_hbefa_totals", lambda v, lookup: dict(ice_co2_g=2-v[0], bev_net_wh=v[0]))
+    assert cli("verify-fastsim-drive-cycles", out_dir=tmp_path) != 0
+    result = s.read_json(tmp_path / "STAGE4_FASTSIM_VERIFICATION.json")
+    assert result["verdict"] == "DIRECTIONAL_DISAGREEMENT"
+    pair, = result["comparisons"]
+    assert pair["bev_net_wh"]["sign_concordant"] and not pair["ice_co2_g"]["sign_concordant"]
+
+
+def test_exact_hbefa_map_matches_standalone(tmp_path):
+    pytest.importorskip("fastsim")
+    classes = {}
+    for car in s._HBEFA_CARS:
+        output = tmp_path / "map.csv"
+        subprocess.run(["emissionsMap", "-e", car, "--v-min", "0", "--v-max", "12", "--v-step", "2",
+                        "--a-min", "-2", "--a-max", "2", "--a-step", "2",
+                        "--s-min", "0", "--s-max", "0", "--s-step", "1", "-o", str(output)],
+                       check=True, capture_output=True)
+        grid = {}
+        for line in output.read_text(encoding="ascii").splitlines():
+            v, a, _, field, value = line.split(";")
+            grid.setdefault(f"{float(v):.1f},{float(a):.1f}", {})[field] = float(value)
+        classes[car] = dict(status="ok", grid=grid)
+    path = put(tmp_path, "hbefa42_exact_emissions_map.json", dict(classes=classes))
+    assert cli("verify-fastsim-drive-cycles", out_dir=tmp_path, hbefa_map=path) == 0
+    result = s.ledger(tmp_path / "STAGE4_FASTSIM_VERIFICATION.json")
+    for cycle in result["cycles"]:
+        assert cycle["sumo"] == pytest.approx(s._hbefa_totals(cycle["speed_mps"], None))
+
+
+@pytest.mark.parametrize("stage", ["1B", "1B with runs", "2C"])
+@pytest.mark.parametrize("zone", ["catchment_total", "system_total"])
+def test_native_stage1b_stage2c_treatment_reconciliation(tmp_path, stage, zone):
+    site, arm = "site", "grg_v8"
+    folder = tmp_path / "runs" / site
+    folder.mkdir(parents=True)
+    seeds = list(range(2001, 2006))
+    target = dict(n_pairs=5, max_paired_delta_kg=-1, catchment_complete=dict(equal_corridor_mean=-1),
+                  system_complete=dict(equal_corridor_mean=2))
+    summary = dict(arms=[s.BASE, arm], corridors=[site], seeds=seeds, pairwise={arm: {s.BASE: target}})
+    rows = []
+    for strategy, seed in itertools.product(summary["arms"], seeds):
+        identity = dict(strategy=strategy, corridor_id=site, seed=seed, catchment_sha256=site)
+        c, sys_mass = (100, 150) if strategy == s.BASE else (99, 152)
+        totals = dict(catchment_total=dict(co2_kg=c), system_total=dict(co2_kg=sys_mass))
+        put(folder, f"{strategy}_seed{seed}.json", dict(identity, complete_clearance=dict(emissions_live=totals)))
+        rows.append(dict(identity, complete_clearance_catchment_total_co2_kg=c,
+                         complete_clearance_system_total_co2_kg=sys_mass))
+    args = {}
+    if stage == "2C":
+        args["decisions"] = [dict(strategy=arm, corridor_id=site, catchment_complete=-1, system_complete=2)]
+    elif stage == "1B with runs":
+        args["runs"] = rows
+    s.verify_native_co2(tmp_path, summary, **args)
+    path = folder / f"{arm}_seed2001.json"
+    run = s.ledger(path)
+    run["complete_clearance"]["emissions_live"][zone]["co2_kg"] = 130
+    put(folder, path.name, run)
+    with pytest.raises(ValueError, match="CO2 mismatch|pairwise ledger mismatch"):
+        s.verify_native_co2(tmp_path, summary, **args)
+
+
+def test_tournament_checks_stored_pair_and_frozen_catchment():
+    summary, rows = stage1()
+    row = next(r for r in rows if r["strategy"] == FOCAL)
+    row["delta_co2_kg"] = 130
+    with pytest.raises(ValueError, match="CO2 delta mismatch"):
+        s.tournament(summary, rows)
+    del row["delta_co2_kg"]
+    summary["catchment_sha256_by_corridor"] = {row["corridor_id"]: "wrong"}
+    with pytest.raises(ValueError, match="Unmatched Stage 1B"):
+        s.tournament(summary, rows)
+

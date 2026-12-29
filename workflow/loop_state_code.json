@@ -1,13 +1,13 @@
 {
   "schema_version": 4,
   "loop_id": "loop_53626cb183",
-  "state_version": 4,
+  "state_version": 6,
   "project_name": "Nature_Emissions",
   "wsl_project_root": "E:\\papers\\Nature_Emissions",
   "roadmap_md": "E:\\papers\\Nature_Emissions\\workflow\\ROADMAP.md",
   "status": "running",
-  "current_round": 2,
-  "rounds_since_human_ack": 1,
+  "current_round": 3,
+  "rounds_since_human_ack": 2,
   "open_issues": [],
   "rounds": [
     {
@@ -77,6 +77,34 @@
       "recorded_at": "2026-12-28T18:52:42+0800",
       "review_kind": "auto",
       "p0_escalation_stage": "normal",
+      "perf_detour_stage": "normal"
+    },
+    {
+      "round": 2,
+      "batch": "03_diagnosis/batch_002_stage0b_open_data_and_stage1a_grg_rebuild",
+      "verdict": "fix_required",
+      "p0_count": 5,
+      "p1_count": 0,
+      "ledger_p0_count": 0,
+      "ledger_p1_count": 0,
+      "unresolved_prev_count": 0,
+      "resolved_ids": [],
+      "added_issues": [],
+      "new_issues_count": 0,
+      "new_direction_proposed": false,
+      "disagreement_status": "aligned",
+      "goal_achieved": null,
+      "roadmap_updated": false,
+      "strategic_fork": false,
+      "commit_sha": null,
+      "tests_verified": null,
+      "tier1_verdict": null,
+      "tier2_verdict": null,
+      "evidence_files": [],
+      "summary": "Round 2 Stage 0B+1A+1B Phase 1A complete; Tier-2 6.3 Astra Pro found catchment-vs-system ranking reversal and 5 concrete P0s (P0-01..P0-05) plus Path B GRG-H.",
+      "recorded_at": "2026-12-28T23:23:25+0800",
+      "review_kind": "auto",
+      "p0_escalation_stage": "codex_astra_ultra",
       "perf_detour_stage": "normal"
     }
   ],
@@ -177,32 +205,39 @@
     "roadmap_anchor": "workflow/ROADMAP.md",
     "note": "Antigravity (Gemini) drives breakthroughs & owns final decisions; GPT (Codex Tier-1 + ChatGPT 6.3 Astra Pro Tier-2) guards rigor against cheating, leakage, and shortcuts. Concrete P0 bugs/leaks/ledger mismatches MUST be fixed; overly conservative scope cuts may be overruled with written rationale. Every round cross-checks workflow/ROADMAP.md and may explicitly propose a ROADMAP_UPDATE if an initial framing proved too vague or flawed."
   },
-  "updated_at": "2026-12-28T18:55:36+0800",
+  "updated_at": "2026-12-28T23:24:14+0800",
   "last_seen_skill_name": "research-relay-workflow",
   "last_seen_skill_sha256": "33edf3fe7690f7455904b23df1b8d4949bf9ae8646151f25e3476419e10e511c",
-  "active_batch": "03_diagnosis/batch_002_stage0b_open_data_and_stage1a_grg_rebuild",
+  "active_batch": "03_diagnosis/batch_004_tier2_p0_closure_and_stage1b_1c_execution",
   "codex_reviews": [
     {
       "round": 1,
       "reason": "milestone",
       "status": "due"
+    },
+    {
+      "round": 2,
+      "reason": "inspect-build",
+      "status": "due"
     }
   ],
-  "last_stop_reasons": [
-    "strategic fork requires human decision"
-  ],
+  "last_stop_reasons": [],
   "p0_escalation": {
-    "triggered": false,
-    "stage": "normal",
+    "triggered": true,
+    "stage": "codex_astra_ultra",
     "loop_type": "code",
     "primary_coder": "neon_harness_codex_astra_ultra",
     "max_carbon_p0_attempts": 0,
     "max_astra_p0_attempts": 2,
-    "consecutive_p0_rounds": 1,
+    "consecutive_p0_rounds": 2,
     "failed_carbon_cycles": 0,
-    "astra_failed_cycles": 0,
-    "triggers": [],
-    "reasons": [],
+    "astra_failed_cycles": 1,
+    "triggers": [
+      "consecutive_p0_round_streak"
+    ],
+    "reasons": [
+      "2 consecutive rounds ended with P0 > 0 (1 consecutive fix cycle(s) failed to clear P0s)"
+    ],
     "stuck_p0_ids": [],
     "recommended_fixer": "codex_workspace_write",
     "recommended_model": "gpt-6.3-astra",

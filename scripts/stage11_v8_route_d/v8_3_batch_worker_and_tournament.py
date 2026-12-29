@@ -8,11 +8,13 @@ from __future__ import annotations
 
 import argparse
 import csv
+import hashlib
 import json
 import math
 import os
 import sys
 import time
+import xml.etree.ElementTree as ET
 from collections import Counter
 from concurrent.futures import ProcessPoolExecutor, as_completed
 from contextlib import ExitStack
@@ -36,7 +38,8 @@ from scripts.stage11_v8_route_d.v8_1_controllers_and_qualification import (
     V8_STRATEGIES, ORIGINALS, CHALLENGERS, compute_matched_withhold_prob,
 )
 from scripts.stage11_v8_route_d.v8_2_catchment_observer_and_runner import (
-    FIELDS, WINDOWS, build_frozen_catchment, run_v8_simulation,
+    ACCOUNTING_VERSION, FIELDS, WINDOWS, _write_json, build_frozen_catchment, count_deferred_substep_departures,
+    run_v8_simulation,
 )
 
 ANCHORS = ("no_eco", "grg_v8", "pure_red_v8")
@@ -44,8 +47,8 @@ WITHHOLDING = "grg_withholding_v8"
 V7_DI = tuple(a for a in V8_STRATEGIES if a.endswith("_di_v7"))
 BASELINES = ("no_eco", *ORIGINALS, *V7_DI, "pure_red_v7", "pure_red_v8")
 COMPARATORS = (*BASELINES, WITHHOLDING)
-CANDIDATES = ("grg_v8", "pure_red_storage_v8", *CHALLENGERS)
-LOCKED = ("no_eco", "pure_red_v7", "pure_red_v8", "pure_red_storage_v8", "grg_v8", WITHHOLDING)
+CANDIDATES = ("grg_v8", "grg_h_v8", "pure_red_storage_v8", *CHALLENGERS)
+LOCKED = ("no_eco", "pure_red_v7", "pure_red_v8", "pure_red_storage_v8", "grg_v8", "grg_h_v8", WITHHOLDING)
 SEEDS = list(range(1001, 1006))
 FROZEN = "STAGE1B_FROZEN_CATCHMENTS.json"
 CALIBRATION = "STAGE1B_WITHHOLDING_CALIBRATION.json"
@@ -72,6 +75,42 @@ def _is_valid_completed_result(path):
     return isinstance(result, dict) and RESULT_KEYS <= result.keys()
 
 
+def compute_code_fingerprint():
+    digest = hashlib.sha256()
+    for module in ("v8_1_controllers_and_qualification.py", "v8_2_catchment_observer_and_runner.py"):
+        digest.update(Path(__file__).with_name(module).read_bytes())
+    return digest.hexdigest()
+
+
+def compute_job_fingerprint(cfg):
+    inputs = {k: v for k, v in cfg.items() if k not in ("out_json", "prospective_provenance")}
+    inputs.setdefault("export_event_trace", False)
+    inputs.setdefault("export_advisory_trace", False)
+    files = [Path(cfg[k]) for k in ("sumocfg", "net_xml", "single_cycle_intervention", "replay_tls_trace")
+             if isinstance(cfg.get(k), (str, Path))]
+    files.extend(map(Path, cfg.get("extra_additional_files", ())))
+    if cfg.get("sumocfg"):
+        config = Path(cfg["sumocfg"])
+        settings = ET.parse(config)
+        for tag in ("route-files", "additional-files"):
+            entry = settings.find(".//" + tag)
+            if entry is not None:
+                for name in map(str.strip, entry.attrib["value"].split(",")):
+                    if name and not (tag == "additional-files" and name.lower().endswith((".poly.xml", ".poly.xml.gz"))):
+                        files.append(config.parent / name)
+    digests = {}
+    for path in dict.fromkeys(files):
+        digest = hashlib.sha256()
+        with path.open("rb") as src:
+            for chunk in iter(lambda: src.read(1 << 20), b""):
+                digest.update(chunk)
+        digests[str(path)] = digest.hexdigest()
+    canonical = json.dumps(inputs, sort_keys=True, separators=(",", ":"), allow_nan=False, default=os.fspath)
+    return dict(cfg_sha256=hashlib.sha256(canonical.encode("utf-8")).hexdigest(),
+                input_files_sha256=digests,
+                code_sha256=compute_code_fingerprint(), accounting_version=ACCOUNTING_VERSION)
+
+
 def _progress(job, status, wall_s, result=None, error=None):
     cfg = job["cfg"]
     result = result or {}
@@ -91,20 +130,33 @@ def _progress(job, status, wall_s, result=None, error=None):
 def _run_job(job):
     start = time.monotonic()
     cfg = job["cfg"].copy()
+    provenance = cfg.pop("prospective_provenance", None)
     out = Path(cfg["out_json"])
     tmp = out.with_name(out.name + f".tmp.{os.getpid()}")
     try:
-        if out.exists() and _is_valid_completed_result(out):
-            result = _read(out)
+        expected_fingerprint = compute_job_fingerprint(cfg)
+        traces = [Path(cfg["record_tls_trace"])] if cfg.get("record_tls_trace") else []
+        for key, default in (("export_event_trace", out.with_suffix(".events.json.gz")),
+                             ("export_advisory_trace", Path(str(out) + ".advisory.json.gz"))):
+            if cfg.get(key) is True:
+                cfg[key] = str(default)
+            if cfg.get(key):
+                traces.append(Path(cfg[key]))
+        existing = _read(out) if out.exists() and _is_valid_completed_result(out) else {}
+        if (existing.get("job_fingerprint") == expected_fingerprint
+                and existing.get("prospective_provenance") == provenance and all(p.is_file() for p in traces)):
+            result = existing
             status = "skipped_existing"
         else:
             out.parent.mkdir(parents=True, exist_ok=True)
             cfg["out_json"] = str(tmp)
-            if cfg.get("export_event_trace") is True:
-                cfg["export_event_trace"] = str(out.with_suffix(".events.json.gz"))
             result = run_v8_simulation(cfg)
-            if not _is_valid_completed_result(tmp):
+            if not _is_valid_completed_result(tmp) or not all(p.is_file() for p in traces):
                 raise ValueError(f"Incomplete runner output: {tmp}")
+            result["job_fingerprint"] = expected_fingerprint
+            if provenance is not None:
+                result["prospective_provenance"] = provenance
+            _write_json(tmp, result)
             os.replace(tmp, out)
             status = "ok"
         return _progress(job, status, time.monotonic() - start, result)
@@ -129,7 +181,7 @@ def run_shard(args):
         def record(row):
             counts[row["status"]] += 1
             if progress:
-                print(json.dumps(row), file=progress, flush=True)
+                print(json.dumps(row, allow_nan=False), file=progress, flush=True)
             if row["error"]:
                 print(f'{row["job_id"]} failed: {row["error"]}', file=sys.stderr, flush=True)
 
@@ -214,16 +266,12 @@ def calibrate(args, corridors):
 
 
 def _finalists(summary, top_k):
-    ranking = summary["ranking"]
     if not 0 <= top_k <= len(CHALLENGERS):
         raise ValueError("Invalid number of challengers")
-    selected = list(LOCKED)
-    for family, n in ((ORIGINALS, 1), (V7_DI, 1), (CHALLENGERS, top_k)):
-        ranked = [arm for arm in dict.fromkeys(ranking) if arm in family]
-        if len(ranked) < n:
-            raise ValueError(f"Phase 1 ranking lacks {n} entries from {list(family)}")
-        selected.extend(ranked[:n])
-    return list(dict.fromkeys(selected))
+    ranked = [arm for arm in dict.fromkeys(summary["ranking"]) if arm in CHALLENGERS]
+    if len(ranked) < top_k:
+        raise ValueError(f"Phase 1 ranking lacks {top_k} challengers")
+    return list(dict.fromkeys((*LOCKED, *COMPARATORS, *ranked[:top_k])))
 
 
 def build_manifest(args, corridors):
@@ -277,46 +325,127 @@ def build_manifest(args, corridors):
 
 ZONES = ("catchment_total", "core", "catchment_ring", "outside", "system_total")
 SERVICE = ("collisions_total", "teleports_total", "completed_demand_ratio", "total_travel_time_s",
-           "bus_co2_kg", "bus_delay_s", "unfinished_running_end", "uninserted_waiting_end", "cohort_due_count")
+           "bus_co2_kg", "bus_delay_s", "unfinished_running_end", "uninserted_waiting_end",
+           "cohort_due_count", "cohort_arrived")
 DIAGNOSTICS = ("invalid_live_samples", "missing_arrival_intervals", "unresolved_lane_transitions")
 CO2 = {"catchment_complete": "complete_clearance_catchment_total_co2_kg",
+       "outside_complete": "complete_clearance_outside_co2_kg",
        "system_complete": "complete_clearance_system_total_co2_kg",
        "catchment_fixed": "fixed_window_catchment_total_co2_kg"}
 RATE_TOLERANCE = .025  # Absolute difference in pooled red advisory rates.
 
 
-def _audit_run(run, cid, expected):
+def _balanced(service, eligible):
+    due, loaded = service.get("cohort_due_count"), service.get("loaded")
+    counts = [service.get(k) for k in ("arrived", "running_end", "waiting_end", "reservoir_removed")]
+    # SUMO may pre-read a departure before it becomes eligible for insertion.
+    return (all(type(x) is int and x >= 0 for x in (due, loaded, eligible, *counts))
+            and sum(counts) == eligible <= loaded <= due)
+
+
+def _clearance_conserved(service):
+    return (service.get("cohort_conservation_ok") is True
+            and service.get("cohort_conservation_residual") == 0
+            and _balanced(service, service.get("cohort_due_count")))
+
+
+def _legacy_substep_count(run, meta, cache):
+    window = run["fixed_window"]
+    if "fixed_window_due_count" in window.get("service_ledger", {}) or not meta.get("sumocfg"):
+        return None
+    end = window.get("end_s", meta.get("scoring_end_s", meta.get("end_s")))
+    if end is None:
+        return None
+    key = (meta["sumocfg"], end, run.get("step_length", meta.get("step_length", .5)))
+    if key not in cache:
+        cache[key] = count_deferred_substep_departures(*key)
+    return cache[key]
+
+
+def _fixed_window_conserved(run, exact_substep_count=None):
+    fixed = run["fixed_window"].get("service_ledger", {})
+    cleared = run["complete_clearance"].get("service_ledger", {})
+    due = fixed.get("cohort_due_count")
+    if type(due) is not int or due != cleared.get("cohort_due_count"):
+        return False
+    passed = fixed.get("cohort_conservation_ok")
+    residual = fixed.get("cohort_conservation_residual")
+    if "fixed_window_due_count" in fixed:
+        eligible = fixed["fixed_window_due_count"]
+        deferred = fixed.get("deferred_substep_departures", fixed.get("unloaded_substep_boundary"))
+        return (passed is True and residual == 0 and _balanced(fixed, eligible)
+                and deferred == due - eligible)
+
+    # 48b9b55 measured fixed residuals against all departures before end.
+    # Only a schedule-derived count can explain a nonzero historical residual.
+    deferred = 0 if exact_substep_count is None else exact_substep_count
+    if type(deferred) is not int or not _balanced(fixed, due - deferred):
+        return False
+    if passed is True:
+        return residual == 0
+    return (run.get("accounting_version") == ACCOUNTING_VERSION and passed is False
+            and deferred > 0 and residual == deferred
+            and _clearance_conserved(cleared))
+
+
+def _cohort_checks(run, exact_substep_count=None):
+    service = run.get("service_ledger", {})
+    cleared = run["complete_clearance"].get("service_ledger", {})
+    complete = _clearance_conserved(cleared) and cleared["cohort_due_count"] == service.get("cohort_due_count")
+    fixed = _fixed_window_conserved(run, exact_substep_count)
+    return dict(complete_clearance_cohort_conservation_ok=complete, fixed_window_cohort_conservation_ok=fixed,
+                cohort_conservation_ok=complete and fixed and _clearance_conserved(service))
+
+
+def _accounting_checks(run, expected, exact_substep_count=None):
+    """Shared Stage 1B export and raw-input checks for both scoring windows."""
+    row = _cohort_checks(run, exact_substep_count)
+    row.update({key: run.get(key) for key in DIAGNOSTICS})
+    row["incomplete_teleported_vehicles"] = run.get("incomplete_teleported_vehicles", 0)
+    row["catchment_sha256_match"] = run.get("catchment_sha256") == expected
+    for suffix in ("", "_v1", "_v2"):
+        key = "within_0_2_percent" + suffix
+        for w in WINDOWS:
+            row[f"{w}_{key}"] = run[w]["reconciliation"].get(key) is True
+        row[key] = all(row[f"{w}_{key}"] for w in WINDOWS)
+    row["accounting_integrity_ok"] = (row["within_0_2_percent"] and row["within_0_2_percent_v2"]
+                                      and row["catchment_sha256_match"] and row["cohort_conservation_ok"]
+                                      and row["incomplete_teleported_vehicles"] == 0
+                                      and all(row[key] == 0 for key in DIAGNOSTICS))
+    return row
+
+
+def _audit_run(run, cid, expected, exact_substep_count=None):
     service = run["service_ledger"]
     telemetry = run["advisory_telemetry"]
     red = _red_counts(telemetry)
     row = dict(corridor_id=cid, strategy=run["strategy"], seed=run["seed"],
                catchment_sha256=run["catchment_sha256"], expected_catchment_sha256=expected,
-               catchment_sha256_match=run["catchment_sha256"] == expected,
                eligible_red_steps=red["eligible_red_steps"], commanded_red_steps=red["commanded_steps"],
                empirical_advisory_rate=telemetry["empirical_advisory_rate"])
-    row.update({k: run[k] for k in DIAGNOSTICS})
+    row.update(_accounting_checks(run, expected, exact_substep_count))
     row.update({k: service[k] for k in SERVICE})
+    row["residual_unfinished_veh"] = row["unfinished_running_end"] + row["uninserted_waiting_end"]
     row["persistent_collapse"] = (row["completed_demand_ratio"] < .90 or
-                                  row["unfinished_running_end"] + row["uninserted_waiting_end"]
-                                  > .10 * row["cohort_due_count"])
+                                  row["residual_unfinished_veh"] > .10 * row["cohort_due_count"])
     for window in WINDOWS:
         data = run[window]
         rec = data["reconciliation"]
-        row[f"{window}_within_0_2_percent"] = rec["within_0_2_percent"] is True
         for zone in ZONES:
             values = data["emissions_live"][zone]
             for field in FIELDS:
                 row[f"{window}_{zone}_{field}"] = values[field]
-        errors = [rec.get(k, {}) for k in ("lane_grouped_edge_rel_error", "split_lane_rel_error",
-                                           "split_edge_self_rel_error")]
-        errors.extend(rec.get("zone_rel_error", {}).values())
-        for field in FIELDS[:5]:
-            key = field.rsplit("_", 1)[0] + "_rel_error"
-            worst = max([rec.get(key, 0.)] + [group[field] for group in errors if field in group])
-            row[f"{window}_max_{key}"] = worst
-            row[f"max_{key}"] = max(row.get(f"max_{key}", 0.), worst)
-    row["within_0_2_percent"] = all(row[f"{w}_within_0_2_percent"] for w in WINDOWS)
-    row["accounting_integrity_ok"] = row["within_0_2_percent"] and row["catchment_sha256_match"]
+        for suffix in ("", "_v2"):
+            errors = [rec.get(k + suffix, {}) for k in ("lane_grouped_edge_rel_error", "split_lane_rel_error",
+                                                        "split_edge_self_rel_error")]
+            errors.extend(rec.get("zone_rel_error" + suffix, {}).values())
+            if suffix:
+                errors.extend(rec.get("zone_self_rel_error_v2", {}).values())
+            for field in FIELDS[:5]:
+                key = field.rsplit("_", 1)[0] + "_rel_error" + suffix
+                worst = max([rec.get(key, 0.)] + [group[field] for group in errors if field in group])
+                row[f"{window}_max_{key}"] = worst
+                row[f"max_{key}"] = max(row.get(f"max_{key}", 0.), worst)
     return row
 
 
@@ -348,8 +477,32 @@ def _service_stats(treatment, baseline, n_corridors):
     return stats
 
 
-def _contrast(treatment, baseline, draws):
-    """Both lists have the same corridor-major, seed-minor ordering."""
+def _residual_bounds(treatment, baseline, untreated, delta, draws):
+    """Price both unfinished stocks at each matched untreated run's mean emissions."""
+    arm, base = (np.array([r["residual_unfinished_veh"] for r in rows]) for rows in (treatment, baseline))
+    kg_per_vehicle = np.array([r[CO2["system_complete"]] / max(1, r["cohort_arrived"]) for r in untreated])
+    adjusted = delta + np.maximum(0, arm - base) * kg_per_vehicle
+    symmetric = delta + (arm + base) * kg_per_vehicle
+
+    def highs(values):
+        blocks = values.reshape(draws.shape[1], -1).mean(axis=1)[draws]
+        return (float(np.percentile(blocks.mean(axis=1), 97.5)),
+                float(np.percentile(np.median(blocks, axis=1), 97.5)))
+
+    adjusted_mean, adjusted_median = highs(adjusted)
+    symmetric_mean, symmetric_median = highs(symmetric)
+    return dict(max_residual_unfinished_veh=int(max(arm.max(), base.max())),
+                mean_residual_unfinished_veh=float(np.mean([arm, base])),
+                residual_adjusted_delta_upper_kg=float(adjusted.mean()),
+                symmetric_delta_upper_kg=float(symmetric.mean()),
+                adjusted_upper_bound_mean_ci95_high=adjusted_mean,
+                adjusted_upper_bound_median_ci95_high=adjusted_median,
+                upper_bound_mean_ci95_high=symmetric_mean,
+                upper_bound_median_ci95_high=symmetric_median)
+
+
+def _contrast(treatment, baseline, untreated, draws):
+    """All three panels have the same corridor-major, seed-minor ordering."""
     n_corridors = draws.shape[1]
     stats = _service_stats(treatment, baseline, n_corridors)
     for metric, field in CO2.items():
@@ -363,6 +516,7 @@ def _contrast(treatment, baseline, draws):
             median_ci95=np.percentile(np.median(blocks, axis=1), [2.5, 97.5]).tolist(),
             pooled_paired_mean=float(delta.mean()), pooled_paired_median=float(np.median(delta)))
         if metric == "catchment_complete":
+            stats["residual_demand_bounds"] = _residual_bounds(treatment, baseline, untreated, delta, draws)
             worst = treatment[int(delta.argmax())]
             stats.update(n_pairs=len(delta), n_corridors=n_corridors, wins_corridors=int(sum(means < 0)),
                          max_paired_delta_kg=float(delta.max()), adverse_tails_gt_150kg=int(sum(delta > 150.)),
@@ -385,12 +539,19 @@ def _gate(arm, pairs, integrity, rates):
         if not (effect["mean_ci95"][1] < 0 and effect["median_ci95"][1] < 0):
             failed_baselines.append(comparator)
 
+    def preserves_dominance(comparator):
+        bounds = pairs[comparator]["residual_demand_bounds"]
+        return (bounds["max_residual_unfinished_veh"] == 0 or
+                (bounds["upper_bound_mean_ci95_high"] < 0 and
+                 (comparator == WITHHOLDING or bounds["upper_bound_median_ci95_high"] < 0)))
+
     base = pairs["no_eco"]
     gap = None
-    if rates[arm] is not None and rates.get(WITHHOLDING) is not None:
+    if WITHHOLDING in pairs and rates[arm] is not None and rates.get(WITHHOLDING) is not None:
         gap = abs(rates[arm] - rates[WITHHOLDING])
     criteria = dict(
         beats_all_baselines_mean_and_median_ci95_lt_0=not failed_baselines,
+        residual_bounds_preserve_dominance=all(preserves_dominance(b) for b in COMPARATORS if b in pairs),
         service_preserved=(base["mean_cdr"] >= .99 * base["baseline_mean_cdr"]
                            and base["min_corridor_cdr_ratio"] is not None
                            and base["min_corridor_cdr_ratio"] >= .99
@@ -401,7 +562,7 @@ def _gate(arm, pairs, integrity, rates):
         no_adverse_tail_gt_150kg=base["adverse_tails_gt_150kg"] == 0,
         beats_matched_withholding=(gap is not None and gap < RATE_TOLERANCE and
                                    pairs[WITHHOLDING]["catchment_complete"]["mean_ci95"][1] < 0),
-        accounting_integrity_ok=all(integrity.get(a, False) for a in (arm, *COMPARATORS)))
+        accounting_integrity_ok=all(integrity[a] for a in (arm, *pairs)))
     failed = [key for key, ok in criteria.items() if not ok]
     return dict(passed=not failed, criteria=criteria, failed_criteria=failed,
                 failed_baselines=failed_baselines, advisory_rate_absolute_gap=gap)
@@ -411,7 +572,8 @@ def _pairwise_rows(pairs):
     for arm, comparisons in pairs.items():
         for comparator, stats in comparisons.items():
             row = dict(strategy=arm, comparator=comparator)
-            row.update({k: v for k, v in stats.items() if k not in CO2})
+            row.update({k: v for k, v in stats.items() if k not in CO2 and k != "residual_demand_bounds"})
+            row.update(stats.get("residual_demand_bounds", {}))
             for metric in CO2:
                 for name, value in stats[metric].items():
                     key = f"{metric}_{name}"
@@ -425,57 +587,112 @@ def _pairwise_rows(pairs):
 def _csv(path, rows):
     path.parent.mkdir(parents=True, exist_ok=True)
     with path.open("w", encoding="utf-8", newline="") as f:
-        writer = csv.DictWriter(f, fieldnames=rows[0].keys())
+        writer = csv.DictWriter(f, fieldnames=rows[0].keys() if rows else ("strategy", "comparator"))
         writer.writeheader()
         writer.writerows(rows)
+
+
+def _prior_rejections(path, catchments, missing):
+    """Only a complete Phase 1 panel on the same frozen corridors can eliminate candidates."""
+    if not path or not missing:
+        return []
+    try:
+        prior = _read(path)
+    except (FileNotFoundError, ValueError):
+        return []
+    seeds = set(prior.get("seeds", []))
+    integrity = prior.get("accounting_integrity_by_arm", {})
+    if (prior.get("gate_verdict") not in ("FORK1_PASS", "FORK2_ELIGIBLE")
+            or prior.get("catchment_sha256_by_corridor") != catchments
+            or set(prior.get("arms", [])) != set(V8_STRATEGIES)
+            or len(seeds) < 5 or prior.get("n_runs") != len(catchments) * len(seeds) * len(V8_STRATEGIES)
+            or prior.get("missing_runs") or prior.get("missing_comparators") or prior.get("missing_candidates")
+            or prior.get("accounting_failures") or not all(integrity.get(a) is True for a in V8_STRATEGIES)):
+        return []
+    candidates = prior.get("candidates", {})
+    return [a for a in missing if candidates.get(a, {}).get("passed") is False
+            and candidates[a].get("criteria", {}).get("accounting_integrity_ok") is True
+            and candidates[a].get("failed_criteria")]
 
 
 def evaluate(args, corridors):
     if args.n_bootstrap < 1:
         raise ValueError("n-bootstrap must be positive")
     arms = list(dict.fromkeys(["no_eco", *args.arms]))
-    if len(arms) == 1:
-        raise ValueError("Select at least one arm to compare with no_eco")
     frozen = _read(args.frozen_catchments or args.out_root / FROZEN)
-    if len(corridors) != 13 or corridors.keys() != frozen.keys():
-        raise ValueError("Stage 1B evaluation requires the same 13 corridors as the frozen registry")
-    panel = {}
+    if not corridors.keys() <= frozen.keys():
+        raise ValueError("Stage 1B evaluation includes a corridor outside the frozen registry")
+    catchments = {cid: frozen[cid]["catchment_sha256"] for cid in corridors}
+    substeps = {}
+    panel, missing_runs = {}, []
     for arm in arms:
-        panel[arm] = [_audit_run(_read_run(args.out_root, cid, arm, seed), cid, frozen[cid]["catchment_sha256"])
-                      for cid in corridors for seed in args.seeds]
+        panel[arm] = []
+        for cid in corridors:
+            for seed in args.seeds:
+                try:
+                    run = _read_run(args.out_root, cid, arm, seed)
+                except FileNotFoundError:
+                    missing_runs.append(dict(corridor_id=cid, strategy=arm, seed=seed))
+                    continue
+                deferred = _legacy_substep_count(run, corridors[cid], substeps)
+                panel[arm].append(_audit_run(run, cid, catchments[cid], deferred))
     rows = [r for data in panel.values() for r in data]
     integrity = {a: all(r["accounting_integrity_ok"] for r in data) for a, data in panel.items()}
     rates = {a: _pooled_rate(data) for a, data in panel.items()}
     rng = np.random.default_rng(args.bootstrap_seed)
     draws = rng.integers(len(corridors), size=(args.n_bootstrap, len(corridors)))
     pairs, candidates = {}, {}
+    incomplete = {r["strategy"] for r in missing_runs}
     for arm in arms[1:]:
+        if arm in incomplete or "no_eco" in incomplete:
+            continue
         comparators = COMPARATORS if arm in CANDIDATES else ("no_eco",)
-        pairs[arm] = {b: _contrast(panel[arm], panel[b], draws) for b in comparators if b in panel}
+        pairs[arm] = {b: _contrast(panel[arm], panel[b], panel["no_eco"], draws)
+                      for b in comparators if b in panel and b not in incomplete}
         if arm in CANDIDATES:
             candidates[arm] = _gate(arm, pairs[arm], integrity, rates)
 
-    def rank(arm):
-        effect = pairs[arm]["no_eco"]["catchment_complete"]
-        return effect["equal_corridor_mean"], effect["equal_corridor_median"], arm
+    def ranked_by(metric):
+        def rank(arm):
+            effect = pairs[arm]["no_eco"][metric]
+            return effect["equal_corridor_mean"], effect["equal_corridor_median"], arm
+        return sorted(pairs, key=rank)
 
-    ranking = sorted(pairs, key=rank)
-    winner = next((a for a in ranking if a in candidates and candidates[a]["passed"]), None)
-    verdict = "FORK1_CANDIDATE_PASSED" if winner else "FORK2_PHYSICAL_LIMITS_TRIGGERED"
+    ranking = ranked_by("catchment_complete")
+    missing = [a for a in COMPARATORS if a not in panel]
+    missing_candidates = [a for a in CANDIDATES if a not in panel]
+    prior_rejected = []
+    winner = None
+    if not all(integrity.values()):
+        verdict = "INTEGRITY_HOLD"
+    elif missing_runs or missing or len(corridors) != 13 or len(args.seeds) < 5 or not candidates:
+        verdict = "INCOMPLETE_EVIDENCE"
+    else:
+        winner = next((a for a in ranking if a in candidates and candidates[a]["passed"]), None)
+        if winner:
+            verdict = "FORK1_PASS"
+        else:
+            prior_rejected = _prior_rejections(getattr(args, "prior_phase1_summary", None), catchments, missing_candidates)
+            verdict = "FORK2_ELIGIBLE" if prior_rejected == missing_candidates else "INCOMPLETE_EVIDENCE"
     summary = dict(
         gate_verdict=verdict, locked_winner=winner, candidates=candidates,
         corridors=list(corridors), seeds=args.seeds, arms=arms, n_runs=len(rows),
-        missing_comparators=[a for a in COMPARATORS if a not in panel],
+        catchment_sha256_by_corridor=catchments, missing_runs=missing_runs, missing_comparators=missing,
+        missing_candidates=missing_candidates, prior_phase1_rejected_candidates=prior_rejected,
         n_bootstrap=args.n_bootstrap, bootstrap_seed=args.bootstrap_seed,
         bootstrap="Paired corridor resampling with replacement, all seeds retained, percentile 95% intervals",
-        ranking=ranking, ranking_rule="Ascending complete catchment CO2 delta vs no_eco by corridor mean, median, arm",
+        ranking=ranking, ranking_system=ranked_by("system_complete"),
+        ranking_rule="Ascending complete catchment or system CO2 delta vs no_eco by corridor mean, median, arm",
         co2_delta_kg=CO2, pairwise=pairs,
         persistent_collapse_rule="CDR < 0.90 or unfinished running plus uninserted waiting > 10% of cohort due",
         pooled_empirical_advisory_rate=rates, advisory_rate_absolute_gap_lt=RATE_TOLERANCE,
+        accounting_v1_pass_count=sum(r["within_0_2_percent_v1"] for r in rows),
+        accounting_v2_pass_count=sum(r["within_0_2_percent_v2"] for r in rows),
         accounting_integrity_by_arm=integrity,
         accounting_failures=[{k: r[k] for k in ("corridor_id", "strategy", "seed", "catchment_sha256_match",
-                                                "fixed_window_within_0_2_percent",
-                                                "complete_clearance_within_0_2_percent")}
+                                                "cohort_conservation_ok", *DIAGNOSTICS, "incomplete_teleported_vehicles",
+                                                "within_0_2_percent_v2",
+                                                "fixed_window_within_0_2_percent", "complete_clearance_within_0_2_percent")}
                              for r in rows if not r["accounting_integrity_ok"]])
     if args.out_runs_csv:
         _csv(args.out_runs_csv, rows)
@@ -525,6 +742,7 @@ def main(argv=None):
     finalists.add_argument("--phase1-summary", type=Path, required=True)
     finalists.add_argument("--top-k-challengers", type=int, default=2)
     evaluation.add_argument("--arms", nargs="+", choices=V8_STRATEGIES, default=V8_STRATEGIES)
+    evaluation.add_argument("--prior-phase1-summary", type=Path)
     evaluation.add_argument("--out-summary", type=Path, required=True)
     evaluation.add_argument("--out-runs-csv", type=Path)
     evaluation.add_argument("--out-pairwise-csv", type=Path)

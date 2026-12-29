@@ -1,6 +1,7 @@
-"""Deterministic controller and command-lifetime checks without a simulator."""
+"""Controller and command-lifetime checks, including the isolated SUMO qualification."""
 
 import hashlib
+import json
 import sys
 from dataclasses import replace
 from pathlib import Path
@@ -17,7 +18,7 @@ from scripts.stage11_v8_route_d import v8_2_catchment_observer_and_runner as run
 ORIGINALS = ("glosa_std_v8", "glidepath_ead_v8", "queue_ead_v8", "eco_mpc_v8")
 DI = ("glosa_di_v8", "glidepath_di_v8", "queue_di_v8", "eco_mpc_di_v8")
 STORAGE = ("grg_v8", "pure_red_storage_v8", *DI)
-RED = (*STORAGE, "pure_red_v8", "grg_withholding_v8")
+RED = (*STORAGE, "grg_h_v8", "pure_red_v8", "grg_withholding_v8")
 
 
 @pytest.fixture
@@ -38,9 +39,26 @@ def state():
 
 def test_tournament(state):
     legacy = {name.replace("_v8", "_v7") for name in DI}
-    assert len(ctrl.V8_STRATEGIES) == 18
+    assert len(ctrl.V8_STRATEGIES) == 19
+    assert ctrl.V8_STRATEGIES[ctrl.V8_STRATEGIES.index("grg_v8") + 1] == "grg_h_v8"
     assert set(ctrl.V8_STRATEGIES) == {"no_eco", "pure_red_v7", *legacy, *ORIGINALS, *RED}
     assert ctrl.V8ControllerSuite("no_eco").compute_command(state, 0) is None
+
+
+def test_full_qualification(tmp_path):
+    from scripts.stage11_v8_route_d.v8_5_stage2_phase_diagram import _platoon_responses
+
+    out = tmp_path / "qualification" / "V8_1_QUALIFICATION_684.json"
+    assert ctrl.main(["--run-qualification", "--out-json", str(out)]) == 0
+    result = json.loads(out.read_text(encoding="utf-8"))
+    assert result["passed"] and result["cases_passed"] == result["cases_run"] == 684
+    assert result["prohibited_commands"] == 0
+    assert "grg_h_v8" in result["advisory_telemetry_by_arm"]
+    assert set(_platoon_responses(out)) == set(ctrl.V8_STRATEGIES)
+    cases = [row for row in result["cases"] if row["strategy"] == "grg_h_v8"]
+    assert len(cases) == 36 and all(row["passed"] for row in cases)
+    assert all(row["observed"].get(key, 0) == 0 for row in cases
+               for key in ("red_accel", "yellow", "nonred", "post_green"))
 
 
 def test_historical_red_counterexample_is_preserved(state):
@@ -114,6 +132,7 @@ def test_native_switch_observation_applies_to_current_phase_only():
 @pytest.mark.parametrize("colors,arm,distance,speed,expected", [
     ("rrrrrrrrGyrr", "glidepath_ead_v8", 20., 8., 8.75),
     ("rrGyrrrrrrrr", "grg_v8", 120., 6., 120 / 21.5),
+    ("rrGyrrrrrrrr", "grg_h_v8", 120., 6., 120 / 21.5),
 ])
 def test_qualification_matches_runner_after_actuated_extension(colors, arm, distance, speed, expected):
     # SUMO cross phase durations, probing the through and conflicting signal
@@ -129,22 +148,28 @@ def test_qualification_matches_runner_after_actuated_extension(colors, arm, dist
         simulation=SimpleNamespace(getTime=lambda: 88.5),
         trafficlight=SimpleNamespace(getPhase=lambda _: 8, getSpentDuration=lambda _: 28.5,
                                      getNextSwitch=lambda _: 91., getParameter=lambda *_: "3"),
-        lane=SimpleNamespace(getLastStepVehicleIDs=lambda _: ["A"], getLastStepVehicleNumber=lambda _: 0,
+        lane=SimpleNamespace(getLastStepVehicleIDs=lambda lane: ["A"] if lane == car.lane else [],
+                             getLastStepVehicleNumber=lambda _: 0,
                              getLength=lambda lane: 135.75 if lane == car.lane else 127.07),
         vehicle=SimpleNamespace(getLanePosition=lambda _: car.pos, getSpeed=lambda _: speed,
                                 getAllowedSpeed=lambda _: car.allowed, getNextTLS=lambda _: [signal],
                                 getLeader=lambda *_: None),
         inductionloop=SimpleNamespace(getPosition=lambda _: 115., getTimeSinceDetection=lambda _: 3.5),
     )
-    qualified = ctrl._observe_approach(api, phases, "loop", 0.)["A"]
+    qualified = ctrl._observe_approach(api, phases, "loop", 0., arm)["A"]
     movement = dict(movement_id="1si_1|0|7|2o_0", upstream_cap_veh=18, receiving_cap_veh=16, to_lane="2o_0")
     detector = dict(lane_id=car.lane, position_m=115., time_since_detection_s=3.5)
+    topology = dict(lane_edges={car.lane: "1si"}, lane_lengths={car.lane: 135.75, "2o_0": 127.07},
+                    lane_predecessors={car.lane: ("1fi_0",)})
     ctx = runner.DecisionContext(arm, api, 88.5, .5, "A", car, movement, signal,
-                                 {car.lane: [car], "2o_0": []}, {"lane_edges": {car.lane: "1si"}},
+                                 {car.lane: [car], "2o_0": []}, topology,
                                  {"0": {"loop": detector}})
     production = runner._approach(ctrl, ctx, 8, 28.5, program, 2.5, 0., .25, {"A": (0, None)}, {})
     assert qualified.phase_remaining_s == production.phase_remaining_s == 2.5
     assert qualified.timing == production.timing
+    up, rec = (2, 1) if arm == "grg_h_v8" else (None, None)
+    assert qualified.forecast_upstream_peak_veh == production.forecast_upstream_peak_veh == up
+    assert qualified.forecast_receiving_peak_veh == production.forecast_receiving_peak_veh == rec
     if colors[8] == "G":
         assert qualified.timing.green_end_s == 2.5
     else:
@@ -344,7 +369,96 @@ def test_forecast_storage_slack(state):
     assert ctrl.compute_grg_command(replace(state, receiving_lane_occ_veh=9)) is None
 
 
-@pytest.mark.parametrize("arm", ("grg_v8", *DI))
+def test_grg_h_at_14_of_15_cannot_relax_grg_with_no_approaching_traffic(state):
+    near_full = replace(state, upstream_lane_occ_veh=14, upstream_lane_cap_veh=15,
+                        receiving_lane_cap_veh=30)
+    assert ctrl.V8ControllerSuite("grg_v8").compute_command(near_full) is None
+    peaks = ctrl.forecast_storage_peaks(state.timing, 14, 0, approaching=0, outflow=20)
+    assert peaks == (15, 1)
+    suite = ctrl.V8ControllerSuite("grg_h_v8")
+    for peak in (14, peaks[0]):
+        assert suite.compute_command(replace(near_full, forecast_upstream_peak_veh=peak)) is None
+    assert suite.compute_command(replace(state, receiving_lane_occ_veh=9, forecast_receiving_peak_veh=9)) is None
+    assert suite.compute_command(state) == 11.25
+
+
+def test_empty_movement_clears_latch_after_two_clean_cycles(state):
+    suite = ctrl.V8ControllerSuite("grg_h_v8")
+    for tick, signal in enumerate("rGr"):
+        suite.step([replace(state, speed_mps=0., signal_state=signal)], tick, lambda *_: None)
+    assert suite.compute_command(state) is None
+    for tick, signal in enumerate("GrGr", start=3):
+        suite.step([], tick, lambda *_: None, movement_signals={state.movement_id: (signal, 0, 12, 0, 10)})
+        if tick < 6:
+            assert suite.compute_command(state) is None
+    assert suite.telemetry["hysteresis_latch_clears"] == 1
+    assert suite.compute_command(state) == 11.25
+
+
+def test_grg_h_forecast_latches_before_any_command_on_the_movement(state):
+    base = replace(state, upstream_lane_occ_veh=2, receiving_lane_occ_veh=3, receiving_lane_cap_veh=5)
+    upstream, receiving = ctrl.forecast_storage_peaks(base.timing, 2, 3, approaching=0, outflow=0)
+    assert (upstream, receiving) == (3, 5)
+    full = replace(base, veh_id="B", forecast_upstream_peak_veh=upstream, forecast_receiving_peak_veh=receiving)
+    suite = ctrl.V8ControllerSuite("grg_h_v8")
+    assert suite.compute_command(full) is None
+    assert suite.compute_command(base) == 11.25
+    other = replace(base, veh_id="C", movement_id="in_0|tl|2|out_0")
+    sent = {}
+    suite.step([base, full, other], 0, sent.__setitem__)
+    assert sent == {"C": 11.25}
+    assert suite.telemetry["hysteresis_latch_activations"] == 1
+    assert suite.telemetry["abstain_hysteresis_latch"] == 2
+    assert suite.compute_command(base) is None
+    frozen = ctrl.V8ControllerSuite("grg_v8")
+    frozen.step([base, full], 0, sent.__setitem__)
+    assert sent["A"] == 11.25 and "B" not in sent
+    assert frozen.compute_command(base) == 11.25
+    assert "hysteresis_latch_activations" not in frozen.telemetry
+
+
+@pytest.mark.parametrize("final_green,post_green", [(1., 4.), (4., 1.)])
+def test_grg_h_nonclearance_requires_two_consecutive_clean_cycles(state, final_green, post_green):
+    suite = ctrl.V8ControllerSuite("grg_h_v8")
+    frozen = ctrl.V8ControllerSuite("grg_v8")
+    tick = 0
+
+    def observe(signal, speed, spare=2):
+        nonlocal tick
+        current = replace(state, now_s=5 + tick * .5, signal_state=signal, speed_mps=speed,
+                          timing=replace(state.timing, signal_state=signal),
+                          forecast_receiving_peak_veh=state.receiving_lane_cap_veh - spare)
+        for controller in (suite, frozen):
+            controller.step([current], tick, lambda *_: None)
+        tick += 1
+
+    observe("r", 0.)
+    observe("G", final_green)
+    observe("y", post_green)
+    assert suite.telemetry["hysteresis_latch_activations"] == 1
+    assert suite.compute_command(state) is None
+    assert frozen.compute_command(state) == 11.25
+    for spare in (2, 1, 2, 2):
+        observe("r", 12., spare)
+        assert suite.compute_command(state) is None
+        observe("G", 12.)
+        observe("y", 12.)
+    assert suite.compute_command(state) == 11.25
+    assert suite.telemetry["hysteresis_latch_clears"] == 1
+    assert suite.telemetry["hysteresis_latch_activations"] == 1
+
+
+def test_grg_h_discharged_pre_green_queue_does_not_latch(state):
+    suite = ctrl.V8ControllerSuite("grg_h_v8")
+    for tick, (signal, speed, vid) in enumerate([("r", 0., "A"), ("G", 0., "A"), ("G", 8., "A"), ("r", 0., "B")]):
+        current = replace(state, signal_state=signal, speed_mps=speed, veh_id=vid,
+                          timing=replace(state.timing, signal_state=signal))
+        suite.step([current], tick, lambda *_: None)
+    assert suite.compute_command(state) == 11.25
+    assert suite.telemetry["hysteresis_latch_activations"] == 0
+
+
+@pytest.mark.parametrize("arm", ("grg_v8", "grg_h_v8", *DI))
 def test_detector_uncertainty_and_missing_prediction(state, arm):
     suite = ctrl.V8ControllerSuite(arm)
     sensed = replace(state, is_actuated=True, detector_max_gap_s=3.0,

@@ -12,9 +12,9 @@ import json
 import math
 import os
 import sys
-from collections import Counter, deque
+from collections import Counter, defaultdict, deque
 from collections.abc import Callable, Iterable, Mapping
-from dataclasses import dataclass, replace
+from dataclasses import dataclass, field, replace
 from pathlib import Path
 
 import numpy as np
@@ -37,7 +37,7 @@ CHALLENGERS = {
 V8_STRATEGIES = (
     "no_eco", *ORIGINALS,
     "glosa_di_v7", "glidepath_di_v7", "queue_di_v7", "eco_mpc_di_v7",
-    "pure_red_v7", "pure_red_v8", "pure_red_storage_v8", "grg_v8",
+    "pure_red_v7", "pure_red_v8", "pure_red_storage_v8", "grg_v8", "grg_h_v8",
     "grg_withholding_v8", *CHALLENGERS,
 )
 
@@ -219,6 +219,14 @@ def _signal_ok(s, allow_green=False):
         return w.earliest_green_s - s.cmd_latency_s > s.sim_dt
     return (allow_green and s.signal_state in GREEN and _nonnegative(w.green_end_s, w.next_green_s)
             and w.green_end_s > s.cmd_latency_s + s.sim_dt and w.next_green_s >= w.green_end_s)
+
+
+def forecast_storage_peaks(timing, upstream_occ, receiving_occ, approaching, outflow, *, on_stop_lane=True):
+    """Keep GRG's one-slot allowance even when no other vehicle is approaching."""
+    usable_green = max(0., timing.earliest_red_s - timing.earliest_green_s) if timing.timing_valid else 15.
+    inflow = min(upstream_occ, max(1, int(usable_green // 2.)))
+    return (upstream_occ + max(1, approaching + int(not on_stop_lane)),
+            max(receiving_occ + 1, receiving_occ + inflow - outflow))
 
 
 def _storage_ok(s):
@@ -490,6 +498,67 @@ def compute_matched_withhold_prob(grg_result_json, plain_red_result_json) -> flo
     return min(1.0, target / plain)
 
 
+@dataclass(slots=True)
+class _MovementLatch:
+    latched: bool = False
+    clean_cycles: int = 0
+    last_state_kind: str | None = None
+    pre_green_queued: set[str] = field(default_factory=set)
+    final_green_queued: set[str] = field(default_factory=set)
+    cycle_storage_breach: bool = False
+    cycle_min_spare_slots: int | None = None
+
+    def _latch(self, telemetry):
+        if not self.latched:
+            telemetry["hysteresis_latch_activations"] += 1
+        self.latched = True
+        self.clean_cycles = 0
+
+    def observe(self, states, telemetry, movement_signal=None):
+        """Process the movement once, before any command on this tick."""
+        signal = states[0].signal_state if states else movement_signal[0]
+        kind = "RED" if signal in RED else "GREEN" if signal in GREEN else "OTHER"
+        queued = {s.veh_id for s in states if s.speed_mps < 2.}
+        spare = min((
+            cap - max(occ, occ + 1 if peak is None else peak)
+            for s in states for occ, cap, peak in (
+                (s.upstream_lane_occ_veh, s.upstream_lane_cap_veh, s.forecast_upstream_peak_veh),
+                (s.receiving_lane_occ_veh, s.receiving_lane_cap_veh, s.forecast_receiving_peak_veh),
+            ) if _nonnegative(occ, cap) and (peak is None or _nonnegative(peak))
+        ), default=None)
+        if not states:
+            _, up, up_cap, rec, rec_cap = movement_signal
+            spare = min(up_cap - up, rec_cap - rec) - 1
+        breach = spare is not None and spare < 1
+        if self.last_state_kind == "GREEN" and kind != "GREEN":
+            # Either side of the switch may be the last observation of a stopped vehicle.
+            residual = self.final_green_queued or self.pre_green_queued.intersection(queued)
+            if residual or self.cycle_storage_breach or breach:
+                self._latch(telemetry)
+            elif self.cycle_min_spare_slots is not None and self.cycle_min_spare_slots >= 2:
+                self.clean_cycles += 1
+                if self.latched and self.clean_cycles >= 2:
+                    self.latched = False
+                    telemetry["hysteresis_latch_clears"] += 1
+            else:
+                self.clean_cycles = 0
+            self.pre_green_queued.clear()
+            self.final_green_queued.clear()
+            self.cycle_storage_breach = False
+            self.cycle_min_spare_slots = None
+
+        if breach:
+            self._latch(telemetry)
+            self.cycle_storage_breach = True
+        if spare is not None and (self.cycle_min_spare_slots is None or spare < self.cycle_min_spare_slots):
+            self.cycle_min_spare_slots = spare
+        if kind == "RED":
+            self.pre_green_queued.update(queued)
+        elif kind == "GREEN":
+            self.final_green_queued = self.pre_green_queued.intersection(queued)
+        self.last_state_kind = kind
+
+
 class V8ControllerSuite:
     """One arm per run. set_speed(veh_id, -1.0) restores native car following."""
 
@@ -510,8 +579,17 @@ class V8ControllerSuite:
         self._contexts = {}
         self._commanded = set()
         self._pending = {}
+        if strategy == "grg_h_v8":
+            self._latches = defaultdict(_MovementLatch)
 
     def _configured(self, s):
+        if self.strategy == "grg_h_v8":
+            # Direct suite callers can supply their own forecasts.
+            for name, occ in (("forecast_upstream_peak_veh", s.upstream_lane_occ_veh),
+                              ("forecast_receiving_peak_veh", s.receiving_lane_occ_veh)):
+                peak = getattr(s, name)
+                if _nonnegative(peak, occ) and peak < occ + 1:
+                    s = replace(s, **{name: occ + 1})
         latency = self.cmd_latency_s if self.cmd_latency_s is not None else s.cmd_latency_s
         uncertainty = (self.headway_uncertainty_s if self.headway_uncertainty_s is not None
                        else s.headway_uncertainty_s)
@@ -527,6 +605,10 @@ class V8ControllerSuite:
         arm, counts = self.strategy, self.telemetry
         if arm == "no_eco":
             return None
+        if arm == "grg_h_v8":
+            if self._latches[state.movement_id].latched:
+                return _abstain(counts, "hysteresis_latch")
+            return compute_grg_command(state, b_c=self.b_c, telemetry=counts)
         if arm in ("grg_v8", "pure_red_v8", "pure_red_storage_v8", "grg_withholding_v8"):
             full = arm == "grg_v8"
             speed = compute_grg_command(
@@ -600,7 +682,7 @@ class V8ControllerSuite:
             self.strategy.endswith("_v8") and not _signal_ok(s, self.strategy in ORIGINALS)
         ):
             valid = self._advisory(replace(s, cmd_latency_s=0.0), origin)
-        if (self.strategy == "grg_v8" or self.strategy in CHALLENGERS) and not _detector_ok(s, candidate):
+        if (self.strategy in ("grg_v8", "grg_h_v8") or self.strategy in CHALLENGERS) and not _detector_ok(s, candidate):
             return _abstain(self.telemetry, "delivery_detector")
         if valid is None:
             return _abstain(self.telemetry, "latency")
@@ -609,10 +691,21 @@ class V8ControllerSuite:
                 return _abstain(self.telemetry, "latency")
         return candidate
 
-    def step(self, states: Iterable[ApproachState], step_idx: int, set_speed: Callable):
+    def step(self, states: Iterable[ApproachState], step_idx: int, set_speed: Callable,
+             movement_signals: Mapping[str, tuple[str, int, int, int, int]] | None = None,
+             abstentions: dict[str, str] | None = None):
         """Process the complete controlled membership, including an empty tick."""
         live = {s.veh_id: self._configured(s) for s in states}
         self.clear_stale_commands(set(live), set_speed, live)
+        if self.strategy == "grg_h_v8":
+            by_movement = defaultdict(list)
+            for s in live.values():
+                by_movement[s.movement_id].append(s)
+            for movement, observed in by_movement.items():
+                self._latches[movement].observe(observed, self.telemetry)
+            for movement, observation in (movement_signals or {}).items():
+                if movement not in by_movement:
+                    self._latches[movement].observe((), self.telemetry, observation)
         for vid, s in live.items():
             self._contexts[vid] = self._context(s)
             self.telemetry["observations"] += 1
@@ -623,15 +716,23 @@ class V8ControllerSuite:
                 math.isfinite(s.phase_remaining_s) and s.phase_remaining_s > 0
             ):
                 self.telemetry["abstain_phase_boundary"] += 1
+                if abstentions is not None:
+                    abstentions[vid] = "phase_boundary"
                 self._release(vid, set_speed)
                 self._pending.pop(vid, None)
                 if self.solver:
                     self.solver.drop(vid)
                 continue
+            if abstentions is not None:
+                before = self.telemetry.copy()
             speed = self._advisory(s, step_idx)
             if _nonnegative(s.cmd_latency_s) and s.cmd_latency_s > 0:
                 speed = self._delayed(s, step_idx, speed)
             if speed is None:
+                if abstentions is not None:
+                    abstentions[vid] = next((key.removeprefix("abstain_") for key, n in self.telemetry.items()
+                                             if key.startswith("abstain_") and n > before[key]),
+                                            "latency_pending" if self._pending.get(vid) else "native")
                 self._release(vid, set_speed)
                 continue
             set_speed(vid, speed)
@@ -647,9 +748,10 @@ class V8ControllerSuite:
 # eight static / twelve actuated phases. Link 7 is the 1si_1 -> 2o_0 through lane.
 _DT = 0.5
 _IN, _OUT, _TLS, _LINK = "1si_1", "2o_0", "0", 7
+_INCOMING = ("1fi_0",)  # Direct predecessor of 1si_1 in cross.net.xml.
 
 
-def _observe_approach(api, phases, loop, latency):
+def _observe_approach(api, phases, loop, latency, strategy=None):
     vehicle, tl = api.vehicle, api.trafficlight
     ids = api.lane.getLastStepVehicleIDs(_IN)
     if not ids:
@@ -662,6 +764,19 @@ def _observe_approach(api, phases, loop, latency):
     data = sorted((vehicle.getLanePosition(v), vehicle.getSpeed(v), v) for v in ids)
     length = api.lane.getLength(_IN)
     downstream = api.lane.getLastStepVehicleNumber(_OUT)
+    upstream_peak = receiving_peak = None
+    if strategy == "grg_h_v8":
+        horizon = max(0., timing.earliest_green_s) if timing.timing_valid else 0.
+        approaching = sum(
+            api.lane.getLength(lane) - vehicle.getLanePosition(vid)
+            <= max(vehicle.getAllowedSpeed(vid), vehicle.getSpeed(vid)) * horizon
+            for lane in _INCOMING for vid in api.lane.getLastStepVehicleIDs(lane)
+        )
+        outflow = sum(
+            (api.lane.getLength(_OUT) - vehicle.getLanePosition(vid)) / speed <= horizon
+            for vid in api.lane.getLastStepVehicleIDs(_OUT) if (speed := vehicle.getSpeed(vid)) > 2.
+        )
+        upstream_peak, receiving_peak = forecast_storage_peaks(timing, len(ids), downstream, approaching, outflow)
     states = {}
     ahead = sum(speed < 2 for _, speed, _ in data)
     first = 0
@@ -684,6 +799,7 @@ def _observe_approach(api, phases, loop, latency):
             upstream_lane_occ_veh=len(ids), upstream_lane_cap_veh=int(length // 7.5),
             receiving_lane_occ_veh=downstream,
             receiving_lane_cap_veh=int(api.lane.getLength(_OUT) // 7.5),
+            forecast_upstream_peak_veh=upstream_peak, forecast_receiving_peak_veh=receiving_peak,
             leader_gap_m=leader[1] if leader and leader[0] else None,
             leader_speed_mps=vehicle.getSpeed(leader[0]) if leader and leader[0] else None,
             follower_gap_m=pos - following[0] if following else None,
@@ -738,8 +854,13 @@ def _run_case(api, fixture, strategy, offset, actuated, keep_prob, b_c, latency,
         if offset:
             api.simulationStep(offset)
         for tick in range(int(180 / _DT)):
-            states = _observe_approach(api, logic.phases, loop, latency)
-            suite.step(states.values(), int(sim.getTime() / _DT), send)
+            states = _observe_approach(api, logic.phases, loop, latency, strategy)
+            empty_signal = None
+            if strategy == "grg_h_v8" and not states:
+                empty_signal = {f"{_IN}|{_TLS}|{_LINK}|{_OUT}": (
+                    tl.getRedYellowGreenState(_TLS)[_LINK], 0, int(api.lane.getLength(_IN) // 7.5),
+                    api.lane.getLastStepVehicleNumber(_OUT), int(api.lane.getLength(_OUT) // 7.5))}
+            suite.step(states.values(), int(sim.getTime() / _DT), send, movement_signals=empty_signal)
             counts["stale"] += len(active.keys() - states.keys())
             for vid, s in states.items():
                 counts["invalid_timing"] += int(not s.timing.timing_valid)
@@ -841,7 +962,7 @@ def run_qualification(*, withhold_keep_prob=0.5, b_c=1.5, cmd_latency_s=0.0, hea
         },
         "red_commands_across_green_onset": sum(row["observed"].get("post_green", 0) for row in cases),
         "prohibited_commands": sum(row["prohibited_commands"] for row in cases),
-        "passed": passed == len(cases) == 648, "cases": cases,
+        "passed": passed == len(cases) == 684, "cases": cases,
     }
 
 
@@ -850,7 +971,8 @@ def main(argv=None):
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--check-deterministic", action="store_true")
     mode.add_argument("--run-qualification", action="store_true")
-    parser.add_argument("--out-json", "--out", type=Path, help="Qualification result path, or - for standard output")
+    parser.add_argument("--out-json", "--out", type=Path,
+                        help="Qualification result path (V8_1_QUALIFICATION_684.json), or - for standard output")
     parser.add_argument("--withhold-keep-prob", type=float, default=0.5)
     parser.add_argument("--b-c", type=float, default=1.5)
     parser.add_argument("--cmd-latency-s", type=float, default=0.0)
@@ -859,7 +981,7 @@ def main(argv=None):
     if args.check_deterministic:
         import pytest
         tests = Path(__file__).parent / "tests" / "test_v8_1_controllers.py"
-        return pytest.main(["-q", "-p", "no:cacheprovider", str(tests)])
+        return pytest.main(["-q", "-p", "no:cacheprovider", "-k", "not test_full_qualification", str(tests)])
     if args.out_json is None or not _nonnegative(args.cmd_latency_s, args.headway_uncertainty_s):
         parser.error("Qualification requires --out-json and nonnegative latency and uncertainty")
     result = run_qualification(withhold_keep_prob=args.withhold_keep_prob, b_c=args.b_c,
@@ -870,7 +992,7 @@ def main(argv=None):
     else:
         args.out_json.parent.mkdir(parents=True, exist_ok=True)
         args.out_json.write_text(payload + "\n", encoding="utf-8")
-        print(json.dumps({k: v for k, v in result.items() if k != "cases"}))
+        print(json.dumps({k: v for k, v in result.items() if k != "cases"}, allow_nan=False))
     return 0 if result["passed"] else 1
 
 

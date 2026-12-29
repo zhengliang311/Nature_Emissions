@@ -1,0 +1,7 @@
+Implemented both fixes in the two whitelisted files. **170/170 tests passed** using local `libsumo 1.25.0` in 154.11 seconds. Python 3.10 syntax checks passed.
+
+- **Fix A** — [Lines 1535–1555](scripts/stage11_v8_route_d/v8_2_catchment_observer_and_runner.py#L1535-L1555) and [1602–1664](scripts/stage11_v8_route_d/v8_2_catchment_observer_and_runner.py#L1602-L1664) defer corrections until an exact warning match. Verified [SUMO’s mandatory offset format](https://github.com/eclipse-sumo/sumo/blob/v1_25_0/src/microsim/MSVehicle.cpp#L4685-L4698). Hard braking without an emergency stop receives zero credit. High-speed, low-speed, same-lane and lateral `209055` regressions pass.
+- **Fix B** — [Lines 727–759](scripts/stage11_v8_route_d/v8_2_catchment_observer_and_runner.py#L727-L759) and [840–868](scripts/stage11_v8_route_d/v8_2_catchment_observer_and_runner.py#L840-L868) use gross plus regeneration in V2. V1 remains raw. Complete wrong-lane transfers retain an independent rejection at **2.0**, including near-cancelling regeneration.
+- **Root C** — [Berlin connector regression](scripts/stage11_v8_route_d/tests/test_v8_2_accounting.py#L1744-L1780) measured CO relative error below `1e-6` during acceleration. The wrong-lane counterexample failed at `2.0`. No additional epsilon was justified.
+
+The original production CO discrepancy remains unresolved. No Slurm runs were relaunched or reclassified.

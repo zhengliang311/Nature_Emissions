@@ -6,8 +6,8 @@ Example: python v8_2_catchment_observer_and_runner.py --sumocfg case.sumocfg
 
 Alternatively supply --config-json job.json with run_v8_simulation keys.
 Explicit CLI flags override JSON values. Use --all-signalized for a citywide run.
-Off-road parking entries use SUMO's emissionsDrivingCycle utility to evaluate
-the final deceleration from live speed, acceleration and slope.
+SUMO's emissionsDrivingCycle evaluates parking and collision entries and the
+independent arrival tick. Emergency-stop rates use SUMO's native emission output.
 
 Treatment and diagnostic jobs supply expected_catchment_sha256 from no_eco. A controller
 takes one DecisionContext and returns (speed_mps or None, abstention reason).
@@ -23,12 +23,14 @@ import importlib
 import json
 import math
 import random
+import re
 import subprocess
 import sys
 import tempfile
 import xml.etree.ElementTree as ET
 from bisect import bisect_right
 from collections import Counter, defaultdict, deque
+from contextlib import nullcontext
 from dataclasses import dataclass
 from functools import cache
 from heapq import merge
@@ -37,6 +39,7 @@ from typing import Any, Callable
 
 PM10_NOTE = "SUMO HBEFA4 PMx_abs (PM10 exhaust + non-exhaust)"
 WINDOWS = ("fixed_window", "complete_clearance")
+ACCOUNTING_VERSION = "ACCOUNTING_V2"
 
 # Same class order, shares and deterministic draws as v7_2_complete_mfd_runner.
 PASSENGER_CLASSES = tuple(f"HBEFA4/PC_{fuel}_Euro-{standard}"
@@ -302,7 +305,7 @@ def build_frozen_catchment(net_xml: Path, controlled_edges: set[str] | list[str]
     local = masks["catchment_3c_lanes"] | masks["reservoir_exit_lanes"]
     physical = {k: sorted(v) for k, v in masks.items()}
     physical["connections"] = sorted((u, v) for u in local for v in successors.get(u, ()) if v in local)
-    identity = json.dumps(physical, sort_keys=True, separators=(",", ":"))
+    identity = json.dumps(physical, sort_keys=True, separators=(",", ":"), allow_nan=False)
     primary = masks["catchment_2c_lanes"]
     zones = (core | core_int, masks["catchment_1c_lanes"], primary, masks["catchment_3c_lanes"])
     split = frozenset(e for e, ls in lanes.items() if len(ls) > 1 and
@@ -314,6 +317,7 @@ def build_frozen_catchment(net_xml: Path, controlled_edges: set[str] | list[str]
                 lane_edges=parent, movement_map=movements, tls_programs=dict(programs),
                 tls_link_movements=dict(tls_link_movements), detector_topology=detector_topology,
                 lane_successors={l: tuple(sorted(dest)) for l, dest in successors.items()},
+                lane_predecessors={l: tuple(sorted({row[0] for row in incoming[l]})) for l in seeds},
                 edge_lanes={e: sorted(ls) for e, ls in lanes.items()}, split_edges=split)
 
 
@@ -324,6 +328,7 @@ class Vehicle:
     speed: float
     allowed: float = 0.
     length: float = 5.
+    slope: float = 0.
 
 
 def _lane_distances(net, previous, current, dt, hint_lane=None):
@@ -333,37 +338,34 @@ def _lane_distances(net, previous, current, dt, hint_lane=None):
     # SUMO records longitudinal movement in laneData before changing lanes.
     if net["lane_edges"][start] == end_edge:
         return [(start, max(0., current.pos - previous.pos))]
-    hints = (hint_lane,) if isinstance(hint_lane, str) else tuple(h for h in (hint_lane or ()) if h)
+    hints = (hint_lane,) if isinstance(hint_lane, str) else hint_lane or ()
+    hints = {h for h in hints if h in net["lane_edges"]}
+    end_edge_hints = {h for h in hints if net["lane_edges"][h] == end_edge}
     lengths = net["lane_lengths"]
     target = current.speed * dt
     remaining = max(0., lengths[start] - previous.pos)
     queue = deque([((start,), remaining)])
-    best = exact = hinted = None
+    best = None
     tolerance = max(2., .25 * target)
     while queue:
         path, distance = queue.popleft()
         for lane in net["lane_successors"].get(path[-1], ()):
             if net["lane_edges"][lane] == end_edge:
-                candidate = (abs(distance + current.pos - target), len(path), lane, path)
+                error = abs(distance + current.pos - target)
+                # A shared short predecessor is evidence for every branch. Count
+                # distinct matches before distinguishing a lateral move from a tie.
+                hits = len(hints.intersection(path[1:] + (lane,)))
+                candidate = (error > tolerance, -hits, lane not in end_edge_hints,
+                             lane != end, error, len(path), lane, path)
                 if best is None or candidate < best:
                     best = candidate
-                if lane == end and (exact is None or candidate < exact):
-                    exact = candidate
-                if hints and (lane in hints or any(h in path for h in hints)) and (hinted is None or candidate < hinted):
-                    hinted = candidate
             elif len(path) < 6 and lane not in path:
                 distance_to_exit = distance + lengths[lane]
-                if (best is None or (hints and not hinted)
-                        or distance_to_exit + current.pos <= target + max(tolerance, best[0] + 1e-6)):
+                if best is None or best[0] or distance_to_exit + current.pos <= target + tolerance:
                     queue.append((path + (lane,), distance_to_exit))
     if best is None:
         return []
-    # A sibling lane may be the result of lateral motion after crossing.
-    if hinted:
-        best = hinted
-    elif exact and (exact[0] <= tolerance or exact[0] - best[0] <= 1e-6):
-        best = exact
-    _, _, receiving, path = best
+    receiving, path = best[-2:]
     return ([(start, remaining)] + [(lane, lengths[lane]) for lane in path[1:]]
             + [(receiving, current.pos)])
 
@@ -615,7 +617,8 @@ class TrueSignalDischargeObserver:
                 if transitions is None:
                     parts = _lane_times(_lane_distances(self.net, prev, v, self.dt), v, self.dt)
                 else:
-                    parts = transitions[vid]
+                    # Same-step reinsertion changes lanes without a road crossing.
+                    parts = transitions.get(vid, ())
                 self.crossings_in_step(vid, t, parts, vid in self.queued)
                 self.slow.pop(vid, None)
                 self.queued.discard(vid)
@@ -653,7 +656,7 @@ class SpatialAccountant:
         self.large = catchment["catchment_3c_lanes"]
         self.parent = catchment["lane_edges"]
         self.by_edge = defaultdict(lambda: [0.] * 5) if track_edges else None
-        self.by_split_lane = {lane: [0.] * 5 for edge in catchment["split_edges"]
+        self.by_split_lane = {lane: [0.] * 7 for edge in catchment["split_edges"]
                               for lane in catchment["edge_lanes"][edge]} if track_edges else None
         self.rows = {k: [0.] * 7 for k in ("core", "catchment_ring", "outside", "catchment_1c", "catchment_3c")}
 
@@ -672,6 +675,8 @@ class SpatialAccountant:
                 if split is not None:
                     split[i] += rate * dt
         wh = electricity * dt
+        if self.by_edge is not None and split is not None:
+            split[6 if wh < 0 else 5] += abs(wh)
         for row in dest:
             row[0] += co2 * dt
             row[1] += nox * dt
@@ -720,11 +725,39 @@ def read_edge_emissions(xml_path, catchment, edge_totals=None, split_lane_totals
     return account.totals()
 
 
-def reconcile(live, xml, live_edges=None, xml_edges=None, live_split_lanes=None, xml_split_lanes=None):
+def _lane_error(rows, i, *, v2):
+    loss = sum(abs(x[i] - y[i]) for x, y in rows)
+    reference = sum(abs(y[i]) for _, y in rows)
+    scale = max(1e-4 if i == 4 else 1e-3, reference)  # Wh or mg
+    if v2 and i == 4:
+        # XML reports signed net only. Measure cancellation against live throughput.
+        flow = sum(x[5] + x[6] for x, _ in rows if len(x) >= 7)
+        scale = max(scale, flow)
+        # A complete transfer has disjoint nonzero lane sets. Preserve its
+        # signed-net L1 test even if traction and regeneration nearly cancel.
+        if (reference >= 1e-4 and sum(abs(x[i]) for x, _ in rows) >= 1e-4
+                and not any(x[i] and y[i] for x, y in rows)):
+            return loss / reference
+    return loss / scale
+
+
+def _errors(live, xml, live_edges, xml_edges, live_split_lanes, xml_split_lanes, *, v2):
     a, b = live["system_total"], xml["system_total"]
     zones = ("core", "catchment_ring", "outside")
     zone_errors = {zone: {k: abs(live[zone][k] - xml[zone][k]) / max(abs(b[k]), 1e-6)
-                          for k in FIELDS[:5]} for zone in zones}
+                          for k in FIELDS[:5]} for zone in (zones + ("catchment_total",) if v2 else zones)}
+    zone_self = {}
+    for zone in (*zones, "catchment_total"):
+        zone_self[zone] = {}
+        for field in FIELDS[:5]:
+            x, y = live[zone][field], xml[zone][field]
+            # Convert the individual edge floors (mg, Wh) to kg, g and kWh.
+            floor = 1e-9 if field == "co2_kg" else 1e-7 if field == "net_elec_kwh" else 1e-6
+            if v2 and field == "net_elec_kwh":
+                flow = live[zone]["gross_elec_kwh"] + live[zone]["regen_elec_kwh"]
+                zone_self[zone][field] = abs(x - y) / max(floor, abs(y), flow)
+            else:
+                zone_self[zone][field] = 0. if max(abs(x), abs(y)) <= floor else abs(x - y) / max(abs(y), floor)
     # The XML rows are in mg and Wh. Use the same scale for both L1 errors.
     reference = xml_edges if xml_edges is not None else xml_split_lanes or {}
     scales = [max(sum(abs(row[i]) for row in reference.values()), 1. if i == 0 else .001) for i in range(5)]
@@ -747,22 +780,104 @@ def reconcile(live, xml, live_edges=None, xml_edges=None, live_split_lanes=None,
     zero = [0.] * 5
     for lane in observed.keys() | expected.keys():
         by_edge[lane.rsplit("_", 1)[0]].append((observed.get(lane, zero), expected.get(lane, zero)))
-    split_self = {}
-    for i, field in enumerate(FIELDS[:5]):
-        floor = 1e-4 if i == 4 else 1e-3  # Wh or mg
-        split_self[field] = max((sum(abs(x[i] - y[i]) for x, y in rows) /
-                                 max(floor, sum(abs(y[i]) for _, y in rows))
-                                 for rows in by_edge.values()), default=0.)
+    split_self = dict.fromkeys(FIELDS[:5], 0.)
+    worst = []
+    for edge, rows in by_edge.items():
+        errors = {}
+        for i, field in enumerate(FIELDS[:5]):
+            errors[field] = _lane_error(rows, i, v2=v2)
+            split_self[field] = max(split_self[field], errors[field])
+        if max(errors.values()) > .001:
+            worst.append(dict(edge=edge, max_rel_error=max(errors.values()), relative_error=errors))
     if xml_edges is not None:
         b = dict(co2_kg=sum(row[0] for row in xml_edges.values()) * 1e-6,
                  net_elec_kwh=sum(row[4] for row in xml_edges.values()) * 1e-3)
     co2 = abs(a["co2_kg"] - b["co2_kg"]) / max(b["co2_kg"], 1e-6)
     elec = abs(a["net_elec_kwh"] - b["net_elec_kwh"]) / max(abs(b["net_elec_kwh"]), 1e-6)
     worst_zone = max(max(row.values()) for row in zone_errors.values())
+    if v2:
+        worst_zone = max(worst_zone, *(max(row.values()) for row in zone_self.values()))
     return dict(co2_rel_error=co2, net_elec_rel_error=elec, lane_grouped_edge_rel_error=grouped,
                 split_lane_rel_error=split, split_edge_self_rel_error=split_self, zone_rel_error=zone_errors,
+                zone_self_rel_error=zone_self,
+                worst_split_edges=sorted(worst, key=lambda r: (-r["max_rel_error"], r["edge"]))[:3],
                 within_0_2_percent=max(co2, elec, worst_zone, *grouped.values(), *split.values(),
                                        *split_self.values()) <= .002)
+
+
+def _add_xml_rows(raw, delta):
+    if raw is None:
+        return None
+    rows = raw.copy()
+    for key, changes in delta.items():
+        if any(changes[:5]):
+            rows[key] = [x + y for x, y in zip(rows.get(key, [0.] * 5), changes[:5])]
+    return rows
+
+
+def reconcile(live, xml, live_edges=None, xml_edges=None, live_split_lanes=None, xml_split_lanes=None,
+              *, tripinfo_conservation=None, estop_xml_drop=None, estop_entry_delta=None,
+              emergency_stop_meandata_audit=None, short_exit_drop=None):
+    """Retain the raw V1 guard. V2 checks corrected and uncorrected lanes separately."""
+    raw = _errors(live, xml, live_edges, xml_edges, live_split_lanes, xml_split_lanes, v2=False)
+    audit = dict(emergency_stop_meandata_audit or dict(vehicles=0, ticks=0, lanes=0, affected_edges=[]))
+    trip_ok = tripinfo_conservation is None or tripinfo_conservation["within_0_2_percent"] is True
+    affected_edges, affected_lanes = set(), set()
+    for key, correction in (("dropped", estop_xml_drop), ("upstream_entry_delta", estop_entry_delta),
+                            ("submillisecond_lane_exits", short_exit_drop)):
+        if correction is None or not correction.by_edge:
+            continue
+        if tripinfo_conservation is None or not trip_ok:
+            continue
+        affected_edges.update(correction.by_edge)
+        affected_lanes.update(k for k, row in correction.by_split_lane.items() if any(row[:5]))
+        delta = correction.totals()
+        target = raw if correction is short_exit_drop else audit
+        target[key] = {field: delta["system_total"][field] for field in FIELDS[:5]}
+        xml = {zone: {k: v + delta[zone][k] for k, v in row.items()} for zone, row in xml.items()}
+        xml_edges = _add_xml_rows(xml_edges, correction.by_edge)
+        xml_split_lanes = _add_xml_rows(xml_split_lanes, correction.by_split_lane)
+    adjusted = _errors(live, xml, live_edges, xml_edges, live_split_lanes, xml_split_lanes, v2=True)
+    # Test the exact recorded correction locally, even on a lane with a much
+    # busier sibling. Never fit the correction to the observed discrepancy.
+    stop_error = 0.
+    zero = [0.] * 5
+    # Edge rows hold only the five signed fields. Recover throughput from
+    # their own split lanes so the parent check uses the same energy scale.
+    edge_flow = Counter()
+    if affected_edges:
+        for lane, row in (live_split_lanes or {}).items():
+            if len(row) >= 7:
+                edge_flow[lane.rsplit("_", 1)[0]] += row[5] + row[6]
+    for keys, physical, corrected in ((affected_edges, live_edges, xml_edges),
+                                      (affected_lanes, live_split_lanes, xml_split_lanes)):
+        for k in keys:
+            x, y = physical.get(k, zero), corrected.get(k, zero)
+            flow = x[5] + x[6] if len(x) >= 7 else edge_flow[k]
+            stop_error = max(stop_error, abs(x[4] - y[4]) / max(1e-4, abs(y[4]), flow),
+                             *(abs(x[i] - y[i]) / max(abs(x[i]), 1e-3) for i in range(4)))
+    audit["max_corrected_rel_error"] = stop_error
+    # A large stop correction must not dilute a transfer between other lanes on that edge.
+    uncorrected_split_error = 0.
+    if affected_lanes:
+        affected_split_edges = {lane.rsplit("_", 1)[0] for lane in affected_lanes}
+        siblings = defaultdict(list)
+        for lane in (live_split_lanes.keys() | xml_split_lanes.keys()) - affected_lanes:
+            edge = lane.rsplit("_", 1)[0]
+            if edge in affected_split_edges:
+                siblings[edge].append((live_split_lanes.get(lane, zero), xml_split_lanes.get(lane, zero)))
+        for rows in siblings.values():
+            for i in range(5):
+                uncorrected_split_error = max(uncorrected_split_error, _lane_error(rows, i, v2=True))
+    audit["max_uncorrected_sibling_rel_error"] = uncorrected_split_error
+    adjusted["within_0_2_percent"] &= trip_ok and stop_error <= .002 and uncorrected_split_error <= .002
+    raw["within_0_2_percent_v1"] = raw["within_0_2_percent"]
+    raw["worst_split_edges_v1"] = raw["worst_split_edges"]
+    raw.update({k + "_v2": v for k, v in adjusted.items()})
+    raw.update(accounting_version=ACCOUNTING_VERSION, emergency_stop_meandata_audit=audit,
+               tripinfo_conservation=tripinfo_conservation, worst_split_edges=adjusted["worst_split_edges"],
+               within_0_2_percent=adjusted["within_0_2_percent"])
+    return raw
 
 
 class MFD:
@@ -770,7 +885,7 @@ class MFD:
         self.start, self.dt = start_s, dt
         self.rows = []
         self.mfd_anomalies_count = 0
-        self.steps = self.running = self.halted = self.arrived = 0
+        self.steps = self.running = self.halted = self.arrived = self.waiting_sum = 0
         self.distance = 0.
 
     def step(self, speeds, arrived, waiting):
@@ -783,7 +898,7 @@ class MFD:
             self.running += 1
             self.halted += speed < .1
             self.distance += speed * self.dt
-        self.waiting = waiting
+        self.waiting_sum += waiting
         if self.steps * self.dt >= 30:
             self.flush()
 
@@ -793,12 +908,12 @@ class MFD:
         duration = self.steps * self.dt
         row = dict(begin_s=self.start, t_s=self.start + duration, N_running=self.running / self.steps,
                    N_halting=self.halted / self.steps, P_veh_km_h=self.distance * 3.6 / duration,
-                   G_outflow_veh_h=self.arrived * 3600 / duration, W_uninserted=self.waiting)
+                   G_outflow_veh_h=self.arrived * 3600 / duration, W_uninserted=self.waiting_sum / self.steps)
         assert all(math.isfinite(v) for v in row.values())
         assert row["N_running"] >= 0 and row["P_veh_km_h"] >= 0
         self.rows.append(row)
         self.start += duration
-        self.steps = self.running = self.halted = self.arrived = 0
+        self.steps = self.running = self.halted = self.arrived = self.waiting_sum = 0
         self.distance = 0.
 
 
@@ -966,6 +1081,18 @@ def _approach(module, ctx, phase, elapsed, program, remaining, latency, uncertai
         sensors.append((offset, r["time_since_detection_s"], r.get("max_gap_s", gap)))
     det_distance, since, gap = sensors[0] if sensors else (None, None, gap)
     legacy_occ, legacy_queue = pooled.get(ctx.vehicle_id, (None, None))
+    forecast = {}
+    if ctx.strategy == "grg_h_v8":
+        horizon = max(0., timing.earliest_green_s) if timing.timing_valid else 0.
+        lengths, receiving = net["lane_lengths"], m["to_lane"]
+        approaching = sum(p is not v and lengths[lane] - p.pos <= max(p.allowed, p.speed) * horizon
+                          for lane in net["lane_predecessors"].get(stop_lane, ())
+                          for p in ctx.lanes.get(lane, ()))
+        exiting = sum(p.speed > 2. and (lengths[receiving] - p.pos) / p.speed <= horizon
+                      for p in ctx.lanes[receiving])
+        up, downstream = module.forecast_storage_peaks(
+            timing, len(peers), len(ctx.lanes[receiving]), approaching, exiting, on_stop_lane=v.lane == stop_lane)
+        forecast = dict(forecast_upstream_peak_veh=up, forecast_receiving_peak_veh=downstream)
     return module.ApproachState(
         veh_id=ctx.vehicle_id, now_s=ctx.now, sim_dt=ctx.dt, speed_mps=v.speed,
         speed_limit_mps=v.allowed, dist_to_stopline_m=distance, lane_id=v.lane, edge_id=net["lane_edges"][v.lane],
@@ -978,18 +1105,20 @@ def _approach(module, ctx, phase, elapsed, program, remaining, latency, uncertai
         detector_max_gap_s=gap, detector_time_since_last_veh_s=since, detector_distance_m=det_distance,
         secondary_detectors=tuple(sensors[1:]), cmd_latency_s=latency, headway_uncertainty_s=uncertainty,
         phase_remaining_s=remaining,
-        legacy_approach_occ=legacy_occ, legacy_queue_veh_ahead=legacy_queue)
+        legacy_approach_occ=legacy_occ, legacy_queue_veh_ahead=legacy_queue, **forecast)
 
 
 class Commands:
     """Reconsider every issued speed each step, including when the last approach empties."""
 
-    def __init__(self, cfg, net, controller, intervention, trace):
+    def __init__(self, cfg, net, controller, intervention, trace, advisory_stream=None):
         self.net, self.decide, self.intervention = net, controller, intervention
         self.strategy = cfg["strategy"]
         self.start, self.end = cfg["advisory_start_s"], cfg["advisory_end_s"]
         self.dt = cfg["step_length"]
         self.trace = trace
+        self.advisory_stream = advisory_stream
+        self.trace_separator = ""
         self.latency = cfg.get("cmd_latency_s", 0.)
         self.uncertainty = cfg.get("headway_uncertainty_s", .25)
         self.extended_tid = None
@@ -1062,14 +1191,18 @@ class Commands:
         enabled = intervention.advisory(t, self.start, self.end)
         restoring = intervention.kind == "restore_discharge_slot" and intervention.active(t)
         commands, states, timing, red = {}, [], {}, set()
+        tracing = self.advisory_stream is not None
+        if tracing:
+            observations, reasons = {}, {}
+        hysteresis = self.strategy == "grg_h_v8" and self.suite is not None
+        if self.suite and (enabled or restoring or hysteresis):
+            lanes, local, pooled = _traffic_index(vehicles, self.net, self.strategy.endswith("_v7"))
+            queued = {}
+        elif (enabled or restoring) and (self.decide or tracing):
+            lanes = defaultdict(list)
+            for v in vehicles.values():
+                lanes[v.lane].append(v)
         if enabled or restoring:
-            if self.suite:
-                lanes, local, pooled = _traffic_index(vehicles, self.net, self.strategy.endswith("_v7"))
-                queued = {}
-            elif self.decide:
-                lanes = defaultdict(list)
-                for v in vehicles.values():
-                    lanes[v.lane].append(v)
             for vid, v in vehicles.items():
                 eligible = enabled and vid in passengers and v.lane in self.net["core_lanes"]
                 if not eligible and not (restoring and (v.lane in self.net["core_lanes"] or
@@ -1081,8 +1214,13 @@ class Commands:
                     if eligible:
                         stats["eligible_vehicle_steps"] += 1
                         stats["abstentions_per_guard"]["no_controlled_tls"] += 1
+                        if tracing:
+                            observations[vid] = (None, signal)
+                            reasons[vid] = "no_controlled_tls"
                     continue
                 move = self._movement(conn.vehicle, vid, v.lane, signal)
+                if tracing:
+                    observations[vid] = (move, signal)
                 if (move and v.lane == move["from_lane"] and signal[3] in ("g", "G")
                         and intervention.restore_slot(t, move["movement_id"])
                         and self._timing(conn.trafficlight, signal[0], t)[3] > 0):
@@ -1092,10 +1230,14 @@ class Commands:
                     stats["eligible_vehicle_steps"] += 1
                     if not move:
                         stats["abstentions_per_guard"]["unresolved_movement"] += 1
+                        if tracing:
+                            reasons[vid] = "unresolved_movement"
                         continue
                     if signal[3] in ("r", "R"):
                         red.add(vid)
                     if self.decide is None:
+                        if tracing:
+                            reasons[vid] = "no_eco"
                         continue
                     ctx = DecisionContext(self.strategy, conn, t, self.dt, vid, v, move, signal, lanes, self.net, detectors)
                     if self.suite:
@@ -1108,6 +1250,8 @@ class Commands:
                     speed, reason = self.decide(ctx)
                     if speed is None:
                         stats["abstentions_per_guard"][reason or "native"] += 1
+                        if tracing:
+                            reasons[vid] = reason or "native"
                     else:
                         commands[vid] = speed
                         stats["commanded_steps"] += 1
@@ -1117,7 +1261,19 @@ class Commands:
                     commands[vid] = speed
                     stats["commanded_steps"] += 1
 
-            self.suite.step(states, step, issue)
+            options = {"abstentions": reasons} if tracing else {}
+            if hysteresis:
+                colours = {tid: conn.trafficlight.getRedYellowGreenState(tid)
+                           for tid in self.net["controlled_tls_ids"]}
+                options["movement_signals"] = {
+                    m["movement_id"]: (colours[tid][index],
+                                       len(lanes[m["from_lane"]]), m["upstream_cap_veh"],
+                                       len(lanes[m["to_lane"]]), m["receiving_cap_veh"])
+                    for (tid, index), movements in self.net["tls_link_movements"].items() for m in movements}
+            self.suite.step(states, step, issue, **options)
+            if hysteresis:
+                for key in ("hysteresis_latch_activations", "hysteresis_latch_clears"):
+                    stats[key] = self.suite.telemetry.get(key, 0)
             for key, count in self.suite.telemetry.items():
                 if key.startswith("abstain_"):
                     stats["abstentions_per_guard"][key.removeprefix("abstain_")] = count
@@ -1138,8 +1294,20 @@ class Commands:
                         and self.strategy not in getattr(self.decide, "ORIGINALS", ())):
                     limit = min(limit, v.speed)
                 speed = min(limit, max(0., speed + self.rng.gauss(0., self.noise)))
+                commands[vid] = speed
             conn.vehicle.setSpeed(vid, speed)
             self.active.add(vid)
+        if tracing:
+            for vid, (move, signal) in observations.items():
+                movement = move["movement_id"] if move else None
+                row = dict(t_s=t, veh_id=vid, movement_id=movement, signal_state=signal[3] if signal else None,
+                           speed_mps=vehicles[vid].speed, cmd_speed_mps=commands.get(vid),
+                           abstention_reason=None if vid in commands else reasons.get(vid, "native"),
+                           upstream_occ=len(lanes[move["from_lane"]]) if move else None,
+                           receiving_occ=len(lanes[move["to_lane"]]) if move else None,
+                           latch_state=self.suite._latches[movement].latched if hysteresis and move else False)
+                self.advisory_stream.write(self.trace_separator + json.dumps(row, allow_nan=False, separators=(",", ":")))
+                self.trace_separator = ","
         removed = set()
         if self.reservoir:
             receiving = self.net["downstream_receiving_lanes"]
@@ -1169,6 +1337,19 @@ def _stats(sim):
                 collisions_total=value("safety.collisions"), teleports_total=value("teleports.total"))
 
 
+@dataclass(slots=True)
+class _StopStay:
+    previous: Vehicle
+    prior_path: tuple | list
+    distance: float
+    speed_without_traci: float
+    accel: float
+    slope: float
+    parts: tuple | list
+    rates: tuple
+    held: list
+
+
 class LiveLedger:
     """A departure is inserted at step end. Only movement intervals have emissions.
 
@@ -1183,8 +1364,17 @@ class LiveLedger:
         self.rates = (tc.VAR_CO2EMISSION, tc.VAR_NOXEMISSION, tc.VAR_PMXEMISSION,
                       tc.VAR_COEMISSION, tc.VAR_ELECTRICITYCONSUMPTION)
         self.variables = (*self.rates, tc.VAR_LANE_ID, tc.VAR_SPEED, tc.VAR_LANEPOSITION,
-                          tc.VAR_ALLOWED_SPEED, tc.VAR_LENGTH, tc.VAR_TIMELOSS, tc.VAR_STOPSTATE)
+                          tc.VAR_ALLOWED_SPEED, tc.VAR_LENGTH, tc.VAR_TIMELOSS, tc.VAR_STOPSTATE, tc.VAR_SLOPE)
         self.live = {name: SpatialAccountant(net, track_edges=True) for name in WINDOWS}
+        self.short_exit_drop = {name: SpatialAccountant(net, track_edges=True) for name in WINDOWS}
+        self.active_stops = {}
+        self.stop_candidates = {}
+        self.estop_xml_drop = {name: SpatialAccountant(net, track_edges=True) for name in WINDOWS}
+        self.estop_entry_delta = {name: SpatialAccountant(net, track_edges=True) for name in WINDOWS}
+        self.estop_audit = {name: dict(vehicles=set(), lanes=set(), ticks=0, entry_ticks=0, entry_deltas=[],
+                                       affected_edges=set(), entry_upstream_edges=set()) for name in WINDOWS}
+        self.tripinfo_conservation = None
+        self.cycle_models, self.type_params = {}, {}
         self.mfd = {name: MFD(self.start, self.dt) for name in WINDOWS}
         self.service = {name: Counter() for name in WINDOWS}
         self.passengers, self.buses = set(), set()
@@ -1193,14 +1383,17 @@ class LiveLedger:
         self.seed = cfg.get("seed", 1001)
         self.previous_loss, self.lifetime = {}, {}
         self.sumo_bin_dir = Path(cfg["sumo_bin"]).parent if cfg.get("sumo_bin") else None
-        self.parking_entries = defaultdict(list)
+        self.offroad_entries = defaultdict(list)
         self.parked_lanes = {}
+        self.teleporting, self.teleport_arrivals = set(), set()
+        self.teleported_vehicle_ticks = 0
+        self.incomplete_teleports = set()
         self.arrivals, self.arrived_before, self.arrived = {}, 0, 0
+        self.removed_before = 0
         self.transitions = {}
         self.previous = {}
         self.planned_next_lane = {}
-        self.planned_via_lane = {}
-        self.bus_delay = self.bus_mass = 0.
+        self.planned_links = {}
         self.invalid = self.unobserved_arrivals = 0
         self.unresolved_transitions = 0
         self.incomplete = set()
@@ -1220,16 +1413,62 @@ class LiveLedger:
             self.unresolved_transitions += 1
         return _lane_times(distances, current, dt)
 
+    def _record_movement(self, names, parts, rates, speed, *, is_bus: bool = False):
+        for lane, dt in parts:
+            for name in names:
+                self.live[name].add(lane, *rates, dt=dt)
+        # MSMeanData::notifyMove zeroes frontOnLane below NUMERICAL_EPS
+        # on exit only. A clipped stop has its own warning-based treatment.
+        if len(parts) > 1 and speed > 0:
+            for lane, dt in parts[:-1]:
+                if 0. < dt < .001:
+                    for name in names:
+                        self.short_exit_drop[name].add(lane, *rates, dt=dt)
+
+    def _track_teleports(self, sim, t, arriving):
+        starting = set(sim.getStartingTeleportIDList())
+        ending = set(sim.getEndingTeleportIDList())
+        self.teleporting.update(starting)
+        self.teleported_vehicle_ticks += len(self.teleporting)
+        self.teleport_arrivals.update(arriving & self.teleporting)
+        self.teleporting.difference_update(ending, arriving)
+        if starting:
+            # A same-step reinsert may already expose a different speed and lane.
+            # The collision record describes the last on-road move before removal.
+            collisions = {c.collider: c for c in sim.getCollisions()}
+            for vid in starting:
+                crash, previous = collisions.get(vid), self.previous.get(vid)
+                if not crash or not previous or crash.lane not in self.net["lane_edges"]:
+                    self.invalid += 1
+                    self.incomplete_teleports.add(vid)
+                    self.incomplete.add(vid)
+                    continue
+                speed = crash.colliderSpeed
+                impact = Vehicle(crash.lane, crash.pos, speed)
+                parts = self._segments(previous, impact, hint_lane=self.planned_links.get(vid))
+                self.offroad_entries[self.cycle_models[vid]].append(
+                    (vid, t, parts, self.lifetime[vid], speed, (speed - previous.speed) / self.dt, previous.slope))
+        return ending
+
     def step(self, conn, t, removed, queued=()):
         sim, api, tc = conn.simulation, conn.vehicle, self.tc
+        prior_transitions = self.transitions
         self.transitions = {}
         departing = set(sim.getDepartedIDList())
         arriving = self.arriving = set(sim.getArrivedIDList()) - removed
         for vid in departing - arriving:
             kind = api.getVehicleClass(vid)
+            # HBEFA4 coasting depends on mass and frontal area. Cache the
+            # original type before setEmissionClass creates a vehicle-specific ID.
+            vtype = api.getTypeID(vid)
+            if vtype not in self.type_params:
+                area = conn.vehicletype.getParameter(vtype, "frontSurfaceArea")
+                self.type_params[vtype] = (api.getMass(vid), float(area) if area else
+                                           api.getWidth(vid) * api.getHeight(vid) * math.pi / 4)
             emission = _emission_class(vid, kind, self.profile)
             if emission:
                 api.setEmissionClass(vid, emission)
+            self.cycle_models[vid] = (emission or api.getEmissionClass(vid), *self.type_params[vtype])
             if kind == "passenger":
                 if ((self.penetration == 1 or _det_u01(f"eq:{self.seed}:{vid}") < self.penetration)
                         and (self.compliance == 1 or _det_u01(f"cmp:{self.seed}:{vid}") < self.compliance)):
@@ -1239,33 +1478,43 @@ class LiveLedger:
             api.subscribe(vid, self.variables)
             self.lifetime[vid] = [0.] * 5
         names = self.windows(t)
+        reinserted = self._track_teleports(sim, t, arriving)
         self.arrived += len(arriving)
         if not names:
             self.arrived_before = self.arrived
+            self.removed_before += len(removed)
         for vid in arriving:
             self.arrivals[vid] = (t, self.lifetime.pop(vid, [0.] * 5), self.previous.get(vid), vid in queued,
-                                  self.planned_next_lane.get(vid))
+                                  self.planned_links.get(vid))
         self.passengers.difference_update(arriving, removed)
         for vid in removed:
             self.lifetime.pop(vid, None)
+        for vid in arriving | removed:
+            self.active_stops.pop(vid, None)
 
         vehicles = {}
         speeds = []
         parked = 0
-        teleports = set(sim.getStartingTeleportIDList()) | set(sim.getEndingTeleportIDList())
         for vid, r in api.getAllSubscriptionResults().items():
             if vid in arriving or vid in removed:
                 continue
             lane, speed = r[tc.VAR_LANE_ID], r[tc.VAR_SPEED]
             previous = self.previous.get(vid)
-            if not lane and vid not in teleports and r[tc.VAR_STOPSTATE] & 2:
+            if vid in self.teleporting:
+                self.active_stops.pop(vid, None)
+                continue
+            if vid in self.active_stops and (speed != 0. or vid in reinserted or r[tc.VAR_STOPSTATE] & 2
+                                             or not previous or r[tc.VAR_LANEPOSITION] != previous.pos):
+                del self.active_stops[vid]
+            if not lane and r[tc.VAR_STOPSTATE] & 2:
                 parked += 1
                 # Only the first off-road snapshot follows a movement. SUMO has
                 # already zeroed its rates, but still exposes the entry kinematics.
                 if previous:
                     self.parked_lanes[vid] = previous.lane
-                    self.parking_entries[api.getEmissionClass(vid)].append(
-                        (vid, t, previous.lane, self.lifetime[vid], speed, api.getAcceleration(vid), api.getSlope(vid)))
+                    self.offroad_entries[self.cycle_models[vid]].append(
+                        (vid, t, [(previous.lane, self.dt)], self.lifetime[vid], speed,
+                         api.getAcceleration(vid), api.getSlope(vid)))
                     continue
                 # After scheduled dwell the engine can idle while traffic blocks
                 # re-entry. SUMO assigns these measured rates to the bay lane.
@@ -1273,22 +1522,22 @@ class LiveLedger:
                 if not lane:
                     continue
             else:
-                speeds.append(speed if lane and vid not in teleports else math.nan)
-                if not lane or vid in teleports:
+                speeds.append(speed if lane else math.nan)
+                if not lane:
                     self.invalid += 1
                     self.incomplete.add(vid)
                     continue
-                current = Vehicle(lane, r[tc.VAR_LANEPOSITION], speed, r[tc.VAR_ALLOWED_SPEED], r[tc.VAR_LENGTH])
+                current = Vehicle(lane, r[tc.VAR_LANEPOSITION], speed, r[tc.VAR_ALLOWED_SPEED], r[tc.VAR_LENGTH],
+                                  r[tc.VAR_SLOPE])
                 if 0 <= speed < 100:
                     vehicles[vid] = current
                 else:
                     self.invalid += 1
                 # Reinsertion, like departure, exposes an idle rate before any road movement.
-                if self.parked_lanes.pop(vid, None) or vid in departing:
+                if self.parked_lanes.pop(vid, None) or vid in departing or vid in reinserted:
                     continue
                 if previous and previous.lane != current.lane:
-                    hint = tuple(h for h in (self.planned_next_lane.get(vid), self.planned_via_lane.get(vid)) if h)
-                    self.transitions[vid] = self._segments(previous, current, hint_lane=hint or None)
+                    self.transitions[vid] = self._segments(previous, current, hint_lane=self.planned_links.get(vid))
             rates = tuple(r[k] for k in self.rates)
             if not all(math.isfinite(x) and x != tc.INVALID_DOUBLE_VALUE for x in rates):
                 self.invalid += 1
@@ -1301,81 +1550,277 @@ class LiveLedger:
                 loss = r[tc.VAR_TIMELOSS]
                 delay = loss - self.previous_loss.get(vid, 0.)
                 self.previous_loss[vid] = loss
-                self.bus_delay += delay
-                self.bus_mass += rates[0] * self.dt * 1e-6
             if names:
-                for segment, dt in self.transitions.get(vid, ((lane, self.dt),)):
-                    for name in names:
-                        self.live[name].add(segment, *rates, dt=dt)
+                parts = self.transitions.get(vid, ((lane, self.dt),))
+                self._record_movement(names, parts, rates, speed, is_bus=(vid in self.buses))
+                if speed == 0. and previous and not (r[tc.VAR_STOPSTATE] & 2):
+                    self._track_stop(api, vid, t, previous, current, prior_transitions, parts, rates)
             if vid in self.buses:
                 for name in names:
                     self.service[name]["bus_co2_kg"] += rates[0] * self.dt * 1e-6
                     self.service[name]["bus_delay_s"] += delay
-        # SUMO duration is arrival - departure, or cutoff - departure if still running.
-        vehicle_seconds = (len(speeds) + parked) * self.dt
         self.previous = vehicles
         # Snapshot the next longitudinal connection (external to_lane and internal via_lane) after lane changes.
         self.planned_next_lane.clear()
-        self.planned_via_lane.clear()
+        self.planned_links.clear()
         for vid, v in vehicles.items():
             if self.net["lane_lengths"][v.lane] - v.pos <= max(v.allowed, v.speed) * self.dt + 10.:
-                links = api.getNextLinks(vid)
+                links = api.getNextLinks(vid)[:4]
                 if links:
                     self.planned_next_lane[vid] = links[0][0]
-                    if len(links[0]) > 4 and links[0][4]:
-                        self.planned_via_lane[vid] = links[0][4]
+                    self.planned_links[vid] = tuple(link[i] for link in links for i in (0, 4)
+                                                    if len(link) > i and link[i])
         if names:
             waiting = len(sim.getPendingVehicles())
+            running_veh_s = (len(speeds) + parked + len(self.teleporting)) * self.dt
+            waiting_veh_s = waiting * self.dt
             for name in names:
                 self.mfd[name].step(speeds, len(arriving), waiting)
-                self.service[name]["arrived"] += len(arriving)
-                self.service[name]["total_travel_time_s"] += vehicle_seconds
+                service = self.service[name]
+                service["arrived"] += len(arriving)
+                service["reservoir_removed"] += len(removed)
+                service["running_vehicle_time_s"] += running_veh_s
+                service["waiting_vehicle_time_s"] += waiting_veh_s
+                service["total_travel_time_s"] += running_veh_s + waiting_veh_s
         return vehicles
 
-    def _finish_parking(self, tmp):
-        """Evaluate the missing entry ticks in one SUMO driving cycle per emission class."""
+    def _track_stop(self, api, vid, t, previous, current, prior_transitions, parts, rates):
+        stay = self.active_stops.get(vid)
+        if stay:
+            # Held ticks spend the full step on one lane. Compress identical
+            # consecutive rates, splitting runs at the fixed-window boundary.
+            if stay.held and stay.held[-1][1] == rates and t != self.end:
+                stay.held[-1][2] += 1
+            else:
+                stay.held.append([t, rates, 1])
+            # Longitudinal sampling precedes the lateral move. The last
+            # stationary interval still belongs to the unsampled old lane.
+            if current.lane != previous.lane:
+                del self.active_stops[vid]
+            return
+        # SUMO warns during longitudinal motion, before any lateral change.
+        lane = parts[-1][0]
+        lengths = self.net["lane_lengths"]
+        if lengths[lane] >= 5. and lengths[lane] - current.pos > 1. and current.pos > .05:
+            return
+        distance = lengths[previous.lane] - previous.pos + sum(lengths[s] for s, _ in parts[1:])
+        stay = _StopStay(previous, prior_transitions.get(vid, ()), distance, api.getSpeedWithoutTraCI(vid),
+                         api.getAcceleration(vid), current.slope, parts, rates, [])
+        self.stop_candidates[vid, lane, t] = stay
+        if current.lane == lane:  # Changing lanes immediately restores sampling.
+            self.active_stops[vid] = stay
+
+    def _model_rates(self, tmp, by_class):
+        """Evaluate observed kinematics with the native vehicle's coasting parameters."""
         from sumolib import checkBinary
 
         tool = checkBinary("emissionsDrivingCycle", self.sumo_bin_dir)
-        timeline, output = tmp / "parking.txt", tmp / "parking.csv"
-        for emission, entries in self.parking_entries.items():
+        timeline, output = tmp / "cycle.txt", tmp / "cycle.csv"
+        vtype = tmp / "cycle.add.xml"
+        for (emission, mass, area), entries in by_class.items():
+            vtype.write_text(f'<additional><vType id="cycle" mass="{mass}">'
+                             f'<param key="frontSurfaceArea" value="{area}"/></vType></additional>')
             with timeline.open("w") as stream:
                 for i, (*_, speed, accel, slope) in enumerate(entries):
                     stream.write(f"{i};{speed};{accel};{slope}\n")
-            subprocess.run([tool, "-t", str(timeline), "--have-slope", "-e", emission, "-o", str(output)],
+            subprocess.run([tool, "-t", str(timeline), "--have-slope", "-e", emission,
+                            "--additional-files", str(vtype), "-o", str(output)],
                            check=True, stdout=subprocess.DEVNULL)
             with output.open() as stream:
-                for (vid, t, lane, lifetime, *_), row in zip(entries, stream, strict=True):
+                for entry, row in zip(entries, stream, strict=True):
                     # Timeline columns: t, v, a, slope, CO, CO2, HC, PMx, NOx, fuel, electricity.
                     values = row.split(";")
-                    rates = tuple(float(values[i]) for i in (5, 8, 7, 4, 10))
-                    # The arrival record retains this same list, including warmup.
-                    for i, rate in enumerate(rates):
-                        lifetime[i] += rate * self.dt
-                    if vid in self.buses:
-                        self.bus_mass += rates[0] * self.dt * 1e-6
-                    for name in self.windows(t):
-                        self.live[name].add(lane, *rates, dt=self.dt)
-                        if vid in self.buses:
-                            self.service[name]["bus_co2_kg"] += rates[0] * self.dt * 1e-6
-        self.parking_entries.clear()
+                    yield entry, tuple(float(values[i]) for i in (5, 8, 7, 4, 10))
+
+    def _finish_offroad_entries(self, tmp):
+        for (vid, t, parts, lifetime, speed, *_), rates in self._model_rates(tmp, self.offroad_entries):
+            # The arrival record retains this same list, including warmup.
+            for i, rate in enumerate(rates):
+                lifetime[i] += rate * self.dt
+            self._record_movement(self.windows(t), parts, rates, speed, is_bus=(vid in self.buses))
+            for name in self.windows(t):
+                if vid in self.buses:
+                    self.service[name]["bus_co2_kg"] += rates[0] * self.dt * 1e-6
+        self.offroad_entries.clear()
+
+    def _stop_upstream(self, previous, path, offset):
+        # Only junction crossings retain reminders. A prior lateral move cleared them.
+        if not path or path[-1][0] != previous.lane:
+            return None
+        # SUMO clips the front but retains the unclipped displacement, so the
+        # reminder sees oldPos = previous.pos - offset. Walk back across vias
+        # only as far as the reminders still active under the vehicle's rear.
+        back = previous.pos
+        for lane, _ in reversed(path[:-1]):
+            if back > previous.length:
+                break
+            back += self.net["lane_lengths"][lane]
+            if offset <= back:
+                return lane
+        return None
+
+    def _stop_rates(self, tmp, entries):
+        """Evaluate the zero-acceleration MeanData samples at native precision.
+
+        The driving-cycle CSV rounds to six significant digits, enough to leave
+        spurious mass on an otherwise empty upstream lane. SUMO reports the
+        instantaneous rate at insertion. Use one isolated lane per sample and
+        close after insertion, before any movement, outside the traffic run.
+        """
+        from sumolib import checkBinary
+
+        net, routes = ET.Element("net", version="1.20"), ET.Element("routes")
+        for i, (vid, _, _, _, _, _, speed, accel, slope) in enumerate(entries):
+            if accel != 0.:
+                raise ValueError(f"Nonzero acceleration after emergency clipping for {vid}")
+            key = str(i)
+            edge = ET.SubElement(net, "edge", {"id": key, "from": "a"+key, "to": "b"+key})
+            rise = 1000 * math.tan(math.radians(slope))
+            ET.SubElement(edge, "lane", id=key+"_0", index="0", speed="100", length="1000",
+                          shape=f"0,0,0 1000,0,{rise}")
+            emission, mass, area = self.cycle_models[vid]
+            vehicle_type = ET.SubElement(routes, "vType", id=key, emissionClass=emission, mass=str(mass),
+                                         maxSpeed="100", speedFactor="1")
+            ET.SubElement(vehicle_type, "param", key="frontSurfaceArea", value=str(area))
+            vehicle = ET.SubElement(routes, "vehicle", id=key, type=key, depart="0", departSpeed=str(speed))
+            ET.SubElement(vehicle, "route", edges=key)
+        for edge in list(net):
+            for node, x, incoming in (("from", "0", ""), ("to", "1000", edge[0].get("id"))):
+                ET.SubElement(net, "junction", id=edge.get(node), type="dead_end", x=x, y="0",
+                              incLanes=incoming, intLanes="")
+        ET.ElementTree(net).write(tmp / "rates.net.xml")
+        ET.ElementTree(routes).write(tmp / "rates.rou.xml")
+        subprocess.run([checkBinary("sumo", self.sumo_bin_dir), "-n", "rates.net.xml", "-r", "rates.rou.xml",
+                        "--end", "1", "--no-step-log", "--emission-output", "rates.xml",
+                        "--emission-output.precision", "12"], cwd=tmp, check=True, stdout=subprocess.DEVNULL)
+        samples = {int(row.get("id")): row for row in ET.parse(tmp / "rates.xml").iter("vehicle")}
+        for i, entry in enumerate(entries):
+            yield entry, tuple(float(samples[i].attrib[k.removesuffix("_abs")]) for k in XML_FIELDS)
+
+    def _finish_stop_entries(self, tmp):
+        # SUMO 1.25 MSVehicle emits a variable reason followed by mandatory
+        # decel, offset and time. Emergency braking is a different warning.
+        pattern = re.compile(r"Vehicle '(.+?)' performs emergency stop at the end of lane '(.+?)'.*?"
+                             r"\(decel=[^,]+, offset=([-\d.]+)\), time=(\d+(?:\.\d+)?)")
+        entries = []
+        warnings = tmp / "warnings.log"
+        if warnings.exists():
+            with warnings.open(encoding="utf-8") as stream:
+                for line in stream:
+                    if match := pattern.search(line):
+                        vid, lane, offset, t = match.groups()
+                        key = vid, lane, float(t)
+                        stay = self.stop_candidates.pop(key, None)
+                        if stay:
+                            self._audit_stop(*key, stay, float(offset), entries)
+        self.active_stops.clear()
+        self.stop_candidates.clear()
+        if not entries:
+            return
+        for (vid, t, lane, rates, duration, native, mean, *_), mean_rates in self._stop_rates(tmp, entries):
+            delta = [r * duration - old * self.dt for r, old in zip(rates, mean_rates)]
+            for name in self.windows(t):
+                self.estop_entry_delta[name].add(lane, *delta)
+                self.estop_audit[name]["entry_deltas"].append(
+                    dict(veh_id=vid, t_s=t, lane_id=lane, duration_s=duration, speed_without_traci_mps=native,
+                         preclip_speed_mps=2 * mean, delta=dict(zip(XML_FIELDS, delta))))
+
+    def _audit_stop(self, vid, lane, t, stay, offset, entries):
+        # MeanData reconstructs oldPos from the clipped front and the full
+        # displacement. Even on a crossing this can put it before a short via.
+        if offset > stay.previous.pos:
+            upstream = self._stop_upstream(stay.previous, stay.prior_path, offset)
+            duration = 0.
+        elif len(stay.parts) > 1:
+            upstream, duration = stay.parts[0]
+        else:
+            return  # Same lane, no apparent re-entry. Sampling continues.
+        edges = self.net["lane_edges"]
+        for name in self.windows(t):
+            audit = self.estop_audit[name]
+            audit["vehicles"].add(vid)
+            audit["lanes"].add(lane)
+            audit["ticks"] += 1
+            if upstream:
+                audit["entry_ticks"] += 1
+                audit["entry_upstream_edges"].add(edges[upstream])
+                audit["affected_edges"].add(edges[upstream])
+            for segment, dt in stay.parts:
+                if segment != upstream:
+                    audit["affected_edges"].add(edges[segment])
+                    self.estop_xml_drop[name].add(segment, *stay.rates, dt=dt)
+        for tick, rates, count in stay.held:
+            for name in self.windows(tick):
+                self.estop_audit[name]["ticks"] += count
+                self.estop_xml_drop[name].add(lane, *rates, dt=count * self.dt)
+        if upstream:
+            # MeanData assigns the whole tick upstream at the mean of the
+            # pre-clip and stopped speeds. The warning includes commanded motion
+            # that getSpeedWithoutTraCI can omit.
+            speed = (stay.distance + offset) / self.dt
+            entries.append((vid, t, upstream, stay.rates, duration, stay.speed_without_traci,
+                            speed / 2., stay.accel, stay.slope))
 
     def finish_trips(self, path, observer):
-        if self.parking_entries:
-            self._finish_parking(Path(path).parent)
+        tmp = Path(path).parent
+        if self.offroad_entries:
+            self._finish_offroad_entries(tmp)
+        if self.stop_candidates:
+            self._finish_stop_entries(tmp)
+        # Removed vehicles have already left both maps. Never count an uninserted
+        # tripinfo record as an observed vehicle, even when SUMO writes one.
+        remaining = self.lifetime.keys() | self.arrivals.keys()
+        tracked = len(remaining)
+        xml_total = [0.] * 5
+        live_total = [sum(row[i] for row in self.lifetime.values()) for i in range(5)]
+        last_ticks = defaultdict(list)
+        n_checked = n_failed = n_cutoff = 0
+        max_vehicle_error = 0.
+
+        def vehicle_error(observed, expected):
+            return max(abs(x - y) / max(abs(y), 1e-4 if i == 4 else 1e-2)
+                       for i, (x, y) in enumerate(zip(observed, expected)))
+
+        def check_vehicle(observed, expected):
+            nonlocal n_checked, n_failed, max_vehicle_error
+            error = vehicle_error(observed, expected)
+            n_checked += 1
+            n_failed += int(error > .002)
+            max_vehicle_error = max(max_vehicle_error, error)
+
         for _, trip in ET.iterparse(path):
             if trip.tag != "tripinfo":
                 continue
             vid = trip.attrib["id"]
-            if vid in self.arrivals:
+            emissions = trip.find("emissions")
+            if vid not in remaining or emissions is None:
+                trip.clear()
+                continue
+            remaining.remove(vid)
+            expected = tuple(float(emissions.attrib[k]) for k in XML_FIELDS)
+            for i, value in enumerate(expected):
+                xml_total[i] += value
+            if vid in self.lifetime:
+                check_vehicle(self.lifetime[vid], expected)
+            else:
                 t, prior, previous, queued, hint_lane = self.arrivals.pop(vid)
+                for i, value in enumerate(prior):
+                    live_total[i] += value
                 lane = trip.attrib["arrivalLane"]
-                if lane not in self.net["lane_edges"] or not previous or vid in self.incomplete:
+                if vid in self.teleport_arrivals and vid not in self.incomplete:
+                    # Beyond the last edge there is no separate arrival movement.
+                    check_vehicle(prior, expected)
+                elif lane not in self.net["lane_edges"] or not previous or vid in self.incomplete:
                     self.unobserved_arrivals += 1
+                    check_vehicle(prior, expected)
                 else:
-                    attrs = trip.find("emissions").attrib
                     # tripinfo accounts for a whole Euler tick. edgeData stops at the arrival position.
                     speed = float(trip.attrib["arrivalSpeed"])
+                    # Always evaluate the nominal movement, even when the device
+                    # shows no increment. Only the spatial split uses its residual.
+                    model = self.cycle_models[vid]
+                    last_ticks[model].append((prior, expected, model, previous.speed, speed,
+                                              (speed - previous.speed) / self.dt, previous.slope))
                     pos = float(trip.attrib["arrivalPos"])
                     current = Vehicle(lane, pos, speed)
                     distances = _lane_distances(self.net, previous, current, self.dt, hint_lane)
@@ -1383,19 +1828,24 @@ class LiveLedger:
                         self.unobserved_arrivals += 1
                         trip.clear()
                         continue
-                    remaining = sum(d for _, d in distances)
-                    dt = min(self.dt, remaining / speed) if speed > 0 else self.dt
+                    final_distance = sum(d for _, d in distances)
+                    dt = min(self.dt, final_distance / speed) if speed > 0 else self.dt
+                    # SUMO may arrive up to POSITION_EPS (0.1 m) early. Tripinfo
+                    # gives the requested position. Only the final lane falls
+                    # short; the preceding lanes were traversed at arrivalSpeed.
+                    shortfall = final_distance - speed * self.dt
+                    if speed > 0 and shortfall > 0:
+                        last, length = distances[-1]
+                        distances[-1] = (last, max(0., length - shortfall))
                     parts = _lane_times(distances, current, dt)
                     if len(parts) > 1:
                         observer.crossings_in_step(vid, t, parts, queued, terminal=True)
-                    rates = [(float(attrs[k]) - value) / self.dt for k, value in zip(XML_FIELDS, prior)]
+                    rates = [(x - value) / self.dt for x, value in zip(expected, prior)]
                     if vid in self.buses:
                         delay = float(trip.attrib["timeLoss"]) - self.previous_loss.get(vid, 0.)
-                        self.bus_mass += rates[0] * dt * 1e-6
-                        self.bus_delay += delay
+                    self._record_movement(self.windows(t), parts, rates, speed, is_bus=(vid in self.buses))
                     for name in self.windows(t):
                         for segment, part in parts:
-                            self.live[name].add(segment, *rates, dt=part)
                             self.terminal[name].add(segment, *rates, dt=part)
                         if vid in self.buses:
                             self.service[name]["bus_co2_kg"] += rates[0] * dt * 1e-6
@@ -1403,38 +1853,109 @@ class LiveLedger:
             trip.clear()
         self.unobserved_arrivals += len(self.arrivals)
 
-    def window(self, name, initial, final, actual_end, xml_path, cohort_due_count):
+        def record_last(prior, expected, rates):
+            check_vehicle([x + rate * self.dt for x, rate in zip(prior, rates)], expected)
+            for i, rate in enumerate(rates):
+                live_total[i] += rate * self.dt
+
+        brackets = defaultdict(list)
+        for (prior, expected, model, prev, speed, _, slope), rates in self._model_rates(tmp, last_ticks):
+            nominal = [x + rate * self.dt for x, rate in zip(prior, rates)]
+            if (speed < prev and model[0].startswith("HBEFA4/") and vehicle_error(nominal, expected) > .002):
+                for v in (speed - 1e-5, speed + 1e-5):
+                    brackets[model].append((prior, expected, rates, v, (v - prev) / self.dt, slope))
+            else:
+                record_last(prior, expected, rates)
+        # One paired probe per failed deceleration. A continuous change in
+        # model rates cannot authorize a correction, nor can mixing pollutants.
+        if brackets:
+            probes = iter(self._model_rates(tmp, brackets))
+            for (prior, expected, nominal, *_), low in probes:
+                _, high = next(probes)
+                selected = nominal
+                if not any(low) and high[0] > 0:
+                    for endpoint in (low, high):
+                        observed = [x + rate * self.dt for x, rate in zip(prior, endpoint)]
+                        if vehicle_error(observed, expected) <= .002:
+                            selected = endpoint
+                            n_cutoff += 1
+                            break
+                record_last(prior, expected, selected)
+        errors = {field: abs(x - y) / max(abs(y), 1e-4 if i == 4 else .001)
+                  for i, (field, x, y) in enumerate(zip(FIELDS, live_total, xml_total))}
+        self.tripinfo_conservation = dict(
+            tracked_vehicles=tracked, unfinished_vehicles=len(self.lifetime), missing_tripinfo=len(remaining),
+            incomplete_teleported_vehicles=len(self.incomplete_teleports),
+            live_lifetime=dict(zip(XML_FIELDS, live_total)), tripinfo_total=dict(zip(XML_FIELDS, xml_total)),
+            relative_error=errors, max_rel_error=max(errors.values()),
+            n_vehicles_checked=n_checked, n_vehicles_failed=n_failed, max_vehicle_rel_error=max_vehicle_error,
+            fuel_cutoff_bracket_matches=n_cutoff,
+            within_0_2_percent=not self.incomplete and not remaining and not n_failed and max(errors.values()) <= .002)
+
+    def window(self, name, initial, final, actual_end, xml_path, cohort_due_count, fixed_window_due_count=None):
         service = self.service[name]
-        for key in ("inserted", "collisions_total", "teleports_total"):
+        for key in ("collisions_total", "teleports_total"):
             service[key] = final[key] - initial[key]
         # Only warmup vehicles still outstanding at scoring start belong to this window.
-        due = cohort_due_count - self.arrived_before
-        details = dict(service, loaded=final["loaded"] - self.arrived_before, running_start=initial["running_end"],
+        excluded = self.arrived_before + self.removed_before
+        due = cohort_due_count - excluded
+        window_due = due
+        if name == "fixed_window" and fixed_window_due_count is not None:
+            window_due = fixed_window_due_count - excluded
+        # SUMO can pre-read explicit vehicles before their first eligible insertion
+        # tick. Keep that raw loaded count separate from the scheduled balance.
+        loaded = final["loaded"] - excluded
+        residual = window_due - (service["arrived"] + final["running_end"] + final["waiting_end"]
+                                 + service["reservoir_removed"])
+        details = dict(service, loaded=loaded, running_start=initial["running_end"],
+                       inserted=final["inserted"] - excluded,
                        running_end=final["running_end"], waiting_end=final["waiting_end"],
                        unfinished_running_end=final["running_end"], uninserted_waiting_end=final["waiting_end"],
+                       reservoir_removed_in_window=service["reservoir_removed"],
+                       cohort_conservation_residual=residual,
+                       cohort_conservation_ok=residual == 0 and window_due <= loaded <= due,
                        cohort_due_count=due, cohort_arrived=service["arrived"],
                        completed_demand_ratio=service["arrived"] / max(due, 1),
                        bus_delay_s=service["bus_delay_s"], bus_co2_kg=service["bus_co2_kg"])
+        if name == "fixed_window":
+            details.update(fixed_window_due_count=window_due, deferred_substep_departures=due - window_due)
         bins = self.mfd[name]
         bins.flush()
         edge_totals, split_totals = {}, {}
         xml = read_edge_emissions(xml_path, self.net, edge_totals, split_totals)
         account = self.live[name]
         live = account.totals()
+        audit = self.estop_audit[name]
+        stop_info = dict(vehicles=len(audit["vehicles"]), ticks=audit["ticks"], lanes=len(audit["lanes"]),
+                         lane_ids=sorted(audit["lanes"]), entry_ticks=audit["entry_ticks"],
+                         entry_deltas=audit["entry_deltas"],
+                         affected_edges=sorted(audit["affected_edges"]),
+                         entry_upstream_edges=sorted(audit["entry_upstream_edges"]))
         return dict(start_s=self.start, end_s=actual_end, emissions_xml=xml, emissions_live=live,
                     arrival_interval_from_tripinfo=self.terminal[name].totals()["system_total"],
                     reconciliation=reconcile(live, xml, account.by_edge, edge_totals,
-                                             account.by_split_lane, split_totals), service_ledger=details,
+                                             account.by_split_lane, split_totals,
+                                             tripinfo_conservation=self.tripinfo_conservation,
+                                             estop_xml_drop=self.estop_xml_drop[name],
+                                             estop_entry_delta=self.estop_entry_delta[name],
+                                             short_exit_drop=self.short_exit_drop[name],
+                                             emergency_stop_meandata_audit=stop_info), service_ledger=details,
                     mfd_30s_series=bins.rows, mfd_anomalies_count=bins.mfd_anomalies_count)
 
 
-def _freeze_routes(source, target, begin, end):
-    """Stream the scheduled vehicle cohort [begin, end), retaining routes, types and stops."""
-    due = 0
-    with (gzip.open if source.suffix == ".gz" else open)(source, "rb") as src, target.open("wb") as dst:
+def _freeze_routes(source, target, begin, end, dt):
+    """Count departures and last-tick eligibility in [begin, end), optionally writing the frozen routes."""
+    def ms(seconds):
+        return int(seconds * 1000 + .5)
+
+    last_tick = ms(end) - ms(dt)
+    due = fixed_due = 0
+    output = target.open("wb") if target is not None else nullcontext()
+    with output as dst, (gzip.open if source.suffix == ".gz" else open)(source, "rb") as src:
         events = ET.iterparse(src, events=("start", "end"))
         _, root = next(events)
-        dst.write(b"<routes>\n")
+        if dst is not None:
+            dst.write(b"<routes>\n")
         depth = 0
         for event, item in events:
             if event == "start":
@@ -1445,25 +1966,45 @@ def _freeze_routes(source, target, begin, end):
                 continue
             root.clear()
             if item.tag in ("vehicle", "trip", "person", "container"):
-                if not begin <= float(item.attrib["depart"]) < end:
+                depart = float(item.attrib["depart"])
+                if not begin <= depart < end:
                     continue
-                due += int(item.tag in ("vehicle", "trip"))
+                if item.tag in ("vehicle", "trip"):
+                    due += 1
+                    fixed_due += ms(depart) <= last_tick
             elif item.tag == "flow":
                 # Berlin buses are periodic. Preserve their original clock when warmup
                 # starts partway through a flow, including SUMO's native ID numbering.
                 if "period" not in item.attrib or "number" in item.attrib:
                     raise ValueError("Frozen clearance requires scheduled vehicles or fixed-period flows")
-                first = float(item.get("begin", 0.))
-                period = float(item.attrib["period"])
+                first = ms(float(item.get("begin", 0.)))
+                period = ms(float(item.attrib["period"]))
                 stop = min(end, float(item.get("end", end)))
-                count = math.ceil((stop - first) / period) - max(0, math.ceil((begin - first) / period))
+                first += max(0, (ms(begin) - first + period - 1) // period) * period
+                count = (ms(stop) - 1 - first) // period + 1
                 if count <= 0:
                     continue
                 due += count
+                fixed_due += min(count, max(0, (last_tick - first) // period + 1))
                 item.set("end", str(stop))
-            dst.write(ET.tostring(item, encoding="utf-8"))
-        dst.write(b"</routes>\n")
-    return due
+            if dst is not None:
+                dst.write(ET.tostring(item, encoding="utf-8"))
+        if dst is not None:
+            dst.write(b"</routes>\n")
+    return due, fixed_due
+
+
+def count_deferred_substep_departures(sumocfg, scoring_end_s, step_length):
+    """Count scheduled departures after the final insertion tick and strictly before scoring ends."""
+    config = Path(sumocfg).resolve()
+    routes = ET.parse(config).find(".//route-files")
+    deferred = 0
+    if routes is not None:
+        for path in routes.attrib["value"].split(","):
+            due, eligible = _freeze_routes(config.parent / path.strip(), None, scoring_end_s - step_length,
+                                           scoring_end_s, step_length)
+            deferred += due - eligible
+    return deferred
 
 
 def _start(cfg, tmp, split_edges):
@@ -1484,12 +2025,14 @@ def _start(cfg, tmp, split_edges):
         raise ValueError("Extended clearance requires freeze_cohort_at_scoring_end")
     routes = settings.find(".//route-files")
     frozen = []
-    cfg["_cohort_due_count"] = 0
+    cfg["_cohort_due_count"] = cfg["_fixed_window_due_count"] = 0
     if routes is not None:
         for path in routes.attrib["value"].split(","):
             target = tmp / f"cohort_{len(frozen)}.rou.xml"
-            cfg["_cohort_due_count"] += _freeze_routes(config.parent / path.strip(), target,
-                                                       cfg["begin_s"], cfg["scoring_end_s"])
+            due, fixed_due = _freeze_routes(config.parent / path.strip(), target, cfg["begin_s"],
+                                            cfg["scoring_end_s"], cfg["step_length"])
+            cfg["_cohort_due_count"] += due
+            cfg["_fixed_window_due_count"] += fixed_due
             frozen.append(str(target))
     additional = settings.find(".//additional-files")
     files = [] if additional is None else [
@@ -1513,7 +2056,8 @@ def _start(cfg, tmp, split_edges):
            "--begin", str(cfg["begin_s"]), "--end", str(cfg["clearance_end_s"]), "--seed", str(cfg["seed"]),
            "--precision", "10", "--no-step-log", "true", "--device.emissions.probability", "1",
            "--tripinfo-output", str(tmp / "trips.xml"), "--tripinfo-output.write-unfinished", "true",
-           "--statistic-output", str(tmp / "stats.xml"), "--summary-output", str(tmp / "summary.xml")]
+           "--statistic-output", str(tmp / "stats.xml"), "--summary-output", str(tmp / "summary.xml"),
+           "--error-log", str(tmp / "warnings.log")]
     if freeze and frozen:
         cmd.extend(["--route-files", ",".join(frozen)])
     if cfg.get("time_to_teleport") is not None:
@@ -1524,7 +2068,7 @@ def _start(cfg, tmp, split_edges):
     return engine, tc
 
 
-def _run_steps(conn, tc, cfg, net, controller, intervention, trace):
+def _run_steps(conn, tc, cfg, net, controller, intervention, trace, advisory_stream=None):
     sim, lights = conn.simulation, conn.trafficlight
     start, end, cap = cfg["scoring_start_s"], cfg["scoring_end_s"], cfg["clearance_end_s"]
     # Additional files can replace network programs, including their type and duration bounds.
@@ -1538,7 +2082,7 @@ def _run_steps(conn, tc, cfg, net, controller, intervention, trace):
                 phases=phases, params=dict(logic.subParameter))
     obs = TrueSignalDischargeObserver(conn, net, cfg["step_length"], bool(cfg.get("export_event_trace")), start, end)
     ledger = LiveLedger(cfg, net, tc)
-    commands = Commands(cfg, net, controller, intervention, trace)
+    commands = Commands(cfg, net, controller, intervention, trace, advisory_stream)
     vehicles = {}
     step = 0
     now = sim.getTime()
@@ -1573,8 +2117,12 @@ def _run_steps(conn, tc, cfg, net, controller, intervention, trace):
 def run_v8_simulation(cfg: dict[str, Any], controller: Callable | None = None) -> dict[str, Any]:
     """Run one matched arm. Supply the baseline mask digest for any treatment."""
     cfg = dict(cfg)
-    if cfg.get("export_event_trace") is True and not cfg.get("out_json"):
-        raise ValueError("export_event_trace=True requires out_json or an explicit file path")
+    for flag in ("export_event_trace", "export_advisory_trace"):
+        if cfg.get(flag) is True and not cfg.get("out_json"):
+            raise ValueError(f"{flag}=True requires out_json or an explicit file path")
+    advisory = cfg.get("export_advisory_trace")
+    if advisory is True:
+        advisory = str(cfg["out_json"]) + ".advisory.json.gz"
     cfg.setdefault("strategy", "no_eco")
     cfg.setdefault("seed", 1001)
     cfg.setdefault("step_length", .5)
@@ -1611,26 +2159,35 @@ def run_v8_simulation(cfg: dict[str, Any], controller: Callable | None = None) -
         raise ValueError("A phase extension conflicts with exact state replay")
     trace = SignalTrace(net["controlled_tls_ids"], cfg.get("record_tls_trace"), cfg.get("replay_tls_trace"))
     decide = _controller(cfg, controller)
+    if advisory:
+        Path(advisory).parent.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(prefix="v8_sumo_") as tmpdir:
         tmp = Path(tmpdir)
         conn, tc = _start(cfg, tmp, net["split_edges"])
         try:
-            ledger, obs, telemetry, initial, fixed, final, actual = _run_steps(
-                conn, tc, cfg, net, decide, intervention, trace)
+            with gzip.open(advisory, "wt", encoding="utf-8") if advisory else nullcontext() as stream:
+                if stream:
+                    stream.write("[")
+                ledger, obs, telemetry, initial, fixed, final, actual = _run_steps(
+                    conn, tc, cfg, net, decide, intervention, trace, stream)
+                if stream:
+                    stream.write("]")
         finally:
             conn.close()
         ledger.finish_trips(tmp / "trips.xml", obs)
         due = cfg["_cohort_due_count"]
-        windows = {name: ledger.window(name, initial, snap, stop, tmp / (name + ".xml"), due)
+        windows = {name: ledger.window(name, initial, snap, stop, tmp / (name + ".xml"), due,
+                                      cfg["_fixed_window_due_count"])
                    for name, snap, stop in zip(WINDOWS, (fixed, final), (end, actual))}
         for name in WINDOWS:
             windows[name]["Q_x"] = obs.discharges[name]
         stats = ET.parse(tmp / "stats.xml").getroot()
-        service = dict(final, arrived=ledger.arrived, cohort_due_count=due, cohort_arrived=ledger.arrived,
-                       completed_demand_ratio=ledger.arrived / max(1, due),
-                       unfinished_running_end=final["running_end"], uninserted_waiting_end=final["waiting_end"],
-                       total_travel_time_s=float(stats.find("vehicleTripStatistics").attrib["totalTravelTime"]),
-                       bus_co2_kg=ledger.bus_mass, bus_delay_s=ledger.bus_delay)
+        service = dict(windows["complete_clearance"]["service_ledger"],
+                       warmup_arrived_before_scoring=ledger.arrived_before,
+                       warmup_reservoir_removed_before_scoring=ledger.removed_before,
+                       warmup_collisions_total=initial["collisions_total"],
+                       warmup_teleports_total=initial["teleports_total"],
+                       sumo_stats_total_travel_time_s=float(stats.find("vehicleTripStatistics").attrib["totalTravelTime"]))
     detector = obs.summarize(actual)
     if trace.record:
         _write_json(trace.record, trace.rows)
@@ -1645,12 +2202,15 @@ def run_v8_simulation(cfg: dict[str, Any], controller: Callable | None = None) -
                   rerouting=cfg.get("rerouting", False),
                   controlled_edges=sorted(net["core_edges"]), controlled_tls_ids=trace.ids,
                   catchment_sha256=net["catchment_sha256"], truncated_boundary_2c=net["truncated_boundary_2c"],
+                  accounting_version=ACCOUNTING_VERSION, tripinfo_conservation=ledger.tripinfo_conservation,
                   split_membership_edges=sorted(net["split_edges"]),
                   xml_spatial_basis="laneData for split edges, edgeData for all other edges and system cross-check",
                   electricity_split_basis={"live": "vehicle step", "xml": "edge or lane interval net signs, lower bounds on gross and regen"},
                   begin_s=begin, advisory_start_s=on, advisory_end_s=off, step_length=dt, clearance_end_s=cap,
                   clearance_actual_end_s=actual, service_ledger=service, advisory_telemetry=telemetry,
                   invalid_live_samples=ledger.invalid, missing_arrival_intervals=ledger.unobserved_arrivals,
+                  teleported_vehicle_ticks=ledger.teleported_vehicle_ticks,
+                  incomplete_teleported_vehicles=len(ledger.incomplete_teleports),
                   unresolved_lane_transitions=ledger.unresolved_transitions,
                   detector_telemetry=detector, single_cycle_intervention=intervention.spec,
                   signal_mode="replay" if trace.replay else "native",
@@ -1688,6 +2248,7 @@ def main(argv=None):
     for key in ("record-tls-trace", "replay-tls-trace", "single-cycle-intervention"):
         parser.add_argument("--" + key, type=Path)
     parser.add_argument("--export-event-trace", nargs="?", const=True, type=Path)
+    parser.add_argument("--export-advisory-trace", action="store_true")
     parser.add_argument("--virtual-downstream-reservoir", action="store_true")
     argv = list(sys.argv[1:] if argv is None else argv)
     # A leading minus and a SUMO '#fragment' otherwise look like an option to argparse.

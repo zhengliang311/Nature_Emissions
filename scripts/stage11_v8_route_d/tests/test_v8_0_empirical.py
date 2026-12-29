@@ -121,6 +121,71 @@ def test_stratified_250_and_recording_identity(tmp_path):
     assert not audit.duplicated(["location", "cycle_id", "lane_id", "vehicle_id"]).any()
     assert audit.groupby(["location", "stratum"]).ngroups == 4
     assert report["bootstrap"]["draws"] == 2000
+    verified = emp.verify_ngsim_audit_sample(tmp_path / "frames.csv", tmp_path / "audit.csv",
+                                            tmp_path / "checked.csv", tmp_path / "checks.json")
+    assert verified["n_verified"] == verified["n_rows"] == 250
+    assert set(verified["by_stratum"]) == {"startup", "saturated"}
+
+
+def test_raw_waveform_audit_cli_and_corrupt_row(tmp_path, monkeypatch):
+    rows = []
+    for pos in range(1, 7):
+        for r in vehicle(pos, reverse=True, blocked=pos == 3, censored=pos == 4):
+            if pos == 5 and r["Frame_ID"] == 40:  # between release and crossing
+                continue
+            distance = (-r["Local_Y"] - 300) * emp.FT
+            if distance > 8:
+                r.update(Int_ID=0, Lane_ID=4 if pos == 2 and distance > 15 else 3)
+            rows.append(r)
+    _, sample = reconstruct(tmp_path, rows[::-1])
+    assert sorted(sample.loc[sample.censored, "vehicle_id"]) == [4, 5]
+    assert sample.loc[sample.lane_change, "vehicle_id"].tolist() == [2]
+    assert sample.loc[sample.blocked, "vehicle_id"].tolist() == [3]
+    # A second recording reuses every frame and vehicle number.
+    other = [dict(r, Global_Time=r["Global_Time"] + 1, V_Vel=0) for r in rows]
+    pd.DataFrame(other).to_csv(tmp_path / "other.csv.gz", index=False)
+    audit = tmp_path / "audit.csv"
+    sample.loc[sample.vehicle_id == 6, "crossing_time_s"] += 0.001
+    sample.to_csv(audit, index=False)
+    verified, summary = tmp_path / "verified.csv", tmp_path / "verification.json"
+
+    def no_reconstruction(*args):
+        pytest.fail("The verifier must measure raw frames independently")
+
+    monkeypatch.setattr(emp, "_ngsim_frames", no_reconstruction)
+    monkeypatch.setattr(emp, "_passage", no_reconstruction)
+    emp.main(["audit-ngsim", "--csv-path-or-dir", str(tmp_path), "--audit-csv", str(audit),
+              "--out-audited-csv", str(verified), "--out-json", str(summary)])
+    result = json.loads(summary.read_text(encoding="utf-8"))
+    checked = pd.read_csv(verified)
+    pd.testing.assert_frame_equal(checked[sample.columns], pd.read_csv(audit))
+    assert result["audit_mode"] == "independent_raw_trajectory_waveform_verification"
+    assert checked.audit_mode.eq(result["audit_mode"]).all()
+    assert "No human video review" in result["limitations"]
+    assert result["n_rows"] == 6 and result["n_verified"] == 5 and result["pass_rate"] == 5 / 6
+    assert result["by_stratum"]["startup"]["n_verified"] == 4
+    assert result["by_stratum"]["saturated"]["n_verified"] == 1
+    assert result["failure_counts"]["bracket_verified"] == sum(result["failure_counts"].values()) == 1
+    assert checked.loc[~checked.all_checks_passed, "vehicle_id"].tolist() == [6]
+
+
+def test_raw_waveform_checks_detect_changed_source_and_flags(tmp_path):
+    rows = [r for pos in range(1, 4) for r in vehicle(pos)]
+    _, sample = reconstruct(tmp_path, rows)
+    for r in rows:
+        if r["Vehicle_ID"] == 1 and r["Frame_ID"] == 10:
+            r["V_Vel"] = emp.STOP_FPS
+        if r["Vehicle_ID"] == 2 and r["Frame_ID"] == 55:
+            r["V_Vel"] = 0
+    sample.loc[sample.vehicle_id == 3, ["lane_change", "blocked", "censored"]] = True
+    sample.to_csv(tmp_path / "audit.csv", index=False)
+    pd.DataFrame(rows).to_csv(tmp_path / "frames.csv", index=False)
+    result = emp.verify_ngsim_audit_sample(tmp_path / "frames.csv", tmp_path / "audit.csv",
+                                           tmp_path / "audited.csv", tmp_path / "report.json")
+    assert result["n_verified"] == 0
+    assert result["failure_counts"] == dict(bracket_verified=0, pre_release_stop_verified=1,
+                                             forward_motion_verified=1, lane_change_flag_verified=1,
+                                             blocked_flag_verified=1, censored_flag_verified=1)
 
 
 def test_cluster_bootstrap_reproducible_and_inclusive_band():
@@ -217,6 +282,98 @@ def test_fixed_time_null_and_unidentified_schedule():
     assert constant["beta"] is None and constant["p"] is None
 
 
+def test_green_hazard_sensitivities_and_cluster_sandwich():
+    rng = np.random.default_rng(80)
+    rows = []
+    for m, movement in enumerate(["2", "10", "4", "30", "6", "50"]):
+        for day in range(7):
+            for cycle in range(32):
+                for gap in (0, 1, 2, 3, 4, 5, 10, 12):
+                    eta = -2 + 0.13 * m + 0.3 * (cycle % 2) + 1.4 * (gap >= 3)
+                    rows.append(dict(movement=movement, controller_id=m // 2, day=day,
+                                     elapsed_green_s=cycle % 2, program=1, pt_request=0,
+                                     delta_req_s=gap, green_end=int(rng.random() < emp.expit(eta)),
+                                     result_time_after_grid={0: True, 1: None}.get(cycle % 8, False)))
+    data = pd.DataFrame(rows)
+    results = emp.fit_green_hazard_sensitivity(iter(rows))
+    json.dumps(results, allow_nan=False)
+    movement = results["full_movement_day"]
+    controller = results["full_controller_day"]
+    assert movement["n_clusters"] == 42 and controller["n_clusters"] == 21
+    assert controller["n_controllers"] == 3 and controller["n_strata"] == 12
+    assert controller["beta"] == movement["beta"] == emp.fit_green_hazard(data)["beta"]
+    assert controller["se"] != movement["se"]
+    restricted = results["restricted_0_10s_controller_day"]
+    assert restricted["n_risk"] == len(rows) * 7 // 8
+    assert restricted["n_events"] == data.loc[data.delta_req_s <= 10, "green_end"].sum()
+    assert restricted["beta"] == results["restricted_0_10s_movement_day"]["beta"]
+    assert restricted["ci95"][0] > 0 and restricted["p"] < 0.01
+    assert restricted["or_3s"] == pytest.approx(np.exp(3 * restricted["beta"]))
+    step = results["threshold_ge_3s_controller_day"]
+    assert step["beta"] == pytest.approx(1.4, abs=0.18)
+    assert step["beta"] > results["threshold_ge_2s_controller_day"]["beta"] > 0
+    assert step["odds_ratio"] == pytest.approx(np.exp(step["beta"]))
+    np.testing.assert_allclose(step["odds_ratio_ci95"], np.exp(step["ci95"]))
+
+    clean = results["no_delayed_reporting"]
+    assert clean["excluded_delayed_count"] == clean["excluded_missing_count"] == len(rows) // 8
+    unique = results["unique_controller_subset"]
+    assert (unique["n_movements_before"], unique["n_movements_after"]) == (6, 3)
+    for panel, mask in [(clean, data.result_time_after_grid.eq(False)),
+                        (unique, data.movement.isin(["10", "30", "50"]))]:
+        assert panel["full_controller_day"]["beta"] == pytest.approx(emp.fit_green_hazard(data[mask])["beta"])
+        assert panel["restricted_0_10s_controller_day"]["n_risk"] == sum(mask & (data.delta_req_s <= 10))
+        assert panel["threshold_ge_3s_controller_day"]["n_risk"] == sum(mask)
+
+    model = results["nonlinear_bins_0_10s"]
+    bins = model["bins"]
+    assert model["status"] == "ok" and model["reference"] == "[0,1)"
+    assert bins[">=10"]["n_risk"] == len(rows) // 4
+    assert sum(b["n_events"] for b in bins.values()) == data.green_end.sum()
+    assert bins["[3,4)"]["odds_ratio_ci95"][0] > 1
+    assert abs(bins["[2,3)"]["beta"]) < 0.25
+
+    # Independent full dummy-variable logit and sandwich, without a Schur step.
+    strata = data.groupby(["movement", "elapsed_green_s"]).ngroup()
+    cluster = data.groupby(["controller_id", "day"]).ngroup().to_numpy()
+    design = np.column_stack((pd.get_dummies(strata),
+                              pd.get_dummies(data.delta_req_s.clip(upper=10), drop_first=True))).astype(float)
+    beta = np.zeros(design.shape[1])
+    for _ in range(10):
+        prob = emp.expit(design @ beta)
+        info = design.T @ ((prob * (1 - prob))[:, None] * design)
+        scores = (data.green_end.to_numpy() - prob)[:, None] * design
+        beta += np.linalg.solve(info, scores.sum(axis=0))
+    grouped = np.array([scores[cluster == c].sum(axis=0) for c in range(21)])
+    bread = np.linalg.inv(info)
+    cov = bread @ grouped.T @ grouped @ bread * 21 / 20
+    for label, b, se in zip(list(bins)[1:], beta[-6:], np.sqrt(np.diag(cov))[-6:]):
+        assert bins[label]["beta"] == pytest.approx(b, abs=1e-7)
+        assert bins[label]["se"] == pytest.approx(se, abs=1e-7)
+
+
+def test_hazard_sparse_bins_separation_and_missing_reporting():
+    def row(gap, event, day=0, movement="m"):
+        return dict(movement=movement, day=day, elapsed_green_s=2, pt_request=0,
+                    program=1, delta_req_s=gap, green_end=event)
+
+    rows = [row(gap, y, day) for day in range(3) for gap in (0, 3)
+            for y in (0, 1, int(day == 0 and gap == 3))]
+    rows += [row(4, y, movement="other") for y in (0, 1)]
+    sparse = emp.fit_green_hazard_sensitivity(rows)
+    assert sparse["full_controller_day"]["n_controllers"] == 2
+    bins = sparse["nonlinear_bins_0_10s"]["bins"]
+    assert bins["[1,2)"]["status"] == "empty_bin"
+    assert bins["[4,5)"]["status"] == "collinear" and bins["[4,5)"]["beta"] is None
+    assert bins["[3,4)"]["status"] == "ok"
+    assert sparse["no_delayed_reporting"]["excluded_missing_count"] == len(rows)
+    assert sparse["no_delayed_reporting"]["full_controller_day"]["status"] == "no_overlap"
+    separated = emp.fit_green_hazard_sensitivity([row(0, 0), row(3, 1), row(np.nan, 1)])
+    assert separated["threshold_ge_3s_controller_day"]["beta"] is None
+    assert "separation" in separated["nonlinear_bins_0_10s"]["status"]
+    json.dumps([sparse, separated, emp.fit_green_hazard_sensitivity([])], allow_nan=False)
+
+
 def test_frost_movement_selection_nextlink_and_cache(tmp_path, monkeypatch):
     calls = []
 
@@ -243,6 +400,13 @@ def test_frost_movement_selection_nextlink_and_cache(tmp_path, monkeypatch):
     monkeypatch.setattr(emp, "_get_json", get)
     result = emp.fetch_and_analyze_hamburg_frost(tmp_path, 1, 14, 3)
     assert result["hazard"]["n_risk"] == 4
+    assert "or_3s" not in result["hazard"]
+    sensitivity = result["hazard_sensitivity"]
+    assert sensitivity["no_delayed_reporting"]["full_controller_day"]["n_risk"] == 2
+    assert emp._controller_id("353_2", 38) == "353" and emp._controller_id("other", 38) == "38"
+    risk = next(emp.green_risk_rows("38", [(0, 1), (1, 3), (2, 2)], [(0, 40), (2, 0)],
+                                    controller_id="353"))
+    assert risk["controller_id"] == "353"
     # Reported at t=3, so only t=1 and t=2 use a positive observation still in transit.
     assert result["result_time_after_grid_count"] == result["movements"]["38"]["result_time_after_grid_count"] == 2
     assert result["missing_result_time_count"] == 0
@@ -328,6 +492,55 @@ def test_nyc_soda_quarters_and_direction():
     assert sb["q90_over_q995"] == pytest.approx(156 / 199.6)
 
 
+def test_coverage_support_and_ratio_thresholds():
+    rows = [((name,), i % 24, volume) for name, hours, volume in
+            [("a", 719, 10), ("b", 720, 20), ("c", 4380, 30), ("d", 7008, 0)]
+            for i in range(hours)]
+    rows.extend([(("a",), 24, 1), (("a",), 7, -1), (("a",), 8, np.nan)])
+    result = emp._ratios(rows, ("station",))
+    assert result["coverage_support"] == pytest.approx(dict(
+        n_units=4, min_hours=719, p10_hours=719.3, median_hours=2550, p90_hours=6219.6,
+        max_hours=7008, units_ge_720h=3, units_ge_4380h=2, units_ge_7008h=1,
+        share_ge_4380h=0.5, share_ge_7008h=0.25))
+    assert result["q90_over_q995"]["n"] == 3
+    assert result["q90_over_q995_ge_720h"]["n"] == 2
+    assert result["q90_over_q995_ge_4380h"]["n"] == 1
+    empty = emp._ratios([], ("station",))
+    assert empty["coverage_support"]["share_ge_4380h"] is None
+    assert empty["q90_over_q995_ge_720h"]["n"] == 0
+    json.dumps(empty, allow_nan=False)
+
+
+def test_nyc_scope_and_balanced_cli(tmp_path, monkeypatch):
+    bronx = emp.parse_nyc_soda(nyc_rows())
+    assert bronx["scope"] == "partial_borough_extract_not_citywide"
+    assert bronx["n_boroughs"] == 1
+    assert bronx["boroughs_covered"] == [bronx["single_borough_label"]] == ["Bronx"]
+    boroughs = ["Bronx", "Brooklyn", "Manhattan", "Queens", "Staten Island"]
+    calls = []
+
+    def fetch(url, params):
+        assert url == emp.NYC
+        assert params["$limit"] == 4 and params["$offset"] == 0
+        borough = boroughs[len(calls)]
+        calls.append(params["$where"])
+        return [dict(r, boro=borough) for r in list(nyc_rows())[:4]]
+
+    monkeypatch.setattr(emp, "_get_json", fetch)
+    empty, out = tmp_path / "empty.csv", tmp_path / "exposure.json"
+    empty.write_text("", encoding="utf-8")
+    emp.main(["exposure", "--zurich-path", str(empty), "--berlin-path", str(empty),
+              "--paris-path", str(empty), "--nyc-limit", "1", "--nyc-balanced-per-borough", "4",
+              "--out-json", str(out)])
+    result = json.loads(out.read_text(encoding="utf-8"))["nyc"]
+    assert calls == [f"boro='{b}'" for b in boroughs]
+    assert result["scope"] == "all_five_boroughs"
+    assert result["boroughs_covered"] == boroughs
+    assert result["n_boroughs"] == result["valid_hours"] == 5
+    assert result["single_borough_label"] is None
+    assert result["audit"]["records"] == result["record_limit"] == 20
+
+
 def test_paris_unequal_arc_support():
     rows = [dict(iu_ac="a", k="28", q="350")] * 9 + [dict(iu_ac="b", k=3, q=4)]
     result = emp.paris_occupancy(rows + [dict(iu_ac="c", k=None)])
@@ -338,20 +551,83 @@ def test_paris_unequal_arc_support():
     assert result["flow_veh_h_by_occupancy_pct"]["at_least_25"]["median"] == 350
 
 
-def test_paris_paginated_year_boundaries(monkeypatch):
+def test_paris_within_arc_hour_turnover_and_clustered_contrast():
+    # Large arcs have far more high-occupancy records. Pooling reverses the sign.
+    rows = []
+    for arc in range(8):
+        for hour in (7, 17):
+            for regime, k in enumerate([12, 15, 25]):
+                reps = 1 + (arc if regime == 2 else 7 - arc) + int(hour == 17 and regime == 1)
+                for day in range(1, reps + 1):
+                    q = 200 + 300 * arc + 20 * hour + [0, 140, 40 + 2 * arc][regime] + day
+                    rows.append(dict(iu_ac=arc, t_1h=f"2024-01-{day:02}T{hour:02}:00:00+01:00",
+                                     k=k, q=q))
+    result = emp.paris_occupancy(iter(rows))
+    flow = result["flow_veh_h_by_occupancy_pct"]
+    assert flow["at_least_25"]["median"] > flow["15_to_under_25"]["median"]
+    turnover = result["within_arc_turnover"]
+    assert turnover["n_paired_arcs"] == 8 and turnover["share_arcs_flow_drops"] == 1
+    assert turnover["same_hour"]["n_paired_arc_hours"] == 16
+    assert turnover["same_hour"]["mean_flow_change_veh_h"] == pytest.approx(-93.25)
+    fe = turnover["fixed_effects"]
+    assert fe["n_obs"] == len(rows) and fe["n_clusters"] == 8
+    contrast = fe["high_ge25_minus_mid_15_25"]
+    assert contrast["ci95"][1] < 0 and contrast["t"] < 0 and contrast["p"] < 0.01
+
+    # Compare cell-weighted projection with unaggregated explicit arc and hour effects.
+    data = pd.DataFrame(rows)
+    design = np.column_stack((pd.get_dummies(data.iu_ac), data.t_1h.str.contains("T17"),
+                              data.k == 15, data.k == 25)).astype(float)
+    beta = np.linalg.lstsq(design, data.q, rcond=None)[0]
+    scores = design * (data.q.to_numpy() - design @ beta)[:, None]
+    sums = np.array([scores[data.iu_ac == i].sum(axis=0) for i in range(8)])
+    bread = np.linalg.inv(design.T @ design)
+    covariance = bread @ sums.T @ sums @ bread * 8 / 7
+    for name, c in [("mid_15_25_vs_low", [1, 0]), ("high_ge25_vs_low", [0, 1]),
+                    ("high_ge25_minus_mid_15_25", [-1, 1])]:
+        assert fe[name]["beta"] == pytest.approx(beta[-2:] @ c)
+        assert fe[name]["se"] == pytest.approx(np.sqrt(c @ covariance[-2:, -2:] @ c))
+        assert fe[name]["t"] == pytest.approx(fe[name]["beta"] / fe[name]["se"])
+    json.dumps(result, allow_nan=False)
+
+
+def test_paris_sparse_turnover_and_utc_windows(monkeypatch):
+    calls = []
+
+    def fetch(url, params):
+        assert url == emp.PARIS and params["limit"] == -1 and "offset" not in params
+        calls.append(params["where"])
+        return [dict(iu_ac=i, t_1h=f"2024-02-{27 + len(calls)}T07:00:00Z", k=5 + 10 * len(calls),
+                     q=200 + (i - 20) * len(calls)) for i in range(3)]
+
+    monkeypatch.setattr(emp, "_get_json", fetch)
+    records = list(emp._paris_records("api:2024-02-28:2024-03-01"))
+    assert calls == [f"t_1h >= date'{a}T00:00:00+00:00' AND t_1h < date'{b}T00:00:00+00:00'"
+                     for a, b in [("2024-02-28", "2024-02-29"), ("2024-02-29", "2024-03-01")]]
+    result = emp.paris_occupancy(records + [dict(iu_ac=2, t_1h="bad", k=25, q=750)])
+    panel = result["within_arc_turnover"]
+    assert panel["median_flow_change_veh_h"] == -19
+    assert panel["fixed_effects"]["mid_15_25_vs_low"]["status"] == "unidentified"
+    assert panel["fixed_effects"]["high_ge25_minus_mid_15_25"]["beta"] == pytest.approx(-19)
+    assert panel["fixed_effects"]["n_obs"] == 6
+    for sample in ([], records[:1], records[::3]):
+        json.dumps(emp.paris_occupancy(sample), allow_nan=False)
+
+
+def test_paris_complete_daily_exports_without_offset(monkeypatch):
     windows = []
 
     def fetch(url, params):
-        assert url == emp.PARIS
-        windows.append((params["where"], params["offset"]))
-        return [{"iu_ac": 1}] * (2 if len(windows) == 1 else 1)
+        assert url == emp.PARIS and url.endswith("/exports/json")
+        assert params["limit"] == -1 and "offset" not in params
+        windows.append(params["where"])
+        return [{"iu_ac": 1}] * (50001 if "2024-01-01T" in params["where"] else 1)
 
     monkeypatch.setattr(emp, "_get_json", fetch)
-    assert len(list(emp._paris_year(2024, 2))) == 368
-    assert windows[1] == (windows[0][0], 2)
-    assert len(set(k for k, _ in windows)) == 366
-    assert "2024-01-01T00:00:00+01:00" in windows[0][0]
-    assert "2025-01-01T00:00:00+01:00" in windows[-1][0]
+    assert len(list(emp._paris_year(2024))) == 50001 + 365
+    assert len(windows) == len(set(windows)) == 366
+    assert "t_1h > date'2024-01-01T00:00:00+01:00'" in windows[0]
+    assert "t_1h <= date'2025-01-01T00:00:00+01:00'" in windows[-1]
 
 
 def test_multicity_cli_and_normalization(tmp_path, monkeypatch):

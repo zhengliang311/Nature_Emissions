@@ -5,9 +5,10 @@ Use the same --out-root for build-chain-assets and both Stage 2A builders.
 run-stage2a-shard materializes demand and detector output only in worker scratch.
 Berlin uses v8_3 run-shard and retains a compressed lane measurement per run.
 Pass all completed --manifests to evaluate-stage2ab. Paths are for the execution host.
+Use the builder's --focal-adverse-arm and pass its --guarded-arms as --expected-guarded-arms.
 
 Each surface block has one no-advice, unexpanded reference shared by both axes,
-16 controller treatments and eight imposed expansions. Each hysteresis realization
+eight penetrations per controller and eight imposed expansions. Each hysteresis realization
 contains both branches. Cycles denote 90 s clock bins even under actuation.
 """
 from __future__ import annotations
@@ -24,6 +25,7 @@ import sys
 import tempfile
 import time
 import xml.etree.ElementTree as ET
+from bisect import bisect_left
 from collections import Counter, defaultdict
 from concurrent.futures import ProcessPoolExecutor, as_completed
 from contextlib import contextmanager
@@ -49,7 +51,11 @@ EXPANSION = tuple(i / 40 for i in range(9))
 BERLIN_D = (.75, .85, .95, 1., 1.05, 1.15)
 BERLIN_P = (0., .2, .4, .6, .8, 1.)
 FOCAL = "glidepath_ead_v8"
+GUARDED_ARMS = ("grg_v8", "grg_h_v8")
 CYCLE = 90
+FLOW_BIN = 1
+LOOP_VEHICLE_LENGTH = 5.
+LOOP_MIN_SPEED = .5
 X0 = .85
 SAT_HEADWAY = 2.
 # Saturated three-signal static throughputs at 0.5 s were 1679 and 721 veh/h
@@ -209,10 +215,19 @@ def generate_routes(path, n, d, seed, duration_s, p=0., epsilon=0., ramp_profile
     return len(events)
 
 
-def stage2a_jobs(root, seeds, focal=FOCAL, hysteresis=False, expansion_p=1., chains=CHAINS, modes=MODES):
+def _treatments(focal, guarded_arms):
+    arms = (focal, *guarded_arms)
+    if not guarded_arms or len(set(arms)) != len(arms) or not set(arms) <= set(batch.V8_STRATEGIES[1:]):
+        raise ValueError("Require distinct focal and guarded controller arms")
+    return arms
+
+
+def stage2a_jobs(root, seeds, focal=FOCAL, hysteresis=False, expansion_p=1., chains=CHAINS, modes=MODES,
+                 guarded_arms=GUARDED_ARMS):
     root = Path(root).resolve()
-    if focal in ("grg_v8", "no_eco") or not 0 < expansion_p <= 1:
-        raise ValueError("Require a distinct focal arm and 0 < expansion penetration <= 1")
+    arms = _treatments(focal, guarded_arms)
+    if not 0 < expansion_p <= 1:
+        raise ValueError("Require 0 < expansion penetration <= 1")
     for n, mode in product(chains, modes):
         cid = f"chain{n}_{mode}"
         config = {**COMMON, **HORIZON, **_assets(root, n, mode)}
@@ -230,12 +245,12 @@ def stage2a_jobs(root, seeds, focal=FOCAL, hysteresis=False, expansion_p=1., cha
 
         for seed in seeds:
             if hysteresis:
-                for initial, arm in product(("free", "pre_congested"), ("no_eco", focal, "grg_v8")):
+                for initial, arm in product(("free", "pre_congested"), ("no_eco", *arms)):
                     yield make("hysteresis", seed, .70, arm, float(arm != "no_eco"), initial=initial)
                 continue
             for d in DEMAND:
                 yield make("baseline", seed, d, "no_eco", 0.)
-                for p, arm in product(PENETRATION[1:], (focal, "grg_v8")):
+                for p, arm in product(PENETRATION[1:], arms):
                     yield make("penetration", seed, d, arm, p)
                 for eps in EXPANSION[1:]:
                     yield make("epsilon", seed, d, "no_eco", expansion_p, eps)
@@ -250,23 +265,83 @@ def _manifest(path, jobs):
     print(f"{path} jobs={count}")
 
 
+def _additional_paths(sumocfg_path, files):
+    for entry in files.get("value", "").split(","):
+        path = sumocfg_path.parent / entry.strip()
+        if path.is_file():  # Keep a comma-delimited path containing spaces intact.
+            yield path
+        else:
+            for name in entry.split():
+                yield sumocfg_path.parent / name
+
+
+def load_additional_tls_programs(sumocfg_path: Path, tls_ids: set[str]) -> dict[str, dict[str, dict]]:
+    """Read the selected signals' additional programs in SUMO configuration order."""
+    programs = {}
+    for files in ET.parse(sumocfg_path).iter("additional-files"):
+        for path in _additional_paths(sumocfg_path, files):
+            if not path.is_file():
+                continue
+            with (gzip.open if path.suffix == ".gz" else open)(path, "rb") as stream:
+                for logic in ET.parse(stream).iter("tlLogic"):
+                    tid = logic.get("id")
+                    if tid in tls_ids:
+                        programs.setdefault(tid, {})[logic.get("programID", "0")] = runner._program(logic)
+    return programs
+
+
+def merge_additional_tls_programs(net, sumocfg):
+    if sumocfg and Path(sumocfg).is_file():
+        extra = load_additional_tls_programs(Path(sumocfg), net["controlled_tls_ids"])
+        for tid, plans in extra.items():
+            net["tls_programs"].setdefault(tid, {}).update(plans)
+
+
 def _lanes(net):
     incoming = set()
     receiving = set()
     for move in net["movement_map"].values():
+        if move["from_lane"] not in net["core_lanes"]:
+            continue
         incoming.add(move["from_lane"])
         receiving.update(m["to_lane"] for m in (move, *move.get("alternatives", [])))
     return incoming, receiving
+
+
+def _cross_movements(net, receiving):
+    return {m["movement_id"]: m["to_lane"] for links in net["tls_link_movements"].values() for m in links
+            if m["to_lane"] in receiving and m["from_lane"] not in net["core_lanes"]}
 
 
 def _measurements(folder, net, cfg, ramp=False):
     folder.mkdir(parents=True, exist_ok=True)
     root = ET.Element("additional")
     start, end = cfg["scoring_start_s"], cfg["scoring_end_s"]
-    period = CYCLE if ramp else math.gcd(cfg["warmup_s"], end - start)
-    for lane in sorted(set.union(*_lanes(net))):
+    baseline = not ramp and cfg["penetration"] == 0
+    period = math.gcd(FLOW_BIN if baseline else CYCLE, cfg["warmup_s"], end - start)
+    incoming, receiving = _lanes(net)
+    for lane in sorted(incoming | receiving):
         ET.SubElement(root, "laneAreaDetector", id="s2_" + lane, lane=lane, pos="0",
                       endPos=str(net["lane_lengths"][lane]), period=str(period), file="storage.xml.gz")
+    # Passive arrival timestamps, independent of the E1 devices controlling the signal.
+    if baseline:
+        if _cross_movements(net, receiving):
+            cfg["export_event_trace"] = str(folder / "crossings.json.gz")
+        for tid, programs in net["tls_programs"].items():
+            plan = next((p for p in programs.values() if p["type"] == "actuated"), None)
+            if not plan:
+                continue
+            params = plan["params"]
+            for lane, indices in net["detector_topology"][tid]["links"].items():
+                mins = [p["minDur"] for p in plan["phases"] if p["minDur"] < p["maxDur"]
+                        and any(p["state"][i] in "Gg" for i in indices)]
+                if not mins:
+                    continue
+                offset = min(net["lane_lengths"][lane], net["lane_speeds"][lane] *
+                             float(params.get("detector-gap", 2.)),
+                             7.5 * (min(mins) / float(params.get("passing-time", 2.)) + .5))
+                ET.SubElement(root, "instantInductionLoop", id="s2_" + lane, lane=lane,
+                              pos=str(-offset), file="arrivals.xml.gz")
     if ramp:
         ET.SubElement(root, "edgeData", id="cycle_co2", type="emissions", withInternal="true",
                       begin=str(start), end=str(end), period=str(CYCLE), file="cycles.xml",
@@ -276,11 +351,123 @@ def _measurements(folder, net, cfg, ramp=False):
     return str(path)
 
 
-def _observations(folder, net, run):
+def _cycle_storage(stocks, start, end, slots, incoming, receiving):
+    """Peak lane means over complete scoring cycles, or the entire shorter window."""
+    duration = min(CYCLE, end - start)
+    bins = [t for t in sorted(stocks) if t + duration <= end]
+    storage = {lane: [stocks[t][lane] / (duration * slots[lane]) for t in bins]
+               for lane in incoming | receiving}
+    return storage, max(max(storage[u]) for u in incoming), max(max(storage[v]) for v in receiving)
+
+
+def _persistent(storage):
+    """Three full cycles on the same physical approach or connected receiving lane."""
+    for fractions in storage.values():
+        streak = 0
+        for fraction in fractions:
+            streak = streak + 1 if fraction >= .85 else 0
+            if streak >= 3:
+                return True
+    return False
+
+
+def _collapse(service, sustained):
+    backlog = service["unfinished_running_end"] + service["uninserted_waiting_end"]
+    return sustained or (service["completed_demand_ratio"] < .95 and backlog > 0)
+
+
+def _arrival_calls(folder):
+    calls = defaultdict(list)
+    with gzip.open(folder / "arrivals.xml.gz", "rb") as stream:
+        for _, event in ET.iterparse(stream):
+            if event.get("state") == "enter":
+                calls[event.get("id")[3:]].append((float(event.get("time")), float(event.get("speed"))))
+            event.clear()
+    for series in calls.values():
+        series.sort()
+    return calls
+
+
+def _phase_inputs(first, program, topology, served):
+    """Initialize from the phase in force at scoring start. Keep the entire ring."""
+    phases = []
+    params = program["params"]
+    for phase in program["phases"]:
+        low = high = phase["duration"]
+        gaps = {}
+        if program["type"] == "actuated" and phase["maxDur"] > phase["minDur"]:
+            low, high = phase["minDur"], phase["maxDur"]
+            eligible = runner._detector_lanes(topology, program, phase["state"], set(topology["links"]))
+            gaps = {lane: float(params.get("max-gap:" + lane, params.get("max-gap", 3.)))
+                    for lane in sorted(eligible)}
+        phases.append(dict(minDur=low, maxDur=high, lanes=served(phase["state"]), detector_gaps=gaps))
+    return dict(start_s=first["start_s"], phase_index=first["phase_index"], phases=phases)
+
+
+def _cross_inflow(folder, movements, start, end):
+    inflow = defaultdict(Counter)
+    if movements:
+        with gzip.open(folder / "crossings.json.gz", "rt", encoding="utf-8") as stream:
+            for event in json.load(stream)["crossings"]:
+                t, move = event["t_s"], event["movement_id"]
+                if start <= t < end and move in movements:
+                    inflow[start + (t-start)//FLOW_BIN*FLOW_BIN][movements[move]] += 1
+    return inflow
+
+
+def _flow_scales(incoming, receiving, q_x, other, entered, left):
+    """Remove lateral approach exits and match terminal flows on their common volume."""
+    qx_from, modeled = Counter(), Counter()
+    for mid, count in q_x.items():
+        u = mid.split("|", 1)[0]
+        if u in incoming:
+            qx_from[u] += count
+            modeled[mid.rsplit("|", 1)[-1]] += count
+    for cross in other.values():
+        modeled.update(cross)
+    phi_u = {u: max(0., (entered[u] - max(0, left[u] - qx_from[u])) / entered[u])
+             if entered[u] else 1. for u in incoming}
+    psi_v, out_scale_v = {}, {}
+    for v in receiving - incoming:
+        common = min(modeled[v], entered[v])
+        psi_v[v] = common / modeled[v] if modeled[v] else 1.
+        out_scale_v[v] = common / entered[v] if entered[v] else 1.
+    return dict(phi_u=phi_u, psi_v=psi_v, out_scale_v=out_scale_v)
+
+
+def _storage_inputs(net, window, incoming, receiving, initial, intervals, rings, calls, other):
+    # Use untreated turning shares for corridor discharge. Without any
+    # observed turns, divide across legal exits.
+    counts = defaultdict(Counter)
+    for move in net["movement_map"].values():
+        for m in (move, *move.get("alternatives", [])):
+            u, v = m["from_lane"], m["to_lane"]
+            if u in incoming:
+                counts[u][v] += window["Q_x"].get(m["movement_id"], 0)
+    turns = {}
+    for u, dest in counts.items():
+        n = sum(dest.values())
+        turns[u] = {v: k/n if n else 1/len(dest) for v, k in dest.items()}
+    cycles = []
+    for begin, (entered, left) in sorted(intervals.items()):
+        cycles.append(dict(begin_s=begin, end_s=min(begin+FLOW_BIN, window["end_s"]),
+                           arrivals={u: n for u, n in entered.items() if u in incoming},
+                           other_inflow=other.get(begin, {}),
+                           downstream_service={v: n for v, n in left.items() if v in receiving}))
+    slots = net["lane_storage_slots"]
+    return dict(K_u={u: slots[u] for u in incoming}, K_d={v: slots[v] for v in receiving},
+                initial={lane: initial[lane] for lane in incoming | receiving},
+                travel_s={u: math.ceil(net["lane_lengths"][u] / net["lane_speeds"][u]) for u in incoming},
+                turns=turns, rings=rings, calls=calls, cycles=cycles)
+
+
+def _observations(folder, net, run, baseline=False):
     window = run["fixed_window"]
     start, end = window["start_s"], window["end_s"]
     incoming, receiving = _lanes(net)
-    peak, arrivals = defaultdict(int), Counter()
+    peak, arrivals, departures, initial = defaultdict(int), Counter(), Counter(), {}
+    intervals = defaultdict(lambda: (Counter(), Counter()))
+    stocks = defaultdict(Counter)
     covered = Counter()
     with gzip.open(folder / "storage.xml.gz", "rb") as f:
         for _, item in ET.iterparse(f):
@@ -290,7 +477,21 @@ def _observations(folder, net, run):
             if begin >= start and stop <= end:
                 lane = item.get("id")[3:]
                 peak[lane] = max(peak[lane], int(item.get("maxVehicleNumber")))
-                arrivals[lane] += int(item.get("nVehEntered"))
+                n = int(item.get("nVehEntered"))
+                if begin == start:
+                    initial[lane] = int(item.get("nVehSeen")) - n
+                arrivals[lane] += n
+                if stop-begin > (FLOW_BIN if baseline else CYCLE):
+                    raise ValueError("E2 output lacks the required flow or occupancy resolution")
+                if baseline:
+                    entered, left = intervals[start + (begin-start)//FLOW_BIN*FLOW_BIN]
+                    if n:
+                        entered[lane] += n
+                    if exits := int(item.get("nVehLeft")):
+                        left[lane] += exits
+                        departures[lane] += exits
+                cycle = start + (begin-start)//CYCLE*CYCLE
+                stocks[cycle][lane] += float(item.get("meanVehicleNumber")) * (stop-begin)
                 covered[lane] += stop - begin
             item.clear()
     if any(covered[lane] != end - start for lane in incoming | receiving):
@@ -300,15 +501,15 @@ def _observations(folder, net, run):
         return max(peak[lane] / net["lane_storage_slots"][lane] for lane in lanes)
 
     # Count an approach lane once even when several turns have green.
-    core = net["core_lanes"] & incoming
     links = defaultdict(lambda: defaultdict(set))
     for lane, tid, index in net["movement_map"]:
-        if lane in core:
+        if lane in incoming:
             links[tid][lane].add(index)
     green = nominal = 0.
     phases = run["detector_telemetry"]
     actuated = False
-    plans = {}
+    plans, rings = {}, {}
+    calls = _arrival_calls(folder) if baseline and (folder / "arrivals.xml.gz").exists() else None
     for phase in (*phases["phases"], *phases["right_censored_phases"]):
         dt = min(end, phase.get("end_s", end)) - max(start, phase["start_s"])
         if dt <= 0:
@@ -316,24 +517,40 @@ def _observations(folder, net, run):
         actuated |= phase["tls_type"] == "actuated"
         tid = phase["tl_id"]
         def served(state):
-            return sum(any(state[i] in "Gg" for i in indices) for indices in links[tid].values())
+            return sorted(lane for lane, indices in links[tid].items() if any(state[i] in "Gg" for i in indices))
 
-        green += dt * served(phase["state"])
+        lanes = served(phase["state"])
+        green += dt * len(lanes)
         # Nominal lane-green share of the fixed plan at the same junction.
         # The chain's additional "loops" program has the same nominal plan as "0".
         key = (tid, phase["program"])
+        programs = net["tls_programs"][tid]
+        program = programs["0" if phase["program"] == "loops" else phase["program"]]
         if key not in plans:
-            programs = net["tls_programs"][tid]
-            program = programs["0" if phase["program"] == "loops" else phase["program"]]
             plan = program["phases"]
-            plans[key] = (sum(p["duration"] * served(p["state"]) for p in plan)
+            plans[key] = (sum(p["duration"] * len(served(p["state"])) for p in plan)
                           / sum(p["duration"] for p in plan))
         nominal += dt * plans[key]
+        if baseline and tid not in rings:
+            rings[tid] = _phase_inputs(phase, program, net["detector_topology"][tid], served)
+            if calls is None and any(p["detector_gaps"] for p in rings[tid]["phases"]):
+                raise ValueError("Missing baseline actuated arrival measurements")
     if not actuated:
         nominal = green
-    return dict(Pi_2=occupancy(incoming), Pi_3=occupancy(receiving), actuated=actuated,
-                A_observed=sum(arrivals[lane] for lane in core), green_service=green / SAT_HEADWAY,
-                S_H=nominal / SAT_HEADWAY, Pi_4=1-green/nominal if actuated else 0.)
+    storage, pi2, pi3 = _cycle_storage(stocks, start, end, net["lane_storage_slots"], incoming, receiving)
+    result = dict(Pi_2=occupancy(incoming), Pi_3=occupancy(receiving), actuated=actuated,
+                  Pi_2_cycle90=pi2, Pi_3_cycle90=pi3,
+                  A_observed=sum(arrivals[lane] for lane in incoming), green_service=green / SAT_HEADWAY,
+                  S_H=nominal / SAT_HEADWAY, Pi_4=1-green/nominal if actuated else 0.,
+                  sustained=_persistent(storage))
+    if baseline:
+        other = _cross_inflow(folder, _cross_movements(net, receiving), start, end)
+        result["shadow"] = _storage_inputs(net, window, incoming, receiving, initial, intervals, rings,
+                                           calls or {}, other)
+        scales = _flow_scales(incoming, receiving, window["Q_x"], other, arrivals, departures)
+        result["shadow"].update(scales)
+        result["A_conserved"] = float(sum(arrivals[u] * scales["phi_u"][u] for u in incoming))
+    return result
 
 
 def _cycle_data(folder, window):
@@ -377,7 +594,7 @@ def run_chain(job):
         cfg.update(sumocfg=str(folder / "case.sumocfg"),
                    extra_additional_files=[_measurements(folder, net, cfg, ramp)])
         run = runner.run_v8_simulation(cfg)
-        obs = _observations(folder, net, run)
+        obs = _observations(folder, net, run, baseline=job["axis"] == "baseline")
         phases = run.pop("detector_telemetry")["phases"]
         if job["mode"] == "actuated" and not all(
                 phase["program"] == "loops" and phase["detector_source"] == "native_inductloop"
@@ -408,6 +625,9 @@ def _execute(job):
             if run.get("job") != job:
                 raise ValueError(f"Existing result belongs to a different job: {out}")
             if "observations" in run and (job["axis"] != "hysteresis" or len(run.get("cycles", [])) == len(RAMP)):
+                obs = run["observations"]
+                if "sustained" not in obs or (job["axis"] == "baseline" and "travel_s" not in obs.get("shadow", {})):
+                    raise ValueError(f"Existing result lacks cycle measurements: {out}")
                 return batch._progress(job, "skipped_existing", time.monotonic()-start, run)
         run = run_chain(job)
         with _atomic(out) as f:
@@ -506,7 +726,8 @@ def scale_passengers(cohort, passenger_types, d, seed, begin, end):
 
 
 def berlin_jobs(root, sumocfg, net_xml, controlled_edges, seeds, horizon, focal=FOCAL,
-                corridor_id="berlin_mitte"):
+                corridor_id="berlin_mitte", guarded_arms=GUARDED_ARMS):
+    arms = _treatments(focal, guarded_arms)
     root, source = Path(root).resolve(), Path(sumocfg).resolve()
     config = ET.parse(source).getroot()
     net_file = config.find(".//net-file")
@@ -517,7 +738,7 @@ def berlin_jobs(root, sumocfg, net_xml, controlled_edges, seeds, horizon, focal=
         config.remove(output)
     more = config.find(".//additional-files")
     if more is not None:
-        more.set("value", ",".join(str((source.parent / s.strip()).resolve()) for s in more.get("value").split(",")))
+        more.set("value", ",".join(str(path.resolve()) for path in _additional_paths(source, more)))
     routes = config.find(".//route-files")
     start = horizon["scoring_start_s"] - horizon["warmup_s"]
     end = horizon["scoring_end_s"]
@@ -530,6 +751,7 @@ def berlin_jobs(root, sumocfg, net_xml, controlled_edges, seeds, horizon, focal=
                for _, scheduled in cohorts for v in scheduled):
         raise ValueError("No scheduled passengers in the specified Berlin horizon")
     net = runner.build_frozen_catchment(path, controlled_edges)
+    merge_additional_tls_programs(net, source)
     mode = "actuated" if any(logic["type"] == "actuated" for programs in net["tls_programs"].values()
                              for logic in programs.values()) else "static"
     for d, seed in product(BERLIN_D, seeds):
@@ -544,14 +766,14 @@ def berlin_jobs(root, sumocfg, net_xml, controlled_edges, seeds, horizon, focal=
         routes.set("value", ",".join(names))
         cfg_path = cohort_dir / "case.sumocfg"
         _xml(cfg_path, config)
-        for p in BERLIN_P:
-            folder = cohort_dir / f"p{p}"
+        for p, arm in [(0., "no_eco"), *product(BERLIN_P[1:], arms)]:
+            folder = cohort_dir / f"p{p}" / arm
             cfg = dict(COMMON, **horizon, sumocfg=str(cfg_path), net_xml=str(path),
                        controlled_edges=controlled_edges, expected_catchment_sha256=net["catchment_sha256"],
-                       strategy=focal if p else "no_eco", penetration=p, seed=seed,
+                       strategy=arm, penetration=p, seed=seed,
                        out_json=str(folder / "result.json"))
             cfg["extra_additional_files"] = [_measurements(folder, net, cfg)]
-            yield dict(job_id=f"{corridor_id}_d{d}_p{p}_s{seed}", corridor_id=corridor_id, mode=mode,
+            yield dict(job_id=f"{corridor_id}_{arm}_d{d}_p{p}_s{seed}", corridor_id=corridor_id, mode=mode,
                        axis="berlin", d=d, p=p, epsilon=0., cfg=cfg)
 
 
@@ -559,17 +781,21 @@ def _platoon_responses(path):
     """Typical within-platoon headway change. The median limits the influence of inter-green gaps."""
     from statistics import median
     by_arm = defaultdict(list)
+    if not Path(path).is_file():
+        raise FileNotFoundError(f"Missing qualification JSON {path}. Supply --platoon-json with the focal arm.")
     for case in batch._read(path)["cases"]:
         if case["demand"] > 1 and case["passed"]:
             by_arm[case["strategy"]].extend(case["discharge_headways_s"])
+    if not by_arm["no_eco"]:
+        raise ValueError(f"No qualified no_eco headways in {path}")
     h0 = median(by_arm["no_eco"])
-    return {arm: median(values) / h0 - 1 for arm, values in by_arm.items()}
+    return {arm: median(values) / h0 - 1 for arm, values in by_arm.items() if values}
 
 
-def observables(A, S_H, S_logic, Pi_2, Pi_3, mode):
+def observables(A, S_H, S_logic, Pi_2, Pi_3, mode, factor=1.):
     if min(S_H, S_logic) <= 0:
         raise ValueError("Positive service opportunities required")
-    pi1 = A / S_H
+    pi1 = A * factor / S_H
     pi4 = 0. if mode == "static" else (S_H - S_logic) / S_H
     load = pi1 / (1 - pi4)
     return dict(A=A, S_H=S_H, S_logic=S_H if mode == "static" else S_logic, Pi_1=pi1,
@@ -599,17 +825,17 @@ def _read_runs(manifests):
                 if job["axis"] == "berlin":
                     if berlin_net is None or berlin_net["catchment_sha256"] != run["catchment_sha256"]:
                         berlin_net = runner.build_frozen_catchment(cfg["net_xml"], cfg["controlled_edges"])
-                    obs = _observations(out.parent, berlin_net, run)
+                        merge_additional_tls_programs(berlin_net, cfg["sumocfg"])
+                    obs = _observations(out.parent, berlin_net, run, baseline=job["p"] == 0)
                 else:
                     if run["job"] != job:
                         raise ValueError(f"Mismatched Stage 2A input: {key}")
                     obs = run["observations"]
                 service = run["service_ledger"]
-                collapse = (service["completed_demand_ratio"] < .9 or
-                            service["unfinished_running_end"] + service["uninserted_waiting_end"]
-                            > .1 * service["cohort_due_count"])
-                reconciled = all(run[w]["reconciliation"]["within_0_2_percent"] is True
-                                 and not run[w]["mfd_anomalies_count"] for w in runner.WINDOWS)
+                collapse = _collapse(service, obs["sustained"])
+                reconciled = batch._cohort_checks(run)["cohort_conservation_ok"] and all(
+                    run[w]["reconciliation"]["within_0_2_percent"] is True
+                    and not run[w]["mfd_anomalies_count"] for w in runner.WINDOWS)
                 yield dict(corridor_id=job["corridor_id"], axis=job["axis"], mode=job["mode"],
                            seed=cfg["seed"], strategy=cfg["strategy"], p=job["p"], d=job["d"],
                            epsilon=job["epsilon"], obs=obs, initial=job.get("initial"),
@@ -623,20 +849,166 @@ def _pair_key(row):
     return row["corridor_id"], row["mode"], row["seed"], row["d"]
 
 
+def _loop_occupancy(calls, start, factor):
+    """Dilate headways from scoring start and scale loop speeds inversely."""
+    intervals = {}
+    for lane, series in calls.items():
+        intervals[lane] = []
+        for t, speed in series:
+            if t >= start:
+                t = start + factor * (t - start)
+                speed /= factor
+            intervals[lane].append((t, t + LOOP_VEHICLE_LENGTH / max(speed, LOOP_MIN_SPEED)))
+    return intervals
+
+
+def _shadow_green(phase, start, occupancy, scoring_start):
+    """Find the first time all eligible loops are clear for their full gap."""
+    limit = start + phase["maxDur"]
+    expiry = max(scoring_start, start + phase["minDur"])
+    if expiry >= limit:
+        return limit
+    events = []
+    for lane, gap in phase["detector_gaps"].items():
+        expiry = max(expiry, start + gap)
+        series = occupancy.get(lane, ())
+        # Include vehicles whose front crossed before green, but whose rear has not cleared.
+        first = bisect_left(series, (start - LOOP_VEHICLE_LENGTH / LOOP_MIN_SPEED,))
+        last = bisect_left(series, (limit,))
+        events.extend((entry, exit_s + gap) for entry, exit_s in series[first:last] if exit_s >= start)
+    for entry, clear in sorted(events):
+        if entry > expiry:
+            break
+        # An entry exactly at the prospective switch occupies the loop at that instant.
+        expiry = max(expiry, clear)
+    return min(limit, expiry)
+
+
+def _shadow_phases(ring, start, end, occupancy):
+    """Carry every switch (including cross-street green and clearance) into the next phase."""
+    phases = ring["phases"]
+    index = ring["phase_index"]
+    current_t = ring["start_s"]
+    while current_t < end:
+        phase = phases[index]
+        switch = _shadow_green(phase, current_t, occupancy, start)
+        if switch > start:
+            yield max(current_t, start), min(switch, end), phase["lanes"]
+        current_t = switch
+        index = (index + 1) % len(phases)
+
+
+def _shadow_schedule(shadow, factor):
+    """Integrate the signal rings into the same service opportunities for both storage models."""
+    cycles = shadow["cycles"]
+    start, end = cycles[0]["begin_s"], cycles[-1]["end_s"]
+    if any(row["end_s"] - row["begin_s"] > 1. for row in cycles):
+        raise ValueError("Shadow storage requires one-second baseline lane flows")
+    occupancy = _loop_occupancy(shadow["calls"], start, factor)
+    service = [Counter() for _ in cycles]
+    for ring in shadow["rings"].values():
+        for begin, stop, lanes in _shadow_phases(ring, start, end, occupancy):
+            for k in range(math.floor(begin-start), math.ceil(stop-start)):
+                dt = min(stop, cycles[k]["end_s"]) - max(begin, cycles[k]["begin_s"])
+                for lane in lanes:
+                    service[k][lane] += dt / SAT_HEADWAY
+    return sum(sum(s.values()) for s in service), service
+
+
+def _shadow_steps(shadow, factor, service, *, conserved):
+    """Route only discharge that reached the stop line."""
+    upstream, receiving = shadow["K_u"], shadow["K_d"]
+    phi_u = shadow.get("phi_u", {}) if conserved else {}
+    psi_v = shadow.get("psi_v", {}) if conserved else {}
+    out_scale_v = shadow.get("out_scale_v", {}) if conserved else {}
+    stock = shadow["initial"].copy()
+    # Initial positions are unknown. New inflows occupy storage immediately but
+    # cannot reach the stop line before the lane's free-flow traversal time.
+    ready = Counter({u: stock[u] for u in upstream})
+    releases = defaultdict(Counter)
+
+    for k, (cycle, opportunities) in enumerate(zip(shadow["cycles"], service)):
+        ready.update(releases.pop(k, {}))
+        inflow = Counter(cycle["other_inflow"])
+        # Interior E2 counts remain observations. Their endogenous inflow is
+        # supplied once by the upstream shadow discharge, never replayed.
+        for u, n in cycle["arrivals"].items():
+            if u not in receiving:
+                inflow[u] += n
+        for u, capacity in opportunities.items():
+            discharge = min(ready[u], capacity/factor)
+            ready[u] -= discharge
+            stock[u] -= discharge
+            for v, share in shadow["turns"][u].items():
+                inflow[v] += discharge * share
+        for lane, n in inflow.items():
+            # Apply approach retention once, including routed and cross-street
+            # arrivals on interior lanes that can lose vehicles laterally.
+            n *= phi_u.get(lane, 1) if lane in upstream else psi_v.get(lane, 1)
+            stock[lane] += n
+            if n and lane in upstream:
+                releases[k + shadow["travel_s"][lane]][lane] += n
+        for lane, n in cycle["downstream_service"].items():
+            if lane not in upstream:
+                # In the perturbation model an early exit must offset a later arrival.
+                stock[lane] -= n * out_scale_v.get(lane, 1)
+                if not conserved:
+                    stock[lane] = max(0., stock[lane])
+        yield cycle, stock
+
+
+def _shadow_service(ref, factor):
+    """Stage 2A/B uses instantaneous peaks, including the initial stock."""
+    shadow = ref["shadow"]
+    upstream, receiving = shadow["K_u"], shadow["K_d"]
+    total, service = _shadow_schedule(shadow, factor)
+
+    def fraction(stock, capacity):
+        return max(stock[lane] / slots for lane, slots in capacity.items())
+
+    pi2 = fraction(shadow["initial"], upstream)
+    pi3 = fraction(shadow["initial"], receiving)
+    for _, stock in _shadow_steps(shadow, factor, service, conserved=False):
+        pi2 = max(pi2, fraction(stock, upstream))
+        pi3 = max(pi3, fraction(stock, receiving))
+    return total, pi2, pi3
+
+
+def _shadow_service_cycle90(ref, factor):
+    """Stage 2C reads nonnegative occupancy without resetting signed terminal balances."""
+    shadow = ref["shadow"]
+    start, end = shadow["cycles"][0]["begin_s"], shadow["cycles"][-1]["end_s"]
+    upstream, receiving = shadow["K_u"], shadow["K_d"]
+    stocks = defaultdict(Counter)
+    total, service = _shadow_schedule(shadow, factor)
+    for row, stock in _shadow_steps(shadow, factor, service, conserved=True):
+        begin = row["begin_s"]
+        cycle = stocks[start + (begin-start)//CYCLE*CYCLE]
+        for lane, n in stock.items():
+            cycle[lane] += max(0., n) * (row["end_s"] - begin)
+    _, pi2, pi3 = _cycle_storage(stocks, start, end, upstream | receiving, upstream, receiving)
+    return total, pi2, pi3
+
+
 def _surface_row(row, base, responses):
-    if row["mask"] != base["mask"]:
-        raise ValueError("Unpaired catchment masks")
+    if base["p"] or base["epsilon"] or base["strategy"] != "no_eco":
+        raise ValueError("Expected an untreated baseline")
+    if row["mask"] != base["mask"] or _pair_key(row) != _pair_key(base):
+        raise ValueError("Unpaired catchment masks or scenarios")
     ref, obs = base["obs"], row["obs"]
-    # The analytical surface uses only reference signal exposure and storage.
-    # Observed treatment feedback and peaks are separate diagnostics.
     d, p = row["d"], row["p"]
-    epsilon = row["epsilon"] if row["axis"] == "epsilon" else responses[row["strategy"]]
-    sh = ref["S_H"]
-    arrivals = sh * X0 * d if row["axis"] != "berlin" else ref["A_observed"]
+    if p and row["axis"] != "epsilon" and row["strategy"] not in responses:
+        raise ValueError(f"No qualified response for {row['strategy']} in --platoon-json. "
+                         "Supply a qualification JSON including this arm, e.g. V8_1_QUALIFICATION_684.json.")
+    epsilon = row["epsilon"] if row["axis"] == "epsilon" or not p else responses[row["strategy"]]
+    sh, arrivals = ref["S_H"], ref["A_observed"]
     factor = 1 + p*epsilon
     mode = "actuated" if ref["actuated"] else "static"
-    groups = observables(arrivals, sh/factor, ref["green_service"]/factor, ref["Pi_2"], ref["Pi_3"], mode)
-    measured = observables(arrivals, sh/factor, obs["green_service"]/factor, obs["Pi_2"], obs["Pi_3"], mode)
+    logic, pi2, pi3 = _shadow_service(ref, factor)
+    # Direct headway expansion affects load once. Signal loss is relative to fixed nominal green.
+    groups = observables(arrivals, sh, min(sh, max(.01*sh, logic)), pi2, pi3, mode, factor)
+    groups["S_logic"] = logic
+    measured = observables(obs["A_observed"], sh, obs["green_service"], obs["Pi_2"], obs["Pi_3"], mode, factor)
     x0 = arrivals / sh / d
     valid = all(r["reconciled"] and not r["collisions"] and not r["teleports"] for r in (row, base))
     return dict(corridor_id=row["corridor_id"], mode=mode, axis=row["axis"], strategy=row["strategy"],
@@ -706,9 +1078,11 @@ def boundary_gate(grid):
                             within_one_step=reason is None and error is not None and error <= 1+1e-10))
     supported = sum(x["supported"] for x in results)
     hits = sum(x["within_one_step"] for x in results)
+    coverage = supported/len(results) if results else 0.
+    fraction = hits/supported if supported else None
     return dict(slices=results, supported=supported, total=len(results), hits=hits, threshold=.8,
-                fraction=hits/supported if supported else None,
-                passed=bool(supported and hits/supported >= .8))
+                coverage=coverage, coverage_threshold=.8, fraction=fraction,
+                passed=coverage >= .8 and fraction >= .8)
 
 
 def _loop(row, free):
@@ -781,7 +1155,11 @@ def _hysteresis(ramps):
             records.extend(dict(loop, **cycle) for cycle in row["cycles"])
     if len({tuple(r["seed"] for r in group) for group in groups.values()}) > 1:
         raise ValueError("Unbalanced hysteresis seeds")
-    pooled = hysteresis_test([loop for group in groups.values() for loop in group])
+    loops = [loop for group in groups.values() for loop in group]
+    pooled = hysteresis_test(loops)
+    pooled["by_strategy"] = {
+        arm: hysteresis_test([r for r in loops if r["strategy"] == arm])
+        for arm in sorted({r["strategy"] for r in loops})}
     pooled["by_initialization"] = [
         dict(corridor_id=cid, mode=mode, strategy=arm, initial=initial, **hysteresis_test(group))
         for (cid, mode, arm, initial), group in groups.items()]
@@ -795,11 +1173,43 @@ def _csv(path, rows, fields):
         writer.writerows(rows)
 
 
-def evaluate_stage2ab(root, manifests, platoon_json):
+def _check_controller_panels(runs, focal, guarded_arms):
+    treatments = set(_treatments(focal, guarded_arms))
+    panels = defaultdict(lambda: defaultdict(set))
+    penetrations = defaultdict(set)
+    for row in runs:
+        axis = row["axis"]
+        if axis == "hysteresis":
+            key = (axis, row["corridor_id"], row["mode"], row["seed"])
+            panels[key][row["initial"]].add(row["strategy"])
+        else:
+            key = ("berlin" if axis == "berlin" else "surface", *_pair_key(row))
+            panel = panels[key]
+            if axis != "epsilon":  # Imposed expansion has no controller treatments.
+                panel[row["p"]].add(row["strategy"])
+                if row["p"]:
+                    penetrations[key[:3]].add(row["p"])
+
+    for key, panel in panels.items():
+        if key[0] == "hysteresis":
+            expected = {initial: treatments | {"no_eco"} for initial in ("free", "pre_congested")}
+        else:
+            expected = {p: treatments for p in penetrations[key[:3]]}
+            if not expected:
+                raise ValueError(f"Missing controller arms {sorted(treatments)} for {key}")
+            expected[0.] = {"no_eco"}
+        for level, arms in expected.items():
+            if panel[level] != arms:
+                raise ValueError(f"Controller arms for {key} at {level}: "
+                                 f"missing {sorted(arms - panel[level])}, unexpected {sorted(panel[level] - arms)}")
+
+
+def evaluate_stage2ab(root, manifests, platoon_json, expected_guarded_arms=GUARDED_ARMS, focal=FOCAL):
     root = Path(root)
     runs = list(_read_runs(manifests))
     if not runs:
         raise ValueError("Empty evaluation")
+    _check_controller_panels(runs, focal, expected_guarded_arms)
     surfaces = [r for r in runs if r["axis"] != "hysteresis"]
     responses = _platoon_responses(platoon_json) if surfaces else {}
     baselines = {_pair_key(r): r for r in surfaces if r["p"] == 0}
@@ -808,12 +1218,20 @@ def evaluate_stage2ab(root, manifests, platoon_json):
     hysteresis, cycles = _hysteresis([r for r in runs if r["axis"] == "hysteresis"])
     summary = dict(boundary_gate=gate, hysteresis=hysteresis, surface_runs=len(grid),
                    terminology_recommendation=hysteresis["terminology_recommendation"],
-                   headway_changes=responses,
+                   headway_changes=responses, focal_adverse_arm=focal,
+                   expected_guarded_arms=list(expected_guarded_arms),
                    methods=dict(
-                       analytical="Untreated green opportunity and E2 peaks, nominal chain demand or Berlin "
-                                  "untreated entries, imposed tau expansion or median V8.1 platoon headway change",
+                       analytical="Continuous phase rings initialized at scoring start, with minimum and maximum "
+                                  "green and gaps since E1 clearance. Scale untreated entry times from scoring start "
+                                  "by the headway factor and loop speeds inversely (5 m vehicles, 0.5 m/s floor). "
+                                  "Uncapped 1 s lane stocks use E2 boundary flows and timed cross-street crossings. "
+                                  "Initial stock is available immediately. New inflows traverse the approach at "
+                                  "free-flow speed before service. Interior inflow follows shadow discharge with "
+                                  "untreated turn shares (equal among legal exits if no turns observed).",
                        observed="Treated green opportunity and E2 peaks reported separately",
-                       collapse="First grid point with at least half of seeds in V8.3 persistent collapse",
+                       collapse="First grid point with at least half of seeds at >=85% mean storage for "
+                                "three consecutive 90 s cycles on one connected lane or <95% demand "
+                                "completed with a remaining backlog at the end of clearance",
                        carbon="First sign reversal of paired mean clearance catchment CO2, linearly interpolated",
                        hysteresis="Down minus up over 28 interior levels, paired signed ranks on seed means",
                        recovery="Final three-cycle mean queue at d=0.70 within first three free-start cycle maximum"))
@@ -841,6 +1259,8 @@ def main(argv=None):
         cmd.add_argument("--manifest-out", required=True, type=Path)
         cmd.add_argument("--n-seeds", type=int, default=5 if cmd is berlin else 8)
         cmd.add_argument("--first-seed", type=int, default=1001)
+        cmd.add_argument("--guarded-arms", nargs="+", choices=batch.V8_STRATEGIES[1:], default=list(GUARDED_ARMS))
+    for cmd in (surfaces, ramps, berlin, evaluate):
         cmd.add_argument("--focal-adverse-arm", default=FOCAL, choices=batch.V8_STRATEGIES[1:])
     surfaces.add_argument("--expansion-p", type=float, default=1.)
     berlin.add_argument("--sumocfg", type=Path, required=True)
@@ -854,8 +1274,9 @@ def main(argv=None):
         worker.add_argument("--" + name, type=int, required=True)
     worker.add_argument("--progress-jsonl", type=Path)
     evaluate.add_argument("--manifests", type=Path, nargs="+", required=True)
+    evaluate.add_argument("--expected-guarded-arms", nargs="+", choices=batch.V8_STRATEGIES[1:], default=GUARDED_ARMS)
     evaluate.add_argument("--platoon-json", type=Path, default=Path(__file__).resolve().parents[2] /
-                          "05_experiment_runs/stage11_v8_route_d/stage1a_qualification/V8_1_QUALIFICATION_648.json")
+                          "05_experiment_runs/stage11_v8_route_d/stage1a_qualification/V8_1_QUALIFICATION_684.json")
     argv = list(sys.argv[1:] if argv is None else argv)
     # Berlin's negative edge IDs include '#', so argparse sees them as switches.
     if "--controlled-edges" in argv:
@@ -870,7 +1291,8 @@ def main(argv=None):
     if args.command == "build-chain-assets":
         build_chain_assets(args.out_root, args.chains)
     elif args.command == "evaluate-stage2ab":
-        evaluate_stage2ab(args.out_root, args.manifests, args.platoon_json)
+        evaluate_stage2ab(args.out_root, args.manifests, args.platoon_json,
+                          expected_guarded_arms=args.expected_guarded_arms, focal=args.focal_adverse_arm)
     else:
         if args.n_seeds < 1:
             parser.error("Expected at least one seed")
@@ -879,11 +1301,12 @@ def main(argv=None):
             edges = args.controlled_edges.replace(",", " ").split()
             jobs = berlin_jobs(args.out_root, args.sumocfg, args.net_xml,
                                "ALL_SIGNALIZED" if edges == ["ALL_SIGNALIZED"] else edges, seeds,
-                               {k: getattr(args, k) for k in HORIZON}, args.focal_adverse_arm, args.corridor_id)
+                               {k: getattr(args, k) for k in HORIZON}, args.focal_adverse_arm, args.corridor_id,
+                               guarded_arms=args.guarded_arms)
         else:
             jobs = stage2a_jobs(args.out_root, seeds, args.focal_adverse_arm,
                                 args.command == "build-stage2a-hysteresis", getattr(args, "expansion_p", 1.),
-                                args.chains)
+                                args.chains, guarded_arms=args.guarded_arms)
         _manifest(args.manifest_out, jobs)
     return 0
 
