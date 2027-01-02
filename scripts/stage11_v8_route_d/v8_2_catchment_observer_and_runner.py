@@ -34,6 +34,7 @@ from contextlib import nullcontext
 from dataclasses import dataclass
 from functools import cache
 from heapq import merge
+from itertools import chain
 from pathlib import Path
 from typing import Any, Callable
 
@@ -329,6 +330,8 @@ class Vehicle:
     allowed: float = 0.
     length: float = 5.
     slope: float = 0.
+    missing_reminder: bool = False
+    teleport_reminder: str | None = None
 
 
 def _lane_distances(net, previous, current, dt, hint_lane=None):
@@ -817,14 +820,17 @@ def _add_xml_rows(raw, delta):
 
 def reconcile(live, xml, live_edges=None, xml_edges=None, live_split_lanes=None, xml_split_lanes=None,
               *, tripinfo_conservation=None, estop_xml_drop=None, estop_entry_delta=None,
-              emergency_stop_meandata_audit=None, short_exit_drop=None):
+              emergency_stop_meandata_audit=None, short_exit_drop=None, zero_entry_drop=None,
+              teleport_lane_delta=None):
     """Retain the raw V1 guard. V2 checks corrected and uncorrected lanes separately."""
     raw = _errors(live, xml, live_edges, xml_edges, live_split_lanes, xml_split_lanes, v2=False)
     audit = dict(emergency_stop_meandata_audit or dict(vehicles=0, ticks=0, lanes=0, affected_edges=[]))
     trip_ok = tripinfo_conservation is None or tripinfo_conservation["within_0_2_percent"] is True
     affected_edges, affected_lanes = set(), set()
     for key, correction in (("dropped", estop_xml_drop), ("upstream_entry_delta", estop_entry_delta),
-                            ("submillisecond_lane_exits", short_exit_drop)):
+                            ("submillisecond_lane_exits", short_exit_drop),
+                            ("zero_time_lane_entries", zero_entry_drop),
+                            ("teleport_lane_delta", teleport_lane_delta)):
         if correction is None or not correction.by_edge:
             continue
         if tripinfo_conservation is None or not trip_ok:
@@ -832,8 +838,13 @@ def reconcile(live, xml, live_edges=None, xml_edges=None, live_split_lanes=None,
         affected_edges.update(correction.by_edge)
         affected_lanes.update(k for k, row in correction.by_split_lane.items() if any(row[:5]))
         delta = correction.totals()
-        target = raw if correction is short_exit_drop else audit
-        target[key] = {field: delta["system_total"][field] for field in FIELDS[:5]}
+        if correction is teleport_lane_delta:
+            # A sibling transfer sums to zero. Retain the signed lane amounts in XML units.
+            raw[key] = {lane: dict(zip(XML_FIELDS, row)) for lane, row in correction.by_split_lane.items()
+                        if any(row[:5])}
+        else:
+            target = audit if correction is estop_xml_drop or correction is estop_entry_delta else raw
+            target[key] = {field: delta["system_total"][field] for field in FIELDS[:5]}
         xml = {zone: {k: v + delta[zone][k] for k, v in row.items()} for zone, row in xml.items()}
         xml_edges = _add_xml_rows(xml_edges, correction.by_edge)
         xml_split_lanes = _add_xml_rows(xml_split_lanes, correction.by_split_lane)
@@ -1367,6 +1378,7 @@ class LiveLedger:
                           tc.VAR_ALLOWED_SPEED, tc.VAR_LENGTH, tc.VAR_TIMELOSS, tc.VAR_STOPSTATE, tc.VAR_SLOPE)
         self.live = {name: SpatialAccountant(net, track_edges=True) for name in WINDOWS}
         self.short_exit_drop = {name: SpatialAccountant(net, track_edges=True) for name in WINDOWS}
+        self.zero_entry_drop = {name: SpatialAccountant(net, track_edges=True) for name in WINDOWS}
         self.active_stops = {}
         self.stop_candidates = {}
         self.estop_xml_drop = {name: SpatialAccountant(net, track_edges=True) for name in WINDOWS}
@@ -1386,6 +1398,8 @@ class LiveLedger:
         self.offroad_entries = defaultdict(list)
         self.parked_lanes = {}
         self.teleporting, self.teleport_arrivals = set(), set()
+        self.teleport_entries = {}
+        self.teleport_lane_delta = defaultdict(lambda: SpatialAccountant(net, track_edges=True))
         self.teleported_vehicle_ticks = 0
         self.incomplete_teleports = set()
         self.arrivals, self.arrived_before, self.arrived = {}, 0, 0
@@ -1417,6 +1431,18 @@ class LiveLedger:
         for lane, dt in parts:
             for name in names:
                 self.live[name].add(lane, *rates, dt=dt)
+
+    def _record_interval(self, vid, names, parts, rates, speed, previous):
+        self._record_movement(names, parts, rates, speed, is_bus=vid in self.buses)
+        # A discarded reminder stays absent until the next lane entry.
+        # Only the first segment belongs to that lane, including on arrival.
+        if previous and previous.missing_reminder:
+            lane, dt = parts[0]
+            for name in names:
+                self.zero_entry_drop[name].add(lane, *rates, dt=dt)
+            parts = parts[1:]  # Never also count this exit as submillisecond.
+        elif previous and previous.teleport_reminder is not None and parts[0][0] == previous.lane:
+            self._transfer_teleport(names, parts, rates, speed, previous.teleport_reminder)
         # MSMeanData::notifyMove zeroes frontOnLane below NUMERICAL_EPS
         # on exit only. A clipped stop has its own warning-based treatment.
         if len(parts) > 1 and speed > 0:
@@ -1425,7 +1451,22 @@ class LiveLedger:
                     for name in names:
                         self.short_exit_drop[name].add(lane, *rates, dt=dt)
 
-    def _track_teleports(self, sim, t, arriving):
+    def _transfer_teleport(self, names, parts, rates, speed, reminder):
+        # Movement precedes a lateral change. Only the first segment can
+        # still use the virtual lane's reminder. A short exit sampled zero.
+        lane, dt = parts[0]
+        if len(parts) > 1 and speed > 0. and dt < .001:
+            return
+        for name in names:
+            if not reminder:
+                self.zero_entry_drop[name].add(lane, *rates, dt=dt)
+                continue
+            delta = self.teleport_lane_delta[name]
+            delta.add(lane, *rates, dt=dt)
+            delta.add(reminder, *rates, dt=-dt)
+
+    def _track_teleports(self, conn, t, arriving):
+        sim = conn.simulation
         starting = set(sim.getStartingTeleportIDList())
         ending = set(sim.getEndingTeleportIDList())
         self.teleporting.update(starting)
@@ -1447,8 +1488,36 @@ class LiveLedger:
                 impact = Vehicle(crash.lane, crash.pos, speed)
                 parts = self._segments(previous, impact, hint_lane=self.planned_links.get(vid))
                 self.offroad_entries[self.cycle_models[vid]].append(
-                    (vid, t, parts, self.lifetime[vid], speed, (speed - previous.speed) / self.dt, previous.slope))
+                    (vid, t, parts, self.lifetime[vid], previous,
+                     speed, (speed - previous.speed) / self.dt, previous.slope))
+        # During a blocked teleport the route index advances on each virtual
+        # edge entry, even though getLaneID is empty.
+        for vid in self.teleporting - self.incomplete_teleports:
+            index = conn.vehicle.getRouteIndex(vid)
+            entry = self.teleport_entries.get(vid)
+            if entry is None or entry[0] != index:
+                self.teleport_entries[vid] = (index, t, entry is not None)
         return ending
+
+    def _teleport_reminder(self, conn, vid, lane, t):
+        # SUMO 1.25 MSVehicleTransfer::add enters lane 0 virtually. A later
+        # virtual edge uses the first permitted lane. enterLaneAtInsertion
+        # skips registration for TELEPORT, even if freeInsertion chose a sibling.
+        _, entered, continued = self.teleport_entries.pop(vid, (None, t, False))
+        edge = self.net["lane_edges"][lane]
+        if t < self.start:
+            return None
+        if entered < self.start:
+            return ""  # Detector started while off road, so neither lane sampled.
+        if edge not in self.net["split_edges"]:
+            return None
+        lanes = self.net["edge_lanes"][edge]
+        reminder = lanes[0]
+        if continued:
+            kind = conn.vehicle.getVehicleClass(vid)
+            reminder = next(l for l in sorted(lanes, key=lambda l: int(l.rsplit("_", 1)[1]))
+                            if kind not in conn.lane.getDisallowed(l))
+        return reminder if reminder != lane else None
 
     def step(self, conn, t, removed, queued=()):
         sim, api, tc = conn.simulation, conn.vehicle, self.tc
@@ -1478,7 +1547,7 @@ class LiveLedger:
             api.subscribe(vid, self.variables)
             self.lifetime[vid] = [0.] * 5
         names = self.windows(t)
-        reinserted = self._track_teleports(sim, t, arriving)
+        reinserted = self._track_teleports(conn, t, arriving)
         self.arrived += len(arriving)
         if not names:
             self.arrived_before = self.arrived
@@ -1491,6 +1560,7 @@ class LiveLedger:
             self.lifetime.pop(vid, None)
         for vid in arriving | removed:
             self.active_stops.pop(vid, None)
+            self.teleport_entries.pop(vid, None)
 
         vehicles = {}
         speeds = []
@@ -1513,7 +1583,7 @@ class LiveLedger:
                 if previous:
                     self.parked_lanes[vid] = previous.lane
                     self.offroad_entries[self.cycle_models[vid]].append(
-                        (vid, t, [(previous.lane, self.dt)], self.lifetime[vid], speed,
+                        (vid, t, [(previous.lane, self.dt)], self.lifetime[vid], previous, speed,
                          api.getAcceleration(vid), api.getSlope(vid)))
                     continue
                 # After scheduled dwell the engine can idle while traffic blocks
@@ -1535,9 +1605,22 @@ class LiveLedger:
                     self.invalid += 1
                 # Reinsertion, like departure, exposes an idle rate before any road movement.
                 if self.parked_lanes.pop(vid, None) or vid in departing or vid in reinserted:
+                    if vid in reinserted:
+                        current.teleport_reminder = self._teleport_reminder(conn, vid, lane, t)
                     continue
                 if previous and previous.lane != current.lane:
-                    self.transitions[vid] = self._segments(previous, current, hint_lane=self.planned_links.get(vid))
+                    parts = self._segments(previous, current, hint_lane=self.planned_links.get(vid))
+                    self.transitions[vid] = parts
+                    # SUMO 1.25 reconstructs oldPos from the final position and Euler
+                    # displacement. If passingTime rounds to the full step, notifyMove
+                    # returns false and SUMO erases the new lane's MeanData reminder.
+                    # A lateral change or a later detector start installs a fresh one.
+                    if names and len(parts) > 1 and parts[-1][0] == lane and speed > 0.:
+                        old_pos = current.pos - speed * self.dt
+                        current.missing_reminder = old_pos < 0. <= current.pos and -old_pos / speed >= self.dt
+                elif previous:
+                    current.missing_reminder = previous.missing_reminder
+                    current.teleport_reminder = previous.teleport_reminder
             rates = tuple(r[k] for k in self.rates)
             if not all(math.isfinite(x) and x != tc.INVALID_DOUBLE_VALUE for x in rates):
                 self.invalid += 1
@@ -1552,7 +1635,7 @@ class LiveLedger:
                 self.previous_loss[vid] = loss
             if names:
                 parts = self.transitions.get(vid, ((lane, self.dt),))
-                self._record_movement(names, parts, rates, speed, is_bus=(vid in self.buses))
+                self._record_interval(vid, names, parts, rates, speed, previous)
                 if speed == 0. and previous and not (r[tc.VAR_STOPSTATE] & 2):
                     self._track_stop(api, vid, t, previous, current, prior_transitions, parts, rates)
             if vid in self.buses:
@@ -1633,11 +1716,24 @@ class LiveLedger:
                     yield entry, tuple(float(values[i]) for i in (5, 8, 7, 4, 10))
 
     def _finish_offroad_entries(self, tmp):
-        for (vid, t, parts, lifetime, speed, *_), rates in self._model_rates(tmp, self.offroad_entries):
+        # A rounded impact also biases the final trip increment when the
+        # vehicle arrives before leaving the reinsertion lane.
+        precise, regular = [], defaultdict(list)
+        for model, entries in self.offroad_entries.items():
+            for entry in entries:
+                vid, _, _, _, previous, *_ = entry
+                arrival = self.arrivals.get(vid)
+                last = arrival and arrival[2]
+                if previous.teleport_reminder is not None or (last and last.teleport_reminder is not None):
+                    precise.append(entry)
+                else:
+                    regular[model].append(entry)
+        samples = chain(self._model_rates(tmp, regular), self._teleport_rates(tmp, precise))
+        for (vid, t, parts, lifetime, previous, speed, *_), rates in samples:
             # The arrival record retains this same list, including warmup.
             for i, rate in enumerate(rates):
                 lifetime[i] += rate * self.dt
-            self._record_movement(self.windows(t), parts, rates, speed, is_bus=(vid in self.buses))
+            self._record_interval(vid, self.windows(t), parts, rates, speed, previous)
             for name in self.windows(t):
                 if vid in self.buses:
                     self.service[name]["bus_co2_kg"] += rates[0] * self.dt * 1e-6
@@ -1659,20 +1755,10 @@ class LiveLedger:
                 return lane
         return None
 
-    def _stop_rates(self, tmp, entries):
-        """Evaluate the zero-acceleration MeanData samples at native precision.
-
-        The driving-cycle CSV rounds to six significant digits, enough to leave
-        spurious mass on an otherwise empty upstream lane. SUMO reports the
-        instantaneous rate at insertion. Use one isolated lane per sample and
-        close after insertion, before any movement, outside the traffic run.
-        """
-        from sumolib import checkBinary
-
+    def _rate_inputs(self, tmp, entries):
+        """One isolated lane per native rate sample, outside the traffic run."""
         net, routes = ET.Element("net", version="1.20"), ET.Element("routes")
-        for i, (vid, _, _, _, _, _, speed, accel, slope) in enumerate(entries):
-            if accel != 0.:
-                raise ValueError(f"Nonzero acceleration after emergency clipping for {vid}")
+        for i, (vid, *_, speed, accel, slope) in enumerate(entries):
             key = str(i)
             edge = ET.SubElement(net, "edge", {"id": key, "from": "a"+key, "to": "b"+key})
             rise = 1000 * math.tan(math.radians(slope))
@@ -1690,6 +1776,37 @@ class LiveLedger:
                               incLanes=incoming, intLanes="")
         ET.ElementTree(net).write(tmp / "rates.net.xml")
         ET.ElementTree(routes).write(tmp / "rates.rou.xml")
+
+    def _teleport_rates(self, tmp, entries):
+        """Query saved kinematics at native precision before any movement."""
+        if not entries:
+            return
+        import traci
+        from sumolib import checkBinary
+
+        self._rate_inputs(tmp, entries)
+        traci.start([checkBinary("sumo", self.sumo_bin_dir), "-n", str(tmp / "rates.net.xml"),
+                     "-r", str(tmp / "rates.rou.xml"), "--end", "1", "--no-step-log"])
+        try:
+            traci.simulationStep()
+            for i, entry in enumerate(entries):
+                key = str(i)
+                speed, accel, _ = entry[-3:]
+                traci.vehicle.setPreviousSpeed(key, speed, accel)
+                traci.vehicle.subscribe(key, self.rates)
+                row = traci.vehicle.getSubscriptionResults(key)
+                yield entry, tuple(row[k] for k in self.rates)
+        finally:
+            traci.close()
+
+    def _stop_rates(self, tmp, entries):
+        """Evaluate zero-acceleration MeanData samples without driving-cycle CSV rounding."""
+        from sumolib import checkBinary
+
+        for vid, *_, accel, slope in entries:
+            if accel != 0.:
+                raise ValueError(f"Nonzero acceleration after emergency clipping for {vid}")
+        self._rate_inputs(tmp, entries)
         subprocess.run([checkBinary("sumo", self.sumo_bin_dir), "-n", "rates.net.xml", "-r", "rates.rou.xml",
                         "--end", "1", "--no-step-log", "--emission-output", "rates.xml",
                         "--emission-output.precision", "12"], cwd=tmp, check=True, stdout=subprocess.DEVNULL)
@@ -1717,7 +1834,9 @@ class LiveLedger:
         self.stop_candidates.clear()
         if not entries:
             return
-        for (vid, t, lane, rates, duration, native, mean, *_), mean_rates in self._stop_rates(tmp, entries):
+        for (vid, t, lane, rates, duration, native, reminder, mean, *_), mean_rates in self._stop_rates(tmp, entries):
+            if reminder:
+                self._transfer_teleport(self.windows(t), [(lane, self.dt)], mean_rates, mean, reminder)
             delta = [r * duration - old * self.dt for r, old in zip(rates, mean_rates)]
             for name in self.windows(t):
                 self.estop_entry_delta[name].add(lane, *delta)
@@ -1735,6 +1854,18 @@ class LiveLedger:
             upstream, duration = stay.parts[0]
         else:
             return  # Same lane, no apparent re-entry. Sampling continues.
+        # A previously discarded reminder cannot produce an upstream sample.
+        # Its movement and any wait on that lane are already in zero_entry_drop.
+        reminder = stay.previous.teleport_reminder
+        missing = stay.previous.lane if stay.previous.missing_reminder or reminder == "" else None
+        if upstream == missing:
+            upstream = None
+        if reminder:
+            # Undo the provisional physical share. Only the actual upstream
+            # reminder can transfer the full mean-speed sample on a clipped tick.
+            self._transfer_teleport(self.windows(t), stay.parts, [-r for r in stay.rates], 0., reminder)
+            if upstream != stay.previous.lane:
+                reminder = None
         edges = self.net["lane_edges"]
         for name in self.windows(t):
             audit = self.estop_audit[name]
@@ -1746,19 +1877,20 @@ class LiveLedger:
                 audit["entry_upstream_edges"].add(edges[upstream])
                 audit["affected_edges"].add(edges[upstream])
             for segment, dt in stay.parts:
-                if segment != upstream:
+                if segment != upstream and segment != missing:
                     audit["affected_edges"].add(edges[segment])
                     self.estop_xml_drop[name].add(segment, *stay.rates, dt=dt)
         for tick, rates, count in stay.held:
             for name in self.windows(tick):
                 self.estop_audit[name]["ticks"] += count
-                self.estop_xml_drop[name].add(lane, *rates, dt=count * self.dt)
+                if lane != missing:
+                    self.estop_xml_drop[name].add(lane, *rates, dt=count * self.dt)
         if upstream:
             # MeanData assigns the whole tick upstream at the mean of the
             # pre-clip and stopped speeds. The warning includes commanded motion
             # that getSpeedWithoutTraCI can omit.
             speed = (stay.distance + offset) / self.dt
-            entries.append((vid, t, upstream, stay.rates, duration, stay.speed_without_traci,
+            entries.append((vid, t, upstream, stay.rates, duration, stay.speed_without_traci, reminder,
                             speed / 2., stay.accel, stay.slope))
 
     def finish_trips(self, path, observer):
@@ -1774,6 +1906,7 @@ class LiveLedger:
         xml_total = [0.] * 5
         live_total = [sum(row[i] for row in self.lifetime.values()) for i in range(5)]
         last_ticks = defaultdict(list)
+        terminal_transfers = []
         n_checked = n_failed = n_cutoff = 0
         max_vehicle_error = 0.
 
@@ -1814,7 +1947,7 @@ class LiveLedger:
                     self.unobserved_arrivals += 1
                     check_vehicle(prior, expected)
                 else:
-                    # tripinfo accounts for a whole Euler tick. edgeData stops at the arrival position.
+                    # The tripinfo emissions device accounts for a whole Euler tick.
                     speed = float(trip.attrib["arrivalSpeed"])
                     # Always evaluate the nominal movement, even when the device
                     # shows no increment. Only the spatial split uses its residual.
@@ -1828,22 +1961,36 @@ class LiveLedger:
                         self.unobserved_arrivals += 1
                         trip.clear()
                         continue
-                    final_distance = sum(d for _, d in distances)
-                    dt = min(self.dt, final_distance / speed) if speed > 0 else self.dt
-                    # SUMO may arrive up to POSITION_EPS (0.1 m) early. Tripinfo
-                    # gives the requested position. Only the final lane falls
-                    # short; the preceding lanes were traversed at arrivalSpeed.
-                    shortfall = final_distance - speed * self.dt
-                    if speed > 0 and shortfall > 0:
-                        last, length = distances[-1]
-                        distances[-1] = (last, max(0., length - shortfall))
+                    # Tripinfo reports the target even on overshoot or early arrival
+                    # within POSITION_EPS. MSMeanData counts the front's Euler motion
+                    # up to the lane end. Preserve the distance on every prior lane.
+                    last = distances[-1][0]
+                    upstream = sum(d for _, d in distances[:-1])
+                    start_pos = previous.pos if len(distances) == 1 else 0.
+                    remaining_lane = self.net["lane_lengths"][last] - start_pos
+                    on_last = max(0., min(speed * self.dt - upstream, remaining_lane))
+                    distances[-1] = (last, on_last)
+                    dt = min(self.dt, (upstream + on_last) / speed) if speed > 0 else self.dt
                     parts = _lane_times(distances, current, dt)
                     if len(parts) > 1:
                         observer.crossings_in_step(vid, t, parts, queued, terminal=True)
                     rates = [(x - value) / self.dt for x, value in zip(expected, prior)]
                     if vid in self.buses:
                         delay = float(trip.attrib["timeLoss"]) - self.previous_loss.get(vid, 0.)
-                    self._record_movement(self.windows(t), parts, rates, speed, is_bus=(vid in self.buses))
+                    # A direct arrival can exit the lane without a second segment.
+                    # Below NUMERICAL_EPS there is no sample to take from a sibling.
+                    if (len(parts) == 1 and speed * self.dt > remaining_lane and 0. < dt < .001
+                            and not previous.missing_reminder):
+                        for name in self.windows(t):
+                            self.short_exit_drop[name].add(last, *rates, dt=dt)
+                        previous = None
+                    elif previous.teleport_reminder is not None:
+                        # Keep the trip increment in the physical ledger, but
+                        # evaluate the transfer independently from kinematics.
+                        terminal_transfers.append((vid, t, parts, previous.teleport_reminder, speed,
+                                                   (speed - previous.speed) / self.dt, previous.slope))
+                        previous = None
+                    self._record_interval(vid, self.windows(t), parts, rates, speed, previous)
                     for name in self.windows(t):
                         for segment, part in parts:
                             self.terminal[name].add(segment, *rates, dt=part)
@@ -1852,6 +1999,8 @@ class LiveLedger:
                             self.service[name]["bus_delay_s"] += delay
             trip.clear()
         self.unobserved_arrivals += len(self.arrivals)
+        for (_, t, parts, reminder, speed, *_), rates in self._teleport_rates(tmp, terminal_transfers):
+            self._transfer_teleport(self.windows(t), parts, rates, speed, reminder)
 
         def record_last(prior, expected, rates):
             check_vehicle([x + rate * self.dt for x, rate in zip(prior, rates)], expected)
@@ -1939,6 +2088,8 @@ class LiveLedger:
                                              estop_xml_drop=self.estop_xml_drop[name],
                                              estop_entry_delta=self.estop_entry_delta[name],
                                              short_exit_drop=self.short_exit_drop[name],
+                                             zero_entry_drop=self.zero_entry_drop[name],
+                                             teleport_lane_delta=self.teleport_lane_delta.get(name),
                                              emergency_stop_meandata_audit=stop_info), service_ledger=details,
                     mfd_30s_series=bins.rows, mfd_anomalies_count=bins.mfd_anomalies_count)
 

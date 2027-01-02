@@ -1,0 +1,2529 @@
+{
+  "n_runs": 730,
+  "missing_runs": [],
+  "integrity_failures": [],
+  "city": "munich",
+  "locked_predictions_sha256": "d2438a0d5992376fb9c5a451391a2e06ad5daf0cfb395f580f7f4727dfe9b387",
+  "git_commit_sha": "4964d7b57813a62d178ab8ad3c1736ec80adab71",
+  "focal_arms": [
+    "glidepath_ead_v8",
+    "pure_red_v8",
+    "grg_v8",
+    "grg_h_v8"
+  ],
+  "verdict": "PREDICTION_GATES_NOT_MET",
+  "prediction_gates": {
+    "glidepath_ead_v8": {
+      "catchment_complete": {
+        "n_supported": 24,
+        "n_collapse": 7,
+        "n_non_collapse": 113,
+        "n_corridors_with_collapse": 7,
+        "prediction_coverage": 1,
+        "deployed_coverage": 0.6666666666666666,
+        "collapse_auroc": 0.46523388116308473,
+        "passed": false,
+        "catchment_bootstrap": {
+          "prediction_coverage_ci95": [
+            1.0,
+            1.0
+          ],
+          "spearman_ci95": [
+            -0.5853897092941923,
+            0.12757679354840687
+          ],
+          "mae_kg_ci95": [
+            336.3670888374643,
+            566.3802417817209
+          ],
+          "mae_zero_kg_ci95": [
+            4.098285581700947,
+            19.67366389995769
+          ],
+          "mae_scalar_kg_ci95": [
+            34.26245253791391,
+            64.45085406253732
+          ],
+          "mae_gain_vs_zero_pct_ci95": [
+            -11685.12779137534,
+            -1928.4213525290363
+          ],
+          "mae_gain_vs_scalar_pct_ci95": [
+            -1344.7191925618142,
+            -511.04741985120035
+          ],
+          "collapse_auroc_ci95": [
+            0.2514245014245014,
+            0.6728109688636004
+          ]
+        },
+        "spearman": -0.2530434782608696,
+        "mae_kg": 449.5244418485445,
+        "mae_zero_kg": 10.68505614187419,
+        "mae_scalar_kg": 49.06718630199688,
+        "mae_gain_vs_zero_pct": -4107.038651737927,
+        "mae_gain_vs_scalar_pct": -816.140654737829,
+        "overlap_cluster_bootstrap": {
+          "prediction_coverage_ci95": [
+            null,
+            null
+          ],
+          "spearman_ci95": [
+            null,
+            null
+          ],
+          "mae_kg_ci95": [
+            null,
+            null
+          ],
+          "mae_zero_kg_ci95": [
+            null,
+            null
+          ],
+          "mae_scalar_kg_ci95": [
+            null,
+            null
+          ],
+          "mae_gain_vs_zero_pct_ci95": [
+            null,
+            null
+          ],
+          "mae_gain_vs_scalar_pct_ci95": [
+            null,
+            null
+          ],
+          "collapse_auroc_ci95": [
+            null,
+            null
+          ]
+        },
+        "spearman_ci95_low": null,
+        "spearman_ci95_high": null,
+        "supported_clusters": 1,
+        "spearman_gate": false,
+        "coverage_gate": true,
+        "collapse_gate": false,
+        "mae_gate": false
+      },
+      "system_complete": {
+        "n_supported": 24,
+        "n_collapse": 7,
+        "n_non_collapse": 113,
+        "n_corridors_with_collapse": 7,
+        "prediction_coverage": 1,
+        "deployed_coverage": 0.6666666666666666,
+        "collapse_auroc": 0.46523388116308473,
+        "passed": false,
+        "catchment_bootstrap": {
+          "prediction_coverage_ci95": [
+            1.0,
+            1.0
+          ],
+          "spearman_ci95": [
+            -0.5512101599980685,
+            0.1957902707993361
+          ],
+          "mae_kg_ci95": [
+            707.2376563731694,
+            1252.1289560062057
+          ],
+          "mae_zero_kg_ci95": [
+            246.86304798680482,
+            598.3023138298578
+          ],
+          "mae_scalar_kg_ci95": [
+            288.8031322188485,
+            602.1095612768302
+          ],
+          "mae_gain_vs_zero_pct_ci95": [
+            -251.59830499381093,
+            -66.39741448634722
+          ],
+          "mae_gain_vs_scalar_pct_ci95": [
+            -207.2391367172936,
+            -63.505340137966655
+          ],
+          "collapse_auroc_ci95": [
+            0.2514245014245014,
+            0.6728109688636004
+          ]
+        },
+        "spearman": -0.18521739130434783,
+        "mae_kg": 962.7666268857944,
+        "mae_zero_kg": 410.9284681383086,
+        "mae_scalar_kg": 436.2891439432571,
+        "mae_gain_vs_zero_pct": -134.29056430370028,
+        "mae_gain_vs_scalar_pct": -120.67168992199582,
+        "overlap_cluster_bootstrap": {
+          "prediction_coverage_ci95": [
+            null,
+            null
+          ],
+          "spearman_ci95": [
+            null,
+            null
+          ],
+          "mae_kg_ci95": [
+            null,
+            null
+          ],
+          "mae_zero_kg_ci95": [
+            null,
+            null
+          ],
+          "mae_scalar_kg_ci95": [
+            null,
+            null
+          ],
+          "mae_gain_vs_zero_pct_ci95": [
+            null,
+            null
+          ],
+          "mae_gain_vs_scalar_pct_ci95": [
+            null,
+            null
+          ],
+          "collapse_auroc_ci95": [
+            null,
+            null
+          ]
+        },
+        "spearman_ci95_low": null,
+        "spearman_ci95_high": null,
+        "supported_clusters": 1,
+        "spearman_gate": false,
+        "coverage_gate": true,
+        "collapse_gate": false,
+        "mae_gate": false
+      }
+    },
+    "pure_red_v8": {
+      "catchment_complete": {
+        "n_supported": 24,
+        "n_collapse": 1,
+        "n_non_collapse": 119,
+        "n_corridors_with_collapse": 1,
+        "prediction_coverage": 1,
+        "deployed_coverage": 0.8333333333333334,
+        "collapse_auroc": "insufficient_events_not_identified",
+        "passed": false,
+        "catchment_bootstrap": {
+          "prediction_coverage_ci95": [
+            1.0,
+            1.0
+          ],
+          "spearman_ci95": [
+            -0.40623734868105227,
+            0.41017689627805215
+          ],
+          "mae_kg_ci95": [
+            117.23501815515795,
+            226.86872584321057
+          ],
+          "mae_zero_kg_ci95": [
+            3.406065700104828,
+            29.359538747513152
+          ],
+          "mae_scalar_kg_ci95": [
+            62.50522491772857,
+            86.71198863618973
+          ],
+          "mae_gain_vs_zero_pct_ci95": [
+            -5099.801218182565,
+            -400.22180730078986
+          ],
+          "mae_gain_vs_scalar_pct_ci95": [
+            -217.1097239966534,
+            -55.68665091589539
+          ]
+        },
+        "spearman": -0.0026086956521739132,
+        "mae_kg": 165.78625231565246,
+        "mae_zero_kg": 13.933997725404469,
+        "mae_scalar_kg": 74.84709047957054,
+        "mae_gain_vs_zero_pct": -1089.7967516773087,
+        "mae_gain_vs_scalar_pct": -121.4999290599061,
+        "overlap_cluster_bootstrap": {
+          "prediction_coverage_ci95": [
+            null,
+            null
+          ],
+          "spearman_ci95": [
+            null,
+            null
+          ],
+          "mae_kg_ci95": [
+            null,
+            null
+          ],
+          "mae_zero_kg_ci95": [
+            null,
+            null
+          ],
+          "mae_scalar_kg_ci95": [
+            null,
+            null
+          ],
+          "mae_gain_vs_zero_pct_ci95": [
+            null,
+            null
+          ],
+          "mae_gain_vs_scalar_pct_ci95": [
+            null,
+            null
+          ]
+        },
+        "spearman_ci95_low": null,
+        "spearman_ci95_high": null,
+        "supported_clusters": 1,
+        "spearman_gate": false,
+        "coverage_gate": true,
+        "collapse_gate": null,
+        "mae_gate": false
+      },
+      "system_complete": {
+        "n_supported": 24,
+        "n_collapse": 1,
+        "n_non_collapse": 119,
+        "n_corridors_with_collapse": 1,
+        "prediction_coverage": 1,
+        "deployed_coverage": 0.8333333333333334,
+        "collapse_auroc": "insufficient_events_not_identified",
+        "passed": false,
+        "catchment_bootstrap": {
+          "prediction_coverage_ci95": [
+            1.0,
+            1.0
+          ],
+          "spearman_ci95": [
+            -0.41285511797530255,
+            0.367541528563857
+          ],
+          "mae_kg_ci95": [
+            209.20077723288003,
+            424.9276262464057
+          ],
+          "mae_zero_kg_ci95": [
+            110.01583122400024,
+            331.2600627498605
+          ],
+          "mae_scalar_kg_ci95": [
+            156.6795272221376,
+            338.7491646849341
+          ],
+          "mae_gain_vs_zero_pct_ci95": [
+            -132.43663964176486,
+            -15.760862567360391
+          ],
+          "mae_gain_vs_scalar_pct_ci95": [
+            -72.81418595130575,
+            -7.1107272884707715
+          ]
+        },
+        "spearman": 0.0008695652173913044,
+        "mae_kg": 302.9553365212499,
+        "mae_zero_kg": 197.61493224780418,
+        "mae_scalar_kg": 227.08664554546286,
+        "mae_gain_vs_zero_pct": -53.30589296832664,
+        "mae_gain_vs_scalar_pct": -33.409578442426756,
+        "overlap_cluster_bootstrap": {
+          "prediction_coverage_ci95": [
+            null,
+            null
+          ],
+          "spearman_ci95": [
+            null,
+            null
+          ],
+          "mae_kg_ci95": [
+            null,
+            null
+          ],
+          "mae_zero_kg_ci95": [
+            null,
+            null
+          ],
+          "mae_scalar_kg_ci95": [
+            null,
+            null
+          ],
+          "mae_gain_vs_zero_pct_ci95": [
+            null,
+            null
+          ],
+          "mae_gain_vs_scalar_pct_ci95": [
+            null,
+            null
+          ]
+        },
+        "spearman_ci95_low": null,
+        "spearman_ci95_high": null,
+        "supported_clusters": 1,
+        "spearman_gate": false,
+        "coverage_gate": true,
+        "collapse_gate": null,
+        "mae_gate": false
+      }
+    },
+    "grg_v8": {
+      "catchment_complete": {
+        "n_supported": 24,
+        "n_collapse": 3,
+        "n_non_collapse": 117,
+        "n_corridors_with_collapse": 3,
+        "prediction_coverage": 1,
+        "deployed_coverage": 0.75,
+        "collapse_auroc": 0.6068376068376068,
+        "passed": false,
+        "catchment_bootstrap": {
+          "prediction_coverage_ci95": [
+            1.0,
+            1.0
+          ],
+          "spearman_ci95": [
+            -0.3177523843157946,
+            0.5130240889723043
+          ],
+          "mae_kg_ci95": [
+            116.81286211868652,
+            238.92301439344584
+          ],
+          "mae_zero_kg_ci95": [
+            9.79359035290192,
+            98.20164990901189
+          ],
+          "mae_scalar_kg_ci95": [
+            36.68996873160594,
+            106.72667602269601
+          ],
+          "mae_gain_vs_zero_pct_ci95": [
+            -1818.726395727063,
+            -56.48299644198473
+          ],
+          "mae_gain_vs_scalar_pct_ci95": [
+            -430.9755000988142,
+            -42.50907205873125
+          ],
+          "collapse_auroc_ci95": [
+            0.4074074074074074,
+            0.8151260504201681
+          ]
+        },
+        "spearman": 0.12133072693868019,
+        "mae_kg": 170.9282518092972,
+        "mae_zero_kg": 46.51464962018986,
+        "mae_scalar_kg": 64.84189369508995,
+        "mae_gain_vs_zero_pct": -267.4718679061169,
+        "mae_gain_vs_scalar_pct": -163.60774195316333,
+        "overlap_cluster_bootstrap": {
+          "prediction_coverage_ci95": [
+            null,
+            null
+          ],
+          "spearman_ci95": [
+            null,
+            null
+          ],
+          "mae_kg_ci95": [
+            null,
+            null
+          ],
+          "mae_zero_kg_ci95": [
+            null,
+            null
+          ],
+          "mae_scalar_kg_ci95": [
+            null,
+            null
+          ],
+          "mae_gain_vs_zero_pct_ci95": [
+            null,
+            null
+          ],
+          "mae_gain_vs_scalar_pct_ci95": [
+            null,
+            null
+          ],
+          "collapse_auroc_ci95": [
+            null,
+            null
+          ]
+        },
+        "spearman_ci95_low": null,
+        "spearman_ci95_high": null,
+        "supported_clusters": 1,
+        "spearman_gate": false,
+        "coverage_gate": true,
+        "collapse_gate": false,
+        "mae_gate": false
+      },
+      "system_complete": {
+        "n_supported": 24,
+        "n_collapse": 3,
+        "n_non_collapse": 117,
+        "n_corridors_with_collapse": 3,
+        "prediction_coverage": 1,
+        "deployed_coverage": 0.75,
+        "collapse_auroc": 0.6068376068376068,
+        "passed": false,
+        "catchment_bootstrap": {
+          "prediction_coverage_ci95": [
+            1.0,
+            1.0
+          ],
+          "spearman_ci95": [
+            -0.44543467880440224,
+            0.42033656061105984
+          ],
+          "mae_kg_ci95": [
+            424.91573118591737,
+            698.5583843801494
+          ],
+          "mae_zero_kg_ci95": [
+            101.00712626694389,
+            406.29569263625245
+          ],
+          "mae_scalar_kg_ci95": [
+            163.0163337169371,
+            403.02524292953683
+          ],
+          "mae_gain_vs_zero_pct_ci95": [
+            -410.05129123388394,
+            -42.19108313749173
+          ],
+          "mae_gain_vs_scalar_pct_ci95": [
+            -232.0070838855623,
+            -41.710294435418255
+          ],
+          "collapse_auroc_ci95": [
+            0.4074074074074074,
+            0.8151260504201681
+          ]
+        },
+        "spearman": -0.0052173913043478265,
+        "mae_kg": 554.2836818204584,
+        "mae_zero_kg": 235.34955245711612,
+        "mae_scalar_kg": 266.7982073936534,
+        "mae_gain_vs_zero_pct": -135.5150779058551,
+        "mae_gain_vs_scalar_pct": -107.7539003111172,
+        "overlap_cluster_bootstrap": {
+          "prediction_coverage_ci95": [
+            null,
+            null
+          ],
+          "spearman_ci95": [
+            null,
+            null
+          ],
+          "mae_kg_ci95": [
+            null,
+            null
+          ],
+          "mae_zero_kg_ci95": [
+            null,
+            null
+          ],
+          "mae_scalar_kg_ci95": [
+            null,
+            null
+          ],
+          "mae_gain_vs_zero_pct_ci95": [
+            null,
+            null
+          ],
+          "mae_gain_vs_scalar_pct_ci95": [
+            null,
+            null
+          ],
+          "collapse_auroc_ci95": [
+            null,
+            null
+          ]
+        },
+        "spearman_ci95_low": null,
+        "spearman_ci95_high": null,
+        "supported_clusters": 1,
+        "spearman_gate": false,
+        "coverage_gate": true,
+        "collapse_gate": false,
+        "mae_gate": false
+      }
+    },
+    "grg_h_v8": {
+      "catchment_complete": {
+        "n_supported": 24,
+        "n_collapse": 0,
+        "n_non_collapse": 120,
+        "n_corridors_with_collapse": 0,
+        "prediction_coverage": 1,
+        "deployed_coverage": 0.75,
+        "collapse_auroc": "insufficient_events_not_identified",
+        "passed": false,
+        "catchment_bootstrap": {
+          "prediction_coverage_ci95": [
+            1.0,
+            1.0
+          ],
+          "spearman_ci95": [
+            -0.6003621481972611,
+            0.16779397302376373
+          ],
+          "mae_kg_ci95": [
+            93.16519836954231,
+            166.76754333132158
+          ],
+          "mae_zero_kg_ci95": [
+            1.547802776093729,
+            26.75772428200699
+          ],
+          "mae_scalar_kg_ci95": [
+            42.438458284309,
+            76.69626571582478
+          ],
+          "mae_gain_vs_zero_pct_ci95": [
+            -8004.3929104942135,
+            -382.15483571218806
+          ],
+          "mae_gain_vs_scalar_pct_ci95": [
+            -239.37631142376355,
+            -39.943492948115626
+          ]
+        },
+        "spearman": -0.26484018890916217,
+        "mae_kg": 129.39179116730284,
+        "mae_zero_kg": 11.530249559895012,
+        "mae_scalar_kg": 59.28902611704253,
+        "mae_gain_vs_zero_pct": -1022.1941944548945,
+        "mae_gain_vs_scalar_pct": -118.2390227018915,
+        "overlap_cluster_bootstrap": {
+          "prediction_coverage_ci95": [
+            null,
+            null
+          ],
+          "spearman_ci95": [
+            null,
+            null
+          ],
+          "mae_kg_ci95": [
+            null,
+            null
+          ],
+          "mae_zero_kg_ci95": [
+            null,
+            null
+          ],
+          "mae_scalar_kg_ci95": [
+            null,
+            null
+          ],
+          "mae_gain_vs_zero_pct_ci95": [
+            null,
+            null
+          ],
+          "mae_gain_vs_scalar_pct_ci95": [
+            null,
+            null
+          ]
+        },
+        "spearman_ci95_low": null,
+        "spearman_ci95_high": null,
+        "supported_clusters": 1,
+        "spearman_gate": false,
+        "coverage_gate": true,
+        "collapse_gate": null,
+        "mae_gate": false
+      },
+      "system_complete": {
+        "n_supported": 24,
+        "n_collapse": 0,
+        "n_non_collapse": 120,
+        "n_corridors_with_collapse": 0,
+        "prediction_coverage": 1,
+        "deployed_coverage": 0.75,
+        "collapse_auroc": "insufficient_events_not_identified",
+        "passed": false,
+        "catchment_bootstrap": {
+          "prediction_coverage_ci95": [
+            1.0,
+            1.0
+          ],
+          "spearman_ci95": [
+            0.0912848490518843,
+            0.7985567582810654
+          ],
+          "mae_kg_ci95": [
+            109.97033249164573,
+            213.29415153776463
+          ],
+          "mae_zero_kg_ci95": [
+            81.9645504216429,
+            190.10449891128715
+          ],
+          "mae_scalar_kg_ci95": [
+            75.77613539047577,
+            199.6958987182704
+          ],
+          "mae_gain_vs_zero_pct_ci95": [
+            -96.30370822064513,
+            21.31518242472784
+          ],
+          "mae_gain_vs_scalar_pct_ci95": [
+            -110.09729970468342,
+            22.407087154419482
+          ]
+        },
+        "spearman": 0.5017391304347826,
+        "mae_kg": 159.12402353379954,
+        "mae_zero_kg": 131.2681497252272,
+        "mae_scalar_kg": 133.33890991092053,
+        "mae_gain_vs_zero_pct": -21.220588441964594,
+        "mae_gain_vs_scalar_pct": -19.33802641712401,
+        "overlap_cluster_bootstrap": {
+          "prediction_coverage_ci95": [
+            null,
+            null
+          ],
+          "spearman_ci95": [
+            null,
+            null
+          ],
+          "mae_kg_ci95": [
+            null,
+            null
+          ],
+          "mae_zero_kg_ci95": [
+            null,
+            null
+          ],
+          "mae_scalar_kg_ci95": [
+            null,
+            null
+          ],
+          "mae_gain_vs_zero_pct_ci95": [
+            null,
+            null
+          ],
+          "mae_gain_vs_scalar_pct_ci95": [
+            null,
+            null
+          ]
+        },
+        "spearman_ci95_low": null,
+        "spearman_ci95_high": null,
+        "supported_clusters": 1,
+        "spearman_gate": false,
+        "coverage_gate": true,
+        "collapse_gate": null,
+        "mae_gate": false
+      }
+    }
+  },
+  "n_bootstrap": 2000,
+  "bootstrap_seed": 202612,
+  "collapse_rule": "v8_5 per seed, equal-corridor binomial fractions",
+  "overlap_clusters": [
+    [
+      "munich_c01",
+      "munich_c02",
+      "munich_c03",
+      "munich_c05",
+      "munich_c06",
+      "munich_c07",
+      "munich_c09",
+      "munich_c16",
+      "munich_c18",
+      "munich_c19",
+      "munich_c22",
+      "munich_c24",
+      "munich_c21",
+      "munich_c04",
+      "munich_c10",
+      "munich_c11",
+      "munich_c15",
+      "munich_c08",
+      "munich_c12",
+      "munich_c13",
+      "munich_c14",
+      "munich_c17",
+      "munich_c20",
+      "munich_c23"
+    ]
+  ],
+  "policy_estimand": "Equal catchment mean of paired seed effects, zero for abstentions",
+  "vkt_basis": "Untreated scoring-window VKT over the union of eligible approach edges",
+  "policies": {
+    "no_eco": {
+      "n_eligible": 24,
+      "n_deployed": 0,
+      "avoided_adverse_tails_gt_150kg": 0,
+      "covered_vkt_share": 0.0,
+      "covered_vkt_km": 0.0,
+      "deployed_coverage": 0.0,
+      "mean_cdr": 0.9981282637290473,
+      "mean_travel_time_ratio": 1.0,
+      "catchment_co2_delta_kg": 0.0,
+      "outside_co2_delta_kg": 0.0,
+      "system_co2_delta_kg": 0.0,
+      "catchment_bootstrap": {
+        "deployed_coverage_ci95": [
+          0.0,
+          0.0
+        ],
+        "mean_cdr_ci95": [
+          0.9981282637290473,
+          0.9981282637290473
+        ],
+        "mean_travel_time_ratio_ci95": [
+          1.0,
+          1.0
+        ],
+        "catchment_co2_delta_kg_ci95": [
+          0.0,
+          0.0
+        ],
+        "outside_co2_delta_kg_ci95": [
+          0.0,
+          0.0
+        ],
+        "system_co2_delta_kg_ci95": [
+          0.0,
+          0.0
+        ],
+        "avoided_adverse_tails_gt_150kg_ci95": [
+          0.0,
+          0.0
+        ],
+        "covered_vkt_share_ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "overlap_cluster_bootstrap": {
+        "deployed_coverage_ci95": [
+          null,
+          null
+        ],
+        "mean_cdr_ci95": [
+          null,
+          null
+        ],
+        "mean_travel_time_ratio_ci95": [
+          null,
+          null
+        ],
+        "catchment_co2_delta_kg_ci95": [
+          null,
+          null
+        ],
+        "outside_co2_delta_kg_ci95": [
+          null,
+          null
+        ],
+        "system_co2_delta_kg_ci95": [
+          null,
+          null
+        ],
+        "avoided_adverse_tails_gt_150kg_ci95": [
+          null,
+          null
+        ],
+        "covered_vkt_share_ci95": [
+          null,
+          null
+        ]
+      }
+    },
+    "glidepath_ead_v8_everywhere": {
+      "n_eligible": 24,
+      "n_deployed": 24,
+      "avoided_adverse_tails_gt_150kg": 0,
+      "covered_vkt_share": 1.0,
+      "covered_vkt_km": 1230.6117485840196,
+      "deployed_coverage": 1.0,
+      "mean_cdr": 0.9942706875509679,
+      "mean_travel_time_ratio": 1.0228273870923108,
+      "catchment_co2_delta_kg": -2.0235884517575413,
+      "outside_co2_delta_kg": 277.6588173417519,
+      "system_co2_delta_kg": 275.6352288899944,
+      "catchment_bootstrap": {
+        "deployed_coverage_ci95": [
+          1.0,
+          1.0
+        ],
+        "mean_cdr_ci95": [
+          0.9911270174695582,
+          0.9971110419905015
+        ],
+        "mean_travel_time_ratio_ci95": [
+          1.0048075820561448,
+          1.0435911878892263
+        ],
+        "catchment_co2_delta_kg_ci95": [
+          -11.8333858310881,
+          6.369087489676679
+        ],
+        "outside_co2_delta_kg_ci95": [
+          82.64894807232625,
+          501.84678608357837
+        ],
+        "system_co2_delta_kg_ci95": [
+          79.9139157901839,
+          501.35542195959044
+        ],
+        "avoided_adverse_tails_gt_150kg_ci95": [
+          0.0,
+          0.0
+        ],
+        "covered_vkt_share_ci95": [
+          1.0,
+          1.0
+        ]
+      },
+      "overlap_cluster_bootstrap": {
+        "deployed_coverage_ci95": [
+          null,
+          null
+        ],
+        "mean_cdr_ci95": [
+          null,
+          null
+        ],
+        "mean_travel_time_ratio_ci95": [
+          null,
+          null
+        ],
+        "catchment_co2_delta_kg_ci95": [
+          null,
+          null
+        ],
+        "outside_co2_delta_kg_ci95": [
+          null,
+          null
+        ],
+        "system_co2_delta_kg_ci95": [
+          null,
+          null
+        ],
+        "avoided_adverse_tails_gt_150kg_ci95": [
+          null,
+          null
+        ],
+        "covered_vkt_share_ci95": [
+          null,
+          null
+        ]
+      }
+    },
+    "pure_red_v8_everywhere": {
+      "n_eligible": 24,
+      "n_deployed": 24,
+      "avoided_adverse_tails_gt_150kg": 0,
+      "covered_vkt_share": 1.0,
+      "covered_vkt_km": 1230.6117485840196,
+      "deployed_coverage": 1.0,
+      "mean_cdr": 0.9970916222294258,
+      "mean_travel_time_ratio": 1.0047670490995848,
+      "catchment_co2_delta_kg": 8.003679037887993,
+      "outside_co2_delta_kg": 84.32817773691204,
+      "system_co2_delta_kg": 92.33185677480003,
+      "catchment_bootstrap": {
+        "deployed_coverage_ci95": [
+          1.0,
+          1.0
+        ],
+        "mean_cdr_ci95": [
+          0.9952385668925943,
+          0.9984923888703844
+        ],
+        "mean_travel_time_ratio_ci95": [
+          0.9952236038372684,
+          1.0176687750864168
+        ],
+        "catchment_co2_delta_kg_ci95": [
+          -3.1540399350997315,
+          24.604371577480162
+        ],
+        "outside_co2_delta_kg_ci95": [
+          -24.357266381535755,
+          222.06876869482576
+        ],
+        "system_co2_delta_kg_ci95": [
+          -18.429201635285054,
+          237.48952662571668
+        ],
+        "avoided_adverse_tails_gt_150kg_ci95": [
+          0.0,
+          0.0
+        ],
+        "covered_vkt_share_ci95": [
+          1.0,
+          1.0
+        ]
+      },
+      "overlap_cluster_bootstrap": {
+        "deployed_coverage_ci95": [
+          null,
+          null
+        ],
+        "mean_cdr_ci95": [
+          null,
+          null
+        ],
+        "mean_travel_time_ratio_ci95": [
+          null,
+          null
+        ],
+        "catchment_co2_delta_kg_ci95": [
+          null,
+          null
+        ],
+        "outside_co2_delta_kg_ci95": [
+          null,
+          null
+        ],
+        "system_co2_delta_kg_ci95": [
+          null,
+          null
+        ],
+        "avoided_adverse_tails_gt_150kg_ci95": [
+          null,
+          null
+        ],
+        "covered_vkt_share_ci95": [
+          null,
+          null
+        ]
+      }
+    },
+    "grg_v8_everywhere": {
+      "n_eligible": 24,
+      "n_deployed": 24,
+      "avoided_adverse_tails_gt_150kg": 0,
+      "covered_vkt_share": 1.0,
+      "covered_vkt_km": 1230.6117485840196,
+      "deployed_coverage": 1.0,
+      "mean_cdr": 0.9956882840521489,
+      "mean_travel_time_ratio": 1.0152790130531961,
+      "catchment_co2_delta_kg": 43.96373611217265,
+      "outside_co2_delta_kg": 130.6132362319717,
+      "system_co2_delta_kg": 174.57697234414422,
+      "catchment_bootstrap": {
+        "deployed_coverage_ci95": [
+          1.0,
+          1.0
+        ],
+        "mean_cdr_ci95": [
+          0.9930261461001236,
+          0.9977735374302154
+        ],
+        "mean_travel_time_ratio_ci95": [
+          1.0013769249635929,
+          1.0333386822138975
+        ],
+        "catchment_co2_delta_kg_ci95": [
+          6.626167222804031,
+          95.99270857308538
+        ],
+        "outside_co2_delta_kg_ci95": [
+          13.623093090493855,
+          269.439303901334
+        ],
+        "system_co2_delta_kg_ci95": [
+          26.835694348877027,
+          362.39326206978103
+        ],
+        "avoided_adverse_tails_gt_150kg_ci95": [
+          0.0,
+          0.0
+        ],
+        "covered_vkt_share_ci95": [
+          1.0,
+          1.0
+        ]
+      },
+      "overlap_cluster_bootstrap": {
+        "deployed_coverage_ci95": [
+          null,
+          null
+        ],
+        "mean_cdr_ci95": [
+          null,
+          null
+        ],
+        "mean_travel_time_ratio_ci95": [
+          null,
+          null
+        ],
+        "catchment_co2_delta_kg_ci95": [
+          null,
+          null
+        ],
+        "outside_co2_delta_kg_ci95": [
+          null,
+          null
+        ],
+        "system_co2_delta_kg_ci95": [
+          null,
+          null
+        ],
+        "avoided_adverse_tails_gt_150kg_ci95": [
+          null,
+          null
+        ],
+        "covered_vkt_share_ci95": [
+          null,
+          null
+        ]
+      }
+    },
+    "certified_grg_v8": {
+      "n_eligible": 24,
+      "n_deployed": 18,
+      "avoided_adverse_tails_gt_150kg": 3,
+      "covered_vkt_share": 0.6645493419819068,
+      "covered_vkt_km": 817.802227756714,
+      "deployed_coverage": 0.75,
+      "mean_cdr": 0.9972324397675769,
+      "mean_travel_time_ratio": 1.00518392330583,
+      "catchment_co2_delta_kg": 15.82533954673419,
+      "outside_co2_delta_kg": 52.785764539871344,
+      "system_co2_delta_kg": 68.61110408660555,
+      "catchment_bootstrap": {
+        "deployed_coverage_ci95": [
+          0.5833333333333334,
+          0.9166666666666666
+        ],
+        "mean_cdr_ci95": [
+          0.9957551796538048,
+          0.9983114267085934
+        ],
+        "mean_travel_time_ratio_ci95": [
+          0.998375047425238,
+          1.0144806220704672
+        ],
+        "catchment_co2_delta_kg_ci95": [
+          -0.9719630098620166,
+          39.597796546792715
+        ],
+        "outside_co2_delta_kg_ci95": [
+          -17.322429553060196,
+          139.73084193312744
+        ],
+        "system_co2_delta_kg_ci95": [
+          -8.142940203645596,
+          172.0938791754492
+        ],
+        "avoided_adverse_tails_gt_150kg_ci95": [
+          0.0,
+          8.0
+        ],
+        "covered_vkt_share_ci95": [
+          0.40637776251394103,
+          0.8965630465363186
+        ]
+      },
+      "overlap_cluster_bootstrap": {
+        "deployed_coverage_ci95": [
+          null,
+          null
+        ],
+        "mean_cdr_ci95": [
+          null,
+          null
+        ],
+        "mean_travel_time_ratio_ci95": [
+          null,
+          null
+        ],
+        "catchment_co2_delta_kg_ci95": [
+          null,
+          null
+        ],
+        "outside_co2_delta_kg_ci95": [
+          null,
+          null
+        ],
+        "system_co2_delta_kg_ci95": [
+          null,
+          null
+        ],
+        "avoided_adverse_tails_gt_150kg_ci95": [
+          null,
+          null
+        ],
+        "covered_vkt_share_ci95": [
+          null,
+          null
+        ]
+      },
+      "permutation": {
+        "catchment_complete": {
+          "exact_p": 0.0692145383220898,
+          "n_assignments": 134596,
+          "monte_carlo_p": 0.055944055944055944,
+          "n_random": 1000
+        },
+        "system_complete": {
+          "exact_p": 0.05753514220333442,
+          "n_assignments": 134596,
+          "monte_carlo_p": 0.04595404595404595,
+          "n_random": 1000
+        }
+      },
+      "permutation_p_value": 0.0692145383220898
+    },
+    "random_withheld_grg_v8": {
+      "n_eligible": 24,
+      "n_deployed": 18,
+      "avoided_adverse_tails_gt_150kg": 1,
+      "covered_vkt_share": 0.778743965527943,
+      "covered_vkt_km": 958.3314731175954,
+      "deployed_coverage": 0.75,
+      "mean_cdr": 0.9963786820447685,
+      "mean_travel_time_ratio": 1.0108178158362586,
+      "catchment_co2_delta_kg": 34.37927046314093,
+      "outside_co2_delta_kg": 90.26075179471825,
+      "system_co2_delta_kg": 124.64002225785892,
+      "catchment_bootstrap": {
+        "deployed_coverage_ci95": [
+          0.5833333333333334,
+          0.9166666666666666
+        ],
+        "mean_cdr_ci95": [
+          0.9938812158718118,
+          0.9981834159801393
+        ],
+        "mean_travel_time_ratio_ci95": [
+          0.9987040143472481,
+          1.0280708440538804
+        ],
+        "catchment_co2_delta_kg_ci95": [
+          0.6158454764178399,
+          84.06713792566167
+        ],
+        "outside_co2_delta_kg_ci95": [
+          -14.017051317346889,
+          225.57345664982543
+        ],
+        "system_co2_delta_kg_ci95": [
+          -6.078713103255848,
+          299.90849268487875
+        ],
+        "avoided_adverse_tails_gt_150kg_ci95": [
+          0.0,
+          3.0
+        ],
+        "covered_vkt_share_ci95": [
+          0.5394002135412006,
+          0.9608807552568773
+        ]
+      },
+      "overlap_cluster_bootstrap": {
+        "deployed_coverage_ci95": [
+          null,
+          null
+        ],
+        "mean_cdr_ci95": [
+          null,
+          null
+        ],
+        "mean_travel_time_ratio_ci95": [
+          null,
+          null
+        ],
+        "catchment_co2_delta_kg_ci95": [
+          null,
+          null
+        ],
+        "outside_co2_delta_kg_ci95": [
+          null,
+          null
+        ],
+        "system_co2_delta_kg_ci95": [
+          null,
+          null
+        ],
+        "avoided_adverse_tails_gt_150kg_ci95": [
+          null,
+          null
+        ],
+        "covered_vkt_share_ci95": [
+          null,
+          null
+        ]
+      }
+    },
+    "scalar_certified_grg_v8": {
+      "n_eligible": 24,
+      "n_deployed": 18,
+      "avoided_adverse_tails_gt_150kg": 2,
+      "covered_vkt_share": 0.6808133433276623,
+      "covered_vkt_km": 837.8168988917869,
+      "deployed_coverage": 0.75,
+      "mean_cdr": 0.9971179656793748,
+      "mean_travel_time_ratio": 1.0060569611359735,
+      "catchment_co2_delta_kg": 14.035653016918914,
+      "outside_co2_delta_kg": 64.54976567850953,
+      "system_co2_delta_kg": 78.58541869542833,
+      "catchment_bootstrap": {
+        "deployed_coverage_ci95": [
+          0.5822916666666668,
+          0.9166666666666666
+        ],
+        "mean_cdr_ci95": [
+          0.9953586898197319,
+          0.9982942611922665
+        ],
+        "mean_travel_time_ratio_ci95": [
+          0.9982742726567785,
+          1.0174675360309338
+        ],
+        "catchment_co2_delta_kg_ci95": [
+          -0.4639827046939422,
+          35.03191167395482
+        ],
+        "outside_co2_delta_kg_ci95": [
+          -15.864928695584933,
+          175.21501173384038
+        ],
+        "system_co2_delta_kg_ci95": [
+          -9.371283472806347,
+          203.06101078174228
+        ],
+        "avoided_adverse_tails_gt_150kg_ci95": [
+          0.0,
+          5.0
+        ],
+        "covered_vkt_share_ci95": [
+          0.4074887201825777,
+          0.9135147150754703
+        ]
+      },
+      "overlap_cluster_bootstrap": {
+        "deployed_coverage_ci95": [
+          null,
+          null
+        ],
+        "mean_cdr_ci95": [
+          null,
+          null
+        ],
+        "mean_travel_time_ratio_ci95": [
+          null,
+          null
+        ],
+        "catchment_co2_delta_kg_ci95": [
+          null,
+          null
+        ],
+        "outside_co2_delta_kg_ci95": [
+          null,
+          null
+        ],
+        "system_co2_delta_kg_ci95": [
+          null,
+          null
+        ],
+        "avoided_adverse_tails_gt_150kg_ci95": [
+          null,
+          null
+        ],
+        "covered_vkt_share_ci95": [
+          null,
+          null
+        ]
+      }
+    },
+    "scalar_analytical_0_85_grg_v8": {
+      "n_eligible": 24,
+      "n_deployed": 24,
+      "avoided_adverse_tails_gt_150kg": 0,
+      "covered_vkt_share": 1.0,
+      "covered_vkt_km": 1230.6117485840196,
+      "deployed_coverage": 1.0,
+      "mean_cdr": 0.9956882840521489,
+      "mean_travel_time_ratio": 1.0152790130531961,
+      "catchment_co2_delta_kg": 43.96373611217265,
+      "outside_co2_delta_kg": 130.6132362319717,
+      "system_co2_delta_kg": 174.57697234414422,
+      "catchment_bootstrap": {
+        "deployed_coverage_ci95": [
+          1.0,
+          1.0
+        ],
+        "mean_cdr_ci95": [
+          0.9930261461001236,
+          0.9977735374302154
+        ],
+        "mean_travel_time_ratio_ci95": [
+          1.0013769249635929,
+          1.0333386822138975
+        ],
+        "catchment_co2_delta_kg_ci95": [
+          6.626167222804031,
+          95.99270857308538
+        ],
+        "outside_co2_delta_kg_ci95": [
+          13.623093090493855,
+          269.439303901334
+        ],
+        "system_co2_delta_kg_ci95": [
+          26.835694348877027,
+          362.39326206978103
+        ],
+        "avoided_adverse_tails_gt_150kg_ci95": [
+          0.0,
+          0.0
+        ],
+        "covered_vkt_share_ci95": [
+          1.0,
+          1.0
+        ]
+      },
+      "overlap_cluster_bootstrap": {
+        "deployed_coverage_ci95": [
+          null,
+          null
+        ],
+        "mean_cdr_ci95": [
+          null,
+          null
+        ],
+        "mean_travel_time_ratio_ci95": [
+          null,
+          null
+        ],
+        "catchment_co2_delta_kg_ci95": [
+          null,
+          null
+        ],
+        "outside_co2_delta_kg_ci95": [
+          null,
+          null
+        ],
+        "system_co2_delta_kg_ci95": [
+          null,
+          null
+        ],
+        "avoided_adverse_tails_gt_150kg_ci95": [
+          null,
+          null
+        ],
+        "covered_vkt_share_ci95": [
+          null,
+          null
+        ]
+      }
+    },
+    "grg_h_v8_everywhere": {
+      "n_eligible": 24,
+      "n_deployed": 24,
+      "avoided_adverse_tails_gt_150kg": 0,
+      "covered_vkt_share": 1.0,
+      "covered_vkt_km": 1230.6117485840196,
+      "deployed_coverage": 1.0,
+      "mean_cdr": 0.997945476111465,
+      "mean_travel_time_ratio": 0.9999657160335897,
+      "catchment_co2_delta_kg": 2.5488888832396195,
+      "outside_co2_delta_kg": 31.085586678484322,
+      "system_co2_delta_kg": 33.63447556172385,
+      "catchment_bootstrap": {
+        "deployed_coverage_ci95": [
+          1.0,
+          1.0
+        ],
+        "mean_cdr_ci95": [
+          0.9970622740949379,
+          0.9987506709744024
+        ],
+        "mean_travel_time_ratio_ci95": [
+          0.9943176030805556,
+          1.005899462916748
+        ],
+        "catchment_co2_delta_kg_ci95": [
+          -9.552677742186003,
+          18.141139803613054
+        ],
+        "outside_co2_delta_kg_ci95": [
+          -38.823937125456084,
+          109.01551805232788
+        ],
+        "system_co2_delta_kg_ci95": [
+          -34.26419755386644,
+          111.59463567112294
+        ],
+        "avoided_adverse_tails_gt_150kg_ci95": [
+          0.0,
+          0.0
+        ],
+        "covered_vkt_share_ci95": [
+          1.0,
+          1.0
+        ]
+      },
+      "overlap_cluster_bootstrap": {
+        "deployed_coverage_ci95": [
+          null,
+          null
+        ],
+        "mean_cdr_ci95": [
+          null,
+          null
+        ],
+        "mean_travel_time_ratio_ci95": [
+          null,
+          null
+        ],
+        "catchment_co2_delta_kg_ci95": [
+          null,
+          null
+        ],
+        "outside_co2_delta_kg_ci95": [
+          null,
+          null
+        ],
+        "system_co2_delta_kg_ci95": [
+          null,
+          null
+        ],
+        "avoided_adverse_tails_gt_150kg_ci95": [
+          null,
+          null
+        ],
+        "covered_vkt_share_ci95": [
+          null,
+          null
+        ]
+      }
+    },
+    "certified_grg_h_v8": {
+      "n_eligible": 24,
+      "n_deployed": 18,
+      "avoided_adverse_tails_gt_150kg": 0,
+      "covered_vkt_share": 0.6645493419819068,
+      "covered_vkt_km": 817.802227756714,
+      "deployed_coverage": 0.75,
+      "mean_cdr": 0.9979993344778152,
+      "mean_travel_time_ratio": 1.0000477782865043,
+      "catchment_co2_delta_kg": 2.2578394154718873,
+      "outside_co2_delta_kg": 20.292146687730668,
+      "system_co2_delta_kg": 22.54998610320253,
+      "catchment_bootstrap": {
+        "deployed_coverage_ci95": [
+          0.5833333333333334,
+          0.9166666666666666
+        ],
+        "mean_cdr_ci95": [
+          0.9972359584321249,
+          0.9987083339678534
+        ],
+        "mean_travel_time_ratio_ci95": [
+          0.995118423142972,
+          1.0053539694868174
+        ],
+        "catchment_co2_delta_kg_ci95": [
+          -9.924331312492653,
+          17.94717180553802
+        ],
+        "outside_co2_delta_kg_ci95": [
+          -38.21358974822238,
+          88.93375141280899
+        ],
+        "system_co2_delta_kg_ci95": [
+          -35.77115327434373,
+          87.33964292089041
+        ],
+        "avoided_adverse_tails_gt_150kg_ci95": [
+          0.0,
+          0.0
+        ],
+        "covered_vkt_share_ci95": [
+          0.40637776251394103,
+          0.8965630465363186
+        ]
+      },
+      "overlap_cluster_bootstrap": {
+        "deployed_coverage_ci95": [
+          null,
+          null
+        ],
+        "mean_cdr_ci95": [
+          null,
+          null
+        ],
+        "mean_travel_time_ratio_ci95": [
+          null,
+          null
+        ],
+        "catchment_co2_delta_kg_ci95": [
+          null,
+          null
+        ],
+        "outside_co2_delta_kg_ci95": [
+          null,
+          null
+        ],
+        "system_co2_delta_kg_ci95": [
+          null,
+          null
+        ],
+        "avoided_adverse_tails_gt_150kg_ci95": [
+          null,
+          null
+        ],
+        "covered_vkt_share_ci95": [
+          null,
+          null
+        ]
+      },
+      "permutation": {
+        "catchment_complete": {
+          "exact_p": 0.3196231685934203,
+          "n_assignments": 134596,
+          "monte_carlo_p": 0.3276723276723277,
+          "n_random": 1000
+        },
+        "system_complete": {
+          "exact_p": 0.41649083182263963,
+          "n_assignments": 134596,
+          "monte_carlo_p": 0.4035964035964036,
+          "n_random": 1000
+        }
+      },
+      "permutation_p_value": 0.3196231685934203
+    },
+    "random_withheld_grg_h_v8": {
+      "n_eligible": 24,
+      "n_deployed": 18,
+      "avoided_adverse_tails_gt_150kg": 0,
+      "covered_vkt_share": 0.778743965527943,
+      "covered_vkt_km": 958.3314731175954,
+      "deployed_coverage": 0.75,
+      "mean_cdr": 0.9980121276527045,
+      "mean_travel_time_ratio": 0.9996880630606496,
+      "catchment_co2_delta_kg": 2.4904906194312932,
+      "outside_co2_delta_kg": 21.493918155096424,
+      "system_co2_delta_kg": 23.98440877452754,
+      "catchment_bootstrap": {
+        "deployed_coverage_ci95": [
+          0.5833333333333334,
+          0.9166666666666666
+        ],
+        "mean_cdr_ci95": [
+          0.9972309764140002,
+          0.9986686796684088
+        ],
+        "mean_travel_time_ratio_ci95": [
+          0.9951576321851109,
+          1.0050801831007699
+        ],
+        "catchment_co2_delta_kg_ci95": [
+          -9.768203594344945,
+          18.13523755605333
+        ],
+        "outside_co2_delta_kg_ci95": [
+          -34.22291340193918,
+          93.51293278688915
+        ],
+        "system_co2_delta_kg_ci95": [
+          -32.361350961033416,
+          92.6158825529422
+        ],
+        "avoided_adverse_tails_gt_150kg_ci95": [
+          0.0,
+          0.0
+        ],
+        "covered_vkt_share_ci95": [
+          0.5394002135412006,
+          0.9608807552568773
+        ]
+      },
+      "overlap_cluster_bootstrap": {
+        "deployed_coverage_ci95": [
+          null,
+          null
+        ],
+        "mean_cdr_ci95": [
+          null,
+          null
+        ],
+        "mean_travel_time_ratio_ci95": [
+          null,
+          null
+        ],
+        "catchment_co2_delta_kg_ci95": [
+          null,
+          null
+        ],
+        "outside_co2_delta_kg_ci95": [
+          null,
+          null
+        ],
+        "system_co2_delta_kg_ci95": [
+          null,
+          null
+        ],
+        "avoided_adverse_tails_gt_150kg_ci95": [
+          null,
+          null
+        ],
+        "covered_vkt_share_ci95": [
+          null,
+          null
+        ]
+      }
+    },
+    "scalar_certified_grg_h_v8": {
+      "n_eligible": 24,
+      "n_deployed": 18,
+      "avoided_adverse_tails_gt_150kg": 0,
+      "covered_vkt_share": 0.6808133433276623,
+      "covered_vkt_km": 837.8168988917869,
+      "deployed_coverage": 0.75,
+      "mean_cdr": 0.9976389771619262,
+      "mean_travel_time_ratio": 1.002610713902327,
+      "catchment_co2_delta_kg": 2.4631144861519485,
+      "outside_co2_delta_kg": 53.299877343280194,
+      "system_co2_delta_kg": 55.76299182943212,
+      "catchment_bootstrap": {
+        "deployed_coverage_ci95": [
+          0.5822916666666668,
+          0.9166666666666666
+        ],
+        "mean_cdr_ci95": [
+          0.9968103373236951,
+          0.9983649058522663
+        ],
+        "mean_travel_time_ratio_ci95": [
+          0.9976776903351451,
+          1.0080135961398107
+        ],
+        "catchment_co2_delta_kg_ci95": [
+          -9.662352235702901,
+          18.09593749807253
+        ],
+        "outside_co2_delta_kg_ci95": [
+          -8.59783787976579,
+          127.08731133281212
+        ],
+        "system_co2_delta_kg_ci95": [
+          -6.725561450642086,
+          128.85239023342592
+        ],
+        "avoided_adverse_tails_gt_150kg_ci95": [
+          0.0,
+          0.0
+        ],
+        "covered_vkt_share_ci95": [
+          0.4074887201825777,
+          0.9135147150754703
+        ]
+      },
+      "overlap_cluster_bootstrap": {
+        "deployed_coverage_ci95": [
+          null,
+          null
+        ],
+        "mean_cdr_ci95": [
+          null,
+          null
+        ],
+        "mean_travel_time_ratio_ci95": [
+          null,
+          null
+        ],
+        "catchment_co2_delta_kg_ci95": [
+          null,
+          null
+        ],
+        "outside_co2_delta_kg_ci95": [
+          null,
+          null
+        ],
+        "system_co2_delta_kg_ci95": [
+          null,
+          null
+        ],
+        "avoided_adverse_tails_gt_150kg_ci95": [
+          null,
+          null
+        ],
+        "covered_vkt_share_ci95": [
+          null,
+          null
+        ]
+      }
+    },
+    "scalar_analytical_0_85_grg_h_v8": {
+      "n_eligible": 24,
+      "n_deployed": 24,
+      "avoided_adverse_tails_gt_150kg": 0,
+      "covered_vkt_share": 1.0,
+      "covered_vkt_km": 1230.6117485840196,
+      "deployed_coverage": 1.0,
+      "mean_cdr": 0.997945476111465,
+      "mean_travel_time_ratio": 0.9999657160335897,
+      "catchment_co2_delta_kg": 2.5488888832396195,
+      "outside_co2_delta_kg": 31.085586678484322,
+      "system_co2_delta_kg": 33.63447556172385,
+      "catchment_bootstrap": {
+        "deployed_coverage_ci95": [
+          1.0,
+          1.0
+        ],
+        "mean_cdr_ci95": [
+          0.9970622740949379,
+          0.9987506709744024
+        ],
+        "mean_travel_time_ratio_ci95": [
+          0.9943176030805556,
+          1.005899462916748
+        ],
+        "catchment_co2_delta_kg_ci95": [
+          -9.552677742186003,
+          18.141139803613054
+        ],
+        "outside_co2_delta_kg_ci95": [
+          -38.823937125456084,
+          109.01551805232788
+        ],
+        "system_co2_delta_kg_ci95": [
+          -34.26419755386644,
+          111.59463567112294
+        ],
+        "avoided_adverse_tails_gt_150kg_ci95": [
+          0.0,
+          0.0
+        ],
+        "covered_vkt_share_ci95": [
+          1.0,
+          1.0
+        ]
+      },
+      "overlap_cluster_bootstrap": {
+        "deployed_coverage_ci95": [
+          null,
+          null
+        ],
+        "mean_cdr_ci95": [
+          null,
+          null
+        ],
+        "mean_travel_time_ratio_ci95": [
+          null,
+          null
+        ],
+        "catchment_co2_delta_kg_ci95": [
+          null,
+          null
+        ],
+        "outside_co2_delta_kg_ci95": [
+          null,
+          null
+        ],
+        "system_co2_delta_kg_ci95": [
+          null,
+          null
+        ],
+        "avoided_adverse_tails_gt_150kg_ci95": [
+          null,
+          null
+        ],
+        "covered_vkt_share_ci95": [
+          null,
+          null
+        ]
+      }
+    }
+  },
+  "simultaneous": {
+    "no_eco": {
+      "system_co2_kg": 17026.812790548243,
+      "system_co2_delta_kg": 0.0,
+      "cdr": 0.9981282637290472,
+      "travel_time_s": 9987584.0,
+      "travel_time_ratio": 1.0,
+      "sum_isolated_deltas_kg": 0.0,
+      "non_additivity_gap_kg": 0.0,
+      "n_deployed": 0,
+      "paired_seed_ci95": {
+        "system_co2_kg": [
+          16916.347894280007,
+          17234.296098185205
+        ],
+        "system_co2_delta_kg": [
+          0.0,
+          0.0
+        ],
+        "cdr": [
+          0.9944417391260089,
+          0.9999829103648636
+        ],
+        "travel_time_s": [
+          9817691.4,
+          10262058.2
+        ],
+        "travel_time_ratio": [
+          1.0,
+          1.0
+        ],
+        "sum_isolated_deltas_kg": [
+          0.0,
+          0.0
+        ],
+        "non_additivity_gap_kg": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "glidepath_ead_v8": {
+      "unconditional_all": {
+        "system_co2_kg": 16905.98386982877,
+        "system_co2_delta_kg": -120.82892071946989,
+        "cdr": 0.9999715214893443,
+        "travel_time_s": 9844719.8,
+        "travel_time_ratio": 0.9864656488614167,
+        "sum_isolated_deltas_kg": 6615.245493359864,
+        "non_additivity_gap_kg": -6736.074414079334,
+        "n_deployed": 24,
+        "paired_seed_ci95": {
+          "system_co2_kg": [
+            16871.4685850442,
+            16938.702847629385
+          ],
+          "system_co2_delta_kg": [
+            -328.7900476561052,
+            11.823953897890169
+          ],
+          "cdr": [
+            0.9999544337938073,
+            0.9999886078812656
+          ],
+          "travel_time_s": [
+            9808660.6,
+            9875521.725
+          ],
+          "travel_time_ratio": [
+            0.9580883298718611,
+            1.0034374419775822
+          ],
+          "sum_isolated_deltas_kg": [
+            -3665.2744639372104,
+            20308.81317149053
+          ],
+          "non_additivity_gap_kg": [
+            -20287.036257320808,
+            3336.484416281105
+          ]
+        }
+      },
+      "certified_simultaneous": {
+        "system_co2_kg": 16888.14867598795,
+        "system_co2_delta_kg": -138.66411456051793,
+        "cdr": 0.9999658323981766,
+        "travel_time_s": 9807088.0,
+        "travel_time_ratio": 0.9826214732526809,
+        "sum_isolated_deltas_kg": 4690.584713188332,
+        "non_additivity_gap_kg": -4829.24882774885,
+        "n_deployed": 16,
+        "paired_seed_ci95": {
+          "system_co2_kg": [
+            16856.90693765847,
+            16913.987634260622
+          ],
+          "system_co2_delta_kg": [
+            -346.2570174251654,
+            -11.003439519857057
+          ],
+          "cdr": [
+            0.9999544331458111,
+            0.9999715415880182
+          ],
+          "travel_time_s": [
+            9764406.6,
+            9856743.8
+          ],
+          "travel_time_ratio": [
+            0.9559672568826834,
+            0.9986765981026252
+          ],
+          "sum_isolated_deltas_kg": [
+            -1947.9762038916342,
+            12803.806158529465
+          ],
+          "non_additivity_gap_kg": [
+            -12816.533314970782,
+            1604.0026401458767
+          ]
+        }
+      },
+      "random_withheld_simultaneous": {
+        "system_co2_kg": 16956.679018328927,
+        "system_co2_delta_kg": -70.13377221957998,
+        "cdr": 0.998848931058744,
+        "travel_time_s": 9872980.6,
+        "travel_time_ratio": 0.9892400923137601,
+        "sum_isolated_deltas_kg": 3722.0211259578837,
+        "non_additivity_gap_kg": -3792.1548981774636,
+        "n_deployed": 16,
+        "paired_seed_ci95": {
+          "system_co2_kg": [
+            16873.59645880291,
+            17086.551951958514
+          ],
+          "system_co2_delta_kg": [
+            -308.3673270745923,
+            148.9197904955811
+          ],
+          "cdr": [
+            0.9966265291537247,
+            0.9999886218176647
+          ],
+          "travel_time_s": [
+            9801489.2,
+            9963478.0
+          ],
+          "travel_time_ratio": [
+            0.9609115200858165,
+            1.0120632368328493
+          ],
+          "sum_isolated_deltas_kg": [
+            -4487.714830002444,
+            15035.781923071478
+          ],
+          "non_additivity_gap_kg": [
+            -15071.107335490171,
+            4244.50144642937
+          ]
+        }
+      },
+      "scalar_certified_simultaneous": {
+        "system_co2_kg": 17033.779694812918,
+        "system_co2_delta_kg": 6.966904264300683,
+        "cdr": 0.9977618356361486,
+        "travel_time_s": 9998156.6,
+        "travel_time_ratio": 1.0018263097039828,
+        "sum_isolated_deltas_kg": 6317.119988167793,
+        "non_additivity_gap_kg": -6310.153083903492,
+        "n_deployed": 16,
+        "paired_seed_ci95": {
+          "system_co2_kg": [
+            16872.40029784261,
+            17236.466754937188
+          ],
+          "system_co2_delta_kg": [
+            -224.6421329976729,
+            297.47485105318776
+          ],
+          "cdr": [
+            0.9946281696983984,
+            0.9999772157625312
+          ],
+          "travel_time_s": [
+            9799264.4,
+            10271154.0
+          ],
+          "travel_time_ratio": [
+            0.9679957061668313,
+            1.0421453643134186
+          ],
+          "sum_isolated_deltas_kg": [
+            -2744.9194751046257,
+            18956.762010074694
+          ],
+          "non_additivity_gap_kg": [
+            -18717.064522323468,
+            2581.8430638758377
+          ]
+        }
+      }
+    },
+    "grg_h_v8": {
+      "unconditional_all": {
+        "system_co2_kg": 16950.052861443262,
+        "system_co2_delta_kg": -76.75992910498026,
+        "cdr": 0.9991460021255179,
+        "travel_time_s": 9869012.2,
+        "travel_time_ratio": 0.988789579557767,
+        "sum_isolated_deltas_kg": 807.2274134813728,
+        "non_additivity_gap_kg": -883.9873425863531,
+        "n_deployed": 24,
+        "paired_seed_ci95": {
+          "system_co2_kg": [
+            16875.19782000017,
+            17063.297731827068
+          ],
+          "system_co2_delta_kg": [
+            -310.232159282911,
+            120.76148565562399
+          ],
+          "cdr": [
+            0.9974949407081954,
+            0.9999829281916789
+          ],
+          "travel_time_s": [
+            9741203.0,
+            10050801.4
+          ],
+          "travel_time_ratio": [
+            0.9584633169594653,
+            1.01195928166809
+          ],
+          "sum_isolated_deltas_kg": [
+            -3636.414487465218,
+            3849.317918226271
+          ],
+          "non_additivity_gap_kg": [
+            -3767.1370801985045,
+            3360.497158100569
+          ]
+        }
+      },
+      "certified_simultaneous": {
+        "system_co2_kg": 16955.802498395387,
+        "system_co2_delta_kg": -71.01029215331437,
+        "cdr": 0.9992195872690839,
+        "travel_time_s": 9841217.0,
+        "travel_time_ratio": 0.9860919077401871,
+        "sum_isolated_deltas_kg": 541.1996664768609,
+        "non_additivity_gap_kg": -612.2099586301753,
+        "n_deployed": 18,
+        "paired_seed_ci95": {
+          "system_co2_kg": [
+            16860.555305394355,
+            17108.29757547759
+          ],
+          "system_co2_delta_kg": [
+            -335.105434794243,
+            181.2481347546098
+          ],
+          "cdr": [
+            0.9976986107094017,
+            0.9999943109088324
+          ],
+          "travel_time_s": [
+            9732132.8,
+            9966187.0
+          ],
+          "travel_time_ratio": [
+            0.9562199571954597,
+            1.0102472064471457
+          ],
+          "sum_isolated_deltas_kg": [
+            -2852.6689637083377,
+            2958.053208465731
+          ],
+          "non_additivity_gap_kg": [
+            -2956.858265970741,
+            2598.9412798171043
+          ]
+        }
+      },
+      "random_withheld_simultaneous": {
+        "system_co2_kg": 16991.67993034042,
+        "system_co2_delta_kg": -35.132860208278,
+        "cdr": 0.9984741873186127,
+        "travel_time_s": 9939516.2,
+        "travel_time_ratio": 0.9958620394439132,
+        "sum_isolated_deltas_kg": 575.6258105886612,
+        "non_additivity_gap_kg": -610.7586707969392,
+        "n_deployed": 18,
+        "paired_seed_ci95": {
+          "system_co2_kg": [
+            16874.77103290269,
+            17178.587874253597
+          ],
+          "system_co2_delta_kg": [
+            -302.75789976883533,
+            230.9916387171492
+          ],
+          "cdr": [
+            0.9954909026745584,
+            0.9999715357409997
+          ],
+          "travel_time_s": [
+            9790240.2,
+            10192261.6
+          ],
+          "travel_time_ratio": [
+            0.9622479477926639,
+            1.0270028629459385
+          ],
+          "sum_isolated_deltas_kg": [
+            -3313.249784571376,
+            3270.8164021767066
+          ],
+          "non_additivity_gap_kg": [
+            -3043.809261236508,
+            2991.4650348744713
+          ]
+        }
+      },
+      "scalar_certified_simultaneous": {
+        "system_co2_kg": 16896.355953261773,
+        "system_co2_delta_kg": -130.45683728673976,
+        "cdr": 0.9999715182461294,
+        "travel_time_s": 9840307.8,
+        "travel_time_ratio": 0.9859725146931538,
+        "sum_isolated_deltas_kg": 1338.3118039063709,
+        "non_additivity_gap_kg": -1468.7686411931106,
+        "n_deployed": 18,
+        "paired_seed_ci95": {
+          "system_co2_kg": [
+            16859.328696724315,
+            16930.342149759254
+          ],
+          "system_co2_delta_kg": [
+            -322.92573234397497,
+            -4.818257494902355
+          ],
+          "cdr": [
+            0.9999430326018425,
+            0.9999943063740144
+          ],
+          "travel_time_s": [
+            9807957.4,
+            9873525.2
+          ],
+          "travel_time_ratio": [
+            0.959021864186937,
+            1.0030426537729225
+          ],
+          "sum_isolated_deltas_kg": [
+            -2353.3848327097935,
+            4045.261530344652
+          ],
+          "non_additivity_gap_kg": [
+            -4112.279152414398,
+            2053.4824120661083
+          ]
+        }
+      }
+    },
+    "grg_v8": {
+      "unconditional_all": {
+        "system_co2_kg": 17394.947179389856,
+        "system_co2_delta_kg": 368.13438884161076,
+        "cdr": 0.9945571862577189,
+        "travel_time_s": 10215862.0,
+        "travel_time_ratio": 1.023698996884579,
+        "sum_isolated_deltas_kg": 4189.847336259461,
+        "non_additivity_gap_kg": -3821.71294741785,
+        "n_deployed": 24,
+        "paired_seed_ci95": {
+          "system_co2_kg": [
+            16891.50740437682,
+            18358.00632884752
+          ],
+          "system_co2_delta_kg": [
+            -309.13109377503133,
+            1420.567482268752
+          ],
+          "cdr": [
+            0.9837399192663956,
+            0.9999772196579377
+          ],
+          "travel_time_s": [
+            9793706.0,
+            10981507.2
+          ],
+          "travel_time_ratio": [
+            0.963288174316164,
+            1.107597529761971
+          ],
+          "sum_isolated_deltas_kg": [
+            -2450.4781335426255,
+            10897.734366677305
+          ],
+          "non_additivity_gap_kg": [
+            -10458.005035652634,
+            2803.3006220495504
+          ]
+        }
+      },
+      "certified_simultaneous": {
+        "system_co2_kg": 16882.199695701955,
+        "system_co2_delta_kg": -144.61309484674274,
+        "cdr": 0.9999544496810232,
+        "travel_time_s": 9826903.6,
+        "travel_time_ratio": 0.9845838301687969,
+        "sum_isolated_deltas_kg": 1646.666498078533,
+        "non_additivity_gap_kg": -1791.279592925276,
+        "n_deployed": 18,
+        "paired_seed_ci95": {
+          "system_co2_kg": [
+            16848.593526952616,
+            16913.042116922985
+          ],
+          "system_co2_delta_kg": [
+            -359.3607352070867,
+            -6.513493614555773
+          ],
+          "cdr": [
+            0.9999430643650566,
+            0.9999658382285064
+          ],
+          "travel_time_s": [
+            9808388.2,
+            9845402.6
+          ],
+          "travel_time_ratio": [
+            0.9592230963395967,
+            1.0006377069829557
+          ],
+          "sum_isolated_deltas_kg": [
+            -2543.1276285778504,
+            6020.557089276613
+          ],
+          "non_additivity_gap_kg": [
+            -6050.071254495966,
+            2182.425443068388
+          ]
+        }
+      },
+      "random_withheld_simultaneous": {
+        "system_co2_kg": 17369.01119687598,
+        "system_co2_delta_kg": 342.19840632728085,
+        "cdr": 0.9946010356264073,
+        "travel_time_s": 10188767.0,
+        "travel_time_ratio": 1.0189108788616787,
+        "sum_isolated_deltas_kg": 2991.360534188614,
+        "non_additivity_gap_kg": -2649.1621278613334,
+        "n_deployed": 18,
+        "paired_seed_ci95": {
+          "system_co2_kg": [
+            16865.1109482178,
+            18339.073045642865
+          ],
+          "system_co2_delta_kg": [
+            -57.10460431736283,
+            1101.2948386437172
+          ],
+          "cdr": [
+            0.9838315934998555,
+            0.9999943034549545
+          ],
+          "travel_time_s": [
+            9764184.22,
+            10958146.0
+          ],
+          "travel_time_ratio": [
+            0.9899968214259889,
+            1.066321634974762
+          ],
+          "sum_isolated_deltas_kg": [
+            -2254.118693624042,
+            7461.77611929564
+          ],
+          "non_additivity_gap_kg": [
+            -7513.402845528879,
+            3354.400839245388
+          ]
+        }
+      },
+      "scalar_certified_simultaneous": {
+        "system_co2_kg": 16903.40322215216,
+        "system_co2_delta_kg": -123.40956839635109,
+        "cdr": 0.9999658440627173,
+        "travel_time_s": 9794969.8,
+        "travel_time_ratio": 0.9813519319791014,
+        "sum_isolated_deltas_kg": 1886.0500486902797,
+        "non_additivity_gap_kg": -2009.459617086631,
+        "n_deployed": 18,
+        "paired_seed_ci95": {
+          "system_co2_kg": [
+            16880.560966664514,
+            16933.295325787793
+          ],
+          "system_co2_delta_kg": [
+            -332.03260136257234,
+            4.449567029436002
+          ],
+          "cdr": [
+            0.9999374080084596,
+            0.999988604962206
+          ],
+          "travel_time_s": [
+            9751397.8,
+            9830973.6
+          ],
+          "travel_time_ratio": [
+            0.9576907864690687,
+            0.9968897231528361
+          ],
+          "sum_isolated_deltas_kg": [
+            -2447.7318112110743,
+            5620.407540382667
+          ],
+          "non_additivity_gap_kg": [
+            -5615.957973353232,
+            2115.621764540416
+          ]
+        }
+      }
+    },
+    "pure_red_v8": {
+      "unconditional_all": {
+        "system_co2_kg": 16895.361375070886,
+        "system_co2_delta_kg": -131.45141547735548,
+        "cdr": 0.9999601316424686,
+        "travel_time_s": 9827718.2,
+        "travel_time_ratio": 0.9847033048189366,
+        "sum_isolated_deltas_kg": 2215.9645625952007,
+        "non_additivity_gap_kg": -2347.415978072556,
+        "n_deployed": 24,
+        "paired_seed_ci95": {
+          "system_co2_kg": [
+            16875.994407625018,
+            16913.406765835258
+          ],
+          "system_co2_delta_kg": [
+            -331.3254826384946,
+            -13.217499838150252
+          ],
+          "cdr": [
+            0.9999373341090939,
+            0.9999829191220428
+          ],
+          "travel_time_s": [
+            9776886.8,
+            9877324.6
+          ],
+          "travel_time_ratio": [
+            0.9570003978256469,
+            1.0024957450536367
+          ],
+          "sum_isolated_deltas_kg": [
+            -4030.5001996522406,
+            5977.398856577636
+          ],
+          "non_additivity_gap_kg": [
+            -6006.754031121714,
+            3709.8452450210107
+          ]
+        }
+      },
+      "certified_simultaneous": {
+        "system_co2_kg": 16904.18370478808,
+        "system_co2_delta_kg": -122.62908576063201,
+        "cdr": 0.9998633581433399,
+        "travel_time_s": 9854876.2,
+        "travel_time_ratio": 0.9873716247040345,
+        "sum_isolated_deltas_kg": 874.2620296663903,
+        "non_additivity_gap_kg": -996.8911154270223,
+        "n_deployed": 20,
+        "paired_seed_ci95": {
+          "system_co2_kg": [
+            16864.066072584694,
+            16936.66770618149
+          ],
+          "system_co2_delta_kg": [
+            -312.06242333136686,
+            -7.845577348460938
+          ],
+          "cdr": [
+            0.999703933384256,
+            0.9999601484890281
+          ],
+          "travel_time_s": [
+            9776279.4,
+            9908845.2
+          ],
+          "travel_time_ratio": [
+            0.9617611998230886,
+            1.0029421533326555
+          ],
+          "sum_isolated_deltas_kg": [
+            -4024.1679282670448,
+            4586.0602124002235
+          ],
+          "non_additivity_gap_kg": [
+            -4620.619456453431,
+            3698.6854923868173
+          ]
+        }
+      },
+      "random_withheld_simultaneous": {
+        "system_co2_kg": 16917.40918936828,
+        "system_co2_delta_kg": -109.4036011802862,
+        "cdr": 0.9999715240764591,
+        "travel_time_s": 9845824.4,
+        "travel_time_ratio": 0.9864651714741676,
+        "sum_isolated_deltas_kg": 2195.721245356929,
+        "non_additivity_gap_kg": -2305.1248465372155,
+        "n_deployed": 20,
+        "paired_seed_ci95": {
+          "system_co2_kg": [
+            16890.786841339002,
+            16947.56522924137
+          ],
+          "system_co2_delta_kg": [
+            -290.10283178552635,
+            -6.598116394269164
+          ],
+          "cdr": [
+            0.9999544266505099,
+            0.9999886133963392
+          ],
+          "travel_time_s": [
+            9801393.6,
+            9905580.8
+          ],
+          "travel_time_ratio": [
+            0.961495046398562,
+            1.0006694753619
+          ],
+          "sum_isolated_deltas_kg": [
+            -3181.6118463193607,
+            5732.282615009921
+          ],
+          "non_additivity_gap_kg": [
+            -5741.38179994504,
+            2894.010083074684
+          ]
+        }
+      },
+      "scalar_certified_simultaneous": {
+        "system_co2_kg": 16900.058858986144,
+        "system_co2_delta_kg": -126.75393156257269,
+        "cdr": 0.9999829132839235,
+        "travel_time_s": 9833357.8,
+        "travel_time_ratio": 0.9852802019686011,
+        "sum_isolated_deltas_kg": 1769.3105670017794,
+        "non_additivity_gap_kg": -1896.064498564352,
+        "n_deployed": 20,
+        "paired_seed_ci95": {
+          "system_co2_kg": [
+            16875.31988922204,
+            16925.4039861287
+          ],
+          "system_co2_delta_kg": [
+            -339.89560402531936,
+            -0.272721948511753
+          ],
+          "cdr": [
+            0.9999601271037417,
+            1.0
+          ],
+          "travel_time_s": [
+            9769094.4,
+            9883282.0
+          ],
+          "travel_time_ratio": [
+            0.9579030104948381,
+            1.003066040670322
+          ],
+          "sum_isolated_deltas_kg": [
+            -3573.695759328354,
+            5857.7253100759945
+          ],
+          "non_additivity_gap_kg": [
+            -5863.588211456563,
+            3235.2125652467826
+          ]
+        }
+      }
+    }
+  }
+}

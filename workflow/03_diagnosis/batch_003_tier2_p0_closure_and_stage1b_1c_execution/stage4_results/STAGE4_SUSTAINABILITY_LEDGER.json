@@ -1,0 +1,1437 @@
+{
+  "verdict": "PASS",
+  "seed": 20261229,
+  "n_draws": 10000,
+  "parameters": {
+    "grid_years": [
+      2023,
+      2030,
+      2035,
+      2040,
+      2050
+    ],
+    "world_g_co2_kwh": {
+      "STEPS_baseline": [
+        458,
+        312,
+        219,
+        164,
+        111
+      ],
+      "APS_announced": [
+        458,
+        270,
+        140,
+        73,
+        29
+      ],
+      "NZE_rapid_decarb": [
+        458,
+        195,
+        50,
+        3,
+        -4
+      ]
+    },
+    "grid_source": "IEA WEO 2024 Annex A, tables A.5a–c, electricity generation. https://iea.blob.core.windows.net/assets/60db7f34-da7f-41d7-8232-c0b718463fd0/WorldEnergyOutlook2024.pdf#page=301",
+    "eu_2025_g_co2e_kwh": 178.4743,
+    "eu_source": "EEA Fig. 1 EU gross electricity generation, 2025 early estimate. https://www.eea.europa.eu/en/analysis/indicators/greenhouse-gas-emission-intensity-of-1/greenhouse-gas-emission-intensity-1/",
+    "grid_model": "EU starting intensity times the linearly interpolated world scenario index relative to 2025.",
+    "ev_years": [
+      2025,
+      2030,
+      2050
+    ],
+    "bev_fraction": {
+      "low_ev": [
+        0.029,
+        0.11,
+        0.33
+      ],
+      "central_ev": [
+        0.029,
+        0.13,
+        0.83
+      ],
+      "rapid_ev": [
+        0.029,
+        0.3,
+        0.98
+      ]
+    },
+    "fleet_source": "Eurostat ROAD_EQS_CARPDA, Passenger cars in the EU, Fig. 1. https://ec.europa.eu/eurostat/statistics-explained/SEPDF/cache/25886.pdf#page=2",
+    "ev_model": "Linear stock-share sensitivities applied to vehicle-km. Low uses the older EU BEV projection https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:52021SC0631 . Central and rapid proxy BEV by overall and corporate zero-emission stock, respectively. https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=SWD:2025:1060:FIN",
+    "charging_efficiency_low_central_high": [
+      0.85,
+      0.9,
+      0.95
+    ],
+    "charging_source": "Midpoint of GREET and IEA loss sensitivities. https://www.energy.gov/sites/prod/files/2014/03/f13/van002_wang_2013_o.pdf#page=11 https://www.iea.org/reports/global-ev-outlook-2020",
+    "inventory_scope": "EDGAR v2024 1A3b TRO road fossil CO2, 1970–2023, is a scope reference only. It supplies neither arterial vehicle-km nor activation. https://edgar.jrc.ec.europa.eu/gallery?release=v2024ghg&sector=TRO&substance=CO2",
+    "uncertainty": "Grid, fleet and charging ranges are sensitivity intervals. Bootstrap intervals quantify corridor and paired-seed sampling separately."
+  },
+  "domain": "Complete catchment per untreated catchment km, supplied regimes",
+  "focal_arm": "glidepath_ead_v8",
+  "safety_ok": false,
+  "safety_events_by_arm": {
+    "glidepath_ead_v8": {
+      "n_unsafe_runs": 1,
+      "collisions_total": 1,
+      "teleports_total": 1
+    },
+    "grg_h_v8": {
+      "n_unsafe_runs": 1,
+      "collisions_total": 1,
+      "teleports_total": 1
+    },
+    "grg_v8": {
+      "n_unsafe_runs": 1,
+      "collisions_total": 1,
+      "teleports_total": 1
+    },
+    "no_eco": {
+      "n_unsafe_runs": 0,
+      "collisions_total": 0,
+      "teleports_total": 0
+    },
+    "pure_red_v8": {
+      "n_unsafe_runs": 0,
+      "collisions_total": 0,
+      "teleports_total": 0
+    }
+  },
+  "electrification_unsafe_runs_by_arm": {
+    "no_eco": 0,
+    "glidepath_ead_v8": 0,
+    "grg_h_v8": 0,
+    "grg_v8": 0,
+    "pure_red_v8": 0
+  },
+  "upstream": {
+    "stage0b_exposure": "observations",
+    "stage1b_summary": "FORK2_ELIGIBLE",
+    "stage3b_summary": "PASS",
+    "stage1c_summary": "observations"
+  },
+  "scenarios": [
+    {
+      "year": 2025,
+      "grids": {
+        "STEPS_baseline": 178.4743,
+        "APS_announced": 178.4743,
+        "NZE_rapid_decarb": 178.47430000000003
+      },
+      "fleets": {
+        "low_ev": 0.029,
+        "central_ev": 0.029,
+        "rapid_ev": 0.029
+      },
+      "intensity_range": [
+        178.4743,
+        178.47430000000003
+      ],
+      "fraction_range": [
+        0.029,
+        0.029
+      ]
+    },
+    {
+      "year": 2026,
+      "grids": {
+        "STEPS_baseline": 169.53221084420042,
+        "APS_announced": 166.61805674911662,
+        "NZE_rapid_decarb": 160.9598444402985
+      },
+      "fleets": {
+        "low_ev": 0.045200000000000004,
+        "central_ev": 0.04920000000000001,
+        "rapid_ev": 0.0832
+      },
+      "intensity_range": [
+        160.9598444402985,
+        169.53221084420042
+      ],
+      "fraction_range": [
+        0.045200000000000004,
+        0.0832
+      ]
+    },
+    {
+      "year": 2027,
+      "grids": {
+        "STEPS_baseline": 160.5901216884008,
+        "APS_announced": 154.7618134982332,
+        "NZE_rapid_decarb": 143.445388880597
+      },
+      "fleets": {
+        "low_ev": 0.061399999999999996,
+        "central_ev": 0.0694,
+        "rapid_ev": 0.1374
+      },
+      "intensity_range": [
+        143.445388880597,
+        160.5901216884008
+      ],
+      "fraction_range": [
+        0.061399999999999996,
+        0.1374
+      ]
+    },
+    {
+      "year": 2028,
+      "grids": {
+        "STEPS_baseline": 151.64803253260123,
+        "APS_announced": 142.90557024734983,
+        "NZE_rapid_decarb": 125.93093332089553
+      },
+      "fleets": {
+        "low_ev": 0.0776,
+        "central_ev": 0.08960000000000001,
+        "rapid_ev": 0.19159999999999996
+      },
+      "intensity_range": [
+        125.93093332089553,
+        151.64803253260123
+      ],
+      "fraction_range": [
+        0.0776,
+        0.19159999999999996
+      ]
+    },
+    {
+      "year": 2029,
+      "grids": {
+        "STEPS_baseline": 142.70594337680166,
+        "APS_announced": 131.04932699646645,
+        "NZE_rapid_decarb": 108.41647776119402
+      },
+      "fleets": {
+        "low_ev": 0.0938,
+        "central_ev": 0.10980000000000001,
+        "rapid_ev": 0.24579999999999996
+      },
+      "intensity_range": [
+        108.41647776119402,
+        142.70594337680166
+      ],
+      "fraction_range": [
+        0.0938,
+        0.24579999999999996
+      ]
+    },
+    {
+      "year": 2030,
+      "grids": {
+        "STEPS_baseline": 133.76385422100205,
+        "APS_announced": 119.19308374558304,
+        "NZE_rapid_decarb": 90.90202220149253
+      },
+      "fleets": {
+        "low_ev": 0.11,
+        "central_ev": 0.13,
+        "rapid_ev": 0.3
+      },
+      "intensity_range": [
+        90.90202220149253,
+        133.76385422100205
+      ],
+      "fraction_range": [
+        0.11,
+        0.3
+      ]
+    },
+    {
+      "year": 2031,
+      "grids": {
+        "STEPS_baseline": 125.78947060398077,
+        "APS_announced": 107.71523123674912,
+        "NZE_rapid_decarb": 77.38325992537312
+      },
+      "fleets": {
+        "low_ev": 0.121,
+        "central_ev": 0.165,
+        "rapid_ev": 0.33399999999999996
+      },
+      "intensity_range": [
+        77.38325992537312,
+        125.78947060398077
+      ],
+      "fraction_range": [
+        0.121,
+        0.33399999999999996
+      ]
+    },
+    {
+      "year": 2032,
+      "grids": {
+        "STEPS_baseline": 117.8150869869595,
+        "APS_announced": 96.2373787279152,
+        "NZE_rapid_decarb": 63.86449764925373
+      },
+      "fleets": {
+        "low_ev": 0.132,
+        "central_ev": 0.2,
+        "rapid_ev": 0.368
+      },
+      "intensity_range": [
+        63.86449764925373,
+        117.8150869869595
+      ],
+      "fraction_range": [
+        0.132,
+        0.368
+      ]
+    },
+    {
+      "year": 2033,
+      "grids": {
+        "STEPS_baseline": 109.84070336993823,
+        "APS_announced": 84.75952621908128,
+        "NZE_rapid_decarb": 50.345735373134325
+      },
+      "fleets": {
+        "low_ev": 0.14300000000000002,
+        "central_ev": 0.235,
+        "rapid_ev": 0.40199999999999997
+      },
+      "intensity_range": [
+        50.345735373134325,
+        109.84070336993823
+      ],
+      "fraction_range": [
+        0.14300000000000002,
+        0.40199999999999997
+      ]
+    },
+    {
+      "year": 2034,
+      "grids": {
+        "STEPS_baseline": 101.86631975291695,
+        "APS_announced": 73.28167371024735,
+        "NZE_rapid_decarb": 36.82697309701492
+      },
+      "fleets": {
+        "low_ev": 0.154,
+        "central_ev": 0.27,
+        "rapid_ev": 0.43599999999999994
+      },
+      "intensity_range": [
+        36.82697309701492,
+        101.86631975291695
+      ],
+      "fraction_range": [
+        0.154,
+        0.43599999999999994
+      ]
+    },
+    {
+      "year": 2035,
+      "grids": {
+        "STEPS_baseline": 93.89193613589569,
+        "APS_announced": 61.80382120141343,
+        "NZE_rapid_decarb": 23.30821082089552
+      },
+      "fleets": {
+        "low_ev": 0.165,
+        "central_ev": 0.305,
+        "rapid_ev": 0.47
+      },
+      "intensity_range": [
+        23.30821082089552,
+        93.89193613589569
+      ],
+      "fraction_range": [
+        0.165,
+        0.47
+      ]
+    },
+    {
+      "year": 2036,
+      "grids": {
+        "STEPS_baseline": 89.17590281400138,
+        "APS_announced": 55.88831260070671,
+        "NZE_rapid_decarb": 18.926267186567163
+      },
+      "fleets": {
+        "low_ev": 0.176,
+        "central_ev": 0.33999999999999997,
+        "rapid_ev": 0.504
+      },
+      "intensity_range": [
+        18.926267186567163,
+        89.17590281400138
+      ],
+      "fraction_range": [
+        0.176,
+        0.504
+      ]
+    },
+    {
+      "year": 2037,
+      "grids": {
+        "STEPS_baseline": 84.45986949210707,
+        "APS_announced": 49.972804000000004,
+        "NZE_rapid_decarb": 14.544323552238804
+      },
+      "fleets": {
+        "low_ev": 0.187,
+        "central_ev": 0.375,
+        "rapid_ev": 0.5379999999999999
+      },
+      "intensity_range": [
+        14.544323552238804,
+        84.45986949210707
+      ],
+      "fraction_range": [
+        0.187,
+        0.5379999999999999
+      ]
+    },
+    {
+      "year": 2038,
+      "grids": {
+        "STEPS_baseline": 79.74383617021276,
+        "APS_announced": 44.05729539929329,
+        "NZE_rapid_decarb": 10.162379917910446
+      },
+      "fleets": {
+        "low_ev": 0.198,
+        "central_ev": 0.41,
+        "rapid_ev": 0.572
+      },
+      "intensity_range": [
+        10.162379917910446,
+        79.74383617021276
+      ],
+      "fraction_range": [
+        0.198,
+        0.572
+      ]
+    },
+    {
+      "year": 2039,
+      "grids": {
+        "STEPS_baseline": 75.02780284831846,
+        "APS_announced": 38.14178679858658,
+        "NZE_rapid_decarb": 5.780436283582088
+      },
+      "fleets": {
+        "low_ev": 0.20900000000000002,
+        "central_ev": 0.44499999999999995,
+        "rapid_ev": 0.6059999999999999
+      },
+      "intensity_range": [
+        5.780436283582088,
+        75.02780284831846
+      ],
+      "fraction_range": [
+        0.20900000000000002,
+        0.6059999999999999
+      ]
+    },
+    {
+      "year": 2040,
+      "grids": {
+        "STEPS_baseline": 70.31176952642416,
+        "APS_announced": 32.22627819787986,
+        "NZE_rapid_decarb": 1.3984926492537313
+      },
+      "fleets": {
+        "low_ev": 0.22000000000000003,
+        "central_ev": 0.48,
+        "rapid_ev": 0.6399999999999999
+      },
+      "intensity_range": [
+        1.3984926492537313,
+        70.31176952642416
+      ],
+      "fraction_range": [
+        0.22000000000000003,
+        0.6399999999999999
+      ]
+    },
+    {
+      "year": 2041,
+      "grids": {
+        "STEPS_baseline": 68.03949892587508,
+        "APS_announced": 30.283872388692576,
+        "NZE_rapid_decarb": 1.0721776977611939
+      },
+      "fleets": {
+        "low_ev": 0.231,
+        "central_ev": 0.5149999999999999,
+        "rapid_ev": 0.6739999999999999
+      },
+      "intensity_range": [
+        1.0721776977611939,
+        68.03949892587508
+      ],
+      "fraction_range": [
+        0.231,
+        0.6739999999999999
+      ]
+    },
+    {
+      "year": 2042,
+      "grids": {
+        "STEPS_baseline": 65.76722832532602,
+        "APS_announced": 28.3414665795053,
+        "NZE_rapid_decarb": 0.7458627462686567
+      },
+      "fleets": {
+        "low_ev": 0.242,
+        "central_ev": 0.5499999999999999,
+        "rapid_ev": 0.708
+      },
+      "intensity_range": [
+        0.7458627462686567,
+        65.76722832532602
+      ],
+      "fraction_range": [
+        0.242,
+        0.708
+      ]
+    },
+    {
+      "year": 2043,
+      "grids": {
+        "STEPS_baseline": 63.49495772477694,
+        "APS_announced": 26.39906077031802,
+        "NZE_rapid_decarb": 0.41954779477611953
+      },
+      "fleets": {
+        "low_ev": 0.253,
+        "central_ev": 0.585,
+        "rapid_ev": 0.742
+      },
+      "intensity_range": [
+        0.41954779477611953,
+        63.49495772477694
+      ],
+      "fraction_range": [
+        0.253,
+        0.742
+      ]
+    },
+    {
+      "year": 2044,
+      "grids": {
+        "STEPS_baseline": 61.222687124227875,
+        "APS_announced": 24.456654961130745,
+        "NZE_rapid_decarb": 0.09323284328358217
+      },
+      "fleets": {
+        "low_ev": 0.264,
+        "central_ev": 0.6199999999999999,
+        "rapid_ev": 0.7759999999999999
+      },
+      "intensity_range": [
+        0.09323284328358217,
+        61.222687124227875
+      ],
+      "fraction_range": [
+        0.264,
+        0.7759999999999999
+      ]
+    },
+    {
+      "year": 2045,
+      "grids": {
+        "STEPS_baseline": 58.9504165236788,
+        "APS_announced": 22.514249151943464,
+        "NZE_rapid_decarb": -0.2330821082089552
+      },
+      "fleets": {
+        "low_ev": 0.275,
+        "central_ev": 0.6549999999999999,
+        "rapid_ev": 0.8099999999999998
+      },
+      "intensity_range": [
+        -0.2330821082089552,
+        58.9504165236788
+      ],
+      "fraction_range": [
+        0.275,
+        0.8099999999999998
+      ]
+    },
+    {
+      "year": 2046,
+      "grids": {
+        "STEPS_baseline": 56.67814592312972,
+        "APS_announced": 20.571843342756182,
+        "NZE_rapid_decarb": -0.5593970597014921
+      },
+      "fleets": {
+        "low_ev": 0.28600000000000003,
+        "central_ev": 0.69,
+        "rapid_ev": 0.8439999999999999
+      },
+      "intensity_range": [
+        -0.5593970597014921,
+        56.67814592312972
+      ],
+      "fraction_range": [
+        0.28600000000000003,
+        0.8439999999999999
+      ]
+    },
+    {
+      "year": 2047,
+      "grids": {
+        "STEPS_baseline": 54.40587532258065,
+        "APS_announced": 18.629437533568904,
+        "NZE_rapid_decarb": -0.8857120111940295
+      },
+      "fleets": {
+        "low_ev": 0.29700000000000004,
+        "central_ev": 0.725,
+        "rapid_ev": 0.8779999999999999
+      },
+      "intensity_range": [
+        -0.8857120111940295,
+        54.40587532258065
+      ],
+      "fraction_range": [
+        0.29700000000000004,
+        0.8779999999999999
+      ]
+    },
+    {
+      "year": 2048,
+      "grids": {
+        "STEPS_baseline": 52.13360472203157,
+        "APS_announced": 16.687031724381626,
+        "NZE_rapid_decarb": -1.212026962686567
+      },
+      "fleets": {
+        "low_ev": 0.308,
+        "central_ev": 0.7599999999999999,
+        "rapid_ev": 0.9119999999999999
+      },
+      "intensity_range": [
+        -1.212026962686567,
+        52.13360472203157
+      ],
+      "fraction_range": [
+        0.308,
+        0.9119999999999999
+      ]
+    },
+    {
+      "year": 2049,
+      "grids": {
+        "STEPS_baseline": 49.86133412148251,
+        "APS_announced": 14.744625915194346,
+        "NZE_rapid_decarb": -1.5383419141791044
+      },
+      "fleets": {
+        "low_ev": 0.319,
+        "central_ev": 0.7949999999999999,
+        "rapid_ev": 0.946
+      },
+      "intensity_range": [
+        -1.5383419141791044,
+        49.86133412148251
+      ],
+      "fraction_range": [
+        0.319,
+        0.946
+      ]
+    },
+    {
+      "year": 2050,
+      "grids": {
+        "STEPS_baseline": 47.58906352093343,
+        "APS_announced": 12.802220106007068,
+        "NZE_rapid_decarb": -1.8646568656716416
+      },
+      "fleets": {
+        "low_ev": 0.33,
+        "central_ev": 0.83,
+        "rapid_ev": 0.98
+      },
+      "intensity_range": [
+        -1.8646568656716416,
+        47.58906352093343
+      ],
+      "fraction_range": [
+        0.33,
+        0.98
+      ]
+    }
+  ],
+  "activity": [
+    {
+      "exposure": "zurich",
+      "vkt_km": 250000000.0,
+      "activation": 1.0
+    },
+    {
+      "exposure": "berlin",
+      "vkt_km": 250000000.0,
+      "activation": 1.0
+    },
+    {
+      "exposure": "nyc/Bronx",
+      "vkt_km": 53571428.571428575,
+      "activation": 1.0
+    },
+    {
+      "exposure": "nyc/Brooklyn",
+      "vkt_km": 49744897.95918367,
+      "activation": 1.0
+    },
+    {
+      "exposure": "nyc/Manhattan",
+      "vkt_km": 66326530.6122449,
+      "activation": 1.0
+    },
+    {
+      "exposure": "nyc/Queens",
+      "vkt_km": 36989795.91836735,
+      "activation": 1.0
+    },
+    {
+      "exposure": "nyc/Staten Island",
+      "vkt_km": 43367346.93877551,
+      "activation": 1.0
+    },
+    {
+      "exposure": "paris",
+      "vkt_km": 250000000.0,
+      "activation": 1.0
+    }
+  ],
+  "basis": "per billion activated vehicle-km, equal cities",
+  "exposure_vertices": {
+    "zurich": {
+      "n": 205,
+      "omega_obs": 0.5121951219512195,
+      "basis": "unit q90_over_q995 >= 0.85"
+    },
+    "berlin": {
+      "n": 224,
+      "omega_obs": 0.4330357142857143,
+      "basis": "unit q90_over_q995 >= 0.85"
+    },
+    "nyc/Bronx": {
+      "n": 42,
+      "omega_obs": 0.47619047619047616,
+      "basis": "unit q90_over_q995 >= 0.85"
+    },
+    "nyc/Brooklyn": {
+      "n": 39,
+      "omega_obs": 0.38461538461538464,
+      "basis": "unit q90_over_q995 >= 0.85"
+    },
+    "nyc/Manhattan": {
+      "n": 52,
+      "omega_obs": 0.2692307692307692,
+      "basis": "unit q90_over_q995 >= 0.85"
+    },
+    "nyc/Queens": {
+      "n": 29,
+      "omega_obs": 0.41379310344827586,
+      "basis": "unit q90_over_q995 >= 0.85"
+    },
+    "nyc/Staten Island": {
+      "n": 34,
+      "omega_obs": 0.5294117647058824,
+      "basis": "unit q90_over_q995 >= 0.85"
+    },
+    "paris": {
+      "n": 1737,
+      "omega_obs": 0.027633851468048358,
+      "basis": "arc median occupancy >= 25%"
+    }
+  },
+  "missing_exposures": [],
+  "effects": {
+    "glidepath_ead_v8": {
+      "stable": {
+        "ice_g_km": 0.9562243523423938,
+        "ice_pc_g_km": 1.0609929404730216,
+        "ice_nonpc_g_km": -0.10476858813062785,
+        "bev_kwh_km": 0.00014328529830754554,
+        "corridors": 3,
+        "pairs": 9
+      },
+      "vulnerable": {
+        "ice_g_km": 0.3230534967958574,
+        "ice_pc_g_km": 0.39449189634975856,
+        "ice_nonpc_g_km": -0.07143839955390117,
+        "bev_kwh_km": 3.5124556707534555e-05,
+        "corridors": 1,
+        "pairs": 3
+      }
+    },
+    "grg_h_v8": {
+      "stable": {
+        "ice_g_km": -0.012095914197674695,
+        "ice_pc_g_km": 0.13561648428011203,
+        "ice_nonpc_g_km": -0.14771239847778672,
+        "bev_kwh_km": 4.725899444014693e-05,
+        "corridors": 3,
+        "pairs": 9
+      },
+      "vulnerable": {
+        "ice_g_km": 0.10137462969408989,
+        "ice_pc_g_km": 0.10923176958072338,
+        "ice_nonpc_g_km": -0.007857139886633483,
+        "bev_kwh_km": -1.7286380204823164e-05,
+        "corridors": 1,
+        "pairs": 3
+      }
+    },
+    "grg_v8": {
+      "stable": {
+        "ice_g_km": -0.02653556959542562,
+        "ice_pc_g_km": 0.09473925087284192,
+        "ice_nonpc_g_km": -0.12127482046826754,
+        "bev_kwh_km": -4.0881812135530264e-05,
+        "corridors": 3,
+        "pairs": 9
+      },
+      "vulnerable": {
+        "ice_g_km": -0.19483362376835847,
+        "ice_pc_g_km": -0.20332546170034024,
+        "ice_nonpc_g_km": 0.008491837931981763,
+        "bev_kwh_km": -0.0001295318533028442,
+        "corridors": 1,
+        "pairs": 3
+      }
+    },
+    "pure_red_v8": {
+      "stable": {
+        "ice_g_km": 0.17742991372979167,
+        "ice_pc_g_km": 0.21012192084862824,
+        "ice_nonpc_g_km": -0.03269200711883658,
+        "bev_kwh_km": -3.6935405289443775e-05,
+        "corridors": 3,
+        "pairs": 9
+      },
+      "vulnerable": {
+        "ice_g_km": -0.5476936021441148,
+        "ice_pc_g_km": -0.6732634787379977,
+        "ice_nonpc_g_km": 0.12556987659388294,
+        "bev_kwh_km": -0.0003135215443080519,
+        "corridors": 1,
+        "pairs": 3
+      }
+    }
+  },
+  "inference": "Fixed empirical pressure proxies. Convex hull of observed distributions per region. Fleet shares and harmonic charging efficiency summarize activated km and BEV km. Only passenger ICE scales with passenger electrification. The bev_only residual is fixed. Equal-corridor mean, resample corridors then paired seeds, keeping draws across years. 95% percentile intervals condition on each pathway. Operational low/high span grid and regional efficiency endpoints at the point estimate and bootstrap percentiles. ICE break-even and strict exceedance conditional on positive b and loss. Probability bounds retain every unidentified draw.",
+  "limitations": "Flow ratios and Paris occupancy proxy pressure, not physical capacity. EU-indexed scenarios hold regime responses constant. Certified masks apply only at matched sites. No metropolitan extrapolation.",
+  "breakeven": [
+    {
+      "strategy": "glidepath_ead_v8",
+      "exposure": "zurich",
+      "n": 205,
+      "omega_obs": 0.5121951219512195,
+      "basis": "unit q90_over_q995 >= 0.85",
+      "n_draws": 10000,
+      "n_identified": 0,
+      "n_nonpositive_b": 10000,
+      "n_nonpositive_loss": 2927,
+      "omega_star_median": null,
+      "omega_star_ci025": null,
+      "omega_star_ci975": null,
+      "n_exceed": 0,
+      "probability_exceed": null,
+      "probability_lower": 0.0,
+      "probability_upper": 1.0,
+      "safety_ok": true
+    },
+    {
+      "strategy": "glidepath_ead_v8",
+      "exposure": "berlin",
+      "n": 224,
+      "omega_obs": 0.4330357142857143,
+      "basis": "unit q90_over_q995 >= 0.85",
+      "n_draws": 10000,
+      "n_identified": 0,
+      "n_nonpositive_b": 10000,
+      "n_nonpositive_loss": 2927,
+      "omega_star_median": null,
+      "omega_star_ci025": null,
+      "omega_star_ci975": null,
+      "n_exceed": 0,
+      "probability_exceed": null,
+      "probability_lower": 0.0,
+      "probability_upper": 1.0,
+      "safety_ok": true
+    },
+    {
+      "strategy": "glidepath_ead_v8",
+      "exposure": "nyc/Bronx",
+      "n": 42,
+      "omega_obs": 0.47619047619047616,
+      "basis": "unit q90_over_q995 >= 0.85",
+      "n_draws": 10000,
+      "n_identified": 0,
+      "n_nonpositive_b": 10000,
+      "n_nonpositive_loss": 2927,
+      "omega_star_median": null,
+      "omega_star_ci025": null,
+      "omega_star_ci975": null,
+      "n_exceed": 0,
+      "probability_exceed": null,
+      "probability_lower": 0.0,
+      "probability_upper": 1.0,
+      "safety_ok": true
+    },
+    {
+      "strategy": "glidepath_ead_v8",
+      "exposure": "nyc/Brooklyn",
+      "n": 39,
+      "omega_obs": 0.38461538461538464,
+      "basis": "unit q90_over_q995 >= 0.85",
+      "n_draws": 10000,
+      "n_identified": 0,
+      "n_nonpositive_b": 10000,
+      "n_nonpositive_loss": 2927,
+      "omega_star_median": null,
+      "omega_star_ci025": null,
+      "omega_star_ci975": null,
+      "n_exceed": 0,
+      "probability_exceed": null,
+      "probability_lower": 0.0,
+      "probability_upper": 1.0,
+      "safety_ok": true
+    },
+    {
+      "strategy": "glidepath_ead_v8",
+      "exposure": "nyc/Manhattan",
+      "n": 52,
+      "omega_obs": 0.2692307692307692,
+      "basis": "unit q90_over_q995 >= 0.85",
+      "n_draws": 10000,
+      "n_identified": 0,
+      "n_nonpositive_b": 10000,
+      "n_nonpositive_loss": 2927,
+      "omega_star_median": null,
+      "omega_star_ci025": null,
+      "omega_star_ci975": null,
+      "n_exceed": 0,
+      "probability_exceed": null,
+      "probability_lower": 0.0,
+      "probability_upper": 1.0,
+      "safety_ok": true
+    },
+    {
+      "strategy": "glidepath_ead_v8",
+      "exposure": "nyc/Queens",
+      "n": 29,
+      "omega_obs": 0.41379310344827586,
+      "basis": "unit q90_over_q995 >= 0.85",
+      "n_draws": 10000,
+      "n_identified": 0,
+      "n_nonpositive_b": 10000,
+      "n_nonpositive_loss": 2927,
+      "omega_star_median": null,
+      "omega_star_ci025": null,
+      "omega_star_ci975": null,
+      "n_exceed": 0,
+      "probability_exceed": null,
+      "probability_lower": 0.0,
+      "probability_upper": 1.0,
+      "safety_ok": true
+    },
+    {
+      "strategy": "glidepath_ead_v8",
+      "exposure": "nyc/Staten Island",
+      "n": 34,
+      "omega_obs": 0.5294117647058824,
+      "basis": "unit q90_over_q995 >= 0.85",
+      "n_draws": 10000,
+      "n_identified": 0,
+      "n_nonpositive_b": 10000,
+      "n_nonpositive_loss": 2927,
+      "omega_star_median": null,
+      "omega_star_ci025": null,
+      "omega_star_ci975": null,
+      "n_exceed": 0,
+      "probability_exceed": null,
+      "probability_lower": 0.0,
+      "probability_upper": 1.0,
+      "safety_ok": true
+    },
+    {
+      "strategy": "glidepath_ead_v8",
+      "exposure": "paris",
+      "n": 1737,
+      "omega_obs": 0.027633851468048358,
+      "basis": "arc median occupancy >= 25%",
+      "n_draws": 10000,
+      "n_identified": 0,
+      "n_nonpositive_b": 10000,
+      "n_nonpositive_loss": 2927,
+      "omega_star_median": null,
+      "omega_star_ci025": null,
+      "omega_star_ci975": null,
+      "n_exceed": 0,
+      "probability_exceed": null,
+      "probability_lower": 0.0,
+      "probability_upper": 1.0,
+      "safety_ok": true
+    },
+    {
+      "strategy": "grg_h_v8",
+      "exposure": "zurich",
+      "n": 205,
+      "omega_obs": 0.5121951219512195,
+      "basis": "unit q90_over_q995 >= 0.85",
+      "n_draws": 10000,
+      "n_identified": 3729,
+      "n_nonpositive_b": 4908,
+      "n_nonpositive_loss": 2686,
+      "omega_star_median": 0.45263358678036747,
+      "omega_star_ci025": 0.03413291827612979,
+      "omega_star_ci975": 0.902556760235931,
+      "n_exceed": 2165,
+      "probability_exceed": 0.5805846071332798,
+      "probability_lower": 0.2165,
+      "probability_upper": 0.8436,
+      "safety_ok": true
+    },
+    {
+      "strategy": "grg_h_v8",
+      "exposure": "berlin",
+      "n": 224,
+      "omega_obs": 0.4330357142857143,
+      "basis": "unit q90_over_q995 >= 0.85",
+      "n_draws": 10000,
+      "n_identified": 3729,
+      "n_nonpositive_b": 4908,
+      "n_nonpositive_loss": 2686,
+      "omega_star_median": 0.45263358678036747,
+      "omega_star_ci025": 0.03413291827612979,
+      "omega_star_ci975": 0.902556760235931,
+      "n_exceed": 1785,
+      "probability_exceed": 0.4786806114239743,
+      "probability_lower": 0.1785,
+      "probability_upper": 0.8056,
+      "safety_ok": true
+    },
+    {
+      "strategy": "grg_h_v8",
+      "exposure": "nyc/Bronx",
+      "n": 42,
+      "omega_obs": 0.47619047619047616,
+      "basis": "unit q90_over_q995 >= 0.85",
+      "n_draws": 10000,
+      "n_identified": 3729,
+      "n_nonpositive_b": 4908,
+      "n_nonpositive_loss": 2686,
+      "omega_star_median": 0.45263358678036747,
+      "omega_star_ci025": 0.03413291827612979,
+      "omega_star_ci975": 0.902556760235931,
+      "n_exceed": 1986,
+      "probability_exceed": 0.5325824617860017,
+      "probability_lower": 0.1986,
+      "probability_upper": 0.8257,
+      "safety_ok": true
+    },
+    {
+      "strategy": "grg_h_v8",
+      "exposure": "nyc/Brooklyn",
+      "n": 39,
+      "omega_obs": 0.38461538461538464,
+      "basis": "unit q90_over_q995 >= 0.85",
+      "n_draws": 10000,
+      "n_identified": 3729,
+      "n_nonpositive_b": 4908,
+      "n_nonpositive_loss": 2686,
+      "omega_star_median": 0.45263358678036747,
+      "omega_star_ci025": 0.03413291827612979,
+      "omega_star_ci975": 0.902556760235931,
+      "n_exceed": 1538,
+      "probability_exceed": 0.41244301421292573,
+      "probability_lower": 0.1538,
+      "probability_upper": 0.7809,
+      "safety_ok": true
+    },
+    {
+      "strategy": "grg_h_v8",
+      "exposure": "nyc/Manhattan",
+      "n": 52,
+      "omega_obs": 0.2692307692307692,
+      "basis": "unit q90_over_q995 >= 0.85",
+      "n_draws": 10000,
+      "n_identified": 3729,
+      "n_nonpositive_b": 4908,
+      "n_nonpositive_loss": 2686,
+      "omega_star_median": 0.45263358678036747,
+      "omega_star_ci025": 0.03413291827612979,
+      "omega_star_ci975": 0.902556760235931,
+      "n_exceed": 962,
+      "probability_exceed": 0.25797801019039956,
+      "probability_lower": 0.0962,
+      "probability_upper": 0.7233,
+      "safety_ok": true
+    },
+    {
+      "strategy": "grg_h_v8",
+      "exposure": "nyc/Queens",
+      "n": 29,
+      "omega_obs": 0.41379310344827586,
+      "basis": "unit q90_over_q995 >= 0.85",
+      "n_draws": 10000,
+      "n_identified": 3729,
+      "n_nonpositive_b": 4908,
+      "n_nonpositive_loss": 2686,
+      "omega_star_median": 0.45263358678036747,
+      "omega_star_ci025": 0.03413291827612979,
+      "omega_star_ci975": 0.902556760235931,
+      "n_exceed": 1700,
+      "probability_exceed": 0.4558862965942612,
+      "probability_lower": 0.17,
+      "probability_upper": 0.7971,
+      "safety_ok": true
+    },
+    {
+      "strategy": "grg_h_v8",
+      "exposure": "nyc/Staten Island",
+      "n": 34,
+      "omega_obs": 0.5294117647058824,
+      "basis": "unit q90_over_q995 >= 0.85",
+      "n_draws": 10000,
+      "n_identified": 3729,
+      "n_nonpositive_b": 4908,
+      "n_nonpositive_loss": 2686,
+      "omega_star_median": 0.45263358678036747,
+      "omega_star_ci025": 0.03413291827612979,
+      "omega_star_ci975": 0.902556760235931,
+      "n_exceed": 2228,
+      "probability_exceed": 0.5974792169482435,
+      "probability_lower": 0.2228,
+      "probability_upper": 0.8499,
+      "safety_ok": true
+    },
+    {
+      "strategy": "grg_h_v8",
+      "exposure": "paris",
+      "n": 1737,
+      "omega_obs": 0.027633851468048358,
+      "basis": "arc median occupancy >= 25%",
+      "n_draws": 10000,
+      "n_identified": 3729,
+      "n_nonpositive_b": 4908,
+      "n_nonpositive_loss": 2686,
+      "omega_star_median": 0.45263358678036747,
+      "omega_star_ci025": 0.03413291827612979,
+      "omega_star_ci975": 0.902556760235931,
+      "n_exceed": 72,
+      "probability_exceed": 0.019308125502815767,
+      "probability_lower": 0.0072,
+      "probability_upper": 0.6343,
+      "safety_ok": true
+    },
+    {
+      "strategy": "grg_v8",
+      "exposure": "zurich",
+      "n": 205,
+      "omega_obs": 0.5121951219512195,
+      "basis": "unit q90_over_q995 >= 0.85",
+      "n_draws": 10000,
+      "n_identified": 1600,
+      "n_nonpositive_b": 3951,
+      "n_nonpositive_loss": 7314,
+      "omega_star_median": 0.6033230004182079,
+      "omega_star_ci025": 0.07695149163880731,
+      "omega_star_ci975": 0.9072885782758087,
+      "n_exceed": 618,
+      "probability_exceed": 0.38625,
+      "probability_lower": 0.0618,
+      "probability_upper": 0.9018,
+      "safety_ok": true
+    },
+    {
+      "strategy": "grg_v8",
+      "exposure": "berlin",
+      "n": 224,
+      "omega_obs": 0.4330357142857143,
+      "basis": "unit q90_over_q995 >= 0.85",
+      "n_draws": 10000,
+      "n_identified": 1600,
+      "n_nonpositive_b": 3951,
+      "n_nonpositive_loss": 7314,
+      "omega_star_median": 0.6033230004182079,
+      "omega_star_ci025": 0.07695149163880731,
+      "omega_star_ci975": 0.9072885782758087,
+      "n_exceed": 487,
+      "probability_exceed": 0.304375,
+      "probability_lower": 0.0487,
+      "probability_upper": 0.8887,
+      "safety_ok": true
+    },
+    {
+      "strategy": "grg_v8",
+      "exposure": "nyc/Bronx",
+      "n": 42,
+      "omega_obs": 0.47619047619047616,
+      "basis": "unit q90_over_q995 >= 0.85",
+      "n_draws": 10000,
+      "n_identified": 1600,
+      "n_nonpositive_b": 3951,
+      "n_nonpositive_loss": 7314,
+      "omega_star_median": 0.6033230004182079,
+      "omega_star_ci025": 0.07695149163880731,
+      "omega_star_ci975": 0.9072885782758087,
+      "n_exceed": 549,
+      "probability_exceed": 0.343125,
+      "probability_lower": 0.0549,
+      "probability_upper": 0.8949,
+      "safety_ok": true
+    },
+    {
+      "strategy": "grg_v8",
+      "exposure": "nyc/Brooklyn",
+      "n": 39,
+      "omega_obs": 0.38461538461538464,
+      "basis": "unit q90_over_q995 >= 0.85",
+      "n_draws": 10000,
+      "n_identified": 1600,
+      "n_nonpositive_b": 3951,
+      "n_nonpositive_loss": 7314,
+      "omega_star_median": 0.6033230004182079,
+      "omega_star_ci025": 0.07695149163880731,
+      "omega_star_ci975": 0.9072885782758087,
+      "n_exceed": 424,
+      "probability_exceed": 0.265,
+      "probability_lower": 0.0424,
+      "probability_upper": 0.8824,
+      "safety_ok": true
+    },
+    {
+      "strategy": "grg_v8",
+      "exposure": "nyc/Manhattan",
+      "n": 52,
+      "omega_obs": 0.2692307692307692,
+      "basis": "unit q90_over_q995 >= 0.85",
+      "n_draws": 10000,
+      "n_identified": 1600,
+      "n_nonpositive_b": 3951,
+      "n_nonpositive_loss": 7314,
+      "omega_star_median": 0.6033230004182079,
+      "omega_star_ci025": 0.07695149163880731,
+      "omega_star_ci975": 0.9072885782758087,
+      "n_exceed": 247,
+      "probability_exceed": 0.154375,
+      "probability_lower": 0.0247,
+      "probability_upper": 0.8647,
+      "safety_ok": true
+    },
+    {
+      "strategy": "grg_v8",
+      "exposure": "nyc/Queens",
+      "n": 29,
+      "omega_obs": 0.41379310344827586,
+      "basis": "unit q90_over_q995 >= 0.85",
+      "n_draws": 10000,
+      "n_identified": 1600,
+      "n_nonpositive_b": 3951,
+      "n_nonpositive_loss": 7314,
+      "omega_star_median": 0.6033230004182079,
+      "omega_star_ci025": 0.07695149163880731,
+      "omega_star_ci975": 0.9072885782758087,
+      "n_exceed": 466,
+      "probability_exceed": 0.29125,
+      "probability_lower": 0.0466,
+      "probability_upper": 0.8866,
+      "safety_ok": true
+    },
+    {
+      "strategy": "grg_v8",
+      "exposure": "nyc/Staten Island",
+      "n": 34,
+      "omega_obs": 0.5294117647058824,
+      "basis": "unit q90_over_q995 >= 0.85",
+      "n_draws": 10000,
+      "n_identified": 1600,
+      "n_nonpositive_b": 3951,
+      "n_nonpositive_loss": 7314,
+      "omega_star_median": 0.6033230004182079,
+      "omega_star_ci025": 0.07695149163880731,
+      "omega_star_ci975": 0.9072885782758087,
+      "n_exceed": 656,
+      "probability_exceed": 0.41,
+      "probability_lower": 0.0656,
+      "probability_upper": 0.9056,
+      "safety_ok": true
+    },
+    {
+      "strategy": "grg_v8",
+      "exposure": "paris",
+      "n": 1737,
+      "omega_obs": 0.027633851468048358,
+      "basis": "arc median occupancy >= 25%",
+      "n_draws": 10000,
+      "n_identified": 1600,
+      "n_nonpositive_b": 3951,
+      "n_nonpositive_loss": 7314,
+      "omega_star_median": 0.6033230004182079,
+      "omega_star_ci025": 0.07695149163880731,
+      "omega_star_ci975": 0.9072885782758087,
+      "n_exceed": 9,
+      "probability_exceed": 0.005625,
+      "probability_lower": 0.0009,
+      "probability_upper": 0.8409,
+      "safety_ok": true
+    },
+    {
+      "strategy": "pure_red_v8",
+      "exposure": "zurich",
+      "n": 205,
+      "omega_obs": 0.5121951219512195,
+      "basis": "unit q90_over_q995 >= 0.85",
+      "n_draws": 10000,
+      "n_identified": 0,
+      "n_nonpositive_b": 7233,
+      "n_nonpositive_loss": 10000,
+      "omega_star_median": null,
+      "omega_star_ci025": null,
+      "omega_star_ci975": null,
+      "n_exceed": 0,
+      "probability_exceed": null,
+      "probability_lower": 0.0,
+      "probability_upper": 1.0,
+      "safety_ok": true
+    },
+    {
+      "strategy": "pure_red_v8",
+      "exposure": "berlin",
+      "n": 224,
+      "omega_obs": 0.4330357142857143,
+      "basis": "unit q90_over_q995 >= 0.85",
+      "n_draws": 10000,
+      "n_identified": 0,
+      "n_nonpositive_b": 7233,
+      "n_nonpositive_loss": 10000,
+      "omega_star_median": null,
+      "omega_star_ci025": null,
+      "omega_star_ci975": null,
+      "n_exceed": 0,
+      "probability_exceed": null,
+      "probability_lower": 0.0,
+      "probability_upper": 1.0,
+      "safety_ok": true
+    },
+    {
+      "strategy": "pure_red_v8",
+      "exposure": "nyc/Bronx",
+      "n": 42,
+      "omega_obs": 0.47619047619047616,
+      "basis": "unit q90_over_q995 >= 0.85",
+      "n_draws": 10000,
+      "n_identified": 0,
+      "n_nonpositive_b": 7233,
+      "n_nonpositive_loss": 10000,
+      "omega_star_median": null,
+      "omega_star_ci025": null,
+      "omega_star_ci975": null,
+      "n_exceed": 0,
+      "probability_exceed": null,
+      "probability_lower": 0.0,
+      "probability_upper": 1.0,
+      "safety_ok": true
+    },
+    {
+      "strategy": "pure_red_v8",
+      "exposure": "nyc/Brooklyn",
+      "n": 39,
+      "omega_obs": 0.38461538461538464,
+      "basis": "unit q90_over_q995 >= 0.85",
+      "n_draws": 10000,
+      "n_identified": 0,
+      "n_nonpositive_b": 7233,
+      "n_nonpositive_loss": 10000,
+      "omega_star_median": null,
+      "omega_star_ci025": null,
+      "omega_star_ci975": null,
+      "n_exceed": 0,
+      "probability_exceed": null,
+      "probability_lower": 0.0,
+      "probability_upper": 1.0,
+      "safety_ok": true
+    },
+    {
+      "strategy": "pure_red_v8",
+      "exposure": "nyc/Manhattan",
+      "n": 52,
+      "omega_obs": 0.2692307692307692,
+      "basis": "unit q90_over_q995 >= 0.85",
+      "n_draws": 10000,
+      "n_identified": 0,
+      "n_nonpositive_b": 7233,
+      "n_nonpositive_loss": 10000,
+      "omega_star_median": null,
+      "omega_star_ci025": null,
+      "omega_star_ci975": null,
+      "n_exceed": 0,
+      "probability_exceed": null,
+      "probability_lower": 0.0,
+      "probability_upper": 1.0,
+      "safety_ok": true
+    },
+    {
+      "strategy": "pure_red_v8",
+      "exposure": "nyc/Queens",
+      "n": 29,
+      "omega_obs": 0.41379310344827586,
+      "basis": "unit q90_over_q995 >= 0.85",
+      "n_draws": 10000,
+      "n_identified": 0,
+      "n_nonpositive_b": 7233,
+      "n_nonpositive_loss": 10000,
+      "omega_star_median": null,
+      "omega_star_ci025": null,
+      "omega_star_ci975": null,
+      "n_exceed": 0,
+      "probability_exceed": null,
+      "probability_lower": 0.0,
+      "probability_upper": 1.0,
+      "safety_ok": true
+    },
+    {
+      "strategy": "pure_red_v8",
+      "exposure": "nyc/Staten Island",
+      "n": 34,
+      "omega_obs": 0.5294117647058824,
+      "basis": "unit q90_over_q995 >= 0.85",
+      "n_draws": 10000,
+      "n_identified": 0,
+      "n_nonpositive_b": 7233,
+      "n_nonpositive_loss": 10000,
+      "omega_star_median": null,
+      "omega_star_ci025": null,
+      "omega_star_ci975": null,
+      "n_exceed": 0,
+      "probability_exceed": null,
+      "probability_lower": 0.0,
+      "probability_upper": 1.0,
+      "safety_ok": true
+    },
+    {
+      "strategy": "pure_red_v8",
+      "exposure": "paris",
+      "n": 1737,
+      "omega_obs": 0.027633851468048358,
+      "basis": "arc median occupancy >= 25%",
+      "n_draws": 10000,
+      "n_identified": 0,
+      "n_nonpositive_b": 7233,
+      "n_nonpositive_loss": 10000,
+      "omega_star_median": null,
+      "omega_star_ci025": null,
+      "omega_star_ci975": null,
+      "n_exceed": 0,
+      "probability_exceed": null,
+      "probability_lower": 0.0,
+      "probability_upper": 1.0,
+      "safety_ok": true
+    }
+  ],
+  "pathway_rows": 936
+}

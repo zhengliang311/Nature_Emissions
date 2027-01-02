@@ -1,0 +1,22 @@
+{
+  "stage1b_summary": "../STAGE1B_V4_FINAL_1235_SUMMARY.json",
+  "stage1b_runs": "../STAGE1B_V4_FINAL_1235_RUNS.csv",
+  "stage1c_summary": "../stage1c_results/STAGE1C_CAUSAL_SUMMARY.json",
+  "stage1c_detectors": "../stage1c_results/berlin_mitte_c01_adv_seed1003.events.json.gz",
+  "stage2ab_summary": "../stage2ab_results/stage2a_only_v4/STAGE2AB_PHASE_SUMMARY.json",
+  "stage2a_hysteresis": "../stage2ab_results/stage2a_only_v4/STAGE2A_HYSTERESIS.csv",
+  "stage2c_summary": "../stage2c_results/STAGE2C_MUNICH_SUMMARY.json",
+  "stage2c_table": "../stage2c_results/STAGE2C_MUNICH_TABLE.csv",
+  "stage2c_predictions": "../stage2c_locked_predictions/STAGE2C_MUNICH_PREDICTIONS_LOCKED.json",
+  "stage3a_summary": "../stage3a_results/STAGE3A_CORDON_MATSIM_SUMMARY.json",
+  "stage3a_series": "../stage3a_results/STAGE3A_15MIN_TRAJECTORIES.csv",
+  "stage3b_summary": "../stage3b_berlin_clean_results/STAGE3B_FLEET_AND_COMPLIANCE_SUMMARY.json",
+  "stage4_ledger": "STAGE4_SUSTAINABILITY_LEDGER.json",
+  "stage4_pathways": "STAGE4_2025_2050_PATHWAYS.csv",
+  "fastsim": "STAGE4_FASTSIM_VERIFICATION.json",
+  "stage1b_mfd": "STAGE4_MFD_BERLIN_MITTE_C01.json",
+  "basemap": "STAGE4_BERLIN_BASEMAP.json",
+  "stage0b_exposure": "../../../../05_experiment_runs/stage11_v8_route_d/stage0b_empirical/V8_0_MULTICITY_EXPOSURE.json",
+  "stage0b_ngsim": "../../../../05_experiment_runs/stage11_v8_route_d/stage0b_empirical/ngsim/V8_0_NGSIM_250_AUDIT_VERIFIED.csv",
+  "stage0b_hamburg": "../../../../05_experiment_runs/stage11_v8_route_d/stage0b_empirical/hamburg_frost_14d_ampeak/hamburg_summary.json"
+}

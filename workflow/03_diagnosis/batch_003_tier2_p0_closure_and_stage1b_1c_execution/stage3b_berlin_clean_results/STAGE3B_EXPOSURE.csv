@@ -1,0 +1,13 @@
+corridor_id,seed,regime,official_vkt_km,bev_vkt_km
+berlin_mitte_c02,1001,stable,6780.656188,6780.656188
+berlin_mitte_c02,1002,stable,6779.092296,6779.092296
+berlin_mitte_c02,1003,stable,6777.795715,6777.795715
+berlin_mitte_c06,1001,stable,2930.364578,2930.364578
+berlin_mitte_c06,1002,stable,2927.859466,2927.859466
+berlin_mitte_c06,1003,stable,2927.764275,2927.764275
+berlin_sat_c01,1001,stable,9499.900368,9499.900368
+berlin_sat_c01,1002,stable,9513.806244,9513.806244
+berlin_sat_c01,1003,stable,9481.706949,9481.706949
+berlin_sat_c05,1001,vulnerable,8492.580153,8492.580153
+berlin_sat_c05,1002,vulnerable,8497.066349,8497.066349
+berlin_sat_c05,1003,vulnerable,8496.416714,8496.416714

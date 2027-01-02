@@ -198,6 +198,68 @@ def test_upstream_holds(inputs, tmp_path, key, field, hold):
     assert not (tmp_path / s.PATHWAYS).exists() and not (tmp_path / s.OMEGA).exists()
 
 
+def unsafe_fleet(root):
+    fleet = s.read_json(root / "fleet.json")
+    path = root / "STAGE3B_ELECTRIFICATION_TABLE.csv"
+    rows = s.ledger(path)
+    # Three profiles share a site and seed. A fourth unsafe run is compliance-only.
+    for row in rows:
+        if (row["strategy"], row["corridor_id"], row["seed"]) == (FOCAL, "s1", "0"):
+            row["safety_ok"] = False
+    put(root, path.name, rows)
+    for condition in fleet["conditions"]:
+        condition.update(n_unsafe_pairs=int(condition["strategy"] == FOCAL), safety_ok=condition["strategy"] != FOCAL)
+    fleet["conditions"].extend(dict(r, compliance=.5) for r in list(fleet["conditions"])
+                               if r["fleet_profile"] == "berlin_2022_official")
+    events = {a: dict(n_unsafe_runs=0, collisions_total=0, teleports_total=0) for a in (s.BASE, *ARMS)}
+    events[FOCAL] = dict(n_unsafe_runs=4, collisions_total=4, teleports_total=4)
+    fleet.update(safety_ok=False, safety_events_by_arm=events)
+    put(root, "fleet.json", fleet)
+    return fleet
+
+
+def test_unsafe_treatment_preserves_effects_and_distinct_fleet_counts(inputs, tmp_path):
+    fleet = unsafe_fleet(tmp_path)
+    effects = s.paired_effects(fleet, tmp_path / "STAGE3B_ELECTRIFICATION_TABLE.csv",
+                               tmp_path / "STAGE3B_EXPOSURE.csv", [])
+    unsafe = [r for r in effects if not r["safety_ok"]]
+    assert len(unsafe) == 1 and set(unsafe[0]["unsafe_profiles"]) == set(fleet["nominal_passenger_bev_shares"])
+    assert cli("compute-sustainability-ledger", **inputs, n_draws=25) == 0
+    out = s.ledger(tmp_path / s.SUSTAINABILITY)
+    assert out["verdict"] == "PASS" and out["safety_ok"] is False
+    assert out["safety_events_by_arm"] == fleet["safety_events_by_arm"]
+    assert out["electrification_unsafe_runs_by_arm"] == {a: 3 if a == FOCAL else 0 for a in (s.BASE, *ARMS)}
+    assert out["effects"][FOCAL]["stable"]["pairs"] == 4
+    assert out["effects"][FOCAL]["stable"]["ice_g_km"] == pytest.approx(-2.)
+    for table in (s.PATHWAYS, s.OMEGA):
+        rows = s.ledger(tmp_path / table)
+        assert {r["safety_ok"] for r in rows if r["strategy"] == FOCAL} == {"False"}
+        assert {r["safety_ok"] for r in rows if r["strategy"] == "grg_v8"} == {"True"}
+
+
+@pytest.mark.parametrize("arm,field,value,reason", [
+    (s.BASE, "safety_ok", False, "Unsafe no_eco"),
+    (FOCAL, "safety_ok", "unknown", "Invalid indicator"),
+    (FOCAL, "bev_share", .9, "Wrong fleet share"),
+])
+def test_stage3b_safety_and_fleet_integrity_holds(inputs, tmp_path, arm, field, value, reason):
+    unsafe_fleet(tmp_path)
+    path = tmp_path / "STAGE3B_ELECTRIFICATION_TABLE.csv"
+    rows = s.ledger(path)
+    next(r for r in rows if r["strategy"] == arm)[field] = value
+    put(tmp_path, path.name, rows)
+    assert cli("compute-sustainability-ledger", **inputs, n_draws=10) == 1
+    out = s.read_json(tmp_path / s.SUSTAINABILITY)
+    assert out["verdict"] == "INTEGRITY_HOLD" and reason in out["reason"]
+
+
+@pytest.mark.parametrize("change", [dict(status="CENSORED_HOLD"), dict(ambiguous_pairs=[{"strategy": FOCAL}])])
+def test_paired_effects_rejects_unresolved_stage3b(tmp_path, change):
+    fleet = dict(stage3b(tmp_path), **change)
+    with pytest.raises(ValueError, match="Unresolved Stage 3B"):
+        s.paired_effects(fleet, tmp_path / "STAGE3B_ELECTRIFICATION_TABLE.csv", tmp_path / "STAGE3B_EXPOSURE.csv", [])
+
+
 def test_missing_distance_is_not_a_zero_effect(inputs, tmp_path):
     design = s.ledger(tmp_path / "STAGE3B_EXPOSURE.csv")
     design[0]["ice_vkt_km"] = ""
@@ -302,7 +364,88 @@ def test_auditor_mapped_headlines_and_separate_ambient_measurement(tmp_path):
     assert not audit_result(tmp_path, prose)
 
 
-def figure_inputs(root, args):
+def metropolitan_inputs(converged):
+    horizons, series, failures = [], [], []
+    for seed in (1, 2, 3):
+        case = dict(seed=seed, strategy=FOCAL, behavior="A", pt_g_pkm=0, coupling_mode="two_way_closed_loop")
+        effect = seed if converged else 10_000*seed
+        row = dict(**case, horizon="full_day", paired_loop_converged=converged, delta_i_kg=-2*effect,
+                   delta_f_kg=3*effect, delta_r_kg=2*effect, delta_a_kg=effect, AMF=-.5,
+                   network_kg=5*effect, rerouting_kg=-effect, departure_mode_kg=-effect)
+        if not converged:
+            failures.append(dict(strategy=FOCAL, behavior="A", seed=seed))
+            row.update(sham_limit_kg=294_000, exceeds_sham_noise=False)
+        horizons.append(row)
+        for t in range(144):
+            series.append(dict(**case, bin_15m=t, delta_kg=effect if t == 32 else 0, sham_limit_kg=.1))
+    macro = dict(status="COMPLETE" if converged else "NONCONVERGED", nonconverged=failures,
+                 seeds=[1, 2, 3], horizons=horizons, fixed_window_bins=[28, 29, 30, 31])
+    return dict(stage3a_summary=macro, stage3a_series=series)
+
+
+@pytest.mark.parametrize("status,converged", [("COMPLETE", False), ("NONCONVERGED", False), ("UNKNOWN", True)])
+def test_metropolitan_rejects_inconsistent_status(status, converged):
+    data = metropolitan_inputs(converged)
+    data["stage3a_summary"].update(status=status, nonconverged=[])
+    with pytest.raises(ValueError):
+        s.metropolitan(data, FOCAL)
+
+
+def test_metropolitan_rejects_complete_with_failures():
+    data = metropolitan_inputs(True)
+    data["stage3a_summary"]["nonconverged"].append(dict(strategy="pure_red_v8", behavior="R", seed=1))
+    with pytest.raises(ValueError, match="status"):
+        s.metropolitan(data, FOCAL)
+
+
+def test_metropolitan_rejects_converged_pair_after_focal_r_failure():
+    data = metropolitan_inputs(True)
+    failure = dict(strategy=FOCAL, behavior="R", seed="2")
+    data["stage3a_summary"].update(status="NONCONVERGED", nonconverged=[failure])
+    with pytest.raises(ValueError, match="full-day.*seed 2"):
+        s.metropolitan(data, FOCAL)
+
+
+@pytest.mark.parametrize("converged", [True, False])
+def test_metropolitan_rejects_contradictory_trajectory_flag(converged):
+    data = metropolitan_inputs(converged)
+    data["stage3a_series"][-1]["paired_loop_converged"] = str(not converged)
+    with pytest.raises(ValueError, match="trajectory.*seed 3"):
+        s.metropolitan(data, FOCAL)
+
+
+def test_metropolitan_accepts_nonfocal_failure():
+    data = metropolitan_inputs(True)
+    failure = dict(strategy="pure_red_v8", behavior="R", seed=1)
+    data["stage3a_summary"].update(status="NONCONVERGED", nonconverged=[failure])
+    data["stage3a_series"][0]["paired_loop_converged"] = "1"
+    data["stage3a_series"][1]["paired_loop_converged"] = ""
+    rows, series = s.metropolitan(data, FOCAL)
+    assert len(rows) == 3 and all(r["paired_loop_converged"] is True for r in rows)
+    assert len(series) == 3 * 144 and all(s.flag(r["paired_loop_converged"]) for r in series)
+
+
+def test_nonconverged_metropolitan_reconciliation():
+    data = metropolitan_inputs(False)
+    rows, series = s.metropolitan(data, FOCAL)
+    assert len(rows) == 3 and all(r["paired_loop_converged"] is False for r in rows)
+    assert len(series) == 3 * 144
+    row = data["stage3a_summary"]["horizons"][0]
+    for field, error in (("network_kg", 1e-5), ("AMF", 2e-10)):
+        original = row[field]
+        row[field] += error
+        with pytest.raises(ValueError):
+            s.metropolitan(data, FOCAL)
+        row[field] = original
+    data["stage3a_series"][0]["delta_kg"] += 5e-6
+    with pytest.raises(ValueError):
+        s.metropolitan(data, FOCAL)
+    data["stage3a_series"].pop(0)
+    with pytest.raises(ValueError):
+        s.metropolitan(data, FOCAL)
+
+
+def figure_inputs(root, args, converged=True):
     sites = {}
     for j, site in enumerate(SITES):
         cells = {}
@@ -320,16 +463,8 @@ def figure_inputs(root, args):
                            p=k/5, epsilon=k/25, corridor_id="c1", demand=[.7, .85, 1., 1.15],
                            delta_co2_kg=[-4, -k, k, k*3], collapse_probability=[0, 0, k/5, 1],
                            d_crit_anal=1.2-.08*k, d_crit_emp=1.1-.04*k, d_zero_CO2=1.14-.03*k, supported=True))
-    horizons, series = [], []
-    for seed in (1, 2, 3):
-        case = dict(seed=seed, strategy=FOCAL, behavior="A", pt_g_pkm=0, coupling_mode="two_way_closed_loop")
-        horizons.append(dict(**case, horizon="full_day", paired_loop_converged=True, delta_i_kg=-2*seed,
-                             delta_f_kg=3*seed, delta_r_kg=2*seed, delta_a_kg=seed, AMF=-.5,
-                             network_kg=5*seed, rerouting_kg=-seed, departure_mode_kg=-seed))
-        for t in range(144):
-            series.append(dict(**case, bin_15m=t, delta_kg=seed if t == 32 else 0, sham_limit_kg=.1))
-    macro = dict(status="COMPLETE", seeds=[1, 2, 3], horizons=horizons, fixed_window_bins=[28, 29, 30, 31])
-    args["stage3a_summary"] = put(root, "macro.json", macro)
+    data = metropolitan_inputs(converged)
+    args["stage3a_summary"] = put(root, "macro.json", data["stage3a_summary"])
     assert cli("compute-sustainability-ledger", **args, n_draws=100) == 0
     # A portable synthetic comparison fixture keeps plotting independent of FASTSim installation.
     check = dict(comparisons=[dict(cycle=cycle, **{m: dict(fastsim_delta=k*sign, sumo_delta=(k+.2)*sign)
@@ -342,7 +477,7 @@ def figure_inputs(root, args):
     files = dict(stage1b_runs="runs.csv", stage4_ledger=s.SUSTAINABILITY, stage4_pathways=s.PATHWAYS,
                  stage1c_summary=put(root, "causal.json", dict(focal_arm=FOCAL, per_site=sites)).name,
                  stage2ab_summary=put(root, "phase.json", dict(boundary_gate=dict(slices=slices))).name,
-                 stage3a_series=put(root, "series.csv", series).name,
+                 stage3a_series=put(root, "series.csv", data["stage3a_series"]).name,
                  fastsim=put(root, "cycles.json", check).name)
     ramps = [dict(cycle=t, initial=init, valid=True, queue=30 + j*max(0, 60-t) + seed,
                   strategy=FOCAL, seed=seed) for j, init in enumerate(("free", "pre_congested"))
@@ -384,38 +519,64 @@ def empirical_panels(root, manifest):
     put(root, manifest.name, files)
 
 
-@pytest.mark.filterwarnings("error::UserWarning")
-def test_figures_and_source_data(inputs, tmp_path, monkeypatch):
+def assert_rendered_text_fits(fig, monkeypatch):
     from matplotlib.backends.backend_agg import RendererAgg
-    manifest = figure_inputs(tmp_path, inputs)
+
+    rendered = set()
+    draw_text = RendererAgg.draw_text
+
+    def capture(renderer, gc, x, y, text, prop, angle, ismath=False, mtext=None):
+        if mtext is not None:
+            rendered.add(mtext)
+        return draw_text(renderer, gc, x, y, text, prop, angle, ismath, mtext)
+
+    with monkeypatch.context() as context:
+        context.setattr(RendererAgg, "draw_text", capture)
+        fig.fig.canvas.draw()
+    renderer = fig.fig.canvas.get_renderer()
+    boxes = []
+    assert rendered
+    for t in rendered:
+        box = t.get_window_extent(renderer)
+        if not box.width or not box.height:
+            continue
+        assert box.x0 >= 0 and box.y0 >= 0 and box.x1 <= fig.fig.bbox.x1 and box.y1 <= fig.fig.bbox.y1
+        for previous, other in boxes:
+            assert not box.overlaps(other), (fig.i, previous, t.get_text())
+        boxes.append((t.get_text(), box))
+    return renderer
+
+
+@pytest.mark.filterwarnings("error::UserWarning")
+@pytest.mark.parametrize("converged", [True, False], ids=["complete", "nonconverged"])
+def test_figures_and_source_data(inputs, tmp_path, monkeypatch, capsys, converged):
+    from matplotlib.colors import to_rgb
+    unsafe_fleet(tmp_path)
+    manifest = figure_inputs(tmp_path, inputs, converged)
     empirical_panels(tmp_path, manifest)
     dest = tmp_path / "art"
     save = s.Figure.save
     verified = []
+    titles = {1: "Matched metropolitan effects", 5: "Additive contributions"}
 
     def inspect(fig, root):
-        rendered = set()
-        draw_text = RendererAgg.draw_text
-
-        def capture(renderer, gc, x, y, text, prop, angle, ismath=False, mtext=None):
-            if mtext is not None:
-                rendered.add(mtext)
-            return draw_text(renderer, gc, x, y, text, prop, angle, ismath, mtext)
-
-        with monkeypatch.context() as context:
-            context.setattr(RendererAgg, "draw_text", capture)
-            fig.fig.canvas.draw()
-        renderer = fig.fig.canvas.get_renderer()
-        boxes = []
-        assert rendered
-        for t in rendered:
-            box = t.get_window_extent(renderer)
-            if not box.width or not box.height:
-                continue
-            assert box.x0 >= 0 and box.y0 >= 0 and box.x1 <= fig.fig.bbox.x1 and box.y1 <= fig.fig.bbox.y1
-            for previous, other in boxes:
-                assert not box.overlaps(other), (fig.i, previous, t.get_text())
-            boxes.append((t.get_text(), box))
+        renderer = assert_rendered_text_fits(fig, monkeypatch)
+        if fig.i in titles:
+            title = titles[fig.i] + ("" if converged else " (nonconverged)")
+            ax = next(a for a in fig.fig.axes if " ".join(a.get_title(loc="left").split()).endswith(title))
+            if not converged:
+                band, = [p for p in ax.patches if p.get_alpha() == .08]
+                span = band.get_window_extent(renderer).transformed(ax.transData.inverted())
+                assert span.intervaly == pytest.approx([-294_000, 294_000])
+                if fig.i == 1:
+                    lines = [line for line in ax.lines if line.get_marker() == "o"]
+                    assert len(lines) == 3
+                    assert all(line.get_linestyle() == "--" and to_rgb(line.get_markerfacecolor()) == (1, 1, 1)
+                               and to_rgb(line.get_markeredgecolor()) == to_rgb(s.BLUE) for line in lines)
+                else:
+                    assert sum(len(c.get_offsets()) for c in ax.collections) == 12
+                    assert all(np.allclose(c.get_facecolors()[:, :3], 1)
+                               and np.allclose(c.get_edgecolors()[:, :3], to_rgb(s.INK)) for c in ax.collections)
         if fig.i == 4:
             ax = fig.fig.axes[0]
             actual = [float(v) for artist in ax.collections for v in artist.get_offsets()[:, 0]]
@@ -428,6 +589,13 @@ def test_figures_and_source_data(inputs, tmp_path, monkeypatch):
         if fig.i == 5:
             assert len(fig.fig.axes[5].get_yticklabels()) == 6
             assert all(len(fig.fig.axes[i].collections) == 9 for i in (2, 3))
+            for ax in fig.fig.axes[2:5]:
+                legend = ax.get_legend()
+                assert [t.get_text() for t in legend.texts] == ["Low EV", "Central EV", "Rapid EV"]
+                assert [line.get_color() for line in legend.get_lines()] == list(s.COLORS[:3])
+            for ax in fig.fig.axes[2:4]:
+                curves = [(line.get_linestyle(), line.get_color()) for line in ax.lines[1:]]
+                assert curves == list(itertools.product(("--", "-", ":"), s.COLORS[:3]))
             assert fig.fig.axes[-1].lines[0].get_ydata() == pytest.approx([1, 20, 6, 6, 6, 6, 6])
         if fig.i == 6:
             points = {c.get_label(): c.get_offsets() for c in fig.fig.axes[0].collections}
@@ -438,6 +606,7 @@ def test_figures_and_source_data(inputs, tmp_path, monkeypatch):
 
     monkeypatch.setattr(s.Figure, "save", inspect)
     assert cli("build-source-data-and-figures", inputs_json=manifest, out_dir=dest) == 0
+    assert "FIGURES_BUILT" in capsys.readouterr().out
     assert verified == list(range(1, 7))
     assert len(list(dest.iterdir())) == 18
     for i, name in enumerate(s.FIGURES, 1):
@@ -451,6 +620,11 @@ def test_figures_and_source_data(inputs, tmp_path, monkeypatch):
                 fields, *rows = sheet.iter_rows(min_row=2, values_only=True)
                 return [dict(zip(fields, r)) for r in rows]
 
+            if i in titles:
+                macro = panel(titles[i])
+                assert len(macro) == 3 and all(r["paired_loop_converged"] is converged for r in macro)
+                if not converged:
+                    assert all(r["sham_limit_kg"] == 294_000 for r in macro)
             if i == 1:
                 for title in ("Street-level", "Transport service", "MFD trajectories"):
                     assert {r["strategy"] for r in panel(title)} == {FOCAL}
@@ -465,13 +639,17 @@ def test_figures_and_source_data(inputs, tmp_path, monkeypatch):
                 assert [r["gap_s"] - r["max_gap_s"] for r in detectors] == [1, -1]
                 assert {r["termination"] for r in detectors} == {"GAP_OUT_CONFIRMED", "MAX_OUT"}
             if i == 5:
+                assert {r["safety_ok"] for r in panel("Annual operational") if r["strategy"] == FOCAL} == {False}
                 time_course = panel("Metropolitan time course")
                 assert len(time_course) == 3 * 144
+                assert all(r["paired_loop_converged"] is converged for r in time_course)
                 assert [r["hour"] for r in time_course if r["intervention"]] == [7, 7.25, 7.5, 7.75] * 3
                 assert [r["hazard"] for r in panel("Hamburg")] == pytest.approx([.01, .2] + [.06]*5)
             if i == 6:
                 assert [r["metric"] for r in panel("drive-cycle") if not r["sign_concordant"]] == ["ice_co2_g"]
             if i == 4:
+                focal = next(r for r in panel("Human tracking") if r["strategy"] == FOCAL)
+                assert focal["safety_ok"] is False and focal["n_unsafe_pairs"] == 1
                 fields, *rows = book.worksheets[0].iter_rows(min_row=2, values_only=True)
                 assert len(rows) == 19*13*5
                 assert set(r[fields.index("strategy")] for r in rows) == set(V8_STRATEGIES)
@@ -523,6 +701,50 @@ def test_figure2_averages_paired_seeds_then_sites():
     fields, *rows = fig.book.worksheets[1].iter_rows(min_row=2, values_only=True)
     assert {r[fields.index("equal_site_mean_catchment_complete_co2_kg")]
             for r in rows if r[fields.index("cell")] == 5} == {-2.}
+
+
+@pytest.mark.filterwarnings("error::UserWarning")
+def test_figure3_no_observed_onset(tmp_path, monkeypatch):
+    import matplotlib as mpl
+    from matplotlib.colors import to_rgb
+
+    demand = [.75, 1., 1.25]
+    common = dict(demand=demand, collapse_probability=[0, 0, 0], d_crit_anal=None, d_crit_emp=None,
+                  supported=False, unsupported_reason="no_observed_onset")
+    slices = [dict(common, axis="epsilon", strategy=s.BASE, mode="static", corridor_id="chain3_static",
+                   epsilon=e, p=0., d_zero_CO2=None, delta_co2_kg=[0, 0, 0]) for e in (.05, .1)]
+    # The chain without a reversal still contributes to the high-penetration mean.
+    for mode, length, low, high in (("actuated", 3, 1., .875), ("actuated", 6, 1.125, 1.),
+                                    ("static", 3, .875, 1.125), ("static", 6, 1., None)):
+        for p, zero in ((.25, low), (.75, high)):
+            carbon = [8*(d-zero) for d in demand] if zero is not None else [-5, -3, -1]
+            slices.append(dict(common, axis="penetration", strategy=FOCAL, mode=mode, p=p, epsilon=0.,
+                               corridor_id=f"chain{length}_{mode}", d_zero_CO2=zero, delta_co2_kg=carbon))
+    data = dict(stage2ab_summary=dict(boundary_gate=dict(slices=slices)), stage2c_table=stage2c()[1])
+    with mpl.rc_context(s.STYLE):
+        fig = s.boundary(data, FOCAL)
+        assert_rendered_text_fits(fig, monkeypatch)
+        fig.fig.set_dpi(300)
+        assert_rendered_text_fits(fig, monkeypatch)
+        b, c, d = (ax for ax in fig.fig.axes if ax.get_title(loc="left").startswith(("b ", "c ", "d ")))
+        assert b.collections[0].colorbar.ax.get_ylim() == (0., 1.)
+        assert c.get_title(loc="left").endswith("Carbon reversal by signal mode")
+        assert d.get_title(loc="left").endswith("High-penetration carbon response")
+        expected = []
+        for mode, color, means in (("actuated", s.RED, [-1.5, .5, 2.5]), ("static", s.BLUE, [-4, -2, 0])):
+            points = sorted(tuple(xy) for artist in c.collections
+                            if np.allclose(artist.get_facecolors()[0, :3], to_rgb(color))
+                            for xy in artist.get_offsets())
+            assert points == sorted((100*r["p"], r["d_zero_CO2"]) for r in slices
+                                    if r["mode"] == mode and r["d_zero_CO2"] is not None)
+            line, = [line for line in d.lines if line.get_color() == color]
+            assert line.get_xdata() == pytest.approx(demand)
+            assert line.get_ydata() == pytest.approx(means)
+            expected.extend((mode, .75, x, y) for x, y in zip(demand, means))
+        fields, *rows = fig.book["Fig 3d"].iter_rows(min_row=2, values_only=True)
+        columns = [fields.index(k) for k in ("mode", "p", "demand", "mean_delta_co2_kg")]
+        assert sorted(tuple(row[j] for j in columns) for row in rows) == sorted(expected)
+        fig.save(tmp_path)  # Includes the plotted-range checks.
 
 
 @pytest.mark.parametrize("source", ["summary", "slice", "csv"])

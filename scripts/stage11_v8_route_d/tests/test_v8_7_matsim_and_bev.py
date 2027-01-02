@@ -710,7 +710,7 @@ def test_stage3b_panel_signed_energy_and_holds(tmp_path):
     treated = [r for r in tracking if r["strategy"] == "grg_v8"]
     assert all(float(r["delta_co2_kg"]) == -4 and r["dominates_no_eco"] == "True" for r in treated)
     assert all(float(treated[0][k]) > 0 for k in ("pm10_g", "nox_g", "completed_demand_ratio", "total_travel_time_s"))
-    for bad in ("accounting", "conservation", "teleport", "collision", "latency", "mask",
+    for bad in ("accounting", "conservation", "negative_teleport", "warmup_collision", "latency", "mask",
                 "arrivals", "negative_tt", "null_collision", "v2", "tripinfo",
                 "worker", "routes", "missing_fingerprint", "missing_worker", "empty_files"):
         run = fleet_result(cfg)
@@ -718,9 +718,9 @@ def test_stage3b_panel_signed_energy_and_holds(tmp_path):
             run["fixed_window"]["reconciliation"]["within_0_2_percent_v2"] = False
         if bad == "conservation":
             run["complete_clearance"]["service_ledger"]["cohort_arrived"] -= 1
-        if bad == "teleport":
-            run["service_ledger"]["teleports_total"] = 1
-        if bad == "collision":
+        if bad == "negative_teleport":
+            run["service_ledger"]["teleports_total"] = -1
+        if bad == "warmup_collision":
             run["service_ledger"]["warmup_collisions_total"] = 1
         if bad == "latency":
             run["job_fingerprint"] = s.batch.compute_job_fingerprint(dict(cfg, cmd_latency_s=3.))
@@ -754,6 +754,57 @@ def test_stage3b_panel_signed_energy_and_holds(tmp_path):
         assert s._read(tmp_path / "STAGE3B_FLEET_AND_COMPLIANCE_SUMMARY.json")["status"] == "INTEGRITY_HOLD"
         assert not csv_rows(tmp_path / "STAGE3B_ELECTRIFICATION_TABLE.csv")
         assert not csv_rows(tmp_path / "STAGE3B_COMPLIANCE_TABLE.csv")
+
+
+def test_stage3b_unsafe_treatments_keep_tables_but_fail_dominance(tmp_path):
+    jobs = fleet_manifest(tmp_path, strategies=("grg_v8", "pure_red_v8", "glidepath_ead_v8"))
+    for job in jobs:
+        cfg = job["cfg"]
+        arm = cfg["strategy"]
+        run = fleet_result(cfg, co2=98. if arm in ("pure_red_v8", "glidepath_ead_v8") else None)
+        if arm == "grg_v8" and len(job["axes"]) == 2:
+            # The same event appears in both windows, in the system ledger and on both axes.
+            for part in (run, run["fixed_window"], run["complete_clearance"]):
+                part["service_ledger"].update(collisions_total=1, teleports_total=1)
+        if arm == "glidepath_ead_v8" and cfg["fleet_profile"] == "bev_only":
+            run["complete_clearance"]["service_ledger"]["teleports_total"] = 2
+        if arm == "pure_red_v8" and (cfg["compliance"], cfg["cmd_latency_s"], cfg["speed_noise_mps"]) == (.5, .5, 0):
+            run["fixed_window"]["service_ledger"]["collisions_total"] = 1
+        s._write(cfg["out_json"], run)
+    assert cli("evaluate-stage3b", "--manifest", tmp_path / "manifest.jsonl", "--out-root", tmp_path) == 0
+    summary = s._read(tmp_path / "STAGE3B_FLEET_AND_COMPLIANCE_SUMMARY.json")
+    assert summary["status"] == "PASS" and summary["safety_ok"] is False
+    assert summary["safety_events_by_arm"] == {
+        "no_eco": dict(n_unsafe_runs=0, collisions_total=0, teleports_total=0),
+        "grg_v8": dict(n_unsafe_runs=1, collisions_total=1, teleports_total=1),
+        "glidepath_ead_v8": dict(n_unsafe_runs=1, collisions_total=0, teleports_total=2),
+        "pure_red_v8": dict(n_unsafe_runs=1, collisions_total=1, teleports_total=0)}
+    assert sum(r["n_unsafe_pairs"] for r in summary["conditions"]) == 3
+    for r in summary["conditions"]:
+        assert r["safety_ok"] == (r["n_unsafe_pairs"] == 0)
+        if r["strategy"] == "grg_v8":
+            assert r["n_dominates_no_eco"] == r["n_dominates_selected_baselines"] == int(r["safety_ok"])
+    for axis, size in (("ELECTRIFICATION", 20), ("COMPLIANCE", 48)):
+        rows = csv_rows(tmp_path / f"STAGE3B_{axis}_TABLE.csv")
+        unsafe = [r for r in rows if r["safety_ok"] == "False"]
+        assert len(rows) == size and len(unsafe) == 2
+        assert all(float(r["delta_co2_kg"]) < 0 for r in unsafe)
+        assert all(r["dominates_no_eco"] == r["dominates_selected_baselines"] == "False" for r in unsafe)
+
+
+@pytest.mark.parametrize("window,key", [("fixed_window", "collisions_total"), ("complete_clearance", "teleports_total")])
+def test_stage3b_unsafe_no_eco_holds(tmp_path, window, key):
+    for job in fleet_manifest(tmp_path):
+        cfg = job["cfg"]
+        run = fleet_result(cfg)
+        if cfg["strategy"] == "no_eco" and cfg["fleet_profile"] == "bev_only":
+            run[window]["service_ledger"][key] = 1
+        s._write(cfg["out_json"], run)
+    assert cli("evaluate-stage3b", "--manifest", tmp_path / "manifest.jsonl", "--out-root", tmp_path) == 1
+    summary = s._read(tmp_path / "STAGE3B_FLEET_AND_COMPLIANCE_SUMMARY.json")
+    assert summary["status"] == "INTEGRITY_HOLD" and "Unsafe no_eco" in summary["reason"]
+    assert not csv_rows(tmp_path / "STAGE3B_ELECTRIFICATION_TABLE.csv")
+    assert not csv_rows(tmp_path / "STAGE3B_COMPLIANCE_TABLE.csv")
 
 
 @pytest.mark.parametrize("path", [

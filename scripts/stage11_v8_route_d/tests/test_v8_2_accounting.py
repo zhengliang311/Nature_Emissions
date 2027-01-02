@@ -862,7 +862,7 @@ def test_live_parking_bus_entry_reinsertion_and_arrival(scenario, tmp_path, bloc
         assert ticks[s] == pytest.approx(parked[s][1])
     assert parked[resume][0] == "in_0" and parked[resume][1][0] > 0
     assert ticks.get(resume, [0.] * 5) == [0.] * 5
-    # tripinfo includes entry and a full last tick. edgeData stops at arrivalPos.
+    # tripinfo includes entry and a full last tick. edgeData stops at the lane end.
     trips = tmp_path / "trips.xml"
     trip = ET.parse(trips).find("tripinfo[@id='b']")
     assert float(trip.get("arrivalSpeed")) == 10.
@@ -1684,6 +1684,70 @@ def test_completed_trip_emission_error_is_not_cancelled_by_arrival_residual(mask
     assert check["relative_error"]["co2_kg"] > .002 and not check["within_0_2_percent"]
 
 
+@pytest.mark.parametrize("dt", [1., .5])
+@pytest.mark.parametrize("target,depart,arrival_pos,sampled", [
+    ("-1", 7., 99., 9.3),   # From 97 m, the last tick contributes 0.3 s.
+    ("-1", 9.5, 99., 9.),   # The front reaches 99.5 m and stays on the lane all tick.
+    ("50", 2., 50., 5.),    # The front reaches 52 m.
+    ("max", 7., 100., 9.3),
+])
+def test_live_arrival_position(scenario, tmp_path, dt, target, depart, arrival_pos, sampled):
+    libsumo = pytest.importorskip("libsumo")
+    # Only up_1 feeds the controlled approach. up_0 is in the outside zone.
+    (tmp_path / "e.xml").write_text(
+        '<edges><edge id="up" from="W" to="S" numLanes="2" length="100"/>'
+        '<edge id="bypass" from="S" to="E"/><edge id="in" from="S" to="J" length="100"/>'
+        '<edge id="out" from="J" to="N"/></edges>')
+    (tmp_path / "c.xml").write_text(
+        '<connections><connection from="up" to="bypass" fromLane="0" toLane="0"/>'
+        '<connection from="up" to="in" fromLane="1" toLane="0"/></connections>')
+    subprocess.run(["netconvert", "-n", "n.xml", "-e", "e.xml", "-x", "c.xml", "-o", "test.net.xml"],
+                   cwd=tmp_path, check=True, capture_output=True)
+    net = v8.build_frozen_catchment(scenario["net_xml"], {"in"})
+    assert "up" in net["split_edges"] and "up_0" in net["outside_lanes"]
+    vehicles = "".join(
+        f'<vehicle id="{edge}" type="car" depart="0" departLane="0" departSpeed="10" '
+        f'departPos="{depart}" arrivalPos="{target}"><route edges="{edge}"/></vehicle>'
+        for edge in ("in", "up"))
+    (tmp_path / "routes.xml").write_text(
+        '<routes><vType id="car" sigma="0" speedFactor="1" maxSpeed="10" '
+        f'emissionClass="HBEFA4/PC_petrol_Euro-6ab"/>{vehicles}</routes>')
+    cfg = dict(scenario, begin_s=0., scoring_start_s=0., scoring_end_s=12., clearance_end_s=12., step_length=dt)
+    sim, tc = v8._start(cfg, tmp_path, net["split_edges"])
+    try:
+        assert sim is libsumo
+        ledger = v8.LiveLedger(cfg, net, tc)
+        initial = v8._stats(sim.simulation)
+        for i in range(int(12 / dt)):
+            sim.simulationStep()
+            ledger.step(sim, dt * i, set())
+        final = v8._stats(sim.simulation)
+    finally:
+        sim.close()
+    trips = tmp_path / "trips.xml"
+    assert set(ledger.arrivals) == {"in", "up"}
+    for trip in ET.parse(trips).iter("tripinfo"):
+        assert float(trip.get("arrivalPos")) == arrival_pos
+        assert float(trip.get("arrivalSpeed")) == 10.
+    ledger.finish_trips(trips, None)
+    check = ledger.tripinfo_conservation
+    assert check["n_vehicles_checked"] == 2 and check["n_vehicles_failed"] == 0
+    assert max(check["max_rel_error"], check["max_vehicle_rel_error"]) < 1e-6
+    for name in v8.WINDOWS:
+        path = tmp_path / (name + ".xml")
+        live = ledger.live[name]
+        edges = ET.parse(path)
+        lanes = ET.parse(path.with_suffix(".lanes.xml"))
+        for row, values in ((edges.find(".//edge[@id='in']"), live.by_edge["in"]),
+                            (edges.find(".//edge[@id='up']"), live.by_edge["up"]),
+                            (lanes.find(".//lane[@id='up_0']"), live.by_split_lane["up_0"])):
+            assert float(row.get("sampledSeconds")) == pytest.approx(sampled, abs=1e-10)
+            assert values[:5] == pytest.approx([float(row.get(k)) for k in v8.XML_FIELDS], rel=1e-6)
+        rec = ledger.window(name, initial, final, 12., path, 2)["reconciliation"]
+        assert max(rec["zone_self_rel_error_v2"]["outside"].values()) < 1e-6
+        assert rec["within_0_2_percent_v1"] and rec["within_0_2_percent_v2"]
+
+
 @pytest.mark.parametrize("legacy_speed", [False, True])
 @pytest.mark.parametrize("prev,arrival,corrupt", [
     (8.09, 7.97878691, False), (8.0900003, 7.9787874, False), (8.09, 7.97878691, True),
@@ -1780,8 +1844,10 @@ def test_unfinished_unobserved_movement_fails_even_with_matching_tripinfo(mask, 
     assert not report["within_0_2_percent"]
 
 
-@pytest.mark.parametrize("blocked,terminal", [(False, False), (True, False), (False, True)])
-def test_live_collision_motion_absence_and_reinsertion(scenario, tmp_path, blocked, terminal):
+@pytest.mark.parametrize("blocked,terminal,start", [
+    (False, False, 0.), (True, False, 0.), (False, True, 0.), (True, False, 2.),
+])
+def test_live_collision_motion_absence_and_reinsertion(scenario, tmp_path, blocked, terminal, start):
     tree = ET.parse(scenario["net_xml"])
     tree.find(".//edge[@id='out']/lane").set("length", "12")
     tree.write(scenario["net_xml"])
@@ -1795,14 +1861,16 @@ def test_live_collision_motion_absence_and_reinsertion(scenario, tmp_path, block
     probe = tmp_path / "ticks.add.xml"
     probe.write_text('<additional><edgeData id="probe" type="emissions" withInternal="true" period=".5" '
                      'excludeEmpty="true" file="ticks.xml"/></additional>')
-    cfg = dict(scenario, begin_s=0., scoring_start_s=0., scoring_end_s=6., clearance_end_s=10.,
+    cfg = dict(scenario, begin_s=0., scoring_start_s=start, scoring_end_s=6., clearance_end_s=10.,
                step_length=.5, extra_additional_files=[probe])
     net = v8.build_frozen_catchment(cfg["net_xml"], {"in"})
+    assert "out" not in net["split_edges"]
     sim, tc = v8._start(cfg, tmp_path, net["split_edges"])
     try:
-        initial = v8._stats(sim.simulation)
         ledger = v8.LiveLedger(cfg, net, tc)
         for k in range(20):
+            if k * .5 == start:
+                initial = v8._stats(sim.simulation)
             if k == 1:
                 sim.vehicle.setSpeed("lead", 0.)
                 sim.vehicle.setSpeedMode("v", 0)
@@ -1833,10 +1901,212 @@ def test_live_collision_motion_absence_and_reinsertion(scenario, tmp_path, block
     for name, snap, end in zip(v8.WINDOWS, (fixed, final), (6., 10.)):
         window = ledger.window(name, initial, snap, end, tmp_path / (name + ".xml"), cfg["_cohort_due_count"])
         service = window["service_ledger"]
-        assert service["collisions_total"] == service["teleports_total"] == 1
+        assert initial["collisions_total"] == initial["teleports_total"] == int(start > 0.)
+        assert service["collisions_total"] == service["teleports_total"] == int(start == 0.)
         assert service["cohort_conservation_ok"]
         assert window["mfd_anomalies_count"] == 0
-        assert window["reconciliation"]["within_0_2_percent_v2"]
+        rec = window["reconciliation"]
+        assert "teleport_lane_delta" not in rec
+        if start and name == "complete_clearance":
+            # Only the probe was active when the vehicle entered out virtually.
+            assert not rec["within_0_2_percent_v1"]
+            restored = sum(mass for t, mass in ticks.items() if t > 6.) * 1e-6
+            assert rec["zero_time_lane_entries"]["co2_kg"] == pytest.approx(restored)
+        assert rec["within_0_2_percent_v2"]
+
+
+def test_live_teleport_reminder_on_downstream_emergency_stop(scenario, tmp_path):
+    # Only out_1 reaches the short red approach, but out_0 owns the reminder.
+    (tmp_path / "e.xml").write_text(
+        '<edges><edge id="in" from="W" to="S"/><edge id="out" from="S" to="E" numLanes="2" length="7"/>'
+        '<edge id="short" from="E" to="J" length="0.73"/><edge id="far" from="J" to="N"/></edges>')
+    (tmp_path / "c.xml").write_text(
+        '<connections><connection from="in" to="out" fromLane="0" toLane="1"/>'
+        '<connection from="out" to="short" fromLane="1" toLane="0"/>'
+        '<connection from="short" to="far" fromLane="0" toLane="0"/></connections>')
+    subprocess.run(["netconvert", "-n", "n.xml", "-e", "e.xml", "-x", "c.xml", "--no-internal-links",
+                    "-o", "test.net.xml"], cwd=tmp_path, check=True, capture_output=True)
+    (tmp_path / "routes.xml").write_text(
+        '<routes><route id="r" edges="in out short far"/><vehicle id="lead" depart="0" departPos="50" route="r"/>'
+        '<vehicle id="v" depart="0" departPos="40.005" route="r"/></routes>')
+    cfg = dict(scenario, begin_s=0., scoring_start_s=0., scoring_end_s=1.5, clearance_end_s=2., step_length=.5)
+    net = v8.build_frozen_catchment(cfg["net_xml"], {"short"})
+    sim, tc = v8._start(cfg, tmp_path, net["split_edges"])
+    try:
+        ledger = v8.LiveLedger(cfg, net, tc)
+        initial = v8._stats(sim.simulation)
+        sim.trafficlight.setRedYellowGreenState("J", "r")
+        for k in range(4):
+            if k == 1:
+                sim.vehicle.setSpeed("lead", 0.)
+                sim.vehicle.setSpeedMode("v", 0)
+                sim.vehicle.setSpeed("v", 5.)
+            if k == 2:
+                sim.vehicle.setSpeedMode("v", 16)
+                sim.vehicle.setSpeed("v", 12.)
+            if k == 3:
+                sim.vehicle.setSpeedMode("v", 31)
+                sim.vehicle.setSpeed("v", -1.)
+            sim.simulationStep()
+            car = ledger.step(sim, k * .5, set())["v"]
+            if k == 1:
+                assert (car.lane, car.teleport_reminder) == ("out_1", "out_0")
+            if k == 2:
+                assert (car.lane, car.pos, car.speed) == ("short_0", .73, 0.)
+                fixed = v8._stats(sim.simulation)
+        final = v8._stats(sim.simulation)
+    finally:
+        sim.close()
+    ledger.finish_trips(tmp_path / "trips.xml", None)
+    assert ledger.tripinfo_conservation["within_0_2_percent"]
+    for name, snap, end in zip(v8.WINDOWS, (fixed, final), (1.5, 2.)):
+        path = tmp_path / (name + ".xml")
+        window = ledger.window(name, initial, snap, end, path, cfg["_cohort_due_count"])
+        service = window["service_ledger"]
+        assert service["collisions_total"] == service["teleports_total"] == 1
+        raw = {}
+        v8.read_edge_emissions(path, net, split_lane_totals=raw)
+        live = ledger.live[name].by_split_lane
+        assert live["out_0"][0] == 0.
+        assert raw["out_0"][0] > live["out_1"][0] > 0.
+        rec = window["reconciliation"]
+        assert rec["emergency_stop_meandata_audit"]["entry_ticks"] == 1
+        delta = rec["teleport_lane_delta"]
+        assert [delta["out_1"][key] for key in v8.XML_FIELDS] == pytest.approx(raw["out_0"])
+        assert delta["out_1"] == {key: -value for key, value in delta["out_0"].items()}
+        assert rec["within_0_2_percent_v2"]
+
+
+@pytest.mark.parametrize("case,length", [
+    ("lateral", 227.37), ("electric", 227.37), ("blocked", 12.), ("short_exit", 13.01), ("arrival", 227.37),
+    ("short_arrival", 5.01),
+])
+def test_live_collision_split_lane_reminder(scenario, tmp_path, case, length):
+    # Only out_1 connects to far. SUMO activates out_0's detector before
+    # selecting the physical lane, even when insertion must wait a step.
+    (tmp_path / "e.xml").write_text(
+        '<edges><edge id="in" from="W" to="J"/><edge id="side" from="S" to="J"/>'
+        f'<edge id="out" from="J" to="E" numLanes="2" length="{length}"/>'
+        '<edge id="north" from="J" to="N"/><edge id="far" from="E" to="N"/></edges>')
+    (tmp_path / "c.xml").write_text(
+        '<connections><connection from="in" to="out" fromLane="0" toLane="1"/>'
+        '<connection from="side" to="north" fromLane="0" toLane="0"/>'
+        '<connection from="out" to="far" fromLane="1" toLane="0"/></connections>')
+    subprocess.run(["netconvert", "-n", "n.xml", "-e", "e.xml", "-x", "c.xml", "-o", "test.net.xml"],
+                   cwd=tmp_path, check=True, capture_output=True)
+    blocked = case == "blocked"
+    direct = case in ("arrival", "short_arrival")
+    route, block, arrival = "in out far", "", ""
+    if blocked:
+        block = ('<vehicle id="block" type="zero" depart="0" departLane="1" departPos="6">'
+                 '<route edges="out"/></vehicle>')
+    elif direct:
+        # Both lanes can finish the route. Occupy out_0 to make out_1 freer.
+        route, arrival = "in out", 'arrivalPos="12"' if case == "arrival" else 'arrivalPos="max"'
+        pos = 160 if case == "arrival" else 4
+        block = (f'<vehicle id="block" type="zero" depart="0" departLane="0" departPos="{pos}">'
+                 '<route edges="out"/></vehicle>')
+    emission = "HBEFA4/PC_BEV" if case == "electric" else "HBEFA4/PC_petrol_Euro-6ab"
+    (tmp_path / "routes.xml").write_text(
+        f'<routes><vType id="zero" emissionClass="Zero"/><vType id="p" emissionClass="{emission}"/>'
+        f'<route id="r" edges="{route}"/><vehicle id="lead" type="p" depart="0" departPos="50" route="r"/>'
+        f'<vehicle id="v" type="p" depart="0" departPos="40.005" route="r" {arrival}/>{block}</routes>')
+    cfg = dict(scenario, begin_s=0., scoring_start_s=0., scoring_end_s=6., clearance_end_s=10., step_length=.5)
+    net = v8.build_frozen_catchment(cfg["net_xml"], {"in"})
+    assert "out" in net["split_edges"] and "out_0" in net["outside_lanes"]
+    sim, tc = v8._start(cfg, tmp_path, net["split_edges"])
+    inserted = 2 if blocked else 1
+    lateral = case in ("lateral", "electric")
+    expected = [0.] * 5
+    try:
+        ledger = v8.LiveLedger(cfg, net, tc)
+        initial = v8._stats(sim.simulation)
+        for k in range(20):
+            if k == 1:
+                sim.vehicle.setSpeed("lead", 0.)
+                sim.vehicle.setLaneChangeMode("v", 0)
+                sim.vehicle.setSpeedMode("v", 0)
+                sim.vehicle.setSpeed("v", 5.)
+                if blocked or case == "short_arrival":
+                    sim.vehicle.setSpeed("block", 0.)
+            if blocked and k == 2:
+                sim.vehicle.setSpeedMode("block", 0)
+                sim.vehicle.setSpeed("block", 16.)
+            if k == inserted + 1:
+                sim.vehicle.setSpeed("v", 16.)
+            if case == "electric" and k == 3:
+                sim.vehicle.setSpeed("v", 13.)
+            if lateral and k in (5, 7):
+                sim.vehicle.changeLane("v", 0 if k == 5 else 1, 1.)
+            sim.simulationStep()
+            cars = ledger.step(sim, k * .5, set())
+            if k == inserted:
+                assert tuple(sim.simulation.getEndingTeleportIDList()) == ("v",)
+                assert cars["v"].lane == "out_1" and cars["v"].pos == 5.
+                assert cars["v"].teleport_reminder == "out_0"
+                assert "v" not in ledger.transitions
+            if lateral and k in (5, 7):
+                assert cars["v"].lane == ("out_0" if k == 5 else "out_1")
+            # Longitudinal sampling precedes the lateral move. The 12 m edge
+            # has 7 m left at reinsertion. The 0.01 m exit is dropped by SUMO.
+            if direct and k == 2:
+                assert "v" in ledger.arriving
+            elif k == inserted + 1 or (lateral and 2 < k <= 5):
+                dt = 7. / 16. if blocked else .5
+                sample = sim.vehicle.getSubscriptionResults("v")
+                if case == "electric" and k == 3:
+                    assert sample[tc.VAR_ELECTRICITYCONSUMPTION] < 0.
+                for i, key in enumerate(ledger.rates):
+                    expected[i] += dt * sample[key]
+            if k == 11:
+                fixed = v8._stats(sim.simulation)
+        final = v8._stats(sim.simulation)
+    finally:
+        sim.close()
+    ledger.finish_trips(tmp_path / "trips.xml", None)
+    assert ledger.teleported_vehicle_ticks == inserted and not ledger.incomplete_teleports
+    assert ledger.tripinfo_conservation["within_0_2_percent"] is True
+    for name, snap, end in zip(v8.WINDOWS, (fixed, final), (6., 10.)):
+        path = tmp_path / (name + ".xml")
+        window = ledger.window(name, initial, snap, end, path, cfg["_cohort_due_count"])
+        service = window["service_ledger"]
+        assert service["collisions_total"] == service["teleports_total"] == 1
+        assert service["cohort_conservation_ok"]
+        raw = {}
+        v8.read_edge_emissions(path, net, split_lane_totals=raw)
+        live = ledger.live[name].by_split_lane
+        if case == "arrival":
+            assert raw["out_0"][0] > 0. and live["out_0"][0] == 0.
+            assert raw["out_0"] == pytest.approx(live["out_1"][:5])
+        else:
+            assert raw["out_0"] == pytest.approx([x + d for x, d in zip(live["out_0"], expected)])
+        rec = window["reconciliation"]
+        assert rec["within_0_2_percent_v1"] is False
+        assert ("submillisecond_lane_exits" in rec) == (case in ("short_exit", "short_arrival"))
+        if case == "short_arrival":
+            # The final 0.01 m at 16 m/s takes 0.000625 s. Neither detector samples it.
+            assert "teleport_lane_delta" not in rec
+            assert live["out_1"][0] > 0.
+            assert ledger.short_exit_drop[name].by_split_lane["out_1"][:5] == pytest.approx(live["out_1"][:5])
+        else:
+            delta = rec["teleport_lane_delta"]
+            assert delta["out_1"] == {key: -value for key, value in delta["out_0"].items()}
+            assert delta["out_1"]["electricity_abs" if case == "electric" else "CO2_abs"] > 0.
+        assert rec["emergency_stop_meandata_audit"]["max_corrected_rel_error"] <= 1e-6
+        assert max(rec["lane_grouped_edge_rel_error_v2"].values()) <= 1e-6
+        assert max(rec["split_lane_rel_error_v2"].values()) <= 1e-6
+        assert max(rec["split_edge_self_rel_error_v2"].values()) <= 1e-6
+        assert rec["within_0_2_percent_v2"] is True
+
+    if case == "lateral":
+        # The measured transfer cannot absorb an unrelated sibling error.
+        live = ledger.live["complete_clearance"]
+        live.add("out_0", 500., 0., 0., 0., 0.)
+        live.add("out_1", -500., 0., 0., 0., 0.)
+        bad = ledger.window("complete_clearance", initial, final, 10., tmp_path / "complete_clearance.xml",
+                            cfg["_cohort_due_count"])["reconciliation"]
+        assert bad["teleport_lane_delta"] == delta
+        assert bad["within_0_2_percent_v2"] is False
 
 
 def test_live_grg_native_and_replayed_decisions_match(scenario, tmp_path):
@@ -2094,6 +2364,117 @@ def test_live_berlin_submillisecond_exit_without_stop(berlin_mask, scenario, tmp
         assert rec["split_edge_self_rel_error"]["co2_kg"] == pytest.approx(.003714, abs=.000001)
         assert rec["submillisecond_lane_exits"]["co2_kg"] * 1e6 == pytest.approx(expected)
         assert rec["within_0_2_percent_v2"] and not rec["within_0_2_percent_v1"]
+
+
+def test_live_berlin_zero_time_internal_entry(berlin_mask, scenario, tmp_path):
+    libsumo = pytest.importorskip("libsumo")
+    edge, lane = ":610197930_4", ":610197930_4_0"
+    upstream = ":cluster_26629162_26738443_610197932_8_0"
+    lengths = berlin_mask["lane_lengths"]
+    assert [lengths[key] for key in (upstream, "47973246_0", lane, "158579659#3_1")] == [5.2, .2, 2.28, .2]
+    assert edge not in berlin_mask["split_edges"] and lane in berlin_mask["outside_lanes"]
+    # Entry speed, distance beyond the boundary, then controlled post-entry speeds.
+    # The first car enters before detector initialization. The slow car reaches
+    # the same tiny positive position as 195846 but keeps its reminder.
+    cases = [
+        ("warm", 5.5276, 0., [3.3, 3.3]),
+        ("slow", 3.5, 0., [3.5, 3.5]),
+        ("short", 5.53, 1e-6, [4.555, 4.555]),
+        ("195846", 5.5276, 0., [3.3, 3.3]),
+        ("wait", 5.53, 0., [1.03, 0., 0., 2., 4.]),
+    ]
+    routes = ET.Element("routes")
+    ET.SubElement(routes, "route", id="through", edges="327000613 47973246 158579659#3 158579659#4")
+    ET.SubElement(routes, "route", id="end", edges="327000613 47973246 158579659#3")
+    for i, (vid, speed, _, _) in enumerate(cases):
+        # Nine movements at 6 m/s lead into the second via of the upstream turn.
+        pos = lengths["327000613_1"] + 21.32 + 5.2 + .2 - 9 * 3. - .5 * speed
+        ET.SubElement(routes, "vehicle", id=vid, route="end" if vid == "wait" else "through",
+                      depart=str(i * 8), departLane="1",
+                      departPos=str(pos), departSpeed="0")
+    ET.ElementTree(routes).write(tmp_path / "routes.xml")
+    probe = tmp_path / "ticks.add.xml"
+    probe.write_text('<additional>' + ''.join(
+        f'<{tag} id="{tag}" type="emissions" withInternal="true" edges="{edge}" begin="5.5" '
+        f'period=".5" excludeEmpty="true" file="{tag}.xml"/>' for tag in ("edgeData", "laneData")) + '</additional>')
+    cfg = dict(scenario, net_xml=BERLIN_NET, begin_s=0., scoring_start_s=5.5, scoring_end_s=37.5,
+               clearance_end_s=40., step_length=.5, seed=1002, fleet_profile="berlin_2022_official",
+               extra_additional_files=[probe])
+    sim, tc = v8._start(cfg, tmp_path, berlin_mask["split_edges"])
+    try:
+        assert sim is libsumo
+        ledger = v8.LiveLedger(cfg, berlin_mask, tc)
+        for k in range(80):
+            i, step = divmod(k, 16)
+            vid, speed, offset, following = cases[i]
+            if k == 11:
+                initial = v8._stats(sim.simulation)
+            if step == 1:
+                sim.vehicle.setSpeedMode(vid, 96)
+                sim.vehicle.setLaneChangeMode(vid, 0)
+                sim.vehicle.setSpeed(vid, 6.)
+            if step == 10:
+                car = ledger.previous[vid]
+                assert car.lane == upstream
+                sim.vehicle.setSpeed(vid, (5.2 + .2 - car.pos + offset) / .5)
+            if 11 <= step < 11 + len(following):
+                sim.vehicle.setSpeed(vid, following[step - 11])
+            sim.simulationStep()
+            cars = ledger.step(sim, k * .5, set())
+            if step == 10:
+                car = cars[vid]
+                assert car.lane == lane and car.speed == pytest.approx(speed + 2 * offset)
+                assert car.pos == pytest.approx(offset, abs=1e-15)
+                assert car.missing_reminder == (vid in ("195846", "wait"))
+            if vid == "195846" and step == 12:
+                dt = (lengths[lane] - 3.3 * .5) / 3.3
+                expected = [sim.vehicle.getSubscriptionResults(vid)[key] * dt for key in ledger.rates]
+                assert expected[0] == pytest.approx(283.1790188984)
+            if k == 74:
+                fixed = v8._stats(sim.simulation)
+        final = v8._stats(sim.simulation)
+    finally:
+        sim.close()
+    for tag, key in (("edge", edge), ("lane", lane)):
+        ticks = {float(it.get("begin")): float(row.get("CO2_abs"))
+                 for it in ET.parse(tmp_path / (tag + "Data.xml")).iter("interval")
+                 for row in it.iter(tag) if row.get("id") == key}
+        assert ticks[6.] > 0 and ticks[13.5] > 0 and ticks[14.] > 0
+        assert 21. in ticks and 22. not in ticks  # A normal submillisecond exit.
+        assert not any(t >= 29. for t in ticks)  # Both lost reminders, including the wait.
+    assert set(ledger.arrivals) == {"wait"}  # Exits the turn on its terminal movement.
+    ledger.finish_trips(tmp_path / "trips.xml", _observer(berlin_mask))
+    trips = ledger.tripinfo_conservation
+    assert trips["n_vehicles_checked"] == len(cases) and trips["n_vehicles_failed"] == 0
+    assert trips["max_vehicle_rel_error"] < 1e-6
+    fixed_drop = ledger.zero_entry_drop["fixed_window"].by_edge
+    assert set(fixed_drop) == {edge} and fixed_drop[edge] == pytest.approx(expected)
+    assert ledger.zero_entry_drop["complete_clearance"].by_edge[edge][0] > expected[0] + 1000.
+    # The short exit brings this quiet, non-split edge into the local check.
+    # Network-wide V1 passes even with the entire later contribution missing.
+    live = ledger.live["fixed_window"]
+    edges, lanes = {}, {}
+    xml = v8.read_edge_emissions(tmp_path / "fixed_window.xml", berlin_mask, edges, lanes)
+    args = live.totals(), xml, live.by_edge, edges, live.by_split_lane, lanes
+    short = ledger.short_exit_drop["fixed_window"]
+    lost = ledger.zero_entry_drop["fixed_window"]
+    before = v8.reconcile(*args, short_exit_drop=short, tripinfo_conservation=trips)
+    assert before["within_0_2_percent_v1"] and not before["within_0_2_percent_v2"]
+    assert before["emergency_stop_meandata_audit"]["max_corrected_rel_error"] > .002
+    blocked = v8.reconcile(*args, zero_entry_drop=lost, tripinfo_conservation={"within_0_2_percent": False})
+    assert "zero_time_lane_entries" not in blocked and not blocked["within_0_2_percent_v2"]
+    edges[edge][0] += 10.
+    bad = v8.reconcile(*args, short_exit_drop=short, zero_entry_drop=lost, tripinfo_conservation=trips)
+    assert bad["lane_grouped_edge_rel_error_v2"]["co2_kg"] < .002
+    assert bad["emergency_stop_meandata_audit"]["max_corrected_rel_error"] > .002
+    assert not bad["within_0_2_percent_v2"]
+    for name, snapshot, end in zip(v8.WINDOWS, (fixed, final), (37.5, 40.)):
+        assert 0 < ledger.short_exit_drop[name].by_edge[edge][0] < 1.
+        rec = ledger.window(name, initial, snapshot, end, tmp_path / (name + ".xml"), len(cases))["reconciliation"]
+        audit = rec["emergency_stop_meandata_audit"]
+        assert audit["ticks"] == 0 and audit["max_corrected_rel_error"] < 1e-6
+        assert max(rec["lane_grouped_edge_rel_error_v2"].values()) < 1e-6
+        assert rec["within_0_2_percent_v2"]
 
 
 def test_live_berlin_early_arrival_on_split_stub(berlin_mask, scenario, tmp_path):
