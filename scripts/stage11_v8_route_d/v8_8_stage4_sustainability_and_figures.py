@@ -2035,7 +2035,7 @@ def climate(data, focal, macro, time_bins=None):
     panel = [r for r in annual if r["strategy"] == focal and r["boundary"] == stage["boundary"]]
     paths = indexed(panel, "grid", "ev", "year")
     labels = [ev.split("_")[0].capitalize() + " EV" for ev in fleets]
-    ax = fig.panel(2, "Annual operational change  ·  APS\nShading spans STEPS, APS and NZE", annual,
+    ax = fig.panel(2, "Annual catchment change  ·  APS\nShading spans STEPS, APS and NZE", annual,
                    "Year", "ΔCO₂e (kt per year)")
     reference(ax)
     for j, ev in enumerate(fleets):
@@ -2108,7 +2108,7 @@ def climate(data, focal, macro, time_bins=None):
         require(sum(values(bins, "n_risk")) == model["n_risk"] > 0
                 and sum(values(bins, "n_events")) == model["n_events"], "Inconsistent Hamburg hazard totals")
         ax = fig.panel(7 if time_bins else 3, "Hamburg green-ending hazard", bins,
-                       "Time since last signal request (s)", "Green ends in 1 s (%)", wide=not time_bins)
+                       "Time since last positive detector occupancy (s)", "Green ends in 1 s (%)", wide=not time_bins)
         ax.plot(range(len(bins)), [100*r["hazard"] if r["n_risk"] else np.nan for r in bins],
                 "o-", ms=3, color=GREEN)
         ax.set_xticks(range(len(bins)), [r["request_gap_s"].replace(">=", "≥") for r in bins])

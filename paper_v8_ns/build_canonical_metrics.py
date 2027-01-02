@@ -750,6 +750,7 @@ def main() -> None:
                     for ev in s4["parameters"]["bev_fraction"]]
     system_points = [c["grgh_minus_glidepath_kt"] for c in system_pairs]
     pc_aps = next(c for c in s4["paired_contrasts"] if c["treatment"] == "grg_h_v8" and c["grid"] == "APS_announced" and c["ev"] == "central_ev")
+    grgh_probs = [c["prob_favorable"] for c in s4["paired_contrasts"] if c["treatment"] == "grg_h_v8"]
     n_fav = sum(1 for c in s4["paired_contrasts"] if c["treatment"] == "grg_h_v8" and c["favorable_point_and_ci"])
     br_grgh = next(b for b in s4["breakeven"] if b["strategy"] == "grg_h_v8" and b["exposure"] == "berlin")
     br_grg = next(b for b in s4["breakeven"] if b["strategy"] == "grg_v8" and b["exposure"] == "berlin")
@@ -774,6 +775,8 @@ def main() -> None:
         "grgh_minus_glidepath_ci025_kt": pc_aps["ci025_mt"] * 1000.0,
         "grgh_minus_glidepath_ci975_kt": pc_aps["ci975_mt"] * 1000.0,
         "grgh_minus_glidepath_prob_fav": pc_aps["prob_favorable"],
+        "grgh_minus_glidepath_prob_fav_min": min(grgh_probs),
+        "grgh_minus_glidepath_prob_fav_max": max(grgh_probs),
         "grgh_minus_glidepath_fav_scenarios": n_fav,
         "system_boundary_sensitivity": {
             "scenarios": scenarios,

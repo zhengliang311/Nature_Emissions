@@ -219,9 +219,9 @@ The separate Berlin–Munich panel of 960 runs was excluded because 332 comparis
 
 ### Supplementary Table 7 | Cumulative 2025–2050 operational emissions by accounting boundary
 
-Cumulative changes in operational emissions (kt CO₂e) assume one billion activated vehicle-kilometres in each of 26 years. Estimates use 10,000 hierarchical paired bootstrap draws across 9 combinations of EU grid intensities indexed to IEA WEO 2024 pathways and passenger electrification scenarios. Both boundaries use the same untreated catchment distance, exposure weights and paired draws. The system boundary includes traffic changes outside the catchment.
+Cumulative changes in operational emissions (kt CO₂e) assume one billion untreated catchment vehicle-kilometres in each of 26 years. Estimates use 10,000 hierarchical paired bootstrap draws across 9 combinations of EU grid intensities indexed to IEA WEO 2024 pathways and passenger electrification scenarios. Both boundaries use the same untreated catchment distance, exposure weights and paired draws. The system boundary includes traffic changes outside the catchment.
 
-Individual catchment estimates compare each strategy with untreated traffic. Paired contrasts are GRG-H − GlidePath. Favorable draws give a negative paired contrast. Brackets enclose 95% confidence intervals.
+Individual catchment estimates compare each strategy with untreated traffic. Paired contrasts are GRG-H − GlidePath. Favourable draws give a negative paired contrast. Brackets enclose 95% confidence intervals.
 
 | Grid | EV pathway | GlidePath catchment | GRG-H catchment | Paired catchment [95% CI] | Favourable (%) | Paired system [95% CI] | Favourable (%) |
 |---|---|---:|---:|---:|---:|---:|---:|

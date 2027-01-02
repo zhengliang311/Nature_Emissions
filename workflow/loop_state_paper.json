@@ -1,13 +1,13 @@
 {
   "schema_version": 4,
   "loop_id": "loop_9f7b7bdd48",
-  "state_version": 4,
+  "state_version": 7,
   "project_name": "Nature_Emissions",
   "wsl_project_root": "E:\\papers\\Nature_Emissions",
   "roadmap_md": "E:\\papers\\Nature_Emissions\\workflow\\ROADMAP.md",
-  "status": "running",
-  "current_round": 2,
-  "rounds_since_human_ack": 1,
+  "status": "active",
+  "current_round": 3,
+  "rounds_since_human_ack": 3,
   "open_issues": [],
   "rounds": [
     {
@@ -35,6 +35,64 @@
       "summary": "Round 1 dual Tier-S peer reviews (Kill-Argument + Blind 3-Referee & De-AI) returned 7+3 P0s and key system-boundary climate sensitivity discovery; opening Round 2 convergence pass",
       "recorded_at": "2027-01-02T22:01:35+0800",
       "review_kind": "auto",
+      "p0_escalation_stage": "normal",
+      "perf_detour_stage": "normal"
+    },
+    {
+      "round": 2,
+      "batch": "04_revise/batch_002_v8_ns_round2_final_convergence",
+      "verdict": "revised",
+      "p0_count": 0,
+      "p1_count": 0,
+      "ledger_p0_count": 0,
+      "ledger_p1_count": 0,
+      "unresolved_prev_count": 0,
+      "resolved_ids": [],
+      "added_issues": [],
+      "new_issues_count": 0,
+      "new_direction_proposed": false,
+      "disagreement_status": "aligned",
+      "goal_achieved": false,
+      "roadmap_updated": false,
+      "strategic_fork": false,
+      "commit_sha": "64901b718d8125692aaf8a0859a2378d90c15842",
+      "tests_verified": true,
+      "tier1_verdict": null,
+      "tier2_verdict": null,
+      "evidence_files": [],
+      "summary": "Closed all 10 Round 1 P0s and all P1/De-AI/visual items; 246/246 claims AUDIT_PASS; 37/37 PDF pages 0 P0 / 0 P1 visual QA; synced GitHub main b496454f",
+      "recorded_at": "2027-01-02T22:29:32+0800",
+      "fixer": "neon",
+      "review_kind": "recheck",
+      "p0_escalation_stage": "normal",
+      "perf_detour_stage": "normal"
+    },
+    {
+      "round": 3,
+      "batch": "04_revise/batch_003_v8_ns_round3_tier_s_convergence",
+      "verdict": "ready_to_submit",
+      "p0_count": 0,
+      "p1_count": 0,
+      "ledger_p0_count": 0,
+      "ledger_p1_count": 0,
+      "unresolved_prev_count": 0,
+      "resolved_ids": [],
+      "added_issues": [],
+      "new_issues_count": 0,
+      "new_direction_proposed": false,
+      "disagreement_status": "aligned",
+      "goal_achieved": true,
+      "roadmap_updated": false,
+      "strategic_fork": false,
+      "commit_sha": "64901b718d8125692aaf8a0859a2378d90c15842",
+      "tests_verified": true,
+      "tier1_verdict": null,
+      "tier2_verdict": "ready_to_submit",
+      "evidence_files": [],
+      "summary": "Dual Tier-S 6.3 Astra Pro max reviews converged on Minor Revision (scientific convergence achieved, title & 6 figures endorsed); closed every B1-B3 and R1-R9 item cleanly; 248/248 claims AUDIT_PASS; 134/134 pytest PASS; 149w Abstract / 3254w Main; 0 rather-than; 17p Main + 21p SI PDFs zero warnings/U+FFFD; 5-item release checklist verified",
+      "recorded_at": "2027-01-02T22:51:43+0800",
+      "fixer": "neon",
+      "review_kind": "milestone",
       "p0_escalation_stage": "normal",
       "perf_detour_stage": "normal"
     }
@@ -161,10 +219,10 @@
     "preserve_human_academic_tone": true,
     "note": "Prose vs. Truth division of labor: Antigravity Neon owns all prose edits, cross-section cohesion ('不拧巴/牵一发动全身'), and misjudgment triage; Gemini Web (Neon max) audits narrative, 3-referee panel, de-AI/code-agent scars, and rendered PDF page visuals; Codex (read-only ONLY, never prose edits) audits raw-ledger numbers, 3-layer DBLP citations, and reproducibility packages; ChatGPT Web 6.3 Astra Pro Max runs optional Tier-S Kill-Argument stress-tests."
   },
-  "updated_at": "2027-01-02T22:01:35+0800",
+  "updated_at": "2027-01-02T22:51:43+0800",
   "last_seen_skill_name": "paper-writing-relay",
   "last_seen_skill_sha256": "d0a143e26109aea3c471b94182be6fef712eff911d4e3e110971bc74553a0e6c",
-  "active_batch": "04_revise/batch_002_v8_ns_round2_final_convergence",
+  "active_batch": "04_revise/batch_003_v8_ns_round3_tier_s_convergence",
   "last_stop_reasons": [],
   "p0_escalation": {
     "triggered": false,
@@ -206,5 +264,17 @@
     "irreducible_waived": false,
     "profile_command": null,
     "resume_main_loop": true
-  }
+  },
+  "codex_reviews": [
+    {
+      "round": 2,
+      "reason": "recheck",
+      "status": "due"
+    },
+    {
+      "round": 3,
+      "reason": "milestone",
+      "status": "due"
+    }
+  ]
 }

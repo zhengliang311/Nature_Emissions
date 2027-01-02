@@ -572,14 +572,14 @@ def build_table7() -> str:
     lines = [
         f"### Supplementary Table 7 | Cumulative {span} operational emissions by accounting boundary",
         "",
-        f"Cumulative changes in operational emissions (kt CO₂e) assume one billion activated vehicle-kilometres "
+        f"Cumulative changes in operational emissions (kt CO₂e) assume one billion untreated catchment vehicle-kilometres "
         f"in each of {len(years)} years. Estimates use {s4['n_draws']:,} hierarchical paired bootstrap draws across "
         f"{len(grids) * len(fleets)} combinations of EU grid intensities indexed to IEA WEO 2024 pathways "
         "and passenger electrification scenarios. Both boundaries use the same untreated catchment distance, "
         "exposure weights and paired draws. The system boundary includes traffic changes outside the catchment.",
         "",
         "Individual catchment estimates compare each strategy with untreated traffic. "
-        "Paired contrasts are GRG-H − GlidePath. Favorable draws give a negative paired contrast. "
+        "Paired contrasts are GRG-H − GlidePath. Favourable draws give a negative paired contrast. "
         "Brackets enclose 95% confidence intervals.",
         "",
         "| Grid | EV pathway | GlidePath catchment | GRG-H catchment | Paired catchment [95% CI] | Favourable (%) | Paired system [95% CI] | Favourable (%) |",

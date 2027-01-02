@@ -1481,6 +1481,8 @@
     "grgh_minus_glidepath_ci025_kt": -21.583096190021692,
     "grgh_minus_glidepath_ci975_kt": -1.8536798168153839,
     "grgh_minus_glidepath_prob_fav": 0.9939,
+    "grgh_minus_glidepath_prob_fav_min": 0.9913,
+    "grgh_minus_glidepath_prob_fav_max": 0.9955,
     "grgh_minus_glidepath_fav_scenarios": 9,
     "system_boundary_sensitivity": {
       "scenarios": {

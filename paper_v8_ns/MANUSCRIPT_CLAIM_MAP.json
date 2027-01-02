@@ -1,7 +1,7 @@
 {
   "A1": ["CANONICAL_MANUSCRIPT_METRICS.json", "stage3a.f_gp_post_08_share", 100, 0.1, 0, ""],
   "A1_CLN": ["CANONICAL_MANUSCRIPT_METRICS.json", "stage3a.f_gp_clean_post_08_share", 100, 0.1, 0, ""],
-  "A2": ["CANONICAL_MANUSCRIPT_METRICS.json", "stage4.grgh_minus_glidepath_aps_central_kt", 1, 0.05, 0, "per billion annual vehicle-kilometres"],
+  "A2": ["CANONICAL_MANUSCRIPT_METRICS.json", "stage4.grgh_minus_glidepath_aps_central_kt", 1, 0.05, 0, "per billion annual untreated catchment vehicle-kilometres"],
   "A3": ["CANONICAL_MANUSCRIPT_METRICS.json", "stage4.grgh_minus_glidepath_ci025_kt", 1, 0.05, 0, ""],
   "A4": ["CANONICAL_MANUSCRIPT_METRICS.json", "stage4.grgh_minus_glidepath_ci975_kt", 1, 0.05, 0, "across 26 years"],
   "A5": ["CANONICAL_MANUSCRIPT_METRICS.json", "stage4.system_boundary_sensitivity.scenarios.APS_announced.central_ev.grgh_minus_glidepath_kt", 1, 0.05, 0, ""],
@@ -244,5 +244,7 @@
   "R4_41": ["CANONICAL_MANUSCRIPT_METRICS.json", "stage4.grgh_minus_glidepath_ci025_kt", 1, 0.1, 0, ""],
   "R4_42": ["CANONICAL_MANUSCRIPT_METRICS.json", "stage4.grgh_minus_glidepath_ci975_kt", 1, 0.1, 0, ""],
   "R4_43": ["CANONICAL_MANUSCRIPT_METRICS.json", "stage4.grgh_minus_glidepath_prob_fav", 100, 0.1, 0, ""],
+  "R4_43_MIN": ["CANONICAL_MANUSCRIPT_METRICS.json", "stage4.grgh_minus_glidepath_prob_fav_min", 100, 0.1, 0, ""],
+  "R4_43_MAX": ["CANONICAL_MANUSCRIPT_METRICS.json", "stage4.grgh_minus_glidepath_prob_fav_max", 100, 0.1, 0, ""],
   "R4_44": ["CANONICAL_MANUSCRIPT_METRICS.json", "stage4.grgh_minus_glidepath_fav_scenarios", 1, 0.01, 0, ""]
 }

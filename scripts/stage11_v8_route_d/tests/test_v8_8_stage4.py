@@ -712,7 +712,7 @@ def test_figures_and_source_data(inputs, tmp_path, monkeypatch, capsys, converge
                 assert [r["gap_s"] - r["max_gap_s"] for r in detectors] == [1, -1]
                 assert {r["termination"] for r in detectors} == {"GAP_OUT_CONFIRMED", "MAX_OUT"}
             if i == 5:
-                assert {r["safety_ok"] for r in panel("Annual operational") if r["strategy"] == FOCAL} == {False}
+                assert {r["safety_ok"] for r in panel("Annual catchment") if r["strategy"] == FOCAL} == {False}
                 time_course = panel("Metropolitan time course")
                 assert len(time_course) == 3 * 144
                 assert all(r["paired_loop_converged"] is converged for r in time_course)
