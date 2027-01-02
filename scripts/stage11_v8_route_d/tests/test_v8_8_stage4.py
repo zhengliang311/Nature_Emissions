@@ -661,14 +661,14 @@ def test_figures_and_source_data(inputs, tmp_path, monkeypatch, capsys, converge
             assert len(fig.fig.axes[-1].texts) == 2  # Time arrows.
         if fig.i == 5:
             assert len(fig.fig.axes[5].get_yticklabels()) == 6
-            assert all(len(fig.fig.axes[i].collections) == 9 for i in (2, 3))
-            for ax in fig.fig.axes[2:5]:
+            assert len(fig.fig.axes[2].collections) == 3
+            for ax in (fig.fig.axes[2], fig.fig.axes[4]):
                 legend = ax.get_legend()
                 assert [t.get_text() for t in legend.texts] == ["Low EV", "Central EV", "Rapid EV"]
                 assert [line.get_color() for line in legend.get_lines()] == list(s.COLORS[:3])
-            for ax in fig.fig.axes[2:4]:
-                curves = [(line.get_linestyle(), line.get_color()) for line in ax.lines[1:]]
-                assert curves == list(itertools.product(("--", "-", ":"), s.COLORS[:3]))
+                assert [line.get_linestyle() for line in ax.lines[1:]] == ["--", "-", ":"]
+            assert [t.get_text() for t in fig.fig.axes[3].get_legend().texts] == ["Catchment"]
+            assert fig.fig.axes[-1].get_xticklabels()[-1].get_text() == "≥10"
             assert fig.fig.axes[-1].lines[0].get_ydata() == pytest.approx([1, 20, 6, 6, 6, 6, 6])
         if fig.i == 6:
             points = {c.get_label(): c.get_offsets() for c in fig.fig.axes[0].collections}
@@ -686,7 +686,7 @@ def test_figures_and_source_data(inputs, tmp_path, monkeypatch, capsys, converge
         book = load_workbook(dest / f"Source_Data_Fig{i}.xlsx", read_only=True)
         try:
             assert len(book.sheetnames) >= 5
-            for j, sheet in enumerate(book):
+            for j, sheet in enumerate(w for w in book if w.title.startswith("Fig ")):
                 assert sheet.title == f"Fig {i}{chr(97+j)}" and sheet.max_row >= 3
             def panel(title):
                 sheet = next(w for w in book if title in w["A1"].value)
@@ -742,6 +742,24 @@ def source_rows(fig, letter):
     return [dict(zip(fields, row)) for row in rows]
 
 
+def test_detector_sentinel_is_not_a_measured_gap():
+    def phase(end, *gaps):
+        return dict(tl_id="tl", phase_index=0, end_s=end, detector_source="native_inductloop",
+                    termination="GAP_OUT_CONFIRMED",
+                    termination_evidence={str(i): dict(time_since_last_detection=x, max_gap_s=3)
+                                          for i, x in enumerate(gaps)})
+
+    trace = dict(phases=[phase(30, 3630.0005, 4), phase(130, 3730), phase(230, 3829.998)])
+    raw, counts = s.detector_observations(trace)
+    assert counts == dict(raw_rows=4, observed_rows=2, sentinel_rows=2, gap_out_sentinel_rows=2,
+                          gap_out_endings=3, affected_gap_out_endings=2, sentinel_only_gap_out_endings=1)
+    assert [r["gap_s"] for r in raw if not r["initialization"]] == [4, 3829.998]
+    fig = s.Figure(2, "Observed detector evidence")
+    s.detector_panel(fig, 0, trace)
+    assert [r["gap_s"] for r in source_rows(fig, "a")] == [4, 3829.998]
+    assert fig.fig.axes[0].collections[0].get_offsets()[:, 1].data == pytest.approx([1, 3826.998])
+
+
 def check_upgraded_panels(fig, *, real):
     if fig.i == 1:
         ax = fig.fig.axes[0]
@@ -769,7 +787,8 @@ def check_upgraded_panels(fig, *, real):
             assert len(tracks) == 5
             assert all(len(track) == 180 and max(s.values(track, "t_s")) == 30600 for track in tracks.values())
             title = fig.fig.axes[-1].get_title(loc="left")
-            assert "5 GlidePath" in title and "08:30 clearance cap" in title
+            assert "5 GlidePath" in title and "Through 08:30 clearance cap" in title
+            assert "Capped follow-up CO₂" in fig.fig.axes[2].get_title(loc="left")
         else:
             assert tracks[0].get_ydata()[-1] == 12 and tracks[-1].get_ydata()[-1] == -36
     if fig.i == 2:
@@ -779,7 +798,36 @@ def check_upgraded_panels(fig, *, real):
             assert r["conditional_phase_ext_rescue"] == pytest.approx(.375282, abs=1e-6)
             assert r["unrestricted_phase_ext_rescue"] == pytest.approx(-.890616, abs=1e-6)
             assert r["idm_consistent"] is False
+        if real:
+            assert rows[0]["unrestricted_pooled_phase_ext_rescue"] == pytest.approx(-.26531742)
+            header, counts = fig.book["Detector audit"].iter_rows(min_row=2, values_only=True)
+            assert dict(zip(header, counts)) == dict(raw_rows=3830, observed_rows=3613, sentinel_rows=217,
+                gap_out_sentinel_rows=34, gap_out_endings=371, affected_gap_out_endings=34,
+                sentinel_only_gap_out_endings=0)
+            shown = source_rows(fig, "g")
+            assert len(shown) == sum(len(c.get_offsets()) for c in fig.fig.axes[6].collections) == 3613
+            assert all(abs(r["gap_s"] - (3600 + r["end_s"])) >= .001 for r in shown)
+            assert len({(r["tl_id"], r["phase_index"], r["end_s"]) for r in shown
+                        if r["termination"] == "GAP_OUT_CONFIRMED" and r["gap_s"] >= r["max_gap_s"]}) == 371
+            assert np.all(np.diff(fig.fig.axes[6].get_xticks()) == 2000)
+            for i in (0, 2, 5):
+                ax = fig.fig.axes[i]
+                assert "× 10⁶" in ax.get_xlabel() + ax.get_ylabel()
+    if fig.i == 3 and real:
+        b = next(ax for ax in fig.fig.axes if ax.get_title(loc="left").startswith("b "))
+        assert " ".join(b.texts[0].get_text().split()) == "0 collapses observed (d ≤ 1.30)"
+    if fig.i == 4 and real:
+        for ax in (fig.fig.axes[0], fig.fig.axes[2]):
+            assert {"−1,000", "0", "1,000"} <= {t.get_text() for t in ax.get_xticklabels()}
     if fig.i == 5:
+        if real:
+            contrasts = source_rows(fig, "d")
+            assert len(contrasts) == 54
+            for name in ("catchment", "system"):
+                subset = [r for r in contrasts if r["boundary"] == name and r["displayed"]]
+                assert len(subset) == 9
+                markers, = [c for c in fig.fig.axes[3].collections if c.get_label() == name.capitalize()]
+                assert sorted(markers.get_offsets()[:, 1].data) == pytest.approx(sorted(s.values(subset, "delta_kt")))
         ax = fig.fig.axes[5]
         labels = [label.get_text() for label in ax.get_yticklabels()]
         assert ("GRG-H (37% id.)" if real else s.arm_name(FOCAL) + " (100% id.)") in labels
@@ -811,8 +859,9 @@ def check_upgraded_panels(fig, *, real):
                     gp["non_additivity_gap_ci975_kg"]] == pytest.approx([6615.2455, -120.8289, -20287.04, 3336.48],
                                                                       abs=.005)
         assert {t.get_text() for t in ax.get_legend().texts} == {
-            "Certified (isol.)", "Uncertified (isol.)", "Simultaneous"}
-        for label, subset, key in (("Uncertified (isol.)", trials[::2], sum_key),
+            "Certified (isol.)", "All sites, isolated", "Simultaneous"}
+        assert source_rows(fig, "e")[0]["action"] == "Verify for deployment"
+        for label, subset, key in (("All sites, isolated", trials[::2], sum_key),
                                    ("Certified (isol.)", trials[1::2], sum_key),
                                    ("Simultaneous", trials, "simultaneous_total_kg")):
             points, = [artist for artist in ax.collections if artist.get_label() == label]
@@ -883,11 +932,40 @@ def test_real_berlin_contrasts_and_figure_manifest(tmp_path, monkeypatch):
     grg = next(r for r in stage["breakeven"] if r["strategy"] == "grg_h_v8")
     assert grg["plug_in_omega_star"] == pytest.approx(.1066, abs=1e-6)
     assert grg["identified_fraction"] == 3729/10000
+    system = stage["system_boundary_sensitivity"]
+    assert (system["seed"], system["n_draws"], system["endpoint_runs"]) == (20261229, 10000, 120)
+    assert len(system["site_seed_counts"]) == 4 and set(system["site_seed_counts"].values()) == {3}
+    annual = s.ledger(tmp_path / s.PATHWAYS)
+    assert len(annual) == 2 * 4 * 26 * 9
+    for name in ("system", "catchment"):
+        assert sum(r["boundary"] == name for r in annual) == 936
+    for arm, values in ((FOCAL, [11.68, -1.43, 23.01]), ("grg_h_v8", [.30, -8.08, 6.82])):
+        end, = [r for r in annual if r["boundary"] == "system" and r["year"] == "2050"
+                and r["strategy"] == arm and r["ev"] == "central_ev" and r["grid"] == "APS_announced"]
+        assert [1000*float(end[k]) for k in ("cumulative_mt", "cumulative_ci025_mt", "cumulative_ci975_mt")
+                ] == pytest.approx(values, abs=.005)
+    paired_system = [r for r in system["paired_contrasts"] if r["treatment"] == "grg_h_v8"]
+    assert len(paired_system) == 9 and all(r["ci025_mt"] < 0 < r["ci975_mt"] for r in paired_system)
+    central, = [r for r in paired_system if r["ev"] == "central_ev" and r["grid"] == "APS_announced"]
+    assert central["prob_favorable"] == .9485
+    assert [1000*central[k] for k in ("delta_cumulative_2050_mt", "ci025_mt", "ci975_mt")
+            ] == pytest.approx([-11.38, -22.18, 2.49], abs=.005)
 
     def inspect(fig, root):
+        import fitz
+
         render_both_dpis(fig, monkeypatch)
-        if fig.i in (1, 2, 5, 6):
-            check_upgraded_panels(fig, real=True)
+        check_upgraded_panels(fig, real=True)
+        # PDF font metrics can extend past the canvas even when both Agg renders fit.
+        pdf = root / f"Fig{fig.i}.pdf"
+        fig.fig.savefig(pdf, dpi=300)
+        with fitz.open(pdf) as doc:
+            page = doc[0]
+            words = page.get_text("words", clip=fitz.INFINITE_RECT())
+            for word in words:
+                assert page.rect.contains(fitz.Rect(word[:4])), (fig.i, word)
+            for a, b in itertools.combinations(words, 2):
+                assert not fitz.Rect(a[:4]).intersects(fitz.Rect(b[:4])), (fig.i, a, b)
         fig.fig.clear()
 
     monkeypatch.setattr(s.Figure, "save", inspect)
@@ -1139,6 +1217,28 @@ def native_fleet(tmp_path, *, include_ice=True, residual=0.):
         put(path, arm + "_seed" + row["seed"] + ".json", dict(strategy=arm, fleet_profile=profile,
             catchment_sha256=row["catchment_sha256"], seed=int(row["seed"]), complete_clearance=window))
     return fleet, put(root, "STAGE3B_ELECTRIFICATION_TABLE.csv", rows)
+
+
+def test_system_numerators_reuse_catchment_distances_and_draws(inputs, tmp_path):
+    # System contrasts double the catchment changes in this fixture. The two
+    # untreated catchment distances differ, and native system distances are a third design.
+    fleet, path = native_fleet(tmp_path, include_ice=False, residual=.075)
+    inputs["stage3b_summary"] = put(path.parent, "fleet.json", fleet)
+    inputs["stage3b_exposure"] = tmp_path / "STAGE3B_EXPOSURE.csv"
+    assert cli("compute-sustainability-ledger", **inputs, n_draws=80) == 0
+    stage = s.ledger(tmp_path / s.SUSTAINABILITY)
+    system = stage["system_boundary_sensitivity"]
+    assert system["effects"][FOCAL]["stable"]["ice_nonpc_g_km"] == pytest.approx(.75)
+    fields = ("operational_mt", "cumulative_mt", "cumulative_ci025_mt", "cumulative_ci975_mt", "grid_twh")
+    paths = s.indexed(s.ledger(tmp_path / s.PATHWAYS), "boundary", "strategy", "grid", "ev", "year")
+    for (name, *key), row in paths.items():
+        if name == "system":
+            primary = paths[("catchment", *key)]
+            for field in fields:
+                assert float(row[field]) == pytest.approx(2 * float(primary[field]))
+    for local, total in zip(stage["paired_contrasts"], system["paired_contrasts"], strict=True):
+        for field in ("delta_cumulative_2050_mt", "ci025_mt", "ci975_mt"):
+            assert total[field] == pytest.approx(2 * local[field])
 
 
 def test_native_system_denominators(tmp_path):

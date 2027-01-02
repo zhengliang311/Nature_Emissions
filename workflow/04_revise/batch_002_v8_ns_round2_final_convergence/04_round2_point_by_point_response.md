@@ -1,0 +1,45 @@
+# Point-by-Point Response to Round 1 Tier-S Peer Reviews (Round 2 Convergence Revision)
+
+**Manuscript:** *When eco-driving increases urban carbon emissions* (*Nature Sustainability* — Analysis)  
+**Revised Files:** `MANUSCRIPT_NATURE_SUSTAINABILITY.md` / `.pdf` (17 pp., Abstract 149 words, Main Text 3,138 words), `SUPPLEMENTARY_INFORMATION.md` / `.pdf` (20 pp., Notes 1–7 + Tables 1–10), `MANUSCRIPT_REVIEW_150DPI.pdf` (17 pp., 1.99 MB), rebuilt Figs. 1–6 & `Source_Data_Fig1.xlsx`–`Source_Data_Fig6.xlsx`.  
+**Automated Integrity Gates:** `v8_8 audit-manuscript-claims` = **`AUDIT_PASS` (246/246 claims verified, 0 issues)**; XeLaTeX build = **0 overfull boxes, 0 missing glyphs, 0 undefined references, 0 `U+FFFD` extraction defects**; all 48 references CrossRef-verified and strictly sequential (`1..48`).
+
+---
+
+## A. Closure of All 10 P0 Items (7 Context-Aware Kill-Argument + 3 Blind 3-Referee Panel)
+
+1. **GPT-P0-01 — Exact controller development and qualification chronology:**  
+   *Fixed.* Methods ("Controllers, chronology and hysteresis-guarded red gliding") and Supplementary Note 2 now document the exact four-stage chronology: original 18-arm suite passing 648 deterministic checks → 195-run Berlin development experiment exposing residual unlatched GRG failures → introduction of GRG-H → expanded 19-arm suite passing 684 deterministic checks (36 per arm) before the 1,235-run Berlin tournament. Berlin GRG-H results are explicitly framed as development-informed, separated from prospectively frozen Munich and Bologna tests.
+2. **GPT-P0-02 — Exact Stage 2C pre-lock vs post-seal run counts:**  
+   *Fixed.* Results, Methods, Supplementary Note 4 and Supplementary Table 4 now state the exact breakdown of the 1,145 external-city runs: 180 pre-lock untreated baselines (120 Munich, 60 Bologna) followed by 965 post-seal runs (610 Munich, 355 Bologna; 880 active treatments plus 85 matched controls; seal commit `4964d7b5`).
+3. **GPT-P0-03 — Restrict IDM replication strictly to six Berlin corridors:**  
+   *Fixed.* Discussion, Results and Supplementary Note 3 strictly scope IDM results to the six-site passenger-IDM sensitivity (aggregate hierarchy preserved: GRG-H −160.0 kg, GRG +46.1 kg, GlidePath-inspired +151.7 kg), explicitly disclosing weak site-level sign concordance (4/6, 5/6, 2/6) and the adverse-site GRG-H shift from −201.2 kg (Krauss) to +2.6 kg (IDM).
+4. **GPT-P0-04 — Exact metropolitan collision-teleport subset counts:**  
+   *Fixed.* Results, Methods, Supplementary Note 5 and Supplementary Table 5 now distinguish the **1 scored and 2 warm-up** collision-triggered teleport records inside the 14 scaled-baseline clearance failures from the **5 scored and 3 warm-up** records across all 24 required R/A comparisons, and note that 1/3 GRG-H rerouting runs was both strictly converged and safety-clean on both sides.
+5. **GPT-P0-05 — Exact NGSIM Fig. 1g vs Source Data reporting:**  
+   *Fixed.* Results, Methods, Fig. 1g legend and Supplementary Note 7 consistently state that auditing 250 queued crossings (250/250 verified) isolated **124 clean eligible crossings** plotted as 248 position–time bracket points in Fig. 1g, while **92 eligible discharge headways** are archived as metadata in `Source_Data_Fig1.xlsx`.
+6. **GPT-P0-06 — Exact Stage 1C counterfactual terminology:**  
+   *Fixed.* Results, Methods, Fig. 2f legend and Supplementary Note 3 use "extending green toward untreated duration" and "attempted movement-level discharge recovery" (intervening at the first confirmed gap-out or $\ge 2$-slot discharge deficit; 1 eligible pair).
+7. **GPT-P0-07 — Fig. 2g SUMO `-3,600 s` detector initialization-sentinel filter:**  
+   *Fixed in code, figure, Source Data and prose.* `v8_8_stage4_sustainability_and_figures.py` now filters all **217 of 3,830** initialization-sentinel detector rows ($t_{\mathrm{gap}} = t_{\mathrm{phase\,end}} + 3{,}600\,\mathrm{s}$). Forensic audit confirms **0 of 371** confirmed gap-out endings relied solely on initialization-valued detectors, leaving temporal precedence intact. Fig. 2g and `Source_Data_Fig2.xlsx` now display strictly the **3,613 physically observed detector rows**.
+8. **Blind-P0-A — Opposite-sign finite-storage physical timing heterogeneity:**  
+   *Fixed.* Results §2, Discussion, Fig. 2d legend, Supplementary Note 3 and Supplementary Table 2A lead with the finite-storage physical timing contrast $\Delta_{1,1} - \Delta_{0,1}$ across all six Berlin catchments: +485.1 kg at Berlin Mitte 1 and +223.8 kg at Arterial 2 (driven by 2/10 extreme seeds; median −17.0 kg) **versus −637.8 kg at Arterial 4** (+267.3 kg under replay to −370.6 kg under native timing), yielding +233.8 kg across the three adverse corridors and +13.9 kg across all six corridors. The absorbing-reservoir factorial is retained solely as a diagnostic sensitivity in Supplementary Table 2B.
+9. **Blind-P0-B — Horizon truncation scope and collision-free verification for Berlin-Mitte 95.0%:**  
+   *Fixed.* Abstract, Results §1, Discussion and Fig. 1a strictly qualify 95.0% as the post-08:00 share of excess recorded **by the 10:00 cutoff** (with 251–1,181 vehicles still unfinished and the final 15-min bin adding +503.6 kg), report the collision-free two-seed share (**94.9%**), and add the 13-corridor Berlin post-08:00 shares (**58.5%** catchment, +29.5 to +71.3 kg; **65.3%** system, +40.2 to +116.0 kg).
+10. **Blind-P0-C & GPT-P1-01/02 — Dual-boundary (catchment vs system) 2025–2050 climate bootstrap & explicit denominator/resampling scope:**  
+    *Fixed in ledger, figure, SI Table 7, Abstract and Results.* We recomputed and archived the official 10,000-draw stratified hierarchical paired bootstrap on archived **system-wide** emissions (`STAGE4_SUSTAINABILITY_LEDGER.json`, `Source_Data_Fig5.xlsx`, upgraded Fig. 5c–d and Supplementary Table 7). Switching from catchment to system boundaries preserves the comparative point reduction (**−11.4 kt CO₂e**, range −15.9 to −8.3 kt, vs catchment **−11.2 kt** [−21.6, −1.9], 9/9 scenarios excluding zero) while widening every two-sided 95% interval across zero (**[−22.2, +2.5] kt**, 94.9% favourable, **0/9** scenarios excluding zero). Abstract, Results, Methods and Supplementary Note 7 explicitly state the common untreated catchment-km denominator, single-vulnerable-site conditioning, GRG-H stable passenger (+0.136 g/km) vs non-passenger (−0.148 g/km) decomposition, and European zero-emission stock proxy basis.
+
+---
+
+## B. Closure of All P1, Format, De-AI & Visual QA Items
+
+- **Strict *Nature Sustainability* Analysis format & De-AI polish:** Abstract trimmed to **149 words** ($\le 150$), Main Text trimmed to **3,138 words** ($\le 3{,}500$), `## Introduction` heading removed, three concise topical Discussion subheadings added, British spelling standardized throughout, italic `$P =$` applied consistently, all **16 occurrences of `"rather than"` eliminated (`0` remaining)**, defensive audit scaffolding stripped, and title retained as *"When eco-driving increases urban carbon emissions"* (covering temporal, spatial and joint-deployment sign reversals).
+- **Controller prototype transparency & notation precision:** Renamed implementation consistently as "GlidePath-inspired EAD", clarified $\tau_{\mathrm{green},i}$ as remaining seconds to earliest green onset, added **Supplementary Table 10** comparing all six implemented controller families against published prototypes, and right-aligned numbered Methods equations `(1)`–`(4)`.
+- **Full transparency across all P1 metrics:**
+  - Berlin site leverage (9/13 corridors negative under GlidePath-inspired EAD; leave-one-out without Mitte 1 flips mean to −21.9 kg catchment / −30.8 kg system; GRG-H Berlin system 95% CI updated to exact `[−249.8, −17.2] kg`).
+  - Stage 1C rescue transparency (Mitte 1 = 81.3% of eligible denominator; unrestricted pooled rescue = −26.5%; strict 9-pair removal rescue = 31.5%; equal-site precedence = 93.3%; 13/15 comparison pairs).
+  - Stage 2A/2B minimum analytical load = 1.14 at $d = 0.70$; untreated ramp hysteresis = +76.9 vehicles / +12.7 kg CO₂.
+  - Stage 2C full 16 external prediction rows in Supplementary Table 4A (16/16 higher physical MAE; 16/16 unevaluable overlap-cluster rank CI; Munich GRG-H system Spearman +0.502; Bologna plain-red AUROC 0.869); Munich exterior mean = +277.7 kg; reverse-order controller-replacement share = 91.3%; isolated-sum CI `[−3,665.3, +20,308.8] kg`; simultaneous GRG-H − GlidePath = +44.1 kg vs isolated-sum −5,808.0 kg.
+  - Stage 3A `0/36` eligible/qualified metropolitan directional decisions; 24-h and 36-h sham limits reported.
+  - Hamburg holiday/weekend scope + threshold-coded association ($\ge 2$ s OR 1.96; 2–3 s bin OR 1.49; $\ge 3$ s OR 1.82).
+- **Figures & PDF typography:** Rebuilt all 6 figures (`Fig1`–`Fig6`, zero `fitz` text overlaps), updated Fig. 2g (sentinel-filtered, 2,000-s ticks), Fig. 5c–d (paired catchment vs system-boundary bars & non-overlapping grid legend) and Fig. 5h (Unicode `≥10`), fixed SI Tables 3, 4, 7 and 9 alignment/gutters, and eliminated all Cambria Math `U+FFFD` extraction glitches (`0` across both PDFs).

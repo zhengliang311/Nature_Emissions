@@ -8,6 +8,7 @@ import csv
 import gzip
 import itertools
 import json
+import math
 import re
 import statistics
 import sys
@@ -24,6 +25,8 @@ SCRIPTS = ROOT / "scripts/stage11_v8_route_d"
 OUT = Path(__file__).resolve().parent / "CANONICAL_MANUSCRIPT_METRICS.json"
 sys.path.insert(0, str(SCRIPTS))
 import v8_0_empirical_open_data as empirical
+from v8_6_stage2c_prospective import POLICIES
+from v8_8_stage4_sustainability_and_figures import detector_observations
 
 
 def rjson(p: Path):
@@ -66,6 +69,99 @@ def protocol_number(pattern: str, source: str) -> float:
     """Extract a single declared threshold from a ledger or its generating code."""
     value, = re.findall(pattern, source, flags=re.MULTILINE)
     return float(value)
+
+
+def berlin_follow_up(summary, runs):
+    """Compare the two recorded horizons on identical site–seed pairs."""
+    gp = "glidepath_ead_v8"
+    paired = {(r["strategy"], r["corridor_id"], r["seed"]): r for r in runs}
+    result = {"leave_one_corridor_out": {}}
+    for boundary, label in (("catchment", "catch"), ("system", "sys")):
+        def by_corridor(arm, window):
+            col = f"{window}_{boundary}_total_co2_kg"
+            return {cid: statistics.fmean(
+                float(paired[arm, cid, str(seed)][col]) - float(paired["no_eco", cid, str(seed)][col])
+                for seed in summary["seeds"]
+            ) for cid in summary["corridors"]}
+
+        capped = {}
+        for arm, comparisons in summary["pairwise"].items():
+            means = by_corridor(arm, "complete_clearance")
+            if not math.isclose(statistics.fmean(means.values()),
+                                comparisons["no_eco"][boundary + "_complete"]["equal_corridor_mean"]):
+                raise ValueError(f"Berlin {arm} {boundary} contrasts do not match the paired ledger")
+            capped[arm] = means
+            result["leave_one_corridor_out"].setdefault(arm, {})[label + "_kg"] = {
+                omitted: statistics.fmean(v for cid, v in means.items() if cid != omitted)
+                for omitted in means
+            }
+        advisory = statistics.fmean(by_corridor(gp, "fixed_window").values())
+        total = statistics.fmean(capped[gp].values())
+        result[f"gp_advisory_{label}_kg"] = advisory
+        result[f"gp_capped_{label}_kg"] = total
+        result[f"gp_capped_{label}_by_corridor_kg"] = capped[gp]
+        result[f"gp_late_{label}_share"] = (total - advisory) / total
+        result[f"gp_negative_{label}_corridors"] = sum(v < 0 for v in capped[gp].values())
+        result[f"gp_without_mitte1_{label}_kg"] = result["leave_one_corridor_out"][gp][label + "_kg"]["berlin_mitte_c01"]
+    return result
+
+
+def pooled_phase_rescue(cells):
+    saved = sum(c["cell05_adv_native_finite"]["queue_veh_s"] -
+                c["cell11_phase_extension_rescue"]["queue_veh_s"] for c in cells)
+    excess = sum(c["cell05_adv_native_finite"]["queue_veh_s"] -
+                 c["cell01_no_eco_native_finite"]["queue_veh_s"] for c in cells)
+    return saved / excess
+
+
+def finite_timing(summary, adverse_sites):
+    """Difference of paired advice effects, keeping physical storage finite."""
+    key = "catchment_complete_co2_kg"
+    results = {}
+    for cid, site in summary["per_site"].items():
+        native, replay = [], []
+        for c in site["cells_by_seed"].values():
+            native.append(c["cell05_adv_native_finite"][key] - c["cell01_no_eco_native_finite"][key])
+            replay.append(c["cell07_adv_replay_finite"][key] - c["cell03_no_eco_replay_finite"][key])
+        diffs = [a - b for a, b in zip(native, replay)]
+        results[cid] = dict(native_kg=statistics.fmean(native), replay_kg=statistics.fmean(replay),
+                            native_minus_replay_kg=statistics.fmean(diffs), median_kg=statistics.median(diffs),
+                            n_positive=sum(d > 0 for d in diffs), n_pairs=len(diffs))
+
+    # Use the development-selected stratum, with one vote per site regardless of seed count.
+    for name, sites, group in (("adverse_3", adverse_sites, summary["per_stratum"]["adverse_3"]),
+                               ("overall", summary["per_site"], summary["overall"])):
+        row = {field: statistics.fmean(results[s][field] for s in sites)
+               for field in ("native_kg", "replay_kg", "native_minus_replay_kg")}
+        row["n_pairs"] = sum(results[s]["n_pairs"] for s in sites)
+        if row["n_pairs"] != group["n_pairs"] or not math.isclose(
+                row["native_kg"], group["metrics"][key]["total_adverse_effect"]):
+            raise ValueError(f"Finite-storage sites disagree with the archived {name} stratum")
+        results[name] = row
+    return results
+
+
+def prospective_counts(lock, summary):
+    """Reconstruct active deployments and unique untreated edge unions from sealed assignments."""
+    sites = lock["catchments_meta"]["catchments"]
+    seeds = len(lock["seeds"])
+    unions = []
+    for arm in lock["arms"].values():
+        for key in POLICIES.values():
+            edges = frozenset(edge for site in sites
+                              if not key or arm["predictions"][site["corridor_id"]][key]
+                              for edge in site["controlled_edges"])
+            if edges:
+                unions.append(edges)
+    pre_lock = len(sites) * seeds
+    isolated = pre_lock * len(lock["arms"])
+    simultaneous = len(unions) * seeds
+    controls = len(set(unions)) * seeds
+    post_seal = isolated + simultaneous + controls
+    if pre_lock + post_seal != summary["n_runs"]:
+        raise ValueError(f"Unmatched prospective run counts for {summary['city']}")
+    return dict(pre_lock=pre_lock, isolated_active=isolated, simultaneous_active=simultaneous,
+                active=isolated + simultaneous, controls=controls, post_seal=post_seal)
 
 
 def main() -> None:
@@ -140,9 +236,11 @@ def main() -> None:
         nb = pw["no_eco"]
         arms_table[arm] = {
             "catch_mean_kg": nb["catchment_complete"]["equal_corridor_mean"],
+            "catch_median_kg": nb["catchment_complete"]["equal_corridor_median"],
             "catch_ci025_kg": nb["catchment_complete"]["mean_ci95"][0],
             "catch_ci975_kg": nb["catchment_complete"]["mean_ci95"][1],
             "sys_mean_kg": nb["system_complete"]["equal_corridor_mean"],
+            "sys_ci95_kg": nb["system_complete"]["mean_ci95"],
             "max_pair_kg": nb["max_paired_delta_kg"],
             "n_pairs": nb["n_pairs"],
         }
@@ -155,6 +253,12 @@ def main() -> None:
     all_s1b_deltas = [float(r["complete_clearance_catchment_total_co2_kg"]) - base_s1b[(r["corridor_id"], r["seed"])]
                       for r in s1b_runs if r["strategy"] != "no_eco"]
     strategies = {r["strategy"] for r in s1b_runs}
+    base_unf = {(r["corridor_id"], r["seed"]): int(r["residual_unfinished_veh"])
+                for r in s1b_runs if r["strategy"] == "no_eco"}
+    gp_unf_pairs = sum(
+        int(r["residual_unfinished_veh"]) > 0 or base_unf[(r["corridor_id"], r["seed"])] > 0
+        for r in s1b_runs if r["strategy"] == "glidepath_ead_v8"
+    )
     metrics["stage1b"] = {
         "qualification_cases": q684["cases_run"],
         "n_runs": len(s1b_runs),
@@ -167,9 +271,11 @@ def main() -> None:
         "n_v1_pass": recon["v1_joint_pass"],
         "n_v2_pass": recon["v2_joint_pass"],
         "n_unfinished_runs": n_unfinished,
+        "gp_unfinished_pairs": gp_unf_pairs,
         "min_pair_catch_kg": min(all_s1b_deltas),
         "max_pair_catch_kg": max(all_s1b_deltas),
         "arms": arms_table,
+        **berlin_follow_up(s1b, s1b_runs),
         "grgh_vs_withholding_catch_kg": arms_table["grg_h_v8"]["catch_mean_kg"] - arms_table["grg_withholding_v8"]["catch_mean_kg"],
         "grgh_vs_withholding_sys_kg": arms_table["grg_h_v8"]["sys_mean_kg"] - arms_table["grg_withholding_v8"]["sys_mean_kg"],
         "grgh_vs_grg_catch_kg": arms_table["grg_h_v8"]["catch_mean_kg"] - arms_table["grg_v8"]["catch_mean_kg"],
@@ -186,66 +292,84 @@ def main() -> None:
     rg = s1c["rescue_gate"]["mechanisms"]["signal_gap_out"]
     ov = s1c["overall"]
     adv = s1c["per_stratum"]["adverse_3"]
-    sat_c02 = s1c["per_site"]["berlin_sat_c02"]
-    def cell_by_num(row, idx):
-        return next(val for k, val in row.items() if k.startswith(f"cell{idx:02d}_"))
-
-    c02_native = statistics.fmean(
-        cell_by_num(v, 5)["catchment_complete_co2_kg"] - cell_by_num(v, 1)["catchment_complete_co2_kg"]
-        for v in sat_c02["cells_by_seed"].values()
-    )
-    c02_replay = statistics.fmean(
-        cell_by_num(v, 7)["catchment_complete_co2_kg"] - cell_by_num(v, 3)["catchment_complete_co2_kg"]
-        for v in sat_c02["cells_by_seed"].values()
-    )
+    # Reconstruct select_sites() using the original development means, before the extra seeds.
+    development = metrics["stage1b"]["gp_capped_catch_by_corridor_kg"]
+    adverse_sites = sorted((cid for cid, mean in development.items() if mean > 0),
+                           key=lambda cid: (-development[cid], cid))[:adv["n_sites"]]
+    timing = finite_timing(s1c, adverse_sites)
+    removal = s1c["rescue_gate"]["mechanisms"]["single_cycle_removal"]
+    slot = s1c["rescue_gate"]["mechanisms"]["discharge_slot"]
     with gzip.open(B3 / "stage1c_results/berlin_mitte_c01_adv_seed1003.events.json.gz", "rt", encoding="utf-8") as f:
         ev = json.load(f)
     phases = ev.get("detector_telemetry", ev)["phases"]
-    n_gap_phases = sum(1 for p in phases if p["termination"] == "GAP_OUT_CONFIRMED")
-    n_gap_rows = sum(1 for p in phases if p["termination"] == "GAP_OUT_CONFIRMED"
-                     for d in p["termination_evidence"].values() if d["time_since_last_detection"] is not None)
+    detectors, detector_counts = detector_observations(ev)
     # Remove-cycle descriptive rescue on adverse_3
     adv_co2 = adv["metrics"]["catchment_complete_co2_kg"]
     adv_q = adv["metrics"]["queue_veh_s"]
     grgh_idm = adv["idm_vs_krauss"]["grg_h_v8"]
     eligible = rg["eligible_pairs"]
+    other_eligible = [p for p in eligible if p["corridor_id"] != "berlin_mitte_c01"]
     cells = [c for site in s1c["per_site"].values() for c in site["cells_by_seed"].values()]
+    adverse_cells = [c for cid in adverse_sites for c in s1c["per_site"][cid]["cells_by_seed"].values()]
     factorial = sum(len(c) for c in cells)
+    eligible_excess = sum(p["excess"] for p in eligible)
     metrics["stage1c"] = {
         "n_runs": s1c["n_runs"],
         "n_factorial_cells": factorial,
         "n_idm_runs": s1c["n_runs"] - factorial,
         "sham_identical_pairs": sum(c["cell05_adv_native_finite"] == c["cell13_sham_neutral_window"] for c in cells),
         "n_adverse_sites": adv["n_sites"],
+        "adverse_sites": adverse_sites,
         "idm_adverse_grgh_krauss_kg": grgh_idm["krauss_delta_kg"],
         "idm_adverse_grgh_idm_kg": grgh_idm["idm_delta_kg"],
         "precedence_adverse": adv["temporal_counts"]["precedence_signal_before_queue"],
         "n_pairs_adverse": adv["n_pairs"],
+        "precedence_comparison": ov["temporal_counts"]["precedence_signal_before_queue"] - adv["temporal_counts"]["precedence_signal_before_queue"],
+        "n_pairs_comparison": ov["n_pairs"] - adv["n_pairs"],
         "precedence_overall": ov["temporal_counts"]["precedence_signal_before_queue"],
+        "precedence_equal_site_share": statistics.fmean(
+            s["temporal_counts"]["precedence_signal_before_queue"] / s["n_pairs"]
+            for s in s1c["per_site"].values()
+        ),
         "n_pairs_overall": ov["n_pairs"],
         "cond_phase_ext_rescue": rg["rho_m"],
         "cond_phase_ext_ci025": rg["paired_bootstrap_ci95"][0],
         "cond_phase_ext_ci975": rg["paired_bootstrap_ci95"][1],
         "cond_phase_ext_n_eligible": rg["eligible_count"],
         "cond_phase_ext_n_improved": sum(p["saved"] > 0 for p in eligible),
+        "cond_phase_ext_n_fully_offset": sum(p["saved"] >= p["excess"] for p in eligible),
+        "cond_phase_ext_n_worsened": sum(p["saved"] < 0 for p in eligible),
+        "cond_phase_ext_n_unchanged": sum(p["saved"] == 0 for p in eligible),
+        "cond_phase_ext_without_mitte1": (sum(p["saved"] for p in other_eligible) /
+                                          sum(p["excess"] for p in other_eligible)),
         "cond_phase_ext_pooled_num": sum(p["saved"] for p in eligible),
-        "cond_phase_ext_pooled_den": sum(p["excess"] for p in eligible),
+        "cond_phase_ext_pooled_den": eligible_excess,
+        "mitte1_eligible_den_share": sum(p["excess"] for p in eligible
+                                         if p["corridor_id"] == "berlin_mitte_c01") / eligible_excess,
         "cond_phase_ext_adverse": adv["rescue_gate"]["mechanisms"]["signal_gap_out"]["rho_m"],
         "cond_phase_ext_adverse_n": adv["rescue_gate"]["mechanisms"]["signal_gap_out"]["eligible_count"],
         "cond_sham_rescue": rg["rho_sham"],
         "unrestricted_phase_ext_rescue": ov["metrics"]["queue_veh_s"]["phase_extension_rescue_fraction"],
+        "unrestricted_pooled_phase_ext_rescue": pooled_phase_rescue(cells),
+        "unrestricted_pooled_phase_ext_rescue_adverse": pooled_phase_rescue(adverse_cells),
+        "unrestricted_pooled_phase_ext_n": len(cells),
+        "strict_removal_rescue": removal["rho_m"],
+        "strict_removal_n_eligible": removal["eligible_count"],
+        "slot_recovery_n_eligible": slot["eligible_count"],
         "adverse_remove_cycle_co2_rescue": adv_co2["remove_cycle_rescue_fraction"],
         "adverse_remove_cycle_queue_rescue": adv_q["remove_cycle_rescue_fraction"],
-        "sat_c02_native_finite_kg": c02_native,
-        "sat_c02_replay_finite_kg": c02_replay,
+        "finite_timing": timing,
+        "sat_c02_native_finite_kg": timing["berlin_sat_c02"]["native_kg"],
+        "sat_c02_replay_finite_kg": timing["berlin_sat_c02"]["replay_kg"],
         "adverse_total_kg": adv_co2["total_adverse_effect"],
         "adverse_direct_kg": adv_co2["direct_smoothing_only"],
         "adverse_signal_kg": adv_co2["signal_feedback_marginal"],
         "adverse_storage_kg": adv_co2["storage_spillback_marginal"],
         "adverse_interaction_kg": adv_co2["signal_x_storage_interaction"],
         "detector_phases_total": len(phases),
-        "detector_gap_out_phases": n_gap_phases,
-        "detector_gap_out_rows": n_gap_rows,
+        "detector_gap_out_phases": detector_counts["gap_out_endings"],
+        "detector_gap_out_rows": sum(d["termination"] == "GAP_OUT_CONFIRMED" for d in detectors),
+        **{f"detector_{k}": v for k, v in detector_counts.items()},
         "idm_site_same_sign": {
             arm: sum(
                 1 for d in s1c["per_site"].values()
@@ -260,13 +384,22 @@ def main() -> None:
     s2ab = rjson(B3 / "stage2ab_results/stage2a_only_v4/STAGE2AB_PHASE_SUMMARY.json")
     hyst = s2ab["hysteresis"]
     slices = s2ab["boundary_gate"]["slices"]
+    min_demand, = {sl["demand"][0] for sl in slices}
+    # The ledger records the first genuine sign change per slice. Skip leading zeroes.
+    crossing_starts = [next(v for v in sl["delta_co2_kg"] if v)
+                       for sl in slices if sl["d_zero_CO2"] is not None]
     cycle_s = protocol_number(r"^CYCLE\s*=\s*([\d.]+)", (SCRIPTS / "v8_5_stage2_phase_diagram.py").read_text(encoding="utf-8"))
     metrics["stage2ab"] = {
         "surface_runs": s2ab["surface_runs"],
         "hysteresis_runs": hyst["runs"],
         "n_slices": len(slices),
         "n_supported_onset": s2ab["boundary_gate"]["supported"],
-        "n_d_zero_slices": sum(1 for sl in slices if sl.get("d_zero_CO2") is not None),
+        "min_demand": min_demand,
+        "min_load": min(sl["R"][0] for sl in slices),
+        "n_d_zero_slices": len(crossing_starts),
+        "n_neg_to_pos": sum(v < 0 for v in crossing_starts),
+        "n_pos_to_neg": sum(v > 0 for v in crossing_starts),
+        "untreated_hysteresis": hyst["by_strategy"]["no_eco"],
         "hysteresis_queue_mean": hyst["queue"]["mean"],
         "hysteresis_queue_veh_s_cycle": hyst["queue"]["mean"] * cycle_s,
         "hysteresis_queue_ci025": hyst["queue"]["ci95"][0],
@@ -286,6 +419,10 @@ def main() -> None:
     bol = rjson(B3 / "stage2c_results/STAGE2C_BOLOGNA_SUMMARY.json")
     mun_lock = rjson(B3 / "stage2c_locked_predictions/STAGE2C_MUNICH_PREDICTIONS_LOCKED.json")
     bol_lock = rjson(B3 / "stage2c_locked_predictions/STAGE2C_BOLOGNA_PREDICTIONS_LOCKED.json")
+    phases_by_city = {"munich": prospective_counts(mun_lock, mun),
+                      "bologna": prospective_counts(bol_lock, bol)}
+    phases_by_city["total"] = {k: v + phases_by_city["bologna"][k]
+                               for k, v in phases_by_city["munich"].items()}
     r_star, = {lock["R_star"] for lock in (mun_lock, bol_lock)}
     # The locks store seed CDRs and baseline_clears. The numeric cutoff lives in certify().
     min_cdr = protocol_number(r"upper < LIMIT and min\(cdrs\) >= ([\d.]+)",
@@ -323,6 +460,7 @@ def main() -> None:
     scal_grgh = mun["policies"]["scalar_certified_grg_h_v8"]["system_co2_delta_kg"]
     gp_gate = mun["prediction_gates"]["glidepath_ead_v8"]["catchment_complete"]
     sim_gp = mun["simultaneous"]["glidepath_ead_v8"]["unconditional_all"]
+    sim_grgh = mun["simultaneous"]["grg_h_v8"]["unconditional_all"]
     sim_ci = sim_gp["paired_seed_ci95"]
     # Zero and scalar MAE from table
     zero_mae = statistics.fmean(abs(float(r["catchment_complete"]) - float(r["catchment_complete_zero"])) for r in mun_tbl if r["strategy"] == "glidepath_ead_v8")
@@ -331,10 +469,16 @@ def main() -> None:
     pooled_scal_mae = statistics.fmean(abs(float(r["catchment_complete"]) - float(r["catchment_complete_scalar"])) for r in mun_tbl)
     pooled_phys_mae = statistics.fmean(abs(float(r["catchment_complete"]) - float(r["catchment_complete_physical"])) for r in mun_tbl)
     gp_rows_mun = [r for r in mun_tbl if r["strategy"] == "glidepath_ead_v8"]
-    gp_collapse_sum = sum(float(r["system_complete"]) for r in gp_rows_mun if int(float(r.get("collapse_events", 0))) > 0)
-    gp_noncollapse_sum = sum(float(r["system_complete"]) for r in gp_rows_mun if int(float(r.get("collapse_events", 0))) == 0)
+    gp_collapse = [r for r in gp_rows_mun if int(r["collapse_events"]) > 0]
+    gp_collapse_sum = sum(float(r["system_complete"]) for r in gp_collapse)
+    gp_noncollapse_sum = sum(float(r["system_complete"]) for r in gp_rows_mun if int(r["collapse_events"]) == 0)
+    # Apply the locked GRG-H mask to GlidePath first. Inactive sites contribute zero.
+    mask = mun_lock["arms"]["grg_h_v8"]["predictions"]
+    gp_masked = sum(float(r["system_complete"]) for r in gp_rows_mun
+                    if mask[r["corridor_id"]]["certified"]) / n_mun_sites
     phase = (SCRIPTS / "v8_5_stage2_phase_diagram.py").read_text(encoding="utf-8")
     metrics["stage2c"] = {
+        "runs_by_phase": phases_by_city,
         "munich_n_runs": mun["n_runs"],
         "munich_n_sites": n_mun_sites,
         "munich_n_seeds": len(mun_lock["seeds"]),
@@ -351,8 +495,11 @@ def main() -> None:
         "collapse_cdr": protocol_number(r'completed_demand_ratio"\] < ([\d.]+) and backlog', phase),
         "munich_gp_catch_mean_kg": statistics.fmean(gp_mun_catch),
         "munich_gp_sys_mean_kg": gp_ev,
+        "munich_gp_exterior_mean_kg": mun["policies"]["glidepath_ead_v8_everywhere"]["outside_co2_delta_kg"],
         "munich_gp_sys_median_kg": statistics.median(gp_mun_sys),
         "munich_gp_collapses": gp_gate["n_collapse"],
+        "munich_gp_collapse_sites": len(gp_collapse),
+        "munich_gp_collapse_sites_passing": sum(r["certified"] == "True" for r in gp_collapse),
         "munich_gp_collapse_sum_kg": gp_collapse_sum,
         "munich_gp_noncollapse_sum_kg": gp_noncollapse_sum,
         "munich_pooled_zero_mae_kg": pooled_zero_mae,
@@ -365,6 +512,8 @@ def main() -> None:
         "munich_scalar_grgh_sys_kg": scal_grgh,
         "munich_controller_replacement_kg": grgh_ev - gp_ev,
         "munich_controller_replacement_share": (gp_ev - grgh_ev) / (gp_ev - cert_grgh),
+        "munich_gp_grgh_mask_kg": gp_masked,
+        "munich_controller_replacement_share_reversed": (gp_masked - cert_grgh) / (gp_ev - cert_grgh),
         "munich_cert_vs_gp_delta_kg": gp_ev - cert_grgh,
         "munich_cert_incremental_kg": cert_grgh - grgh_ev,
         "munich_cert_vs_rand_kg": cert_grgh - rand_grgh,
@@ -377,17 +526,22 @@ def main() -> None:
         "munich_gp_scalar_mae_kg": scal_mae,
         "munich_gp_auroc": gp_gate["collapse_auroc"],
         "munich_gp_spearman": gp_gate["spearman"],
+        "munich_grgh_system_spearman": mun["prediction_gates"]["grg_h_v8"]["system_complete"]["spearman"],
         "munich_sim_gp_sys_kg": sim_gp["system_co2_delta_kg"],
         "munich_sim_gp_ci025_kg": sim_ci["system_co2_delta_kg"][0],
         "munich_sim_gp_ci975_kg": sim_ci["system_co2_delta_kg"][1],
         "munich_sim_gp_sum_isol_kg": sim_gp["sum_isolated_deltas_kg"],
+        "munich_sim_gp_sum_isol_ci95_kg": sim_ci["sum_isolated_deltas_kg"],
+        "munich_isol_grgh_minus_gp_kg": sim_grgh["sum_isolated_deltas_kg"] - sim_gp["sum_isolated_deltas_kg"],
+        "munich_sim_grgh_minus_gp_kg": sim_grgh["system_co2_delta_kg"] - sim_gp["system_co2_delta_kg"],
         "munich_sim_gp_gap_kg": sim_gp["non_additivity_gap_kg"],
         "munich_sim_gp_gap_ci025_kg": sim_ci["non_additivity_gap_kg"][0],
         "munich_sim_gp_gap_ci975_kg": sim_ci["non_additivity_gap_kg"][1],
         "munich_sim_reversal_t": sim_gp["non_additivity_gap_kg"] / 1000.0,
-        "munich_sim_grgh_sys_kg": mun["simultaneous"]["grg_h_v8"]["unconditional_all"]["system_co2_delta_kg"],
+        "munich_sim_grgh_sys_kg": sim_grgh["system_co2_delta_kg"],
         "munich_sim_cert_grgh_sys_kg": mun["simultaneous"]["grg_h_v8"]["certified_simultaneous"]["system_co2_delta_kg"],
         "bologna_gp_auroc": bol["prediction_gates"]["glidepath_ead_v8"]["catchment_complete"]["collapse_auroc"],
+        "bologna_plain_red_auroc": bol["prediction_gates"]["pure_red_v8"]["catchment_complete"]["collapse_auroc"],
         "bologna_gp_collapses": bol["prediction_gates"]["glidepath_ead_v8"]["catchment_complete"]["n_collapse"],
         "bologna_grgh_collapses": bol["prediction_gates"]["grg_h_v8"]["catchment_complete"]["n_collapse"],
         "bologna_static_gap_outs": bol["static_negative_control"]["actuated_gap_out_events"],
@@ -409,13 +563,19 @@ def main() -> None:
     r_grgh_10 = s3a_vals("two_way_closed_loop", "grg_h_v8", "R", "peak_complete_clearance", "delta_micro_cordon_co2_kg")
     a_gp_10 = s3a_vals("two_way_closed_loop", "glidepath_ead_v8", "A", "peak_complete_clearance", "delta_micro_cordon_co2_kg")
     a_grgh_10 = s3a_vals("two_way_closed_loop", "grg_h_v8", "A", "peak_complete_clearance", "delta_micro_cordon_co2_kg")
-    post_08_shares = [(b - a) / b for a, b in zip(f_gp_08, f_gp_10)]
     mean_08, mean_10 = statistics.fmean(f_gp_08), statistics.fmean(f_gp_10)
     # Each run occurs once per horizon and transit factor. Select a single slice for counts.
     full_day = [r for r in s3a_rows if r["horizon"] == "full_day" and r["pt_g_pkm"] == "0"]
     mode_counts = Counter(r["coupling_mode"] for r in full_day)
+    bins, final_quarter = set(), {}
     with (B3 / "stage3a_results/STAGE3A_15MIN_TRAJECTORIES.csv").open(encoding="utf-8-sig", newline="") as f:
-        bins = {r["bin_15m"] for r in csv.DictReader(f) if r["pt_g_pkm"] == "0"}
+        for r in csv.DictReader(f):
+            if r["pt_g_pkm"] != "0":
+                continue
+            bins.add(r["bin_15m"])
+            if (r["coupling_mode"] == "two_way_closed_loop" and r["strategy"] == "glidepath_ead_v8"
+                    and r["behavior"] == "F" and int(r["bin_15m"]) == s3a["clearance_bins"][-1]):
+                final_quarter[r["seed"]] = float(r["delta_micro_cordon_co2_kg"])
 
     def contrasts(horizon):
         return [r for r in s3a_rows if r["coupling_mode"] == "two_way_closed_loop"
@@ -432,6 +592,16 @@ def main() -> None:
     fd_36 = contrasts("full_day")
     day_24h = contrasts("day_24h")
     req_loops = [r for r in s3a["service"] if r["convergence_required"]]
+    base_failures = [r for r in req_loops if r["base_cleared"] is False]
+
+    def scaled_base_events(group, warmup=False):
+        # Records are aggregated over coupling passes. Count the paired fields only once.
+        prefix = "warmup_" if warmup else ""
+        entries = [r[f"base_{prefix}safety_events"] for r in group]
+        if any(e[prefix + "collisions_total"] != e[prefix + "teleports_total"] for e in entries):
+            raise ValueError("Scaled-baseline collision and teleport counts differ")
+        return sum(e[prefix + "teleports_total"] for e in entries)
+
     conv_loops = [r for r in req_loops if r["converged_strict"]]
     f_gp_unf = [r["treatment_unfinished_veh"] for r in s3a["service"] if r["coupling_mode"] == "two_way_closed_loop" and r["strategy"] == "glidepath_ead_v8" and r["behavior"] == "F"]
     grgh_req = [r for r in req_loops if r["strategy"] == "grg_h_v8"]
@@ -444,6 +614,14 @@ def main() -> None:
     f_gp_seed_map_10 = {r["seed"]: float(r["delta_micro_cordon_co2_kg"]) for r in s3a_rows
                         if r["coupling_mode"] == "two_way_closed_loop" and r["strategy"] == "glidepath_ead_v8"
                         and r["behavior"] == "F" and r["horizon"] == "peak_complete_clearance" and r["pt_g_pkm"] == "0"}
+    if not (f_gp_seed_map_08.keys() == f_gp_seed_map_10.keys() == final_quarter.keys()):
+        raise ValueError("GlidePath fixed-route intervals do not cover the same seeds")
+    post_08_shares = [(total - f_gp_seed_map_08[seed]) / total for seed, total in f_gp_seed_map_10.items()]
+    f_safety = {(r["strategy"], str(r["seed"])): r["sumo_safety_ok"] for r in s3a["service"]
+                if r["coupling_mode"] == "two_way_closed_loop" and r["behavior"] == "F"}
+    clean_seeds = [s for s in f_gp_seed_map_10 if f_safety["glidepath_ead_v8", s] and f_safety["no_eco", s]]
+    clean_total = sum(f_gp_seed_map_10[s] for s in clean_seeds)
+    clean_late = clean_total - sum(f_gp_seed_map_08[s] for s in clean_seeds)
     disc = s3a["coupling_scope_disclosure"]["untreated_F_substitution"]
     metrics["stage3a"] = {
         "n_runs": len(full_day),
@@ -458,6 +636,11 @@ def main() -> None:
         "f_gp_post_08_excess_kg": mean_10 - mean_08,
         "f_gp_post_08_share": (mean_10 - mean_08) / mean_10,
         "f_gp_post_08_seed_shares": post_08_shares,
+        "f_gp_clean_seeds": [int(s) for s in clean_seeds],
+        "f_gp_clean_total_kg": clean_total,
+        "f_gp_clean_post_08_kg": clean_late,
+        "f_gp_clean_post_08_share": clean_late / clean_total,
+        "f_gp_final_15min_mean_kg": statistics.fmean(final_quarter.values()),
         "f_gp_seed1002_total_kg": f_gp_seed_map_10["1002"],
         "f_gp_seed1003_total_kg": f_gp_seed_map_10["1003"],
         "f_gp_seed1002_post08_kg": f_gp_seed_map_10["1002"] - f_gp_seed_map_08["1002"],
@@ -471,12 +654,21 @@ def main() -> None:
         "a_grgh_07_10_mean_kg": statistics.fmean(a_grgh_10),
         "closed_loop_converged": len(conv_loops),
         "closed_loop_required": len(req_loops),
+        "scaled_base_all_scored": scaled_base_events(req_loops),
+        "scaled_base_all_warmup": scaled_base_events(req_loops, warmup=True),
+        "scaled_base_failures": len(base_failures),
+        "scaled_base_failures_scored": scaled_base_events(base_failures),
+        "scaled_base_failures_warmup": scaled_base_events(base_failures, warmup=True),
         "grgh_closed_loop_converged": len(grgh_conv),
         "grgh_closed_loop_required": len(grgh_req),
         "grgh_r_cleared": len(grgh_r_cleared),
+        "grgh_r_converged": sum(r["converged_strict"] for r in grgh_r),
+        "grgh_r_converged_safe": sum(r["converged_strict"] and r["sumo_safety_ok"] and r["base_safety_ok"]
+                                     for r in grgh_r),
         "grgh_r_total": len(grgh_r),
         "raw_exceeds_limit_36": sum(1 for r in fd_36 if r["raw_exceeds_sham_limit"] == "True"),
         "raw_exceeds_max_abs_36": sum(1 for r in fd_36 if r["raw_exceeds_max_abs_sham"] == "True"),
+        "eligible_decisions_36": sum(r["sham_comparison_eligible"] == "True" for r in fd_36),
         "qualified_decisions_36": sum(r["sham_comparison_eligible"] == "True" and r["sham_decision"] == "True"
                                       for r in fd_36),
         "sham_full_day_t": sham_limits("full_day"),
@@ -528,8 +720,9 @@ def main() -> None:
                 if isinstance(value, dict) and "sign_concordant" in value]
     lean = (SCRIPTS / "lean4/FormalV8RouteDLaws.lean").read_text(encoding="utf-8")
 
-    def cum2050(arm, grid="APS_announced", ev="central_ev"):
-        r = next(x for x in pws if x["strategy"] == arm and x["grid"] == grid and x["ev"] == ev and x["year"] == "2050")
+    def cum2050(arm, grid="APS_announced", ev="central_ev", boundary="catchment"):
+        r, = (x for x in pws if x["boundary"] == boundary and x["strategy"] == arm
+              and x["grid"] == grid and x["ev"] == ev and x["year"] == "2050")
         return {
             "cum_kt": float(r["cumulative_mt"]) * 1000.0,
             "ci025_kt": float(r["cumulative_ci025_mt"]) * 1000.0,
@@ -537,6 +730,25 @@ def main() -> None:
             "grid_gwh_2050": float(r["grid_twh"]) * 1000.0,
         }
 
+    system = s4["system_boundary_sensitivity"]
+    scenarios = {}
+    for c in system["paired_contrasts"]:
+        if c["treatment"] != "grg_h_v8" or c["comparator"] != "glidepath_ead_v8":
+            continue
+        grid, ev = c["grid"], c["ev"]
+        glide = cum2050(c["comparator"], grid, ev, boundary="system")
+        guard = cum2050(c["treatment"], grid, ev, boundary="system")
+        delta = c["delta_cumulative_2050_mt"] * 1000
+        if not math.isclose(delta, guard["cum_kt"] - glide["cum_kt"]):
+            raise ValueError(f"System pathway and paired contrast disagree for {grid}, {ev}")
+        scenarios.setdefault(grid, {})[ev] = dict(
+            glidepath=glide, grgh=guard, grgh_minus_glidepath_kt=delta,
+            ci025_kt=1000 * c["ci025_mt"], ci975_kt=1000 * c["ci975_mt"],
+            prob_fav=c["prob_favorable"], favorable=c["favorable_point_and_ci"],
+        )
+    system_pairs = [scenarios[grid][ev] for grid in s4["parameters"]["world_g_co2_kwh"]
+                    for ev in s4["parameters"]["bev_fraction"]]
+    system_points = [c["grgh_minus_glidepath_kt"] for c in system_pairs]
     pc_aps = next(c for c in s4["paired_contrasts"] if c["treatment"] == "grg_h_v8" and c["grid"] == "APS_announced" and c["ev"] == "central_ev")
     n_fav = sum(1 for c in s4["paired_contrasts"] if c["treatment"] == "grg_h_v8" and c["favorable_point_and_ci"])
     br_grgh = next(b for b in s4["breakeven"] if b["strategy"] == "grg_h_v8" and b["exposure"] == "berlin")
@@ -563,7 +775,20 @@ def main() -> None:
         "grgh_minus_glidepath_ci975_kt": pc_aps["ci975_mt"] * 1000.0,
         "grgh_minus_glidepath_prob_fav": pc_aps["prob_favorable"],
         "grgh_minus_glidepath_fav_scenarios": n_fav,
+        "system_boundary_sensitivity": {
+            "scenarios": scenarios,
+            "n_scenarios": len(system_pairs),
+            "fav_scenarios": sum(c["favorable"] for c in system_pairs),
+            "point_range_kt": [min(system_points), max(system_points)],
+            "endpoint_runs": system["endpoint_runs"],
+            "n_draws": system["n_draws"],
+            "seed": system["seed"],
+        },
         "grgh_stable_ice_g_km": s4["effects"]["grg_h_v8"]["stable"]["ice_g_km"],
+        "grgh_stable_ice_passenger_g_km": s4["effects"]["grg_h_v8"]["stable"]["ice_pc_g_km"],
+        "grgh_stable_ice_non_passenger_g_km": s4["effects"]["grg_h_v8"]["stable"]["ice_nonpc_g_km"],
+        "hamburg_threshold_2s_or": h_panel["threshold_ge_2s_controller_day"]["odds_ratio"],
+        "hamburg_bin_2_3s_or": h_panel["nonlinear_bins_0_10s"]["bins"]["[2,3)"]["odds_ratio"],
         "grgh_vuln_ice_g_km": s4["effects"]["grg_h_v8"]["vulnerable"]["ice_g_km"],
         "gp_stable_ice_g_km": s4["effects"]["glidepath_ead_v8"]["stable"]["ice_g_km"],
         "gp_vuln_ice_g_km": s4["effects"]["glidepath_ead_v8"]["vulnerable"]["ice_g_km"],

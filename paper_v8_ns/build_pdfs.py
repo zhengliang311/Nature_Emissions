@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
-"""Build publication PDFs, a compressed reading copy and JPEG page proofs with MiKTeX."""
+"""Build publication PDFs with MiKTeX. Use --proofs for the reading copy and JPEGs."""
 from __future__ import annotations
 
+import argparse
 import math
 import os
 import re
@@ -26,7 +27,7 @@ PREAMBLE = r"""
 \usepackage{fancyhdr,needspace,titlesec,xcolor,xurl}
 \usepackage[unicode,colorlinks,bookmarksopen]{hyperref}
 \setmainfont[Ligatures=NoCommon]{Cambria}
-\setmathfont{Cambria Math}
+\setmathfont{Latin Modern Math}
 \setsansfont{Calibri}
 \setmonofont[Scale=0.90]{Consolas}
 \definecolor{wine}{HTML}{96243F}
@@ -35,6 +36,11 @@ PREAMBLE = r"""
 \definecolor{mist}{HTML}{BFCCD3}
 \hypersetup{linkcolor=wine,urlcolor=wine,pdftitle={@TITLE@}}
 \urlstyle{same}
+% xurl usually allows breaks after every letter. Keep each path segment intact.
+\def\UrlBreaks{\do\/}
+\def\UrlBigBreaks{}
+\def\UrlOrds{\do\:\do\-\do\.\do\_}
+\Urlmuskip=0mu
 \pagestyle{fancy}\fancyhf{}
 \fancyhead[L]{\sffamily\bfseries\small\color{wine}Nature Sustainability}
 \fancyhead[R]{\sffamily\footnotesize\color{slate}@SECTION@}
@@ -48,12 +54,12 @@ PREAMBLE = r"""
 \setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
 \tolerance=1600\setlength{\emergencystretch}{3em}
 \clubpenalty=10000 \widowpenalty=10000 \displaywidowpenalty=10000
-\raggedbottom
+\raggedbottom\rightskip=0pt plus 1.5em
 \newsavebox{\equationbox}
-\newcommand{\equationfit}[1]{%
-  \sbox{\equationbox}{$\displaystyle #1$}%
-  \ifdim\wd\equationbox>\linewidth
-    \resizebox{\linewidth}{!}{\usebox{\equationbox}}%
+\newcommand{\equationfit}[2]{%
+  \sbox{\equationbox}{$\displaystyle #2$}%
+  \ifdim\wd\equationbox>#1\relax
+    \resizebox{#1}{!}{\usebox{\equationbox}}%
   \else\usebox{\equationbox}\fi}
 \newsavebox{\legendbox}
 \newcommand{\plate}[3]{%
@@ -75,7 +81,7 @@ SPECIAL.update({"~": r"\textasciitilde{}", "^": r"\textasciicircum{}", "\\": r"\
 SYMBOLS = dict(zip("×≥≤βΔωΠεαη→∈", r"\times \ge \le \beta \Delta \omega \Pi \epsilon \alpha \eta \to \in".split()))
 TOKEN = re.compile(
     r"\$[^$]+\$|\x60[^\x60]+\x60|\*\*.+?\*\*|\*[^*]+?\*|\[([^\]]+)\]\((https?://[^)]+)\)|https?://[^\s)]+"
-    rf"|[{SUP}]+(?:,[{SUP}]+)*|[{SUB}]+"
+    rf"|[{SUP}]+(?:,[{SUP}]+)*|[{SUB}]+|\(branch \x60?main\x60?\)"
 )
 
 
@@ -86,8 +92,11 @@ def escape(text: str) -> str:
 def inline(text: str) -> str:
     parts, pos = [], 0
     for match in TOKEN.finditer(text):
-        parts.append(escape(text[pos:match.start()]))
         token = match[0]
+        before = escape(text[pos:match.start()])
+        if token.startswith("(branch ") and before.endswith(" "):
+            before = before[:-1] + "~"
+        parts.append(before)
         if token.startswith("$"):
             value = token
         elif token.startswith("**"):
@@ -96,6 +105,8 @@ def inline(text: str) -> str:
             value = r"\emph{" + inline(token[1:-1]) + "}"
         elif token.startswith("["):
             value = r"\href{" + match[2] + "}{" + inline(match[1]) + "}"
+        elif token.startswith("(branch "):
+            value = r"\mbox{(branch \texttt{main})}"
         elif token[0] in SUP + SUB:
             cmd = r"\textsuperscript" if token[0] in SUP else r"\textsubscript"
             value = cmd + "{" + token.translate(SCRIPTS) + "}"
@@ -103,22 +114,32 @@ def inline(text: str) -> str:
             raw = token.strip("\x60")
             if raw.startswith(("http://", "https://")):
                 url = raw.rstrip(",.")
-                value = r"\url{" + url + "}" + raw[len(url):]
+                value = r"\url{" + url + "}"
+                if url.startswith("https://doi.org/"):
+                    value = r"\mbox{" + value + "}"
+                value += raw[len(url):]
             else:
-                value = r"\texttt{" + escape(raw).replace(r"\_", r"\_\allowbreak{}") + "}"
+                code = escape(raw)
+                if not raw.endswith(".xlsx"):
+                    code = code.replace(r"\_", r"\_\allowbreak{}")
+                value = r"\texttt{" + code + "}"
         parts.append(value)
         pos = match.end()
     return "".join(parts) + escape(text[pos:])
 
 
 INTERVAL = re.compile(r"\[[+−\d., ]+\]")
+ESTIMATE_CI = re.compile(rf"([+−\d.,]+) ({INTERVAL.pattern})")
 
 
 def table_cell(cell: str) -> str:
-    estimate, _, interval = cell.partition(" [")
-    if re.fullmatch(r"[+−\d.,]+", estimate) and INTERVAL.fullmatch("[" + interval):
-        return inline(estimate) + r"\newline " + inline("[" + interval)
-    return inline(cell)
+    if match := ESTIMATE_CI.fullmatch(cell):
+        # \newline adds stretch on the right, defeating \raggedleft on the estimate.
+        return inline(match[1]) + r"\par\mbox{" + inline(match[2]) + "}"
+    if ", Wilcoxon " in cell:
+        limits, test = cell.rsplit(", ", 1)
+        return inline(limits + ",") + r"\par " + inline(test)
+    return re.sub(r"\((\d+) ramps\)", r"(\1~ramps)", inline(cell))
 
 
 def table(lines: list[str]) -> str:
@@ -128,13 +149,15 @@ def table(lines: list[str]) -> str:
     align = rows.pop(1)
     cols = list(zip(*rows, strict=True))
     n = len(cols)
-    size = 8.5 if n >= 8 else 9
+    stacked = any(ESTIMATE_CI.fullmatch(cell) for row in rows[1:] for cell in row)
+    size = 8 if n >= 10 else 8.5 if n >= 8 or (stacked and n >= 7) else 9
     # Reserve the longest word in each column and distribute the remaining
     # width by typical entry length. Long descriptions can wrap.
     font = fitz.Font(fontfile=str(Path(os.environ["WINDIR"]) / "Fonts/calibrib.ttf"))
     minima, weights = [], []
     for col in cols:
-        values = [re.sub(r"\$[^$]+\$", "formula", c).strip("\x60*") for c in col]
+        values = [re.sub(r"\[([^\]]+)\]\(https?://[^)]+\)", r"\1", c) for c in col]
+        values = [re.sub(r"\$[^$]+\$", "formula", c).strip("\x60*") for c in values]
         widths = [font.text_length(w, fontsize=size) for c in values
                   for w in c.replace("_", " ").split() + INTERVAL.findall(c)]
         minima.append(max(widths) + 3)
@@ -143,20 +166,26 @@ def table(lines: list[str]) -> str:
         if all("$" in cell for cell in col[1:]):
             # Reserve a wider column for mathematical statements.
             minima[i] = 175
-    spare = 166 * 72.27 / 25.4 - 5 * (n - 1) - sum(minima) - 1
+        if col[0] == "Value":
+            # A single-number column needs only its longest entry.
+            weights[i] = 0
+    spare = 166 * 72.27 / 25.4 - 8 * (n - 1) - sum(minima) - 1
     widths = [minimum + spare * weight / sum(weights) for minimum, weight in zip(minima, weights)]
     spec = []
-    for marker, width in zip(align, widths):
+    for label, marker, width in zip(rows[0], align, widths):
         justify = "centering" if marker.startswith(":") and marker.endswith(":") else (
             "raggedleft" if marker.endswith(":") else "raggedright")
+        if label in {"Observations", "Observed units", "95% CI / test statistic"}:
+            justify = "raggedright"
         spec.append(">{\\" + justify + r"\arraybackslash}p{" + f"{width:.2f}pt" + "}")
-    head = " & ".join(r"\bfseries\color{slate} " + inline(c) for c in rows[0])
+    head = " & ".join(r"\bfseries\color{slate} " + inline(c).replace(r"\% CI", r"\%~CI")
+                      for c in rows[0])
     body = [" & ".join(table_cell(c) for c in row) + r" \\" for row in rows[1:]]
     return "\n".join([
         r"\begingroup\sffamily\fontsize{" + str(size) + "}{" + str(size + 2) + r"}\selectfont",
-        r"\setlength{\tabcolsep}{2.5pt}\renewcommand{\arraystretch}{1.28}",
+        r"\renewcommand{\arraystretch}{" + ("1.5" if stacked else "1.28") + "}",
         r"\setlength{\LTpre}{5pt}\setlength{\LTpost}{5pt}",
-        r"\begin{longtable}{@{}" + "".join(spec) + "@{}}",
+        r"\begin{longtable}{@{}" + r"@{\hspace{8pt}}".join(spec) + "@{}}",
         r"\toprule", head + r" \\\midrule\endhead", r"\bottomrule\endfoot",
         *body, r"\end{longtable}\endgroup",
     ])
@@ -181,17 +210,20 @@ def render(source: str, main: bool) -> str:
     destinations = {line[3:].split(" | ")[0]: f"sec{i}.0" for i, line in enumerate(lines, 1)
                     if line.startswith("## Supplementary ")}
     plates = []
+    table_number = None
     i = 0
     while i < len(lines):
         line = lines[i]
         i += 1
+        if abstract and (line == "---" or line.startswith("#")):
+            out.append(r"\par\vspace{6pt}{\color{mist}\hrule}\endgroup")
+            abstract = False
         if not line or line == "---":
             continue
         if line.startswith("#"):
-            if abstract:
-                out.append(r"\par\vspace{6pt}{\color{mist}\hrule}\endgroup")
-                abstract = False
             level, label = line.split(" ", 1)
+            if heading := re.match(r"Supplementary Table (\d+) ", label):
+                table_number = int(heading[1])
             legends = label.casefold() == "figure legends"
             contents = label == "Contents"
             if legends:
@@ -208,6 +240,12 @@ def render(source: str, main: bool) -> str:
                 out.append(r"\begingroup\leftskip=10pt\rightskip=10pt\fontsize{10.8}{13.5}\selectfont")
             if label == "References":
                 out.append(r"\fontsize{9.6}{11.8}\selectfont\setlength{\parskip}{3pt}")
+        elif part := re.match(r"\*\*Part ([A-Z]) ", line):
+            # Keep each tall panel with its legend and full column headings.
+            if (table_number, part[1]) in {(2, "C"), (4, "B")}:
+                out.append(r"\clearpage\subsection*{Supplementary Table "
+                           + str(table_number) + " (continued)}")
+            out.append(inline(line) + r"\par")
         elif line == "$$":
             end = lines.index("$$", i)
             eq = "\n".join(lines[i:end])
@@ -215,7 +253,11 @@ def render(source: str, main: bool) -> str:
                 first, second, *rest = eq.splitlines()
                 eq = (r"\begin{aligned}" + first.replace("=", "&=", 1) + second
                       + r"\\ &\quad " + " ".join(rest) + r"\end{aligned}")
-            out.append(r"\[\equationfit{" + eq + r"}\]")
+            if main:
+                out.append(r"\begin{equation}\equationfit{\dimexpr\linewidth-4em\relax}{"
+                           + eq + r"}\end{equation}")
+            else:
+                out.append(r"\[\equationfit{\linewidth}{" + eq + r"}\]")
             i = end + 1
         elif line.startswith("|"):
             start = i - 1
@@ -225,7 +267,7 @@ def render(source: str, main: bool) -> str:
         elif legends:
             number = re.match(r"\*\*Fig\. (\d+)", line)[1]
             figure, = (HERE / FIGURES).glob(f"Fig{number}_*.png")
-            relative = (FIGURES / figure.name).as_posix()
+            relative = (Path("..") / FIGURES / figure.name).as_posix()
             plates.append(r"\plate{" + relative + "}{" + inline(line) + "}{" + number + "}")
         elif item := re.match(r"^(-|\d+\.) (.*)", line):
             mark = r"\textbullet" if item[1] == "-" else item[1]
@@ -235,8 +277,11 @@ def render(source: str, main: bool) -> str:
                 out.append(r"\vspace{5pt}\hyperlink{" + dest + "}{" + inline(entry) + r"}\par"
                            + r"{\raggedright\sffamily " + inline(description) + r"\par}")
                 continue
-            out.append(r"\hangindent=2em\hangafter=1\makebox[2em][l]{\sffamily\bfseries\color{wine} "
-                       + mark + "}" + inline(item[2]) + r"\par")
+            entry = (r"\hangindent=2em\hangafter=1\makebox[2em][l]{\sffamily\bfseries\color{wine} "
+                     + mark + "}" + inline(item[2]) + r"\par")
+            out.append(r"{\raggedright " + entry + "}" if "://" in line else entry)
+        elif "://" in line:
+            out.append(r"{\raggedright " + inline(line) + r"\par}")
         else:
             out.append(inline(line) + r"\par")
     if main and len(plates) != 6:
@@ -246,19 +291,25 @@ def render(source: str, main: bool) -> str:
 
 def compile_pdf(work: Path, name: str) -> Path:
     source = (HERE / f"{name}.md").read_text(encoding="utf-8-sig")
-    # An empty table slot in the author source is an include for typesetting
-    # only. Explicitly supplied Markdown tables always take precedence.
-    slot = r"<!-- BEGIN_GENERATED_SI_TABLES -->\s*<!-- END_GENERATED_SI_TABLES -->"
-    if name == SI and re.search(slot, source):
+    # Typeset the fresh generated tables even if the author copy still contains
+    # the previous snapshot. Leave the source and its annotations untouched.
+    if name == SI:
+        slot = r"<!-- BEGIN_GENERATED_SI_TABLES -->.*?<!-- END_GENERATED_SI_TABLES -->"
         tables = (HERE / "SI_TABLES_GENERATED.md").read_text(encoding="utf-8-sig")
-        source = re.sub(slot, lambda _: tables, source)
-        print("SI: using SI_TABLES_GENERATED.md in the empty table slot (PDF only)")
+        source, replaced = re.subn(slot, lambda _: tables, source, flags=re.S)
+        if replaced != 1:
+            raise ValueError(f"Expected one SI table slot, found {replaced}")
+        count = len(re.findall(r"(?m)^### Supplementary Table \d+ ", tables))
+        source = re.sub(r"Supplementary Tables 1[–-]\d+", f"Supplementary Tables 1–{count}", source)
+        print(f"SI: typesetting {count} tables from SI_TABLES_GENERATED.md")
     tex = work / f"{name}.tex"
     tex.write_text(render(source, name == MAIN), encoding="utf-8")
-    command = ["xelatex", "-interaction=nonstopmode", "-halt-on-error", "-file-line-error",
-               "-output-directory=" + work.name, str(tex.relative_to(HERE))]
+    # Keep the random staging directory out of the PDF identity and font names.
+    command = ["xelatex", "-interaction=nonstopmode", "-halt-on-error", "-file-line-error", tex.name]
+    env = os.environ.copy()
+    env.setdefault("SOURCE_DATE_EPOCH", "0")
     for _ in range(2):
-        run = subprocess.run(command, cwd=HERE, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+        run = subprocess.run(command, cwd=work, env=env, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
                              encoding="utf-8", errors="replace")
         if run.returncode:
             raise RuntimeError(run.stdout[-3500:])
@@ -267,8 +318,15 @@ def compile_pdf(work: Path, name: str) -> Path:
                         r"Reference .* undefined|Rerun to get|Table widths have changed).*\n.*", log)
     if issues:
         raise RuntimeError(name + "\n" + "\n".join(issues))
-    print(f"{name}: XeLaTeX clean, no overfull boxes, missing glyphs or undefined references", flush=True)
-    return tex.with_suffix(".pdf")
+    pdf = tex.with_suffix(".pdf")
+    with fitz.open(pdf) as doc:
+        # Disable PyMuPDF's CID fallback, which otherwise hides unmapped delimiters.
+        replacements = sum(page.get_text(flags=0).count("\ufffd") for page in doc)
+        if replacements:
+            raise RuntimeError(f"{name}: {replacements} unmapped characters in PDF text")
+        print(f"{name}: {len(doc)} pages, no overfull boxes, missing glyphs, "
+              "undefined references or U+FFFD characters", flush=True)
+    return pdf
 
 
 def review_copy(manuscript: Path, target: Path) -> None:
@@ -289,10 +347,17 @@ def review_copy(manuscript: Path, target: Path) -> None:
 
 
 def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--proofs", action="store_true", help="also produce 150 dpi review PDF and 100 dpi proofs")
+    args = parser.parse_args()
     with TemporaryDirectory(dir=HERE) as directory:
         work = Path(directory)
         manuscript = compile_pdf(work, MAIN)
         supplement = compile_pdf(work, SI)
+        if not args.proofs:
+            for file in (manuscript, supplement):
+                file.replace(HERE / file.name)
+            return
         review_copy(manuscript, work / REVIEW)
         PREVIEWS.mkdir(exist_ok=True)
         for pdf, prefix in [(manuscript, "ms"), (supplement, "si")]:

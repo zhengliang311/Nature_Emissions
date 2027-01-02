@@ -1,0 +1,106 @@
+{
+  "job_id": "5bcbc7b9656d49d2",
+  "kind": "send",
+  "site": "chatgpt",
+  "tab_id": 791079188,
+  "thread_url": "https://chatgpt.com/c/6b38fefc-5a50-83ee-91ac-1f7c431a6eee",
+  "client_id": "prof-mxo5lumx-kh5lvy58",
+  "expected_model": "6.3 Astra Pro",
+  "select_effort": "max",
+  "model_label": "6.3 Astra Pro",
+  "turn_model_slug": null,
+  "thinking_sec": null,
+  "downgrade_notice": null,
+  "model_downgrade_suspected": false,
+  "model_downgrade_severity": null,
+  "model_downgrade_reason": null,
+  "refusal_suspected": false,
+  "refusal_kind": null,
+  "refusal_reason": null,
+  "tab_hidden_at_submit": true,
+  "stream_stalled": false,
+  "stream_stall_reason": null,
+  "auto_failover_used": false,
+  "failover_from_client_id": null,
+  "failover_from_site": null,
+  "fallback_site": null,
+  "alternate_profiles": [],
+  "failover_recommended": false,
+  "attachment_download_failed": false,
+  "failed_downloads": [],
+  "backup_link_requested": false,
+  "repo_context": {
+    "repo_url": "https://github.com/zhengliang311/Nature_Emissions",
+    "branch": "main",
+    "commit": "d1e06b86bee41a4a9d5ea0032790bf662543b18e",
+    "commit_url": "https://github.com/zhengliang311/Nature_Emissions/commit/d1e06b86bee41a4a9d5ea0032790bf662543b18e",
+    "push_verified": true,
+    "unpushed_hint": false
+  },
+  "repo_context_injected": true,
+  "repo_context_warning": null,
+  "thread_limit_reached": false,
+  "suggested_new_thread_url": "https://chatgpt.com/",
+  "target": {
+    "alias": "Nature_Emissions-paper-gpt",
+    "site": "chatgpt",
+    "tab_id": 791079188,
+    "client_id": "prof-mxo5lumx-kh5lvy58",
+    "thread_url": "https://chatgpt.com/",
+    "open_new_tab": false
+  },
+  "delivery_mode": "attach:file_input",
+  "attachment_paths": [
+    "E:\\papers\\_gh_main_Nature_Emissions\\workflow\\04_revise\\batch_001_v8_ns_analysis_draft_and_audit\\PAPER1_V8_MANUSCRIPT_TEXTONLY.md",
+    "E:\\papers\\_gh_main_Nature_Emissions\\workflow\\04_revise\\batch_001_v8_ns_analysis_draft_and_audit\\PAPER1_V8_SI_TEXTONLY.md"
+  ],
+  "downloaded_attachments": [
+    {
+      "name": "EcoDriving_V8_Blind_Review.pdf",
+      "path": "E:\\papers\\_gh_main_Nature_Emissions\\workflow\\04_revise\\batch_001_v8_ns_analysis_draft_and_audit\\attachments\\EcoDriving_V8_Blind_Review.pdf",
+      "size_bytes": 420458,
+      "sha256": "9f3293ad1b14dd17b05c639f118e4b6162c7a7eadde9d4ba4b685df737a2f1ae",
+      "mime": "application/pdf"
+    },
+    {
+      "name": "EcoDriving_V8_Blind_Review.md",
+      "path": "E:\\papers\\_gh_main_Nature_Emissions\\workflow\\04_revise\\batch_001_v8_ns_analysis_draft_and_audit\\attachments\\EcoDriving_V8_Blind_Review.md",
+      "size_bytes": 185092,
+      "sha256": "19187f3ca18a786f9ec52f7b82528e23ee2757aa59812877827e013161333833",
+      "mime": "text/markdown"
+    }
+  ],
+  "output_md": "E:\\papers\\_gh_main_Nature_Emissions\\workflow\\04_revise\\batch_001_v8_ns_analysis_draft_and_audit\\03_web_review_blind_3referee.md",
+  "response_chars": 7142,
+  "response_sha256": "676acd03f097a5a072c1ade999f9319b2e8e8e716b16c7508e1546921a1d98b2",
+  "duration_sec": 1005.2,
+  "captured_at": "2027-01-02T21:59:53+0800",
+  "assistant_turns_count": 1,
+  "download_debug": [
+    {
+      "summary": {
+        "clicked": 2,
+        "directCount": 0,
+        "hookedCount": 2,
+        "interceptedCount": 0,
+        "sandboxLinksCount": 0,
+        "toastErrors": [],
+        "failedCount": 0
+      }
+    },
+    {
+      "source": "anchor_hook",
+      "url": "blob://https://chatgpt.com/b8590410-c38a-4922-b61c-d71eb1b9a9f3",
+      "attempts": [
+        "tab(include):ok:420458B"
+      ]
+    },
+    {
+      "source": "anchor_hook",
+      "url": "blob://https://chatgpt.com/213cd1c9-9e59-4e10-bd95-9961b71c31a2",
+      "attempts": [
+        "tab(include):ok:185092B"
+      ]
+    }
+  ]
+}

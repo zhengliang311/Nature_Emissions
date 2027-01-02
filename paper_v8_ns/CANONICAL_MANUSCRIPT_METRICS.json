@@ -92,154 +92,863 @@
     "n_v1_pass": 1143,
     "n_v2_pass": 1235,
     "n_unfinished_runs": 176,
+    "gp_unfinished_pairs": 15,
     "min_pair_catch_kg": -1760.5226907456322,
     "max_pair_catch_kg": 4006.112015626663,
     "arms": {
       "glosa_std_v8": {
         "catch_mean_kg": -19.24076081079155,
+        "catch_median_kg": 1.4425694374569957,
         "catch_ci025_kg": -119.1855859147692,
         "catch_ci975_kg": 79.30532684858225,
         "sys_mean_kg": -47.44754867017071,
+        "sys_ci95_kg": [
+          -174.51861562873864,
+          68.41951173645472
+        ],
         "max_pair_kg": 2125.770013715166,
         "n_pairs": 65
       },
       "glidepath_ead_v8": {
         "catch_mean_kg": 71.25659945099802,
+        "catch_median_kg": -3.8704322600569414,
         "catch_ci025_kg": -73.85405539327317,
         "catch_ci975_kg": 285.98348477810305,
         "sys_mean_kg": 116.02897543313227,
+        "sys_ci95_kg": [
+          -107.59222602529398,
+          457.7905442077532
+        ],
         "max_pair_kg": 2095.541709884632,
         "n_pairs": 65
       },
       "queue_ead_v8": {
         "catch_mean_kg": 23.650717931885644,
+        "catch_median_kg": 3.94035690786468,
         "catch_ci025_kg": -28.168105164690918,
         "catch_ci975_kg": 85.5294978491646,
         "sys_mean_kg": 18.356622014700122,
+        "sys_ci95_kg": [
+          -47.73411444972323,
+          94.85287022433464
+        ],
         "max_pair_kg": 1618.661305167128,
         "n_pairs": 65
       },
       "eco_mpc_v8": {
         "catch_mean_kg": 47.67450699645079,
+        "catch_median_kg": 16.20517987770095,
         "catch_ci025_kg": -45.52706116302194,
         "catch_ci975_kg": 186.354399251363,
         "sys_mean_kg": 45.32089560855819,
+        "sys_ci95_kg": [
+          -90.37755186217886,
+          240.3718548089709
+        ],
         "max_pair_kg": 1744.7879124267565,
         "n_pairs": 65
       },
       "glosa_di_v7": {
         "catch_mean_kg": -21.555840089585875,
+        "catch_median_kg": 0.5316207183566803,
         "catch_ci025_kg": -61.83496452160423,
         "catch_ci975_kg": 7.02183184591538,
         "sys_mean_kg": -40.842981921432155,
+        "sys_ci95_kg": [
+          -104.8846179510216,
+          9.323660688857828
+        ],
         "max_pair_kg": 736.5642238074588,
         "n_pairs": 65
       },
       "glidepath_di_v7": {
         "catch_mean_kg": 17.010970596232806,
+        "catch_median_kg": 1.5959863071512472,
         "catch_ci025_kg": -94.04516532967062,
         "catch_ci975_kg": 136.60840049173865,
         "sys_mean_kg": 5.242374580187402,
+        "sys_ci95_kg": [
+          -128.3815795264726,
+          127.98384787831498
+        ],
         "max_pair_kg": 1509.6371860895874,
         "n_pairs": 65
       },
       "queue_di_v7": {
         "catch_mean_kg": -26.67367827025063,
+        "catch_median_kg": 0.4871646410927951,
         "catch_ci025_kg": -112.69808939618832,
         "catch_ci975_kg": 38.363341358174054,
         "sys_mean_kg": -49.190019872995194,
+        "sys_ci95_kg": [
+          -158.84497544245977,
+          26.207257278050236
+        ],
         "max_pair_kg": 1584.3927953975221,
         "n_pairs": 65
       },
       "eco_mpc_di_v7": {
         "catch_mean_kg": 82.75328860580395,
+        "catch_median_kg": 1.1876416512244758,
         "catch_ci025_kg": -77.12644642953128,
         "catch_ci975_kg": 297.1650269907275,
         "sys_mean_kg": 82.53460832711978,
+        "sys_ci95_kg": [
+          -96.79243852189178,
+          280.29418100657455
+        ],
         "max_pair_kg": 2791.566744823282,
         "n_pairs": 65
       },
       "pure_red_v7": {
         "catch_mean_kg": 53.58464052885674,
+        "catch_median_kg": 0.047510486175929144,
         "catch_ci025_kg": -0.6613242258687961,
         "catch_ci975_kg": 130.75239403395776,
         "sys_mean_kg": 51.64889616892765,
+        "sys_ci95_kg": [
+          4.117061009065858,
+          123.92247725603815
+        ],
         "max_pair_kg": 2713.261060261797,
         "n_pairs": 65
       },
       "pure_red_v8": {
         "catch_mean_kg": 94.32789800145362,
+        "catch_median_kg": -7.962322274127769,
         "catch_ci025_kg": -41.76065417108285,
         "catch_ci975_kg": 318.2156353958732,
         "sys_mean_kg": 86.17924675448363,
+        "sys_ci95_kg": [
+          -60.73123121684396,
+          294.5569135925937
+        ],
         "max_pair_kg": 4006.112015626663,
         "n_pairs": 65
       },
       "pure_red_storage_v8": {
         "catch_mean_kg": -25.449771054552116,
+        "catch_median_kg": -4.837345688778077,
         "catch_ci025_kg": -111.19291644704798,
         "catch_ci975_kg": 42.03952641596779,
         "sys_mean_kg": -54.18463996285193,
+        "sys_ci95_kg": [
+          -167.5157991764711,
+          37.672450811404865
+        ],
         "max_pair_kg": 1774.355360395964,
         "n_pairs": 65
       },
       "grg_v8": {
         "catch_mean_kg": 40.43013968060798,
+        "catch_median_kg": -3.6926547956756623,
         "catch_ci025_kg": -92.12247785047938,
         "catch_ci975_kg": 208.21165392796877,
         "sys_mean_kg": 154.9082194277897,
+        "sys_ci95_kg": [
+          -113.4963218245577,
+          559.4749278728852
+        ],
         "max_pair_kg": 3794.2223711997162,
         "n_pairs": 65
       },
       "grg_h_v8": {
         "catch_mean_kg": -81.46011258278645,
+        "catch_median_kg": -3.8445797975104368,
         "catch_ci025_kg": -177.50452471796248,
         "catch_ci975_kg": -3.523841658489565,
         "sys_mean_kg": -119.46232739054565,
+        "sys_ci95_kg": [
+          -249.83589712444518,
+          -17.19309475945478
+        ],
         "max_pair_kg": 851.0009205155916,
         "n_pairs": 65
       },
       "grg_withholding_v8": {
         "catch_mean_kg": 7.282933628935255,
+        "catch_median_kg": -1.9089544662163462,
         "catch_ci025_kg": -91.55321993561186,
         "catch_ci975_kg": 99.06619450496247,
         "sys_mean_kg": -21.690288913714554,
+        "sys_ci95_kg": [
+          -138.94307605703864,
+          65.54957610559502
+        ],
         "max_pair_kg": 2678.858254670196,
         "n_pairs": 65
       },
       "glosa_di_v8": {
         "catch_mean_kg": 45.672021465733266,
+        "catch_median_kg": -1.991176789387373,
         "catch_ci025_kg": -107.69536709475446,
         "catch_ci975_kg": 263.6076605386168,
         "sys_mean_kg": 16.765332995725466,
+        "sys_ci95_kg": [
+          -154.39313141040336,
+          223.44527675950388
+        ],
         "max_pair_kg": 1883.2561879267691,
         "n_pairs": 65
       },
       "glidepath_di_v8": {
         "catch_mean_kg": 94.82963859326128,
+        "catch_median_kg": -2.9492857890929374,
         "catch_ci025_kg": -63.33975752228108,
         "catch_ci975_kg": 273.68143567648525,
         "sys_mean_kg": 70.79090118346157,
+        "sys_ci95_kg": [
+          -95.38228432082029,
+          235.88279603245735
+        ],
         "max_pair_kg": 2457.0985270896217,
         "n_pairs": 65
       },
       "queue_di_v8": {
         "catch_mean_kg": -58.730235219003255,
+        "catch_median_kg": -3.0498463176388215,
         "catch_ci025_kg": -136.0723092860997,
         "catch_ci975_kg": -5.2155986171262265,
         "sys_mean_kg": -76.59689223921318,
+        "sys_ci95_kg": [
+          -185.65594860110184,
+          -0.5765164912319426
+        ],
         "max_pair_kg": 838.2530069709901,
         "n_pairs": 65
       },
       "eco_mpc_di_v8": {
         "catch_mean_kg": -17.260255258555624,
+        "catch_median_kg": -3.9234962660258814,
         "catch_ci025_kg": -112.10281094736997,
         "catch_ci975_kg": 66.45831884322004,
         "sys_mean_kg": -63.73960089893917,
+        "sys_ci95_kg": [
+          -175.2582970855542,
+          20.280273873285715
+        ],
         "max_pair_kg": 2005.767589339675,
         "n_pairs": 65
       }
     },
+    "leave_one_corridor_out": {
+      "glosa_std_v8": {
+        "catch_kg": {
+          "berlin_mitte_c01": 16.172057549925047,
+          "berlin_mitte_c02": -56.583880912015665,
+          "berlin_mitte_c03": -21.88680463131732,
+          "berlin_mitte_c04": -21.018770382748187,
+          "berlin_mitte_c05": -21.000258782607613,
+          "berlin_mitte_c06": -20.579251142206726,
+          "berlin_mitte_c07": -21.071507459541987,
+          "berlin_sat_c01": -21.808672359087254,
+          "berlin_sat_c02": -20.775210959767485,
+          "berlin_sat_c03": -20.644356932674583,
+          "berlin_sat_c04": -9.246790624184632,
+          "berlin_sat_c05": -20.96437166481225,
+          "berlin_sat_c06": -10.722072239251384
+        },
+        "sys_kg": {
+          "berlin_mitte_c01": -1.3325281147461248,
+          "berlin_mitte_c02": -88.02096968887662,
+          "berlin_mitte_c03": -52.904336446172586,
+          "berlin_mitte_c04": -51.42836360568976,
+          "berlin_mitte_c05": -51.58484151275076,
+          "berlin_mitte_c06": -51.136589008662476,
+          "berlin_mitte_c07": -51.66618740234323,
+          "berlin_sat_c01": -52.13014162215155,
+          "berlin_sat_c02": -51.122236432256955,
+          "berlin_sat_c03": -50.11714897645683,
+          "berlin_sat_c04": -29.73301756118209,
+          "berlin_sat_c05": -52.0661362871679,
+          "berlin_sat_c06": -33.5756360537623
+        }
+      },
+      "glidepath_ead_v8": {
+        "catch_kg": {
+          "berlin_mitte_c01": -21.914696552091417,
+          "berlin_mitte_c02": 77.10353935982411,
+          "berlin_mitte_c03": 77.11696723394819,
+          "berlin_mitte_c04": 77.35465413838132,
+          "berlin_mitte_c05": 77.36705497216239,
+          "berlin_mitte_c06": 77.85272398453668,
+          "berlin_mitte_c07": 77.51718542691927,
+          "berlin_sat_c01": 77.64502598629112,
+          "berlin_sat_c02": 57.75905700495064,
+          "berlin_sat_c03": 79.78876407910849,
+          "berlin_sat_c04": 108.07397146561662,
+          "berlin_sat_c05": 77.63211040038591,
+          "berlin_sat_c06": 83.03943536294099
+        },
+        "sys_kg": {
+          "berlin_mitte_c01": -30.825271479112036,
+          "berlin_mitte_c02": 125.53786984900485,
+          "berlin_mitte_c03": 125.0561492576686,
+          "berlin_mitte_c04": 125.82236398520628,
+          "berlin_mitte_c05": 125.60508952404795,
+          "berlin_mitte_c06": 126.51255416835204,
+          "berlin_mitte_c07": 125.84920025141668,
+          "berlin_sat_c01": 125.98985698087797,
+          "berlin_sat_c02": 92.5845780126361,
+          "berlin_sat_c03": 142.5509114454424,
+          "berlin_sat_c04": 167.19150388364943,
+          "berlin_sat_c05": 125.69799595386621,
+          "berlin_sat_c06": 130.80387879766312
+        }
+      },
+      "queue_ead_v8": {
+        "catch_kg": {
+          "berlin_mitte_c01": 33.97785220960312,
+          "berlin_mitte_c02": 24.927413340735015,
+          "berlin_mitte_c03": 24.54448417004643,
+          "berlin_mitte_c04": 25.293248017220723,
+          "berlin_mitte_c05": 25.186759980406446,
+          "berlin_mitte_c06": 25.87672571984184,
+          "berlin_mitte_c07": 25.51629229438451,
+          "berlin_sat_c01": 24.889741929461138,
+          "berlin_sat_c02": 8.754967499219449,
+          "berlin_sat_c03": 26.275844195234043,
+          "berlin_sat_c04": 0.9014711931108669,
+          "berlin_sat_c05": 25.505848698018045,
+          "berlin_sat_c06": 35.80868386723175
+        },
+        "sys_kg": {
+          "berlin_mitte_c01": 28.157583153327142,
+          "berlin_mitte_c02": 19.26969306710183,
+          "berlin_mitte_c03": 18.35480264190351,
+          "berlin_mitte_c04": 19.493596106837604,
+          "berlin_mitte_c05": 19.2204312578993,
+          "berlin_mitte_c06": 20.137840275313213,
+          "berlin_mitte_c07": 19.744871582730777,
+          "berlin_sat_c01": 19.120772657157683,
+          "berlin_sat_c02": -11.30114054100629,
+          "berlin_sat_c03": 23.25036322753185,
+          "berlin_sat_c04": 5.503517375110486,
+          "berlin_sat_c05": 19.91707169705737,
+          "berlin_sat_c06": 37.766683690137114
+        }
+      },
+      "eco_mpc_v8": {
+        "catch_kg": {
+          "berlin_mitte_c01": -13.414616075631278,
+          "berlin_mitte_c02": 50.176586107294895,
+          "berlin_mitte_c03": 48.832259288899714,
+          "berlin_mitte_c04": 50.71172590801056,
+          "berlin_mitte_c05": 50.40237776240479,
+          "berlin_mitte_c06": 50.213999387581374,
+          "berlin_mitte_c07": 50.36582506315711,
+          "berlin_sat_c01": 48.86368283073546,
+          "berlin_sat_c02": 50.26239292771561,
+          "berlin_sat_c03": 52.483804850187745,
+          "berlin_sat_c04": 69.76041310405516,
+          "berlin_sat_c05": 50.29695092301329,
+          "berlin_sat_c06": 60.81318887643594
+        },
+        "sys_kg": {
+          "berlin_mitte_c01": -37.65469428506893,
+          "berlin_mitte_c02": 47.70016809170384,
+          "berlin_mitte_c03": 45.87011818479336,
+          "berlin_mitte_c04": 48.36624091122411,
+          "berlin_mitte_c05": 47.62662498189823,
+          "berlin_mitte_c06": 47.67594566489125,
+          "berlin_mitte_c07": 47.76214788467879,
+          "berlin_sat_c01": 46.333228266345905,
+          "berlin_sat_c02": 44.176734088448775,
+          "berlin_sat_c03": 58.32003696482848,
+          "berlin_sat_c04": 79.39354881074792,
+          "berlin_sat_c05": 47.68818184526601,
+          "berlin_sat_c06": 65.91336150149877
+        }
+      },
+      "glosa_di_v7": {
+        "catch_kg": {
+          "berlin_mitte_c01": -6.259462156775949,
+          "berlin_mitte_c02": -23.423590232174224,
+          "berlin_mitte_c03": -23.394476752987376,
+          "berlin_mitte_c04": -23.483074809757767,
+          "berlin_mitte_c05": -23.354936294903954,
+          "berlin_mitte_c06": -23.37561784882209,
+          "berlin_mitte_c07": -23.39646182358108,
+          "berlin_sat_c01": -23.422718265661143,
+          "berlin_sat_c02": -23.773879851261572,
+          "berlin_sat_c03": -22.656401065602726,
+          "berlin_sat_c04": -26.947668094512107,
+          "berlin_sat_c05": -23.59229556329549,
+          "berlin_sat_c06": -13.145338405280839
+        },
+        "sys_kg": {
+          "berlin_mitte_c01": -17.209419231217716,
+          "berlin_mitte_c02": -44.341728183995095,
+          "berlin_mitte_c03": -44.453185690124506,
+          "berlin_mitte_c04": -44.43534460888032,
+          "berlin_mitte_c05": -44.32819159986631,
+          "berlin_mitte_c06": -44.381416156414645,
+          "berlin_mitte_c07": -44.28148856036956,
+          "berlin_sat_c01": -44.067176219700364,
+          "berlin_sat_c02": -50.10035397629135,
+          "berlin_sat_c03": -35.41986280237652,
+          "berlin_sat_c04": -47.40860603067958,
+          "berlin_sat_c05": -44.347807427382776,
+          "berlin_sat_c06": -26.184184491319147
+        }
+      },
+      "glidepath_di_v7": {
+        "catch_kg": {
+          "berlin_mitte_c01": 55.90842508598907,
+          "berlin_mitte_c02": 18.271251612452634,
+          "berlin_mitte_c03": 18.291275500560705,
+          "berlin_mitte_c04": 18.1493237113807,
+          "berlin_mitte_c05": 18.295552620322937,
+          "berlin_mitte_c06": 18.303804670405317,
+          "berlin_mitte_c07": 18.451807166062903,
+          "berlin_sat_c01": 18.215007583857396,
+          "berlin_sat_c02": 18.304668390830738,
+          "berlin_sat_c03": 20.50243411618684,
+          "berlin_sat_c04": -28.712958394836647,
+          "berlin_sat_c05": 18.588313916730787,
+          "berlin_sat_c06": 8.573711771083095
+        },
+        "sys_kg": {
+          "berlin_mitte_c01": 56.034611713619846,
+          "berlin_mitte_c02": 5.49403488909034,
+          "berlin_mitte_c03": 5.129402691781409,
+          "berlin_mitte_c04": 5.549401879180415,
+          "berlin_mitte_c05": 5.429607512952973,
+          "berlin_mitte_c06": 5.600223102420377,
+          "berlin_mitte_c07": 5.586250774266429,
+          "berlin_sat_c01": 5.635327044157404,
+          "berlin_sat_c02": 1.5384506495308925,
+          "berlin_sat_c03": 21.684887244351092,
+          "berlin_sat_c04": -29.14050368628548,
+          "berlin_sat_c05": 5.696739500530117,
+          "berlin_sat_c06": -26.08756377315959
+        }
+      },
+      "queue_di_v7": {
+        "catch_kg": {
+          "berlin_mitte_c01": 8.39885542602429,
+          "berlin_mitte_c02": -28.93708184619592,
+          "berlin_mitte_c03": -28.89459089384764,
+          "berlin_mitte_c04": -29.034640716509397,
+          "berlin_mitte_c05": -29.04677168453468,
+          "berlin_mitte_c06": -28.918814092404176,
+          "berlin_mitte_c07": -29.15784891853343,
+          "berlin_sat_c01": -28.980517328187904,
+          "berlin_sat_c02": -30.293689724929862,
+          "berlin_sat_c03": -27.065214335297323,
+          "berlin_sat_c04": -47.2675780365474,
+          "berlin_sat_c05": -28.823069681344894,
+          "berlin_sat_c06": -18.736855680949905
+        },
+        "sys_kg": {
+          "berlin_mitte_c01": -3.0491198435278655,
+          "berlin_mitte_c02": -53.27341803205934,
+          "berlin_mitte_c03": -53.53674476878223,
+          "berlin_mitte_c04": -53.268763286186754,
+          "berlin_mitte_c05": -53.52765587185254,
+          "berlin_mitte_c06": -53.34004770192024,
+          "berlin_mitte_c07": -53.67904264317408,
+          "berlin_sat_c01": -53.452984043747875,
+          "berlin_sat_c02": -58.68942966967334,
+          "berlin_sat_c03": -49.55067123307193,
+          "berlin_sat_c04": -65.25950906227123,
+          "berlin_sat_c05": -53.475193134913575,
+          "berlin_sat_c06": -35.367679057756234
+        }
+      },
+      "eco_mpc_di_v7": {
+        "catch_kg": {
+          "berlin_mitte_c01": 127.0968097381673,
+          "berlin_mitte_c02": 76.94310571995041,
+          "berlin_mitte_c03": 89.5504258520189,
+          "berlin_mitte_c04": 89.55619872313396,
+          "berlin_mitte_c05": 89.36097908458527,
+          "berlin_mitte_c06": 89.55011495385038,
+          "berlin_mitte_c07": 89.39696669976257,
+          "berlin_sat_c01": 89.55751935018998,
+          "berlin_sat_c02": 67.70008662121198,
+          "berlin_sat_c03": 91.83940792041135,
+          "berlin_sat_c04": -9.544153429538413,
+          "berlin_sat_c05": 89.59596648256372,
+          "berlin_sat_c06": 95.18932415914388
+        },
+        "sys_kg": {
+          "berlin_mitte_c01": 139.77775637160468,
+          "berlin_mitte_c02": 64.44820782766384,
+          "berlin_mitte_c03": 88.92208265077805,
+          "berlin_mitte_c04": 89.47405736370116,
+          "berlin_mitte_c05": 88.86839021180805,
+          "berlin_mitte_c06": 89.24190482653735,
+          "berlin_mitte_c07": 89.02655879592318,
+          "berlin_sat_c01": 89.35179390487404,
+          "berlin_sat_c02": 49.96816071186185,
+          "berlin_sat_c03": 93.36296390166541,
+          "berlin_sat_c04": 6.831784474521481,
+          "berlin_sat_c05": 89.61977962256903,
+          "berlin_sat_c06": 94.05646758904874
+        }
+      },
+      "pure_red_v7": {
+        "catch_kg": {
+          "berlin_mitte_c01": 50.28829151811101,
+          "berlin_mitte_c02": 57.80405312451632,
+          "berlin_mitte_c03": 58.09133760407402,
+          "berlin_mitte_c04": 57.8750204190348,
+          "berlin_mitte_c05": 58.11549596761091,
+          "berlin_mitte_c06": 58.046068032413466,
+          "berlin_mitte_c07": 58.11982269381718,
+          "berlin_sat_c01": 57.760773500875,
+          "berlin_sat_c02": 58.21075406969709,
+          "berlin_sat_c03": 60.07172307900699,
+          "berlin_sat_c04": 42.36233935313656,
+          "berlin_sat_c05": 58.36032249371325,
+          "berlin_sat_c06": 21.4943250191309
+        },
+        "sys_kg": {
+          "berlin_mitte_c01": 40.658503874698845,
+          "berlin_mitte_c02": 55.80398827479212,
+          "berlin_mitte_c03": 55.5541947734903,
+          "berlin_mitte_c04": 55.77972111169313,
+          "berlin_mitte_c05": 55.99516838679754,
+          "berlin_mitte_c06": 55.86316393108145,
+          "berlin_mitte_c07": 55.9559057887411,
+          "berlin_sat_c01": 55.8585566672532,
+          "berlin_sat_c02": 56.143308818080506,
+          "berlin_sat_c03": 53.83455657692722,
+          "berlin_sat_c04": 51.311332054058084,
+          "berlin_sat_c05": 56.250612638649244,
+          "berlin_sat_c06": 22.42663729979668
+        }
+      },
+      "pure_red_v8": {
+        "catch_kg": {
+          "berlin_mitte_c01": 113.79472769974832,
+          "berlin_mitte_c02": 102.63772484016886,
+          "berlin_mitte_c03": 102.89244600298508,
+          "berlin_mitte_c04": 102.44537895640445,
+          "berlin_mitte_c05": 102.42492056701879,
+          "berlin_mitte_c06": 102.85208302441873,
+          "berlin_mitte_c07": 102.57162110330171,
+          "berlin_sat_c01": 103.43678513543392,
+          "berlin_sat_c02": 81.24526930047669,
+          "berlin_sat_c03": 104.61369674064997,
+          "berlin_sat_c04": -8.39108499676366,
+          "berlin_sat_c05": 103.00731983342543,
+          "berlin_sat_c06": 112.7317858116287
+        },
+        "sys_kg": {
+          "berlin_mitte_c01": 113.80953696092126,
+          "berlin_mitte_c02": 93.8686227422969,
+          "berlin_mitte_c03": 93.70696619464081,
+          "berlin_mitte_c04": 93.8347502010268,
+          "berlin_mitte_c05": 93.349413430191,
+          "berlin_mitte_c06": 94.15375224568352,
+          "berlin_mitte_c07": 93.71525335035506,
+          "berlin_sat_c01": 94.68664672413665,
+          "berlin_sat_c02": 58.77527109008222,
+          "berlin_sat_c03": 85.89323078533573,
+          "berlin_sat_c04": -1.3694957392913671,
+          "berlin_sat_c05": 94.14188648715019,
+          "berlin_sat_c06": 111.7643733357584
+        }
+      },
+      "pure_red_storage_v8": {
+        "catch_kg": {
+          "berlin_mitte_c01": 9.85913866345839,
+          "berlin_mitte_c02": -27.12142077908497,
+          "berlin_mitte_c03": -27.262426348749727,
+          "berlin_mitte_c04": -27.264307237687373,
+          "berlin_mitte_c05": -27.377108934457542,
+          "berlin_mitte_c06": -27.167473168366623,
+          "berlin_mitte_c07": -27.182101222767873,
+          "berlin_sat_c01": -26.478284850476072,
+          "berlin_sat_c02": -35.567727749750524,
+          "berlin_sat_c03": -26.326764440605732,
+          "berlin_sat_c04": -44.85632861139063,
+          "berlin_sat_c05": -26.997359869223914,
+          "berlin_sat_c06": -17.10485916007494
+        },
+        "sys_kg": {
+          "berlin_mitte_c01": -8.299394858961326,
+          "berlin_mitte_c02": -58.19225867673081,
+          "berlin_mitte_c03": -58.79765508651543,
+          "berlin_mitte_c04": -58.35345494466327,
+          "berlin_mitte_c05": -58.57037491779972,
+          "berlin_mitte_c06": -58.259698727655426,
+          "berlin_mitte_c07": -58.44358931872617,
+          "berlin_sat_c01": -57.48939767240763,
+          "berlin_sat_c02": -79.75947084342728,
+          "berlin_sat_c03": -42.98995893162881,
+          "berlin_sat_c04": -66.39874035415761,
+          "berlin_sat_c05": -58.33311207764003,
+          "berlin_sat_c06": -40.5132131067616
+        }
+      },
+      "grg_v8": {
+        "catch_kg": {
+          "berlin_mitte_c01": 81.08422205473204,
+          "berlin_mitte_c02": 44.18384336463757,
+          "berlin_mitte_c03": 44.03540911555763,
+          "berlin_mitte_c04": 44.10156708379687,
+          "berlin_mitte_c05": 43.854798061559954,
+          "berlin_mitte_c06": 44.21638606608454,
+          "berlin_mitte_c07": 44.029670441204104,
+          "berlin_sat_c01": 44.24531277648558,
+          "berlin_sat_c02": 23.996841811144375,
+          "berlin_sat_c03": 46.243727906218815,
+          "berlin_sat_c04": -29.229860017712028,
+          "berlin_sat_c05": 44.10703922029828,
+          "berlin_sat_c06": 50.722857963896075
+        },
+        "sys_kg": {
+          "berlin_mitte_c01": 218.04223242516557,
+          "berlin_mitte_c02": 168.2019225985495,
+          "berlin_mitte_c03": 167.46534530089698,
+          "berlin_mitte_c04": 168.19419719962897,
+          "berlin_mitte_c05": 167.85674949985886,
+          "berlin_mitte_c06": 168.29650828709623,
+          "berlin_mitte_c07": 168.03013949808096,
+          "berlin_sat_c01": 168.41328977259164,
+          "berlin_sat_c02": 130.4625623902339,
+          "berlin_sat_c03": 171.45893125365964,
+          "berlin_sat_c04": -25.878937782724876,
+          "berlin_sat_c05": 168.12360812958482,
+          "berlin_sat_c06": 175.14030398864406
+        }
+      },
+      "grg_h_v8": {
+        "catch_kg": {
+          "berlin_mitte_c01": -50.662981931714285,
+          "berlin_mitte_c02": -87.99642174548235,
+          "berlin_mitte_c03": -88.18489293134853,
+          "berlin_mitte_c04": -87.92807364822613,
+          "berlin_mitte_c05": -88.19297522717409,
+          "berlin_mitte_c06": -87.80723266050842,
+          "berlin_mitte_c07": -88.01810284413988,
+          "berlin_sat_c01": -87.5539513223671,
+          "berlin_sat_c02": -87.57014048293264,
+          "berlin_sat_c03": -88.98518715171355,
+          "berlin_sat_c04": -50.078173244542825,
+          "berlin_sat_c05": -88.20793356113693,
+          "berlin_sat_c06": -77.79539682493724
+        },
+        "sys_kg": {
+          "berlin_mitte_c01": -78.85893713616854,
+          "berlin_mitte_c02": -129.09834696316685,
+          "berlin_mitte_c03": -129.77516293859574,
+          "berlin_mitte_c04": -129.0738756924133,
+          "berlin_mitte_c05": -129.37800955700894,
+          "berlin_mitte_c06": -129.0448027895347,
+          "berlin_mitte_c07": -129.20461955511573,
+          "berlin_sat_c01": -128.641641729096,
+          "berlin_sat_c02": -128.674341450844,
+          "berlin_sat_c03": -121.662899340293,
+          "berlin_sat_c04": -78.60569075037533,
+          "berlin_sat_c05": -129.80470601939876,
+          "berlin_sat_c06": -111.18722215508274
+        }
+      },
+      "grg_withholding_v8": {
+        "catch_kg": {
+          "berlin_mitte_c01": 45.08109105045199,
+          "berlin_mitte_c02": 8.048924303531221,
+          "berlin_mitte_c03": 8.072437769361464,
+          "berlin_mitte_c04": 8.224206369874178,
+          "berlin_mitte_c05": 7.982033434601033,
+          "berlin_mitte_c06": 8.076152443910452,
+          "berlin_mitte_c07": 7.918492695869065,
+          "berlin_sat_c01": 8.344035925967868,
+          "berlin_sat_c02": -6.281938310941093,
+          "berlin_sat_c03": 7.700572284202276,
+          "berlin_sat_c04": -23.88496983588639,
+          "berlin_sat_c05": -0.501245944160993,
+          "berlin_sat_c06": 15.898344989377234
+        },
+        "sys_kg": {
+          "berlin_mitte_c01": 26.588943034781654,
+          "berlin_mitte_c02": -23.26703391263773,
+          "berlin_mitte_c03": -23.601494052780595,
+          "berlin_mitte_c04": -22.98402271958165,
+          "berlin_mitte_c05": -23.38855977890802,
+          "berlin_mitte_c06": -23.228554513375695,
+          "berlin_mitte_c07": -23.615483747528646,
+          "berlin_sat_c01": -23.11757037166093,
+          "berlin_sat_c02": -40.70754803026113,
+          "berlin_sat_c03": -19.795153349058804,
+          "berlin_sat_c04": -40.669048048366875,
+          "berlin_sat_c05": -31.44399115995554,
+          "berlin_sat_c06": -12.744239228955259
+        }
+      },
+      "glosa_di_v8": {
+        "catch_kg": {
+          "berlin_mitte_c01": 87.03768108746199,
+          "berlin_mitte_c02": 49.419501982127834,
+          "berlin_mitte_c03": 49.52671866998682,
+          "berlin_mitte_c04": 49.435863733642385,
+          "berlin_mitte_c05": 49.53101293861078,
+          "berlin_mitte_c06": 49.64395465365999,
+          "berlin_mitte_c07": 49.44401278618861,
+          "berlin_sat_c01": 49.85765601698251,
+          "berlin_sat_c02": 49.94938121165081,
+          "berlin_sat_c03": 50.491841837773514,
+          "berlin_sat_c04": -49.46061589785447,
+          "berlin_sat_c05": 49.6697757828395,
+          "berlin_sat_c06": 59.18949425146223
+        },
+        "sys_kg": {
+          "berlin_mitte_c01": 68.60255241264939,
+          "berlin_mitte_c02": 18.3319924474922,
+          "berlin_mitte_c03": 17.939010483152714,
+          "berlin_mitte_c04": 18.160047183632074,
+          "berlin_mitte_c05": 17.995461441185103,
+          "berlin_mitte_c06": 18.307375331439136,
+          "berlin_mitte_c07": 18.035740114907128,
+          "berlin_sat_c01": 18.86169548545819,
+          "berlin_sat_c02": 3.141323861222943,
+          "berlin_sat_c03": 33.15630679929111,
+          "berlin_sat_c04": -68.38820693197803,
+          "berlin_sat_c05": 18.319225850554094,
+          "berlin_sat_c06": 35.48680446542509
+        }
+      },
+      "glidepath_di_v8": {
+        "catch_kg": {
+          "berlin_mitte_c01": 140.2117024210708,
+          "berlin_mitte_c02": 102.98870252834978,
+          "berlin_mitte_c03": 102.86423011091811,
+          "berlin_mitte_c04": 103.03099011311456,
+          "berlin_mitte_c05": 103.04338025328717,
+          "berlin_mitte_c06": 102.95256948782212,
+          "berlin_mitte_c07": 102.65416275399063,
+          "berlin_sat_c01": 103.7315977055281,
+          "berlin_sat_c02": 103.31366492568789,
+          "berlin_sat_c03": 53.86582701513694,
+          "berlin_sat_c04": 30.694540870541953,
+          "berlin_sat_c05": 102.9778822917908,
+          "berlin_sat_c06": 80.45605123515783
+        },
+        "sys_kg": {
+          "berlin_mitte_c01": 127.26275981819718,
+          "berlin_mitte_c02": 77.02726166488854,
+          "berlin_mitte_c03": 76.23296650317546,
+          "berlin_mitte_c04": 77.20605075721592,
+          "berlin_mitte_c05": 76.69970688804533,
+          "berlin_mitte_c06": 76.9081863157539,
+          "berlin_mitte_c07": 76.51706515558706,
+          "berlin_sat_c01": 78.04601273674542,
+          "berlin_sat_c02": 77.87143040338387,
+          "berlin_sat_c03": 35.798185676583394,
+          "berlin_sat_c04": 15.873924868914969,
+          "berlin_sat_c05": 76.52992780851275,
+          "berlin_sat_c06": 48.3082367879968
+        }
+      },
+      "queue_di_v8": {
+        "catch_kg": {
+          "berlin_mitte_c01": -26.30907937196018,
+          "berlin_mitte_c02": -63.78793882671375,
+          "berlin_mitte_c03": -63.69310342036067,
+          "berlin_mitte_c04": -63.745861071111996,
+          "berlin_mitte_c05": -63.78735655346248,
+          "berlin_mitte_c06": -63.37026762745029,
+          "berlin_mitte_c07": -63.54608778252787,
+          "berlin_sat_c01": -63.015043141091574,
+          "berlin_sat_c02": -63.08442453691027,
+          "berlin_sat_c03": -61.67865594869059,
+          "berlin_sat_c04": -47.68274569406616,
+          "berlin_sat_c05": -63.461864916835175,
+          "berlin_sat_c06": -56.33062895586133
+        },
+        "sys_kg": {
+          "berlin_mitte_c01": -32.57764008041952,
+          "berlin_mitte_c02": -83.13594946612663,
+          "berlin_mitte_c03": -83.39310517348407,
+          "berlin_mitte_c04": -82.95912373622029,
+          "berlin_mitte_c05": -83.21421131535838,
+          "berlin_mitte_c06": -82.68590994520808,
+          "berlin_mitte_c07": -82.97466818306461,
+          "berlin_sat_c01": -82.28365719696916,
+          "berlin_sat_c02": -82.19201733455004,
+          "berlin_sat_c03": -85.38278656863405,
+          "berlin_sat_c04": -57.62181560088147,
+          "berlin_sat_c05": -82.84181398146939,
+          "berlin_sat_c06": -74.49690052738536
+        }
+      },
+      "eco_mpc_di_v8": {
+        "catch_kg": {
+          "berlin_mitte_c01": 18.839162451822517,
+          "berlin_mitte_c02": -18.39230727861077,
+          "berlin_mitte_c03": -18.17791125848319,
+          "berlin_mitte_c04": -18.371651841266438,
+          "berlin_mitte_c05": -18.42679917090342,
+          "berlin_mitte_c06": -18.543854222517798,
+          "berlin_mitte_c07": -18.438635836123243,
+          "berlin_sat_c01": -17.60597518794803,
+          "berlin_sat_c02": -18.097826383019765,
+          "berlin_sat_c03": -15.638369553400581,
+          "berlin_sat_c04": -46.19080780383015,
+          "berlin_sat_c05": -27.150939083580734,
+          "berlin_sat_c06": -8.187403193361558
+        },
+        "sys_kg": {
+          "berlin_mitte_c01": -18.66069565272481,
+          "berlin_mitte_c02": -68.64702682109004,
+          "berlin_mitte_c03": -68.94731898018146,
+          "berlin_mitte_c04": -68.6658046966527,
+          "berlin_mitte_c05": -68.74098441916792,
+          "berlin_mitte_c06": -68.93087204031066,
+          "berlin_mitte_c07": -68.96110716016676,
+          "berlin_sat_c01": -67.62333677270445,
+          "berlin_sat_c02": -67.97396019371264,
+          "berlin_sat_c03": -51.830373411789616,
+          "berlin_sat_c04": -81.09043543329359,
+          "berlin_sat_c05": -77.71378792047695,
+          "berlin_sat_c06": -50.82910818393734
+        }
+      }
+    },
+    "gp_advisory_catch_kg": 29.53959822695107,
+    "gp_capped_catch_kg": 71.25659945099802,
+    "gp_capped_catch_by_corridor_kg": {
+      "berlin_mitte_c01": 1189.3121514880713,
+      "berlin_mitte_c02": 1.0933205450849528,
+      "berlin_mitte_c03": 0.9321860555960484,
+      "berlin_mitte_c04": -1.9200567976015919,
+      "berlin_mitte_c05": -2.0688668029743895,
+      "berlin_mitte_c06": -7.896894951465856,
+      "berlin_mitte_c07": -3.8704322600569414,
+      "berlin_sat_c01": -5.404518972519145,
+      "berlin_sat_c02": 233.22710880356664,
+      "berlin_sat_c03": -31.12937608632751,
+      "berlin_sat_c04": -370.5518647244251,
+      "berlin_sat_c05": -5.249531941656551,
+      "berlin_sat_c06": -70.13743149231755
+    },
+    "gp_late_catch_share": 0.5854475451461172,
+    "gp_negative_catch_corridors": 9,
+    "gp_without_mitte1_catch_kg": -21.914696552091417,
+    "gp_advisory_sys_kg": 40.20828591856814,
+    "gp_capped_sys_kg": 116.02897543313227,
+    "gp_capped_sys_by_corridor_kg": {
+      "berlin_mitte_c01": 1878.279938380064,
+      "berlin_mitte_c02": 1.9222424426614453,
+      "berlin_mitte_c03": 7.702889538696581,
+      "berlin_mitte_c04": -1.4916871917557273,
+      "berlin_mitte_c05": 1.1156063421441105,
+      "berlin_mitte_c06": -9.773969389504828,
+      "berlin_mitte_c07": -1.8137223862805514,
+      "berlin_sat_c01": -3.501603139816143,
+      "berlin_sat_c02": 397.3617444790863,
+      "berlin_sat_c03": -202.23425671458935,
+      "berlin_sat_c04": -497.92136597307365,
+      "berlin_sat_c05": 0.000729184325064125,
+      "berlin_sat_c06": -61.269864941237756
+    },
+    "gp_late_sys_share": 0.6534634062873351,
+    "gp_negative_sys_corridors": 7,
+    "gp_without_mitte1_sys_kg": -30.825271479112036,
     "grgh_vs_withholding_catch_kg": -88.7430462117217,
     "grgh_vs_withholding_sys_kg": -97.7720384768311,
     "grgh_vs_grg_catch_kg": -121.89025226339443,
@@ -280,25 +989,106 @@
     "n_idm_runs": 72,
     "sham_identical_pairs": 40,
     "n_adverse_sites": 3,
+    "adverse_sites": [
+      "berlin_mitte_c01",
+      "berlin_sat_c02",
+      "berlin_mitte_c02"
+    ],
     "idm_adverse_grgh_krauss_kg": -201.24984095908027,
     "idm_adverse_grgh_idm_kg": 2.569457379065423,
     "precedence_adverse": 25,
     "n_pairs_adverse": 25,
+    "precedence_comparison": 13,
+    "n_pairs_comparison": 15,
     "precedence_overall": 38,
+    "precedence_equal_site_share": 0.9333333333333332,
     "n_pairs_overall": 40,
     "cond_phase_ext_rescue": 0.3752820109496201,
     "cond_phase_ext_ci025": 0.03662098119212927,
     "cond_phase_ext_ci975": 0.7342275942268015,
     "cond_phase_ext_n_eligible": 20,
     "cond_phase_ext_n_improved": 13,
+    "cond_phase_ext_n_fully_offset": 7,
+    "cond_phase_ext_n_worsened": 6,
+    "cond_phase_ext_n_unchanged": 1,
+    "cond_phase_ext_without_mitte1": 0.7019168441267208,
     "cond_phase_ext_pooled_num": 7274383.0,
     "cond_phase_ext_pooled_den": 19383777.5,
+    "mitte1_eligible_den_share": 0.8127702146808072,
     "cond_phase_ext_adverse": 0.2855528232462589,
     "cond_phase_ext_adverse_n": 16,
     "cond_sham_rescue": 0.0,
     "unrestricted_phase_ext_rescue": -0.890615889224799,
+    "unrestricted_pooled_phase_ext_rescue": -0.26531742155790483,
+    "unrestricted_pooled_phase_ext_rescue_adverse": 0.12204353239514806,
+    "unrestricted_pooled_phase_ext_n": 40,
+    "strict_removal_rescue": 0.3149149737517249,
+    "strict_removal_n_eligible": 9,
+    "slot_recovery_n_eligible": 1,
     "adverse_remove_cycle_co2_rescue": 0.49183834879049315,
     "adverse_remove_cycle_queue_rescue": 0.5862017894739715,
+    "finite_timing": {
+      "berlin_mitte_c01": {
+        "native_kg": 1275.6917229717035,
+        "replay_kg": 790.6121394077612,
+        "native_minus_replay_kg": 485.07958356394226,
+        "median_kg": 454.92635509849595,
+        "n_positive": 8,
+        "n_pairs": 10
+      },
+      "berlin_sat_c02": {
+        "native_kg": 123.03621721661293,
+        "replay_kg": -100.75116259032079,
+        "native_minus_replay_kg": 223.78737980693373,
+        "median_kg": -16.9669294323337,
+        "n_positive": 2,
+        "n_pairs": 10
+      },
+      "berlin_mitte_c02": {
+        "native_kg": 1.0933205450849073,
+        "replay_kg": 8.594372305419256,
+        "native_minus_replay_kg": -7.501051760334349,
+        "median_kg": -8.106530203470129,
+        "n_positive": 1,
+        "n_pairs": 5
+      },
+      "berlin_sat_c04": {
+        "native_kg": -370.5518647244251,
+        "replay_kg": 267.26482446682604,
+        "native_minus_replay_kg": -637.8166891912512,
+        "median_kg": -669.2329501957488,
+        "n_positive": 1,
+        "n_pairs": 5
+      },
+      "berlin_sat_c06": {
+        "native_kg": -70.13743149231755,
+        "replay_kg": -116.06964111218085,
+        "native_minus_replay_kg": 45.93220961986331,
+        "median_kg": -6.427267405949806,
+        "n_positive": 1,
+        "n_pairs": 5
+      },
+      "berlin_sat_c03": {
+        "native_kg": -31.12937608632751,
+        "replay_kg": -4.838465807176999,
+        "native_minus_replay_kg": -26.290910279150513,
+        "median_kg": -14.10719387526251,
+        "n_positive": 0,
+        "n_pairs": 5
+      },
+      "adverse_3": {
+        "native_kg": 466.60708691113376,
+        "replay_kg": 232.81844970761992,
+        "native_minus_replay_kg": 233.78863720351387,
+        "n_pairs": 25
+      },
+      "overall": {
+        "native_kg": 154.66709807172185,
+        "replay_kg": 140.80201111172133,
+        "native_minus_replay_kg": 13.865086960000546,
+        "n_pairs": 40
+      }
+    },
     "sat_c02_native_finite_kg": 123.03621721661293,
     "sat_c02_replay_finite_kg": -100.75116259032079,
     "adverse_total_kg": 466.60708691113376,
@@ -309,6 +1099,13 @@
     "detector_phases_total": 4081,
     "detector_gap_out_phases": 371,
     "detector_gap_out_rows": 889,
+    "detector_raw_rows": 3830,
+    "detector_observed_rows": 3613,
+    "detector_sentinel_rows": 217,
+    "detector_gap_out_sentinel_rows": 34,
+    "detector_gap_out_endings": 371,
+    "detector_affected_gap_out_endings": 34,
+    "detector_sentinel_only_gap_out_endings": 0,
     "idm_site_same_sign": {
       "glidepath_ead_v8": 4,
       "grg_v8": 5,
@@ -340,7 +1137,33 @@
     "hysteresis_runs": 384,
     "n_slices": 198,
     "n_supported_onset": 0,
+    "min_demand": 0.7,
+    "min_load": 1.1355051018917046,
     "n_d_zero_slices": 134,
+    "n_neg_to_pos": 115,
+    "n_pos_to_neg": 19,
+    "untreated_hysteresis": {
+      "seeds": 8,
+      "runs": 96,
+      "recovery_fraction": 0.75,
+      "queue": {
+        "mean": 76.86716476521164,
+        "p": 0.0078125,
+        "ci95": [
+          62.19878058862434,
+          90.90176117104828
+        ]
+      },
+      "co2_kg": {
+        "mean": 12.655699224928842,
+        "p": 0.0078125,
+        "ci95": [
+          10.86502850768656,
+          14.327394517011456
+        ]
+      },
+      "terminology_recommendation": "finite_network_nonlinear_crossover"
+    },
     "hysteresis_queue_mean": 91.95358331266534,
     "hysteresis_queue_veh_s_cycle": 8275.822498139882,
     "hysteresis_queue_ci025": 75.53466572110614,
@@ -354,6 +1177,32 @@
     "terminology": "finite_network_nonlinear_crossover"
   },
   "stage2c": {
+    "runs_by_phase": {
+      "munich": {
+        "pre_lock": 120,
+        "isolated_active": 480,
+        "simultaneous_active": 80,
+        "active": 560,
+        "controls": 50,
+        "post_seal": 610
+      },
+      "bologna": {
+        "pre_lock": 60,
+        "isolated_active": 240,
+        "simultaneous_active": 80,
+        "active": 320,
+        "controls": 35,
+        "post_seal": 355
+      },
+      "total": {
+        "pre_lock": 180,
+        "isolated_active": 720,
+        "simultaneous_active": 160,
+        "active": 880,
+        "controls": 85,
+        "post_seal": 965
+      }
+    },
     "munich_n_runs": 730,
     "munich_n_sites": 24,
     "munich_n_seeds": 5,
@@ -370,8 +1219,11 @@
     "collapse_cdr": 0.95,
     "munich_gp_catch_mean_kg": -2.0235884517575413,
     "munich_gp_sys_mean_kg": 275.6352288899944,
+    "munich_gp_exterior_mean_kg": 277.6588173417519,
     "munich_gp_sys_median_kg": -90.5153844496479,
     "munich_gp_collapses": 7,
+    "munich_gp_collapse_sites": 7,
+    "munich_gp_collapse_sites_passing": 6,
     "munich_gp_collapse_sum_kg": 6772.632534374077,
     "munich_gp_noncollapse_sum_kg": -157.38704101421237,
     "munich_pooled_zero_mae_kg": 20.665988261840884,
@@ -384,6 +1236,8 @@
     "munich_scalar_grgh_sys_kg": 55.76299182943212,
     "munich_controller_replacement_kg": -242.00075332827052,
     "munich_controller_replacement_share": 0.9562025452908003,
+    "munich_gp_grgh_mask_kg": 253.66458683657,
+    "munich_controller_replacement_share_reversed": 0.9131887667115651,
     "munich_cert_vs_gp_delta_kg": 253.08524278679184,
     "munich_cert_incremental_kg": -11.084489458521322,
     "munich_cert_vs_rand_kg": -1.4344226713250094,
@@ -396,10 +1250,17 @@
     "munich_gp_scalar_mae_kg": 49.06718630199688,
     "munich_gp_auroc": 0.46523388116308473,
     "munich_gp_spearman": -0.2530434782608696,
+    "munich_grgh_system_spearman": 0.5017391304347826,
     "munich_sim_gp_sys_kg": -120.82892071946989,
     "munich_sim_gp_ci025_kg": -328.7900476561052,
     "munich_sim_gp_ci975_kg": 11.823953897890169,
     "munich_sim_gp_sum_isol_kg": 6615.245493359864,
+    "munich_sim_gp_sum_isol_ci95_kg": [
+      -3665.2744639372104,
+      20308.81317149053
+    ],
+    "munich_isol_grgh_minus_gp_kg": -5808.018079878491,
+    "munich_sim_grgh_minus_gp_kg": 44.06899161448963,
     "munich_sim_gp_gap_kg": -6736.074414079334,
     "munich_sim_gp_gap_ci025_kg": -20287.036257320808,
     "munich_sim_gp_gap_ci975_kg": 3336.484416281105,
@@ -407,6 +1268,7 @@
     "munich_sim_grgh_sys_kg": -76.75992910498026,
     "munich_sim_cert_grgh_sys_kg": -71.01029215331437,
     "bologna_gp_auroc": 0.28327228327228327,
+    "bologna_plain_red_auroc": 0.86875,
     "bologna_gp_collapses": 21,
     "bologna_grgh_collapses": 20,
     "bologna_static_gap_outs": 0
@@ -432,6 +1294,14 @@
       0.9346340093638233,
       0.9584009186463899
     ],
+    "f_gp_clean_seeds": [
+      1002,
+      1003
+    ],
+    "f_gp_clean_total_kg": 10337.323977534727,
+    "f_gp_clean_post_08_kg": 9809.179064177864,
+    "f_gp_clean_post_08_share": 0.9489089328626406,
+    "f_gp_final_15min_mean_kg": 503.5550999996888,
     "f_gp_seed1002_total_kg": 4128.501988634502,
     "f_gp_seed1003_total_kg": 6208.821988900225,
     "f_gp_seed1002_post08_kg": 3858.6383663039824,
@@ -445,12 +1315,20 @@
     "a_grgh_07_10_mean_kg": 3114.1758323163267,
     "closed_loop_converged": 5,
     "closed_loop_required": 24,
+    "scaled_base_all_scored": 5,
+    "scaled_base_all_warmup": 3,
+    "scaled_base_failures": 14,
+    "scaled_base_failures_scored": 1,
+    "scaled_base_failures_warmup": 2,
     "grgh_closed_loop_converged": 3,
     "grgh_closed_loop_required": 6,
     "grgh_r_cleared": 3,
+    "grgh_r_converged": 2,
+    "grgh_r_converged_safe": 1,
     "grgh_r_total": 3,
     "raw_exceeds_limit_36": 2,
     "raw_exceeds_max_abs_36": 17,
+    "eligible_decisions_36": 0,
     "qualified_decisions_36": 0,
     "sham_full_day_t": {
       "F": {
@@ -604,7 +1482,201 @@
     "grgh_minus_glidepath_ci975_kt": -1.8536798168153839,
     "grgh_minus_glidepath_prob_fav": 0.9939,
     "grgh_minus_glidepath_fav_scenarios": 9,
+    "system_boundary_sensitivity": {
+      "scenarios": {
+        "STEPS_baseline": {
+          "low_ev": {
+            "glidepath": {
+              "cum_kt": 16.25258287455893,
+              "ci025_kt": -0.9058939269254759,
+              "ci975_kt": 31.35055964313196,
+              "grid_gwh_2050": 0.10638129057861831
+            },
+            "grgh": {
+              "cum_kt": 0.34790961987335006,
+              "ci025_kt": -9.928499846109888,
+              "ci975_kt": 8.332478245928417,
+              "grid_gwh_2050": 0.034893113404058096
+            },
+            "grgh_minus_glidepath_kt": -15.90467325468558,
+            "ci025_kt": -30.321346581244256,
+            "ci975_kt": 2.3829623952016403,
+            "prob_fav": 0.9576,
+            "favorable": false
+          },
+          "central_ev": {
+            "glidepath": {
+              "cum_kt": 11.791993723536113,
+              "ci025_kt": -1.4666914777812257,
+              "ci975_kt": 23.272539387792836,
+              "grid_gwh_2050": 0.2675650641825854
+            },
+            "grgh": {
+              "cum_kt": 0.3406584871199826,
+              "ci025_kt": -8.09756490590925,
+              "ci975_kt": 6.9034777692779645,
+              "grid_gwh_2050": 0.08776146704657035
+            },
+            "grgh_minus_glidepath_kt": -11.45133523641613,
+            "ci025_kt": -22.37971206001717,
+            "ci975_kt": 2.5241545018296,
+            "prob_fav": 0.9484,
+            "favorable": false
+          },
+          "rapid_ev": {
+            "glidepath": {
+              "cum_kt": 8.8157741187374,
+              "ci025_kt": -1.846095947718745,
+              "ci975_kt": 17.90085070511482,
+              "grid_gwh_2050": 0.3159201962637755
+            },
+            "grgh": {
+              "cum_kt": 0.3438297051189707,
+              "ci025_kt": -6.890235851778147,
+              "ci975_kt": 6.019057265160089,
+              "grid_gwh_2050": 0.10362197313932402
+            },
+            "grgh_minus_glidepath_kt": -8.471944413618429,
+            "ci025_kt": -17.17301104736008,
+            "ci975_kt": 2.636871161114094,
+            "prob_fav": 0.9376,
+            "favorable": false
+          }
+        },
+        "APS_announced": {
+          "low_ev": {
+            "glidepath": {
+              "cum_kt": 16.201298816994804,
+              "ci025_kt": -0.8884594938087862,
+              "ci975_kt": 31.231767207854293,
+              "grid_gwh_2050": 0.10638129057861831
+            },
+            "grgh": {
+              "cum_kt": 0.3310884248429809,
+              "ci025_kt": -9.908646255986126,
+              "ci975_kt": 8.284493002327016,
+              "grid_gwh_2050": 0.034893113404058096
+            },
+            "grgh_minus_glidepath_kt": -15.870210392151824,
+            "ci025_kt": -30.243819810167974,
+            "ci975_kt": 2.364023449812064,
+            "prob_fav": 0.9576,
+            "favorable": false
+          },
+          "central_ev": {
+            "glidepath": {
+              "cum_kt": 11.678600721190772,
+              "ci025_kt": -1.4254324693590077,
+              "ci975_kt": 23.01187835604579,
+              "grid_gwh_2050": 0.2675650641825854
+            },
+            "grgh": {
+              "cum_kt": 0.30346552895467105,
+              "ci025_kt": -8.083009339187784,
+              "ci975_kt": 6.815339644882971,
+              "grid_gwh_2050": 0.08776146704657035
+            },
+            "grgh_minus_glidepath_kt": -11.375135192236101,
+            "ci025_kt": -22.181501863663755,
+            "ci975_kt": 2.489103729735774,
+            "prob_fav": 0.9485,
+            "favorable": false
+          },
+          "rapid_ev": {
+            "glidepath": {
+              "cum_kt": 8.666495937444676,
+              "ci025_kt": -1.7822270488495005,
+              "ci975_kt": 17.59038590273644,
+              "grid_gwh_2050": 0.3159201962637755
+            },
+            "grgh": {
+              "cum_kt": 0.2948663913608126,
+              "ci025_kt": -6.895520544530017,
+              "ci975_kt": 5.872168946481584,
+              "grid_gwh_2050": 0.10362197313932402
+            },
+            "grgh_minus_glidepath_kt": -8.371629546083863,
+            "ci025_kt": -16.92258567791736,
+            "ci975_kt": 2.5620243788516888,
+            "prob_fav": 0.9387,
+            "favorable": false
+          }
+        },
+        "NZE_rapid_decarb": {
+          "low_ev": {
+            "glidepath": {
+              "cum_kt": 16.160747068970196,
+              "ci025_kt": -0.8749423558833437,
+              "ci975_kt": 31.137844629954408,
+              "grid_gwh_2050": 0.10638129057861831
+            },
+            "grgh": {
+              "cum_kt": 0.3177874323953486,
+              "ci025_kt": -9.908797630310563,
+              "ci975_kt": 8.25570984585069,
+              "grid_gwh_2050": 0.034893113404058096
+            },
+            "grgh_minus_glidepath_kt": -15.842959636574845,
+            "ci025_kt": -30.16573019845511,
+            "ci975_kt": 2.349047892538156,
+            "prob_fav": 0.9578,
+            "favorable": false
+          },
+          "central_ev": {
+            "glidepath": {
+              "cum_kt": 11.594230305453845,
+              "ci025_kt": -1.394038225389907,
+              "ci975_kt": 22.819686452658487,
+              "grid_gwh_2050": 0.2675650641825854
+            },
+            "grgh": {
+              "cum_kt": 0.2757919928634674,
+              "ci025_kt": -8.095278855189346,
+              "ci975_kt": 6.7436418827753215,
+              "grid_gwh_2050": 0.08776146704657035
+            },
+            "grgh_minus_glidepath_kt": -11.318438312590377,
+            "ci025_kt": -22.042917341298253,
+            "ci975_kt": 2.4432603461593314,
+            "prob_fav": 0.9487,
+            "favorable": false
+          },
+          "rapid_ev": {
+            "glidepath": {
+              "cum_kt": 8.54963225765613,
+              "ci025_kt": -1.7478582706723393,
+              "ci975_kt": 17.347083162297135,
+              "grid_gwh_2050": 0.3159201962637755
+            },
+            "grgh": {
+              "cum_kt": 0.2565350493598087,
+              "ci025_kt": -6.874739076611188,
+              "ci975_kt": 5.791787569872427,
+              "grid_gwh_2050": 0.10362197313932402
+            },
+            "grgh_minus_glidepath_kt": -8.293097208296322,
+            "ci025_kt": -16.752666727991826,
+            "ci975_kt": 2.5028451630825583,
+            "prob_fav": 0.9387,
+            "favorable": false
+          }
+        }
+      },
+      "n_scenarios": 9,
+      "fav_scenarios": 0,
+      "point_range_kt": [
+        -15.90467325468558,
+        -8.293097208296322
+      ],
+      "endpoint_runs": 120,
+      "n_draws": 10000,
+      "seed": 20261229
+    },
     "grgh_stable_ice_g_km": -0.012095914197674695,
+    "grgh_stable_ice_passenger_g_km": 0.13561648428011203,
+    "grgh_stable_ice_non_passenger_g_km": -0.14771239847778672,
+    "hamburg_threshold_2s_or": 1.9639942397702632,
+    "hamburg_bin_2_3s_or": 1.4923295711613043,
     "grgh_vuln_ice_g_km": 0.10137462969408989,
     "gp_stable_ice_g_km": 0.9562243523423938,
     "gp_vuln_ice_g_km": 0.3230534967958574,

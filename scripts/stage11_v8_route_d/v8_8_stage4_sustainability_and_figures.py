@@ -577,6 +577,10 @@ def paired_effects(summary, path, exposure_path, decisions, *, verification=None
             energy_balance(row)
             for field in ("co2_kg", "net_elec_kwh"):
                 matched_delta(row[field], base[field], row["delta_" + field], (arm, c, s, profile))
+    system = "system_co2_kg" in rows[0]
+    if system:
+        for row in rows:
+            energy_balance(row, "system_")
     native = not exposure_path or any((path.parent / "runs").glob("*/*_c1.0_l0.5_n0.0"))
     if exposure_path:
         design = indexed(ledger(exposure_path), "corridor_id", "seed")
@@ -586,8 +590,6 @@ def paired_effects(summary, path, exposure_path, decisions, *, verification=None
             native_exposure(path.parent, cells, [], None)
     else:
         design = native_exposure(path.parent, cells, decisions, reference)
-        for row in rows:
-            energy_balance(row, "system_")
     effects = []
     for (cid, seed), unit in sorted(design.items()):
         def distance(field):
@@ -598,20 +600,27 @@ def paired_effects(summary, path, exposure_path, decisions, *, verification=None
         ref_km = distance("official_vkt_km" if shares[reference] and "official_vkt_km" in unit else "ice_vkt_km")
         bev_km = distance("bev_vkt_km")
         for arm in sorted(arms - {BASE}):
-            def change(profile, field):
-                a, b = (cells[x, cid, seed, profile] for x in (arm, BASE))
-                if exposure_path:
+            def components(use_system):
+                def change(profile, field):
+                    a, b = (cells[x, cid, seed, profile] for x in (arm, BASE))
+                    if use_system:
+                        return number(a["system_" + field]) - number(b["system_" + field])
                     return number(a["delta_" + field])
-                return number(a["system_" + field]) - number(b["system_" + field])
 
-            ref = 1000 * change(reference, "co2_kg") / ref_km
-            nonpc = 1000 * change("bev_only", "co2_kg") / bev_km
-            pc = (ref - nonpc) / (1 - shares[reference])
+                ref = 1000 * change(reference, "co2_kg") / ref_km
+                nonpc = 1000 * change("bev_only", "co2_kg") / bev_km
+                pc = (ref - nonpc) / (1 - shares[reference])
+                return pc, change("bev_only", "net_elec_kwh") / bev_km, nonpc
+
+            pc, bev, nonpc = components(not exposure_path)
             unsafe = unsafe_profiles[arm, cid, seed]
             effects.append(dict(strategy=arm, corridor_id=cid, seed=seed, regime=unit["regime"],
                                 safety_ok=not unsafe, unsafe_profiles=unsafe,
                                 catchment_sha256=masks[cid], ice_g_km=pc + nonpc, ice_pc_g_km=pc,
-                                ice_nonpc_g_km=nonpc, bev_kwh_km=change("bev_only", "net_elec_kwh") / bev_km))
+                                ice_nonpc_g_km=nonpc, bev_kwh_km=bev))
+            if exposure_path and system:
+                # Change only the numerator. Pair both triples before sampling site and seed indices.
+                effects[-1]["system_components"] = components(True)
     if verification is not None and native:
         verification["stage3b"] = "VERIFIED_NATIVE"
     return effects
@@ -725,13 +734,13 @@ def effect_panel(args, fleet, prospective, one, focal):
         pc, nonpc, bev = (number(r[k]) for k in ("ice_pc_g_km", "ice_nonpc_g_km", "bev_kwh_km"))
         require(math.isclose(pc + nonpc, number(r.get("ice_g_km", pc + nonpc)), abs_tol=1e-8),
                 f"ICE components disagree at {arm}/{cid}")
-        groups[arm][kind][cid].append((pc, bev, nonpc))
+        groups[arm][kind][cid].append((pc, bev, nonpc, *r.get("system_components", ())))
     for arm, mask in masks.items():
         require(mask.keys() <= regimes.keys(), f"Stage 3B missing Stage 2C sites for {arm}")
         for cid, active in sorted(mask.items()):
             kind = regimes[cid]
             values = groups[arm][kind][cid]
-            groups["certified_" + arm][kind][cid] = values if active else [(0., 0., 0.)] * len(values)
+            groups["certified_" + arm][kind][cid] = values if active else [(0.,) * len(values[0])] * len(values)
     if pooled:
         domain += ". Pooled response without baseline pressure labels. Regime break-even is unidentified."
     else:
@@ -742,13 +751,14 @@ def effect_panel(args, fleet, prospective, one, focal):
         unsafe_runs = dict.fromkeys([BASE, *sorted(arms)], 0)
         for r in rows:
             unsafe_runs[r["strategy"]] += len(r["unsafe_profiles"])
-    return groups, domain, unsafe_runs, verification
+    primary = "system" if not exposure and rows is not declared else "catchment"
+    return groups, primary, domain, unsafe_runs, verification
 
 
 def resample(sites, n, rng):
     """Equal-corridor estimator. Draw corridors, then paired seed vectors within each occurrence."""
     values = [np.asarray(v) for v in sites.values()]
-    estimates = np.zeros((n, 3))
+    estimates = np.zeros((n, values[0].shape[1]))
     choices = rng.integers(len(values), size=(n, len(values)))
     for i, x in enumerate(values):
         draw = np.nonzero(choices == i)[0]
@@ -888,7 +898,9 @@ def compute(args):
     """Pass the Stage 3B summary with its sibling STAGE3B_ELECTRIFICATION_TABLE.csv
     (bev_only and either default ICE or berlin_2022_official) and STAGE3B_EXPOSURE.csv (corridor_id,
     seed, regime=stable/vulnerable, ice_vkt_km, bev_vkt_km for untreated complete
-    catchments). Without that exposure CSV, use the native Stage 3B runs tree
+    catchments). With archived system totals, calculate a second numerator using
+    the same untreated catchment distances and joint site/seed draws.
+    Without that exposure CSV, use the native Stage 3B runs tree
     for system effects per untreated system km. Without Stage 2C pressure
     labels, estimate the pooled response and leave break-even unidentified.
     A reconciled summary may instead include regime_effects rows
@@ -923,7 +935,8 @@ def compute(args):
         require(scores.keys() == ORIGINALS.keys(), "Need Stage 1C focal controller or four Stage 1B originals")
         focal = min(scores, key=lambda a: (-number(scores[a]), a))
     require(focal not in {BASE, "pure_red_v8", *CERTIFIED_ARMS}, "Expected a distinct focal original")
-    groups, domain, unsafe_runs, verification = effect_panel(args, fleet, inputs.get("stage2c_summary", {}), one, focal)
+    groups, primary, domain, unsafe_runs, verification = effect_panel(
+        args, fleet, inputs.get("stage2c_summary", {}), one, focal)
     events = fleet.get("safety_events_by_arm", {})
     safety_ok = flag(fleet["safety_ok"]) if "safety_ok" in fleet else None
     if any(unsafe_runs.values()) or any(r["n_unsafe_runs"] for r in events.values()):
@@ -948,26 +961,58 @@ def compute(args):
                limitations="Flow ratios and Paris occupancy proxy pressure, not physical capacity. "
                            "EU-indexed scenarios hold regime responses constant. "
                            "Certified masks apply only at matched sites. No metropolitan extrapolation.")
-    annual, roots, samples_by_arm = [], [], {}
+    annual, roots, draws = [], [], {}
     for arm, panel in sorted(groups.items()):
+        # Identical sorted site and seed order across arms gives paired resampling.
         rng = np.random.default_rng(args.seed)
         labels = ("pooled",) if "pooled" in panel else REGIMES
-        points, samples = zip(*(resample(panel[r], args.n_draws, rng) for r in labels))
-        out["effects"][arm] = {
-            r: dict(ice_g_km=p[0] + p[2], ice_pc_g_km=p[0], ice_nonpc_g_km=p[2], bev_kwh_km=p[1],
-                    corridors=len(panel[r]), pairs=sum(map(len, panel[r].values())))
-            for r, p in zip(labels, points)}
-        if "pooled" in panel:
-            # Identical response at every exposure. No draw has both positive benefit and loss.
-            points, samples = points * 2, samples * 2
-        samples_by_arm[arm] = (points, samples)
-        roots.extend(breakeven(arm, samples, vertices, points=points))
-    # Keep each pathway's point and joint draws through 2050. Subtract before taking percentiles.
-    totals = {}
-    for arm, (points, samples) in samples_by_arm.items():
-        totals[arm] = {}
-        annual.extend(pathways(arm, np.asarray(points), samples, vertices, activity, scenarios,
-                               cumulative=totals[arm]))
+        draws[arm] = {r: resample(panel[r], args.n_draws, rng) for r in labels}
+    out["boundary"] = primary
+    boundaries = [(primary, out)]
+    if next(iter(draws[focal].values()))[0].size == 6:
+        sites = {cid: len(v) for panel in groups[focal].values() for cid, v in panel.items()}
+        out["system_boundary_sensitivity"] = dict(
+            boundary="system", domain="System emissions and electricity per untreated catchment km",
+            seed=args.seed, n_draws=args.n_draws, site_seed_counts=sites,
+            endpoint_runs=2 * len(unsafe_runs) * sum(sites.values()),
+            effects={})
+        boundaries.append(("system", out["system_boundary_sensitivity"]))
+    for i, (name, result) in enumerate(boundaries):
+        cols = slice(3*i, 3*i+3)
+        totals = {}
+        for arm, panel in draws.items():
+            points, samples = zip(*((p[cols], x[:, cols]) for p, x in panel.values()))
+            result["effects"][arm] = {
+                r: dict(ice_g_km=p[0] + p[2], ice_pc_g_km=p[0], ice_nonpc_g_km=p[2], bev_kwh_km=p[1],
+                        corridors=len(groups[arm][r]), pairs=sum(map(len, groups[arm][r].values())))
+                for r, p in zip(panel, points)}
+            if "pooled" in panel:
+                points, samples = points * 2, samples * 2
+            if i == 0:
+                roots.extend(breakeven(arm, samples, vertices, points=points))
+            totals[arm] = {}
+            annual.extend(dict(boundary=name, **row) for row in pathways(
+                arm, np.asarray(points), samples, vertices, activity, scenarios, cumulative=totals[arm]))
+        result["paired_contrasts"] = paired_contrasts(groups, totals, focal)
+        result["pathway_rows"] = sum(r["boundary"] == name for r in annual)
+    # Derived policies have no separate safety observations.
+    for row in itertools.chain(annual, roots):
+        arm = row["strategy"]
+        row["safety_ok"] = unsafe_runs[arm] == 0 if arm in unsafe_runs else None
+    out["breakeven"] = roots
+    args.out_dir.mkdir(parents=True, exist_ok=True)
+    with tempfile.TemporaryDirectory(dir=args.out_dir) as tmp:
+        root = Path(tmp)
+        write_table(root / OMEGA, roots)
+        write_table(root / PATHWAYS, annual)
+        write_json(root / SUSTAINABILITY, out)
+        for name in (OMEGA, PATHWAYS, SUSTAINABILITY):
+            (root / name).replace(args.out_dir / name)
+    return out
+
+
+def paired_contrasts(groups, totals, focal):
+    """Subtract controllers within each joint 2025–2050 draw before taking percentiles."""
     contrasts = []
     for arm in sorted(groups):
         if arm == focal or groups[arm].keys() != groups[focal].keys():
@@ -982,20 +1027,7 @@ def compute(args):
                                   delta_cumulative_2050_mt=float(delta[0]), ci025_mt=float(lo), ci975_mt=float(hi),
                                   prob_favorable=float(np.mean(delta[1:] < 0)),
                                   favorable_point_and_ci=bool(delta[0] < 0 and hi < 0)))
-    # Figure 5 uses the electrification runs. Derived policies have no separate safety observations.
-    for row in itertools.chain(annual, roots):
-        arm = row["strategy"]
-        row["safety_ok"] = unsafe_runs[arm] == 0 if arm in unsafe_runs else None
-    out.update(breakeven=roots, pathway_rows=len(annual), paired_contrasts=contrasts)
-    args.out_dir.mkdir(parents=True, exist_ok=True)
-    with tempfile.TemporaryDirectory(dir=args.out_dir) as tmp:
-        root = Path(tmp)
-        write_table(root / OMEGA, roots)
-        write_table(root / PATHWAYS, annual)
-        write_json(root / SUSTAINABILITY, out)
-        for name in (OMEGA, PATHWAYS, SUSTAINABILITY):
-            (root / name).replace(args.out_dir / name)
-    return out
+    return contrasts
 
 
 # Figure production. Each artist and its worksheet consume the same observations.
@@ -1015,6 +1047,7 @@ STYLE = {"font.family": "sans-serif", "font.sans-serif": ["DejaVu Sans", "Arial"
 
 def arm_name(arm):
     special = {"no_eco": "Untreated", "pure_red_v7": "Legacy red", "pure_red_v8": "Plain red",
+               "glidepath_ead_v8": "GlidePath", "queue_ead_v8": "Queue-EAD",
                "pure_red_storage_v8": "Red + storage", "grg_withholding_v8": "Random withholding",
                "grg_h_v8": "GRG-H", "grg_v8": "GRG"}
     if arm.startswith("certified_"):
@@ -1049,13 +1082,11 @@ def reference(ax, vertical=False):
 
 
 def tail_axis(ax, x, scale):
-    """Space ticks on the continuous transformed axis, label in original kg."""
+    """Use whole kg ticks on the continuous transformed axis."""
     ax.set_xscale("asinh", linear_width=scale)
-    left, right = np.arcsinh(np.array([min(x), max(x)]) / scale)
-    grid = np.linspace(left, right, 5)
-    grid[np.argmin(abs(grid))] = 0.
-    ticks = scale * np.sinh(grid)
-    ax.set_xticks(ticks, [f"{t:.3g}" for t in ticks])
+    ticks = [v for v in (-5000, -1000, -50, 0, 50, 1000, 5000) if min(x) <= v <= max(x)]
+    ax.set_xticks(ticks, [f"{v:,}".replace("-", "−") for v in ticks])
+    ax.minorticks_off()
 
 
 class Figure:
@@ -1065,6 +1096,7 @@ class Figure:
         from openpyxl import Workbook
 
         self.i = i
+        self.panel_count = 0
         self.book = Workbook()
         self.book.remove(self.book.active)
         self.fig = MplFigure(figsize=(7.2, 9.0), layout="constrained", dpi=100)
@@ -1074,15 +1106,20 @@ class Figure:
         self.grid = self.fig.add_gridspec(len(heights), 2, height_ratios=heights)
 
     def panel(self, position, title, rows, xlabel="", ylabel="", *, wide=False):
+        require(rows, f"Missing Fig. {self.i} data for {title}")
+        letter = chr(97 + self.panel_count)
+        self.panel_count += 1
+        ax = self.fig.add_subplot(self.grid[position, :] if wide else self.grid[position // 2, position % 2])
+        ax.set_title(letter + "   " + title, loc="left", fontweight="bold", pad=8, linespacing=1.4)
+        ax.set(xlabel=xlabel, ylabel=ylabel)
+        self.source_data(f"Fig {self.i}{letter}", title, rows)
+        return ax
+
+    def source_data(self, name, title, rows):
         from openpyxl.styles import Font, PatternFill
         from openpyxl.utils import get_column_letter
 
-        require(rows, f"Missing Fig. {self.i} data for {title}")
-        letter = chr(97 + len(self.book.worksheets))
-        ax = self.fig.add_subplot(self.grid[position, :] if wide else self.grid[position // 2, position % 2])
-        ax.set_title(letter + "   " + title, loc="left", fontweight="bold", pad=8)
-        ax.set(xlabel=xlabel, ylabel=ylabel)
-        sheet = self.book.create_sheet(f"Fig {self.i}{letter}")
+        sheet = self.book.create_sheet(name)
         sheet.append([title])
         sheet["A1"].font = Font(bold=True, color="005780", size=12)
         fields = list(dict.fromkeys(k for row in rows for k in row))
@@ -1103,9 +1140,11 @@ class Figure:
         for row in rows:
             sheet.append([excel_value(k, row.get(k)) for k in fields])
         sheet.auto_filter.ref = f"A2:{get_column_letter(len(fields))}{sheet.max_row}"
-        return ax
 
     def save(self, root):
+        from io import BytesIO
+        from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
+
         self.fig.canvas.draw()
         for ax in self.fig.axes:
             if not ax.axison:
@@ -1113,9 +1152,18 @@ class Figure:
             for data, limits in ((ax.dataLim.intervalx, ax.get_xlim()), (ax.dataLim.intervaly, ax.get_ylim())):
                 require(min(limits) <= data[0] and max(limits) >= data[1],
                         f"Clipped range in Figure {self.i} {ax.get_title(loc='left')}")
-        self.book.save(root / f"Source_Data_Fig{self.i}.xlsx")
-        for ext in ("pdf", "png"):
-            self.fig.savefig(root / f"Fig{self.i}_{FIGURES[self.i-1]}.{ext}", dpi=300, facecolor="white")
+        # openpyxl writes wall-clock times in both the core properties and ZIP headers.
+        workbook = BytesIO()
+        self.book.save(workbook)
+        with ZipFile(workbook) as source, ZipFile(root / f"Source_Data_Fig{self.i}.xlsx", "w") as target:
+            for name in source.namelist():
+                content = source.read(name)
+                if name == "docProps/core.xml":
+                    content = re.sub(rb"<dcterms:(created|modified)\b.*?</dcterms:\1>", b"", content)
+                target.writestr(ZipInfo(name), content, compress_type=ZIP_DEFLATED)
+        stem = root / f"Fig{self.i}_{FIGURES[self.i-1]}"
+        self.fig.savefig(stem.with_suffix(".pdf"), dpi=300, facecolor="white", metadata={"CreationDate": None})
+        self.fig.savefig(stem.with_suffix(".png"), dpi=300, facecolor="white")
         self.fig.clear()
 
 
@@ -1339,7 +1387,7 @@ def mfd_panel(fig, position, runs, focal):
     n_tracks = len({(r["corridor_id"], r["seed"]) for r in rows})
     hour, minute = divmod(int(max(values(rows, "t_s")) // 60), 60)
     label = "GlidePath" if focal == "glidepath_ead_v8" else arm_name(focal)
-    title = f"{n_tracks} {label} MFD trajectories\nThrough the {hour:02d}:{minute:02d} clearance cap"
+    title = f"{n_tracks} {label} MFD trajectories\nThrough {hour:02d}:{minute:02d} clearance cap"
     ax = fig.panel(position, title, rows,
                    "Accumulation (vehicles)", "Production (vehicle-km/h)")
     for i, (seed, group) in enumerate(groupby(rows, "seed").items()):
@@ -1456,7 +1504,7 @@ def cross_scale(data, pairs, focal, macro, series):
     ax.set_xticks(range(4), ["Isolated", "Fixed", "Rerouted", "Adapted"])
     reference(ax)
     legend(ax, 2)
-    ax = fig.panel(2, "Spatial contributions", subset, "", "ΔCO₂ (kg)")
+    ax = fig.panel(2, "Capped follow-up CO₂", subset, "", "ΔCO₂ (kg)")
     for i, k in enumerate(("core_kg", "ring_kg", "outside_kg", "system_kg")):
         y = values(subset, k)
         ax.scatter(i + np.linspace(-.15, .15, len(y)), y, s=7, color=COLORS[i], alpha=.65)
@@ -1501,16 +1549,54 @@ def cross_scale(data, pairs, focal, macro, series):
     return fig
 
 
-def detector_panel(fig, position, trace):
-    # A Stage 1C event trace records the eligible detectors at each phase transition.
+def detector_observations(trace):
+    """Distinguish a last detection at SUMO's initial −3,600 s from a measured passage."""
     phases = trace.get("detector_telemetry", trace)["phases"]
-    rows = [dict(tl_id=p["tl_id"], phase_index=p["phase_index"], end_s=number(p["end_s"]),
-                 detector_id=key, detector_source=p["detector_source"], termination=p["termination"],
-                 gap_s=number(d["time_since_last_detection"]), max_gap_s=number(d["max_gap_s"]))
-            for p in phases for key, d in p["termination_evidence"].items()
-            if d["time_since_last_detection"] is not None]
+    rows = []
+    endings = affected = only = 0
+    for p in phases:
+        end = number(p["end_s"])
+        evidence = []
+        for key, d in p["termination_evidence"].items():
+            if d["time_since_last_detection"] is None:
+                continue
+            gap = number(d["time_since_last_detection"])
+            evidence.append(dict(tl_id=p["tl_id"], phase_index=p["phase_index"], end_s=end,
+                                 detector_id=key, detector_source=p["detector_source"], termination=p["termination"],
+                                 gap_s=gap, max_gap_s=number(d["max_gap_s"]),
+                                 initialization=abs(gap - (end + 3600.0)) < 1e-3))
+        rows.extend(evidence)
+        if p["termination"] == "GAP_OUT_CONFIRMED":
+            endings += 1
+            require(evidence, "Confirmed gap-out lacks detector evidence")
+            affected += any(r["initialization"] for r in evidence)
+            only += all(r["initialization"] for r in evidence)
+    sentinels = [r for r in rows if r["initialization"]]
+    return rows, dict(raw_rows=len(rows), observed_rows=len(rows)-len(sentinels), sentinel_rows=len(sentinels),
+                      gap_out_sentinel_rows=sum(r["termination"] == "GAP_OUT_CONFIRMED" for r in sentinels),
+                      gap_out_endings=endings, affected_gap_out_endings=affected, sentinel_only_gap_out_endings=only)
+
+
+def detector_panel(fig, position, trace, *, wide=False):
+    from matplotlib.ticker import MultipleLocator, StrMethodFormatter
+
+    raw, counts = detector_observations(trace)
+    rows = [r for r in raw if not r["initialization"]]
     ax = fig.panel(position, "Detector evidence at phase termination", rows,
-                   "Phase end (s)", "Detection gap − limit (s)")
+                   "Phase end (s)", "Detection gap − limit (s)", wide=wide)
+    fig.source_data("Detector audit", "Detector rows and confirmed phase endings", [counts])
+    if counts["sentinel_rows"]:
+        fig.source_data("Excluded initializations", "Unobserved gaps excluded from the scatter",
+                        [r for r in raw if r["initialization"]])
+    if np.ptp(values(rows, "end_s")) >= 2000:
+        ax.xaxis.set_major_locator(MultipleLocator(2000))
+        ax.xaxis.set_major_formatter(StrMethodFormatter("{x:,.0f}"))
+    if max(values(rows, "gap_s")) > 1000:
+        ax.set_yscale("asinh", linear_width=2)
+        ticks = [-3, 0, 10, 100, 1000, 4000]
+        ax.set_yticks(ticks, [f"{v:,}".replace("-", "−") for v in ticks])
+        ax.set_ylabel("Gap − limit (s, asinh)")
+        ax.minorticks_off()
     for gap_out, label, color, alpha, zorder in ((False, "Other endings", BLUE, .35, 2),
                                                (True, "Confirmed gap-out", RED, .85, 4)):
         group = [r for r in rows if (r["termination"] == "GAP_OUT_CONFIRMED") == gap_out]
@@ -1522,6 +1608,12 @@ def detector_panel(fig, position, trace):
 
 
 def mechanism(causal, detectors=None, trajectories=None):
+    from matplotlib.ticker import FuncFormatter
+
+    def millions(axis):
+        axis.set_major_formatter(FuncFormatter(lambda v, _: f"{v / 1e6:g}".replace("-", "−")))
+        axis.set_label_text(axis.get_label_text() + " (× 10⁶)")
+
     fig = Figure(2, "Discharge, storage and propagation of a queue",
                  (1, 1, 1, 1) if detectors or trajectories else (1, 1, 1))
     cells, events = [], []
@@ -1553,7 +1645,10 @@ def mechanism(causal, detectors=None, trajectories=None):
             y = values(rows, key)
             ax.scatter(i + np.linspace(-.15, .15, len(y)), y, s=7, c=COLORS[i], alpha=.7)
             ax.plot(i, rows[0]["equal_site_mean_" + key], "_", ms=14, mew=2, color=INK)
-        ax.set_xticks(range(4), ["Native\nfinite", "Native\nreservoir", "Replay\nfinite", "Replay\nreservoir"])
+        ax.set_xticks(range(4), ["Native\nfinite", "Native\nreservoir", "Replay\nfinite", "Replay\nreservoir"],
+                      linespacing=1.4)
+        if pos in (0, 2) and max(abs(values(impacts, key))) >= 1e6:
+            millions(ax.yaxis)
         reference(ax)
     parts = []
     for cid, rows in groupby(impacts, "corridor_id").items():
@@ -1569,29 +1664,46 @@ def mechanism(causal, detectors=None, trajectories=None):
         ax.plot(i, fmean(y), "_", ms=14, mew=2, color=INK)
     ax.set_xticks(range(4), ["Direct", "Signal", "Storage", "Interaction"])
     reference(ax)
-    ax = fig.panel(4, "Timing of discharge events", events, "", "Share of pairs (%)")
+    first = values(events, "precedence_signal_before_queue")
+    counts = values(events, "n_pairs")
+    equal = fmean(first / counts)
+    for row in events:
+        row.update(signal_first_equal_site=equal, signal_first_pooled=first.sum()/counts.sum())
+    title = (f"Equal-site mean event shares\nSignal first {equal:.1%}  ·  pooled {first.sum():g}/{counts.sum():g}")
+    ax = fig.panel(4, title, events, "", "Share of pairs (%)")
     for i, k in enumerate(("gap_out_events", "slot_loss_events", "precedence_signal_before_queue",
                            "precedence_slot_before_queue")):
         y = values(events, k) / values(events, "n_pairs") * 100
         ax.bar(i, fmean(y), color=COLORS[i], alpha=.65, width=.6)
         ax.scatter(i + np.linspace(-.17, .17, len(y)), y, color=INK, s=6)
-    ax.set_xticks(range(4), ["Gap\ntermination", "Slot\nloss", "Signal\nfirst", "Slot\nfirst"])
+    ax.set_xticks(range(4), ["Gap\ntermination", "Slot\nloss", "Signal\nfirst", "Slot\nfirst"], linespacing=1.4)
     queue = causal.get("overall", {}).get("metrics", {}).get("queue_veh_s", {})
+    title = "Single-cycle interventions"
     if "rescue_gate" in causal and "phase_extension_rescue_fraction" in queue:
         signal = causal["rescue_gate"]["mechanisms"]["signal_gap_out"]
+        pooled = (-math.fsum(r["queue_veh_s"] for r in interventions if r["cell"] == 11)
+                  / math.fsum(r["queue_veh_s"] for r in impacts if r["cell"] == 5))
+        lo, hi = signal.get("paired_bootstrap_ci95", (None, None))
+        if lo is not None:
+            title += f"\nEligible {signal['rho_m']:.1%} (95% CI {100*lo:.1f}–{hi:.1%})"
         for row in interventions:
             row.update(conditional_phase_ext_rescue=signal["rho_m"],
+                       conditional_ci025=lo, conditional_ci975=hi, n_eligible=signal.get("eligible_count"),
+                       unrestricted_pooled_phase_ext_rescue=pooled,
                        unrestricted_phase_ext_rescue=queue["phase_extension_rescue_fraction"],
                        idm_consistent=signal["idm_consistent"])
-    ax = fig.panel(5, "Single-cycle interventions", interventions, "Change in queue (vehicle-seconds)")
+    ax = fig.panel(5, title, interventions, "ΔQueue (vehicle-seconds)")
     for i, rows in enumerate(groupby(interventions, "cell").values()):
         x = values(rows, "queue_veh_s")
         ax.scatter(x, i + np.linspace(-.16, .16, len(x)), s=8, color=COLORS[i])
         ax.plot(rows[0]["equal_site_mean_queue_veh_s"], i, "|", ms=12, mew=2, color=INK)
-    ax.set_yticks(range(5), ["Inject", "Remove", "Extend", "Restore", "Sham"])
+    ax.set_yticks(range(5), ["Inject vs untreated", "Remove vs advice", "Extend vs advice",
+                            "Recover vs advice", "Sham vs advice"])
+    if max(abs(values(interventions, "queue_veh_s"))) >= 1e6:
+        millions(ax.xaxis)
     reference(ax, True)
     if detectors:
-        detector_panel(fig, 6, detectors)
+        detector_panel(fig, 6 if trajectories else 3, detectors, wide=not trajectories)
     if trajectories:
         tracks = crossing_tracks([], trajectories, causal["focal_arm"])
         trajectory_panel(fig, 7, "Matched stop-line trajectories", tracks, causal["focal_arm"])
@@ -1689,7 +1801,7 @@ def boundary(data, focal):
                 contours.append({k: line[k] for k in ("corridor_id", "mode", "p", "d_crit_anal",
                                                       "d_crit_emp", "d_zero_CO2", "supported")})
         ax = fig.panel(pos, "Collapse probability" if pos else "Mean carbon response", rows, "Demand multiplier",
-                       "Headway expansion (%)" if pos else "Penetration (%)")
+                       "Time-gap expansion ε (%)" if pos else "Penetration (%)")
         cells = defaultdict(list)
         for r in rows:
             cells[r["demand"], r["fraction"]].append(r[metric])
@@ -1700,7 +1812,11 @@ def boundary(data, focal):
             penetration = rows
         scale = dict(vmin=0.0, vmax=1.0) if pos else dict(norm=CenteredNorm())
         img = ax.pcolormesh(xs, np.array(ys)*100, z, shading="nearest", cmap=cmap, **scale)
-        fig.fig.colorbar(img, ax=ax, shrink=.77, label="Probability" if pos else "ΔCO₂ (kg)")
+        bar = ax.inset_axes([1.04, .10, .035, .80])
+        fig.fig.colorbar(img, cax=bar, label="Probability" if pos else "ΔCO₂ (kg)")
+        if pos and not any(r[metric] for r in rows):
+            ax.text(.5, .5, f"0 collapses observed\n(d ≤ {max(xs):.2f})", transform=ax.transAxes,
+                    ha="center", va="center", fontsize=7, weight="bold", linespacing=1.4)
     has_onset = any(r["d_crit_anal"] is not None and r["d_crit_emp"] is not None for r in contours)
     if has_onset:
         ax = fig.panel(2, "Analytical and observed onset", contours, "Predicted demand", "Observed collapse demand")
@@ -1763,7 +1879,7 @@ def local_control(data, pairs):
     compress = scale > 0 and max(abs(all_x)) > 10 * scale
     label = "Paired ΔCO₂ (kg)" + (" · asinh scale" if compress else "")
     ax = fig.panel(0, "All corridors   ·   points show pairs, diamonds show means", ordered,
-                   f"{label}     [min {min(all_x):.6g}, max {max(all_x):.6g}]", wide=True)
+                   f"{label}     [min {min(all_x):,.1f}, max {max(all_x):,.1f}]".replace("-", "−"), wide=True)
     if compress:
         tail_axis(ax, all_x, scale)
     reference(ax, True)
@@ -1804,16 +1920,38 @@ def local_control(data, pairs):
     ax.set_yticks(range(len(controls)), [arm_name(a).replace("Random withholding", "Withholding") for a in controls])
     reference(ax, True)
     rows = [r for r in data["stage3b_summary"]["conditions"] if r["fleet_profile"] == "berlin_2022_official"]
-    ax = fig.panel(5, "Human tracking sensitivity", rows, "Compliance (%)", "Mean ΔCO₂ (kg)")
+    latencies = sorted({r["cmd_latency_s"] for r in rows})
+    levels = sorted(set(values(rows, "compliance")))
+    title = "Human tracking sensitivity"
+    if len(latencies) > 1:
+        title += f"\n○ {latencies[0]:g} s   □ {latencies[1]:g} s   ·   filled = noise"
+    ax = fig.panel(5, title, rows, "Compliance (%)", "Mean ΔCO₂ (kg)")
     for i, (arm, group) in enumerate(groupby(rows, "strategy").items()):
-        ax.scatter(100*values(group, "compliance"), values(group, "mean_delta_co2_kg"), color=COLORS[i % len(COLORS)],
-                   s=10, alpha=.7, label=arm_name(arm))
+        for j, row in enumerate(group):
+            delay = latencies.index(row["cmd_latency_s"])
+            noise = row["speed_noise_std"] > 0
+            # Separate the four latency/noise conditions within each compliance category.
+            x = levels.index(row["compliance"])
+            if len(latencies) > 1:
+                x += .10*(2*delay + noise - 1.5)
+            color = COLORS[i % len(COLORS)]
+            ax.scatter(x, row["mean_delta_co2_kg"], marker=("o", "s")[delay], s=10, linewidths=.7,
+                       edgecolors=color, facecolors=color if noise else "none", label=arm_name(arm) if not j else None)
+    ax.set_xticks(range(len(levels)), [f"{100*v:g}" for v in levels])
+    if max(abs(values(rows, "mean_delta_co2_kg"))) > 100:
+        ax.set_yscale("asinh", linear_width=.5)
+        ax.margins(y=.10)
+        ticks = [v for v in (-1000, -100, -10, -1, 0, 1, 10, 100, 1000)
+                 if ax.get_ylim()[0] <= v <= ax.get_ylim()[1]]
+        ax.set_yticks(ticks, [f"{t:,}".replace("-", "−") for t in ticks])
+        ax.set_ylabel("Mean ΔCO₂ (kg, asinh)")
+        ax.minorticks_off()
     reference(ax)
     legend(ax, 2)
     return fig
 
 
-def reconcile_pathways(stage, cells):
+def reconcile_pathways(stage, cells, *, effects=None):
     """Rebuild annual carbon at every observed exposure vertex, in chronological order."""
     vertices = stage["exposure_vertices"]
     activity, _ = activity_table(stage, vertices)
@@ -1821,7 +1959,7 @@ def reconcile_pathways(stage, cells):
     totals = defaultdict(float)
     for (arm, grid, ev, year), row in sorted(cells.items()):
         spec = scenarios[int(year)]
-        panels = stage["effects"][arm]
+        panels = (stage["effects"] if effects is None else effects)[arm]
         intensity = number(row["intensity_g_co2e_kwh"])
         require(intensity == spec["grids"][grid], "Annual grid intensity mismatch")
         expected = number(row["tailpipe_mt"]) + 1e-3 * number(row["grid_twh"]) * intensity
@@ -1848,59 +1986,90 @@ def reconcile_pathways(stage, cells):
 def climate(data, focal, macro, time_bins=None):
     stage = data["stage4_ledger"]
     annual, roots = data["stage4_pathways"], stage["breakeven"]
-    require(stage["verdict"] == "PASS" and len(annual) == stage["pathway_rows"], "Incomplete Stage 4")
+    require(stage["verdict"] == "PASS", "Incomplete Stage 4")
     require(stage["focal_arm"] == focal, "Stage 1C and Stage 4 focal controllers differ")
     if "stage0b_exposure" in data:
         require(exposure_vertices(data["stage0b_exposure"])[0] == stage["exposure_vertices"],
                 "Stage 0B exposures differ from the Stage 4 ledger")
     require(indexed(roots, "strategy", "exposure").keys() ==
             set(itertools.product(stage["effects"], stage["exposure_vertices"])), "Incomplete break-even ledger")
-    cells = indexed(annual, "strategy", "grid", "ev", "year")
     params = stage["parameters"]
-    require(cells.keys() == set(itertools.product(stage["effects"], params["world_g_co2_kwh"],
-                                                  params["bev_fraction"], map(str, YEARS))),
-            "Stage 4 pathway identities differ")
-    reconcile_pathways(stage, cells)
+    grids, fleets = list(params["world_g_co2_kwh"]), list(params["bev_fraction"])
+    expected = set(itertools.product(stage["effects"], grids, fleets, map(str, YEARS)))
+    boundaries = [stage]
+    if "system_boundary_sensitivity" in stage:
+        boundaries.append(stage["system_boundary_sensitivity"])
+    require(len(annual) == sum(b["pathway_rows"] for b in boundaries), "Incomplete Stage 4")
+    contrasts = []
+    for result in boundaries:
+        name = result["boundary"]
+        cells = indexed([r for r in annual if r["boundary"] == name], "strategy", "grid", "ev", "year")
+        require(cells.keys() == expected and len(cells) == result["pathway_rows"], "Stage 4 pathway identities differ")
+        reconcile_pathways(stage, cells, effects=result["effects"])
+        for row in result["paired_contrasts"]:
+            key = row["grid"], row["ev"], str(max(YEARS))
+            delta = (number(cells[(row["treatment"], *key)]["cumulative_mt"])
+                     - number(cells[(focal, *key)]["cumulative_mt"]))
+            require(row["comparator"] == focal and math.isclose(delta, row["delta_cumulative_2050_mt"], abs_tol=1e-14),
+                    "Paired contrast differs from matched 2050 totals")
+            contrasts.append(dict(boundary=name, **row, displayed=row["treatment"] == "grg_h_v8",
+                                  delta_kt=1000*delta, ci025_kt=1000*row["ci025_mt"], ci975_kt=1000*row["ci975_mt"]))
     hamburg = data.get("stage0b_hamburg")
     fig = Figure(5, "Metropolitan adaptation and the carbon balance   ·   " + arm_name(focal),
                  (1, 1, 1, .85) if hamburg or time_bins else (1, 1, 1))
-    fig.fig.supxlabel("Pathways " + stage["basis"] + "   ·   shading: sham (a,g), exposure (c,d), cities (f)", fontsize=7)
+    basis = ("per billion untreated catchment vehicle-km annually, equal city weights"
+             if len(boundaries) == 2 and stage["basis"].startswith("per billion") else stage["basis"])
+    fig.fig.supxlabel("Pathways " + basis, fontsize=7)
     ax = metropolitan_panel(fig, 0, "Additive contributions", macro)
     faces = [INK if flag(r["paired_loop_converged"]) else "white" for r in macro]
     for i, key in enumerate(("delta_i_kg", "network_kg", "rerouting_kg", "departure_mode_kg")):
         x = values(macro, key)
         ax.bar(i, fmean(x), width=.62, color=COLORS[i], alpha=.72)
         ax.scatter(i + np.linspace(-.1, .1, len(x)), x, s=9, facecolors=faces, edgecolors=INK)
-    ax.set_xticks(range(4), ["Isolated", "Network", "Rerouting", "Timing\nand mode"])
+    ax.set_xticks(range(4), ["Isolated", "Network", "Rerouting", "Timing\nand mode"], linespacing=1.4)
     reference(ax)
     obs = [dict(exposure=name, **v) for name, v in stage["exposure_vertices"].items()]
     ax = fig.panel(1, "Observed pressure proxies", obs, "Vulnerable share (%)")
     ax.barh(range(len(obs)), values(obs, "omega_obs") * 100, color=BLUE, height=.6)
     ax.set_yticks(range(len(obs)), [r["exposure"].replace("nyc/", "").title() for r in obs])
-    panel = [r for r in annual if r["strategy"] == focal]
-    require(panel, f"No fleet response for focal strategy {focal}")
-    numeric = [{k: v if k in ("strategy", "ev", "grid", "safety_ok") else number(v) for k, v in r.items()}
-               for r in annual]
-    for pos, (metric, title, unit) in enumerate((("operational_mt", "Annual operational change", "ΔCO₂e (Mt per year)"),
-                                                ("cumulative_mt", "Cumulative change", "ΔCO₂e (Mt)"),
-                                                ("grid_twh", "Signed grid electricity", "ΔElectricity (TWh per year)")), 2):
-        ax = fig.panel(pos, title, numeric, "Year", unit)
-        reference(ax)
-        for i, grid in enumerate(params["world_g_co2_kwh"]):
-            if pos == 4 and i:
-                continue  # Electricity demand is independent of grid intensity.
-            for j, ev in enumerate(params["bev_fraction"]):
-                series = sorted([r for r in panel if r["grid"] == grid and r["ev"] == ev], key=lambda r: r["year"])
-                years = values(series, "year")
-                if pos != 4:
-                    lower, upper = (values(series, "exposure_" + side + "_mt") for side in ("min", "max"))
-                    if pos == 3:
-                        lower, upper = np.cumsum(lower), np.cumsum(upper)
-                    ax.fill_between(years, lower, upper, color=SKY, alpha=.05)
-                label = ev.split("_")[0].capitalize() + " EV" if pos == 4 or i == 1 else None
-                ax.plot(years, values(series, metric), ls=("--", "-", ":")[j if pos == 4 else i],
-                        lw=1, color=COLORS[j], label=label)
-        legend(ax, 3)
+    panel = [r for r in annual if r["strategy"] == focal and r["boundary"] == stage["boundary"]]
+    paths = indexed(panel, "grid", "ev", "year")
+    labels = [ev.split("_")[0].capitalize() + " EV" for ev in fleets]
+    ax = fig.panel(2, "Annual operational change  ·  APS\nShading spans STEPS, APS and NZE", annual,
+                   "Year", "ΔCO₂e (kt per year)")
+    reference(ax)
+    for j, ev in enumerate(fleets):
+        y = np.array([[number(paths[g, ev, str(year)]["operational_mt"]) for year in YEARS] for g in grids]) * 1000
+        ax.fill_between(YEARS, y.min(axis=0), y.max(axis=0), color=COLORS[j], alpha=.28)
+        ax.plot(YEARS, y[grids.index("APS_announced")], color=COLORS[j], ls=("--", "-", ":")[j], label=labels[j])
+    legend(ax, 3)
+
+    ax = fig.panel(3, "Cumulative GRG-H − GlidePath\n2025–2050  ·  paired 95% intervals", contrasts,
+                   "STEPS, APS, NZE within each group", "ΔCO₂e (kt)")
+    reference(ax)
+    x = np.arange(len(fleets)) * (len(grids) + 1)
+    shown = indexed([r for r in contrasts if r["displayed"]], "boundary", "ev", "grid")
+    ax.axvspan(x[1]-1.65, x[1]+1.65, color="#EDF2F6", zorder=-1)
+    for i, result in enumerate(boundaries):
+        name = result["boundary"]
+        rows = [shown[name, ev, g] for ev in fleets for g in grids]
+        pos = (x[:, None] + np.arange(len(grids)) - 1).ravel() + (i-(len(boundaries)-1)/2)*.38
+        color = BLUE if name == "catchment" else RED
+        lo, hi = (values(rows, key) for key in ("ci025_kt", "ci975_kt"))
+        ax.vlines(pos, lo, hi, lw=.85, color=color)
+        ax.plot(pos, lo, "_", pos, hi, "_", color=color, ms=3, mew=.7)
+        ax.scatter(pos, values(rows, "delta_kt"), color=color, marker=("o", "D")[i], s=10,
+                   label=name.capitalize(), zorder=3)
+    ax.set_xticks(x, labels)
+    legend(ax)
+
+    power = [r for r in panel if r["grid"] == "APS_announced"]
+    ax = fig.panel(4, "Signed grid electricity", power, "Year", "ΔElectricity (GWh per year)")
+    reference(ax)
+    for j, ev in enumerate(fleets):
+        series = sorted([r for r in power if r["ev"] == ev], key=lambda r: r["year"])
+        ax.plot(YEARS, 1000*values(series, "grid_twh"), color=COLORS[j], ls=("--", "-", ":")[j], label=labels[j])
+    legend(ax, 3)
     ax = fig.panel(5, "Break-even share", roots, "Vulnerable share (%)")
     levels = groupby(roots, "strategy")
     observed = values(roots, "omega_obs") * 100
@@ -1938,11 +2107,11 @@ def climate(data, focal, macro, time_bins=None):
                              hazard=ends/n if n else None, covered_days=hamburg["covered_days"]))
         require(sum(values(bins, "n_risk")) == model["n_risk"] > 0
                 and sum(values(bins, "n_events")) == model["n_events"], "Inconsistent Hamburg hazard totals")
-        ax = fig.panel(7 if time_bins else 3, "Hamburg   ·   green-ending hazard", bins,
+        ax = fig.panel(7 if time_bins else 3, "Hamburg green-ending hazard", bins,
                        "Time since last signal request (s)", "Green ends in 1 s (%)", wide=not time_bins)
         ax.plot(range(len(bins)), [100*r["hazard"] if r["n_risk"] else np.nan for r in bins],
                 "o-", ms=3, color=GREEN)
-        ax.set_xticks(range(len(bins)), [r["request_gap_s"] for r in bins])
+        ax.set_xticks(range(len(bins)), [r["request_gap_s"].replace(">=", "≥") for r in bins])
     return fig
 
 
@@ -1995,7 +2164,7 @@ def deployment_panel(fig, summary):
     for i in range(1, len(arms)):
         ax.axvline(i-.5, color="#CCD4DA", lw=.6, zorder=0)
     for mask, offset, key, prefix, marker, color, label in (
-            (~certified, -.075, sum_key, "isolated_sum", "o", BLUE, "Uncertified (isol.)"),
+            (~certified, -.075, sum_key, "isolated_sum", "o", BLUE, "All sites, isolated"),
             (certified, -.075, sum_key, "isolated_sum", "D", GREEN, "Certified (isol.)"),
             (np.ones(len(rows), bool), .075, "simultaneous_total_kg", "simultaneous_total", "^", RED, "Simultaneous")):
         positions = x[mask] + offset
@@ -2014,7 +2183,7 @@ def deployment_panel(fig, summary):
 
 def framework(data):
     from matplotlib.patches import Rectangle
-    fig = Figure(6, "A network-level framework for eco-driving certification", (1, 1, .85, .45))
+    fig = Figure(6, "Network-level verification of eco-driving strategies", (1, 1, .85, .45))
     metrics = {"ice_fuel_g": "ICE fuel", "ice_co2_g": "ICE CO₂", "bev_gross_wh": "BEV gross",
                "bev_regen_wh": "BEV regen", "bev_net_wh": "BEV net"}
     rows = []
@@ -2057,13 +2226,18 @@ def framework(data):
                for k, v in panel.items()]
     ax = fig.panel(3, "Climate  ·  paired regime responses", effects, "Fuel vehicle ΔCO₂ (g/km)", "Battery change (Wh/km)")
     for i, k in enumerate(REGIMES):
-        group = [r for r in effects if r["regime"] == k]
-        ax.scatter(values(group, "ice_g_km"), 1000*values(group, "bev_kwh_km"),
-                   s=17, color=COLORS[i], label=k.title())
+        ax.scatter([], [], s=17, color=COLORS[i], label=k.title())
+    for j, (arm, group) in enumerate(groupby(effects, "strategy").items()):
+        x, y = values(group, "ice_g_km"), 1000*values(group, "bev_kwh_km")
+        ax.plot(x, y, lw=.65, color="#ADBCC6", zorder=1)
+        marker = ("o", "D", "^", "s", "v", "P")[j]
+        ax.scatter(x, y, s=18, marker=marker, color=[COLORS[REGIMES.index(r["regime"])] for r in group])
+        label = "GlidePath" if arm == "glidepath_ead_v8" else arm_name(arm)
+        ax.scatter([], [], s=16, marker=marker, color=INK, label=label)
     reference(ax)
     reference(ax, True)
-    legend(ax)
-    rules = [dict(regime="Stable and supported", action="Permit", criterion="Confirm service and carbon benefits"),
+    legend(ax, 3 if len(effects) == 8 else 2)
+    rules = [dict(regime="Stable and supported", action="Verify for deployment", criterion="Confirm service and carbon benefits"),
              dict(regime="Near the boundary", action="Guard and monitor", criterion="Protect discharge and receiving space"),
              dict(regime="Overloaded or unsupported", action="Withhold", criterion="Reassess operating conditions")]
     ax = fig.panel(2, "Proposed operating decisions", rules, wide=True)
