@@ -94,8 +94,17 @@ _NUMBER = re.compile(
     r"(?:[eE]([+−-]?\d+)|\s*[×*]\s*10\s*(?:\^\s*([+−-]?\d+)|([⁺⁻]?[⁰¹²³⁴⁵⁶⁷⁸⁹]+)))?"
     r"(?!\d|\.\d)")
 _EXPONENT = str.maketrans("−⁺⁻⁰¹²³⁴⁵⁶⁷⁸⁹", "-+-0123456789")
-_RESULT_UNIT = re.compile(r"[\s*_`$]*(?:\\?%|percent\b|[kmg]?t(?=\b|co[2₂])|"
-                          r"(?:(?:million|billion|metric)\s+)?ton(?:ne)?s?\b)", re.I)
+_RESULT_UNIT = re.compile(
+    r"[\s*_`$]*(?:\\?%|percent\b|kg(?=\b|co[2₂])|g/km\b|g\s*km(?:\^-1|⁻¹)|[kmg]?t(?=\b|co[2₂])|"
+    r"(?:(?:million|billion|metric)\s+)?ton(?:ne)?s?\b|[kMGT]?Wh(?:/km)?\b|×|(?<=\d)x\b|"
+    r"veh(?:-|\s*)s\b|vehicle-seconds?\b|AUROC\b|Spearman\b|MAE\b|RMSE\b|vkm\b)", re.I)
+_STAT_PREFIX = re.compile(r"\b(?:p\s*[=<>]|(?:AUROC|MAE)\s*=)[\s*_`$]*\Z", re.I)
+_STAT_FRACTION = re.compile(
+    r"(?<![\w./\\])(?!(?:19|20)\d{2}/(?:\d{2}|\d{4})\b)(\d+(?:,\d{3})*)/(\d+(?:,\d{3})*)(?![\w/\\]|\.\w)")
+_BANNED_PHRASES = re.compile(
+    r"\b(?:strictly\s+dominates|permanent\s+gridlock|validated\s+universal\s+threshold|"
+    r"successful\s+prospective\s+prediction|all\s+outcomes\s+within\s+sham\s+noise|"
+    r"certification\s+eliminated\s+collapse)\b", re.I)
 _JARGON = re.compile(r"v8_\w*|\bt\d{3,}(?=\b|_)|run[-_]shard|pytest|slurm_node|within_0_2_percent"
                      r"|cohort_conservation_ok|INTEGRITY_HOLD|CENSORED_HOLD|ACCOUNTING_V[12]"
                      r"|tripinfo_conservation|catchment_sha256|grg(?:_h)?_v8|pure_red_v8", re.I)
@@ -163,7 +172,7 @@ def _claim_value(left, right, phrase, *, marker=None, covered=None):
 
 def audit_claims(args):
     """Place [claim:ID] or <!-- claim:ID --> beside each result and its denominator
-    on the same line. Every percentage and tonnage needs its own mapped value.
+    on the same line. Map quantitative results, including counts, rates and test statistics.
 
     Map each ID to [json_path, dotted_field_path, expected_scale, abs_tol,
     rel_tol, required_denominator_phrase] or an object with those fields.
@@ -195,6 +204,8 @@ def audit_claims(args):
         sole = names[0] if len(names) == 1 else None
         for token in _JARGON.finditer(line):
             report(sole, i, f"Internal token {token.group()!r}")
+        for m in _BANNED_PHRASES.finditer(line):
+            report(sole, i, f"Prohibited overclaim phrase {m.group()!r}")
         plain = " ".join(re.sub(r"[*_`]|</?sub>", "", line, flags=re.I).split())
         pmx = bool(re.search("PMxabs", plain, re.I))
         particulate = bool(re.search("HBEFA|SUMO", plain, re.I))
@@ -217,8 +228,14 @@ def audit_claims(args):
             except (OSError, ValueError, TypeError, LookupError, OverflowError) as exc:
                 report(cid, i, exc)
         for token in _NUMBER.finditer(line):
-            if token.start() not in covered and _RESULT_UNIT.match(line, token.end()):
+            if token.start() not in covered and (_RESULT_UNIT.match(line, token.end())
+                                                  or _STAT_PREFIX.search(line, 0, token.start())):
                 report(None, i, f"Unmapped quantitative claim {token[0]}")
+        # A URL query can contain a count-like path. Keep the original marker offsets.
+        prose = re.sub(r"https?://\S+", lambda m: " " * len(m[0]), line, flags=re.I)
+        for ratio in _STAT_FRACTION.finditer(prose):
+            if ratio.start(1) not in covered and ratio.start(2) not in covered:
+                report(None, i, f"Unmapped quantitative claim {ratio[0]}")
         pm_lines.append((plain, sole, i, pmx, particulate))
 
     # A Markdown paragraph may wrap between the source, pollutant and subscript.
@@ -513,7 +530,7 @@ def check_stage3b(fleet):
     require(not any(fleet.get("safety_events_by_arm", {}).get(BASE, {}).values()), "Unsafe no_eco baseline")
 
 
-def paired_effects(summary, path, exposure_path, decisions):
+def paired_effects(summary, path, exposure_path, decisions, *, verification=None):
     """Recover the passenger ICE contrast above the non-passenger bev_only residual."""
     check_stage3b(summary)
     rows = ledger(path)
@@ -553,10 +570,11 @@ def paired_effects(summary, path, exposure_path, decisions):
             energy_balance(row)
             for field in ("co2_kg", "net_elec_kwh"):
                 matched_delta(row[field], base[field], row["delta_" + field], (arm, c, s, profile))
+    native = not exposure_path or any((path.parent / "runs").glob("*/*_c1.0_l0.5_n0.0"))
     if exposure_path:
         design = indexed(ledger(exposure_path), "corridor_id", "seed")
         require(design.keys() == units, "Stage 3B exposure pair count or identity mismatch")
-        if any((path.parent / "runs").glob("*/*_c1.0_l0.5_n0.0")):
+        if native:
             # External catchment km replace the denominator only. Available native emissions still apply.
             native_exposure(path.parent, cells, [], None)
     else:
@@ -587,6 +605,8 @@ def paired_effects(summary, path, exposure_path, decisions):
                                 safety_ok=not unsafe, unsafe_profiles=unsafe,
                                 catchment_sha256=masks[cid], ice_g_km=pc + nonpc, ice_pc_g_km=pc,
                                 ice_nonpc_g_km=nonpc, bev_kwh_km=change("bev_only", "net_elec_kwh") / bev_km))
+    if verification is not None and native:
+        verification["stage3b"] = "VERIFIED_NATIVE"
     return effects
 
 
@@ -636,15 +656,17 @@ def certified_masks(summary, decisions, predictions):
 
 def effect_panel(args, fleet, prospective, one, focal):
     decisions, masks, predictions = [], {}, {}
+    verification = {"stage3b": "VERIFIED_SUMMARY_ONLY"}
+    root = None
     if args.stage2c_summary:
         table = args.stage2c_table or args.stage2c_summary.with_name("STAGE2C_TABLE.csv")
         decisions = ledger(table)
         predictions = ledger(args.stage2c_predictions) if args.stage2c_predictions else {}
         masks = certified_masks(prospective, decisions, predictions)
         root = args.stage2c_root or native_root(args.stage2c_summary, masks["grg_v8"])
-        verify_native_co2(root, prospective, decisions, seeds=predictions.get("seeds"))
     elif args.stage2c_table:
         decisions = ledger(args.stage2c_table)
+    verification["stage2c"] = verify_native_co2(root, prospective, decisions, seeds=predictions.get("seeds"))
     root = args.stage3b_summary.parent
     path = args.stage3b_electrification or root / "STAGE3B_ELECTRIFICATION_TABLE.csv"
     exposure = args.stage3b_exposure or root / "STAGE3B_EXPOSURE.csv"
@@ -652,7 +674,7 @@ def effect_panel(args, fleet, prospective, one, focal):
         exposure = None
     declared = fleet.get("regime_effects")
     if declared is None or args.stage3b_electrification or path.exists():
-        rows = paired_effects(fleet, path, exposure, decisions)
+        rows = paired_effects(fleet, path, exposure, decisions, verification=verification)
         domain = ("Complete catchment per untreated catchment km, supplied regimes" if exposure else
                   "Complete system per untreated system km")
     else:
@@ -713,7 +735,7 @@ def effect_panel(args, fleet, prospective, one, focal):
         unsafe_runs = dict.fromkeys([BASE, *sorted(arms)], 0)
         for r in rows:
             unsafe_runs[r["strategy"]] += len(r["unsafe_profiles"])
-    return groups, domain, unsafe_runs
+    return groups, domain, unsafe_runs, verification
 
 
 def resample(sites, n, rng):
@@ -728,14 +750,21 @@ def resample(sites, n, rng):
     return np.mean([x.mean(axis=0) for x in values], axis=0), estimates / len(values)
 
 
-def breakeven(arm, samples, vertices):
+def breakeven(arm, samples, vertices, *, points=None):
     b, loss = -samples[0][:, 0] - samples[0][:, 2], samples[1][:, 0] + samples[1][:, 2]
     valid = (b > 0) & (loss > 0)
     roots = b[valid] / (b[valid] + loss[valid])
+    plug_in = None
+    if points is not None:
+        b_pt = -(points[0][0] + points[0][2])
+        l_pt = points[1][0] + points[1][2]
+        if b_pt > 0 and l_pt > 0:
+            plug_in = float(b_pt / (b_pt + l_pt))
     lo, med, hi = np.quantile(roots, [.025, .5, .975]).tolist() if len(roots) else (None,) * 3
     for name, obs in vertices.items():
         count = int(np.count_nonzero(obs["omega_obs"] > roots))
         yield dict(strategy=arm, exposure=name, **obs, n_draws=len(b), n_identified=len(roots),
+                   identified_fraction=len(roots) / len(b), plug_in_omega_star=plug_in,
                    n_nonpositive_b=int(np.count_nonzero(b <= 0)), n_nonpositive_loss=int(np.count_nonzero(loss <= 0)),
                    omega_star_median=med, omega_star_ci025=lo, omega_star_ci975=hi,
                    n_exceed=count, probability_exceed=count / len(roots) if len(roots) else None,
@@ -781,14 +810,15 @@ def activity_table(fleet, vertices):
     return table, data
 
 
-def pathways(arm, effects, samples, vertices, activity, scenarios):
+def pathways(arm, effects, samples, vertices, activity, scenarios, *, cumulative=None):
     """Column zero is the point estimate. Each other column follows one joint draw across years."""
     eff_lo, default_eta, eff_hi = PARAMETERS["charging_efficiency_low_central_high"]
     omega = [v["omega_obs"] for v in vertices.values()]
     lo_w, hi_w = min(omega), max(omega)
     vectors = np.concatenate((effects[:, None, :], np.asarray(samples)), axis=1)
     pc, electric, nonpc = vectors.transpose(2, 0, 1)
-    cumulative = defaultdict(float)
+    if cumulative is None:
+        cumulative = {}
 
     def ci(x):
         return np.quantile(x[1:], [.025, .975])
@@ -821,8 +851,7 @@ def pathways(arm, effects, samples, vertices, activity, scenarios):
             for grid, intensity in spec["grids"].items():
                 rate = 1e-3 * intensity
                 operational = emissions + rate * power
-                cumulative[grid, ev] += operational
-                total = cumulative[grid, ev]
+                total = cumulative[grid, ev] = cumulative.get((grid, ev), 0.) + operational
                 # Optimise each region at the two extreme observed vulnerable shares, per draw.
                 by_region = tail + rate * grid_energy
                 a, b = ((1-w)*by_region[:, 0] + w*by_region[:, 1] for w in (lo_w, hi_w))
@@ -875,7 +904,7 @@ def compute(args):
     runs = ledger(args.stage1b_runs) if args.stage1b_runs else None
     if runs is not None:
         tournament(one, runs)
-    verify_native_co2(root, one, runs=runs)
+    s1b_receipt = verify_native_co2(root, one, runs=runs)
     focal = inputs.get("stage1c_summary", {}).get("focal_arm", one.get("focal_arm", fleet.get("focal_arm")))
     if not focal:
         # Stage 1C selects the original with the largest mean catchment increase.
@@ -887,7 +916,7 @@ def compute(args):
         require(scores.keys() == ORIGINALS.keys(), "Need Stage 1C focal controller or four Stage 1B originals")
         focal = min(scores, key=lambda a: (-number(scores[a]), a))
     require(focal not in {BASE, "pure_red_v8", *CERTIFIED_ARMS}, "Expected a distinct focal original")
-    groups, domain, unsafe_runs = effect_panel(args, fleet, inputs.get("stage2c_summary", {}), one, focal)
+    groups, domain, unsafe_runs, verification = effect_panel(args, fleet, inputs.get("stage2c_summary", {}), one, focal)
     events = fleet.get("safety_events_by_arm", {})
     safety_ok = flag(fleet["safety_ok"]) if "safety_ok" in fleet else None
     if any(unsafe_runs.values()) or any(r["n_unsafe_runs"] for r in events.values()):
@@ -895,6 +924,7 @@ def compute(args):
     activity, basis = activity_table(fleet, vertices)
     scenarios = list(scenario_table())
     out = dict(verdict="PASS", seed=args.seed, n_draws=args.n_draws, parameters=PARAMETERS, domain=domain, focal_arm=focal,
+               native_verification=dict(stage1b=s1b_receipt, **verification),
                safety_ok=safety_ok, safety_events_by_arm=events, electrification_unsafe_runs_by_arm=unsafe_runs,
                upstream={k: obj.get("gate_verdict", obj.get("verdict", obj.get("status", "observations")))
                          for k, obj in inputs.items()}, scenarios=scenarios, activity=basis,
@@ -911,7 +941,7 @@ def compute(args):
                limitations="Flow ratios and Paris occupancy proxy pressure, not physical capacity. "
                            "EU-indexed scenarios hold regime responses constant. "
                            "Certified masks apply only at matched sites. No metropolitan extrapolation.")
-    annual, roots = [], []
+    annual, roots, samples_by_arm = [], [], {}
     for arm, panel in sorted(groups.items()):
         rng = np.random.default_rng(args.seed)
         labels = ("pooled",) if "pooled" in panel else REGIMES
@@ -923,13 +953,33 @@ def compute(args):
         if "pooled" in panel:
             # Identical response at every exposure. No draw has both positive benefit and loss.
             points, samples = points * 2, samples * 2
-        roots.extend(breakeven(arm, samples, vertices))
-        annual.extend(pathways(arm, np.asarray(points), samples, vertices, activity, scenarios))
+        samples_by_arm[arm] = (points, samples)
+        roots.extend(breakeven(arm, samples, vertices, points=points))
+    # Keep each pathway's point and joint draws through 2050. Subtract before taking percentiles.
+    totals = {}
+    for arm, (points, samples) in samples_by_arm.items():
+        totals[arm] = {}
+        annual.extend(pathways(arm, np.asarray(points), samples, vertices, activity, scenarios,
+                               cumulative=totals[arm]))
+    contrasts = []
+    for arm in sorted(groups):
+        if arm == focal or groups[arm].keys() != groups[focal].keys():
+            continue
+        # A certified policy can cover a subset of sites. Only identical designs share draw indices.
+        if any(groups[arm][r].keys() != groups[focal][r].keys() for r in groups[focal]):
+            continue
+        for (grid, ev), total in totals[arm].items():
+            delta = total - totals[focal][grid, ev]
+            lo, hi = np.quantile(delta[1:], [.025, .975])
+            contrasts.append(dict(treatment=arm, comparator=focal, grid=grid, ev=ev,
+                                  delta_cumulative_2050_mt=float(delta[0]), ci025_mt=float(lo), ci975_mt=float(hi),
+                                  prob_favorable=float(np.mean(delta[1:] < 0)),
+                                  favorable_point_and_ci=bool(delta[0] < 0 and hi < 0)))
     # Figure 5 uses the electrification runs. Derived policies have no separate safety observations.
     for row in itertools.chain(annual, roots):
         arm = row["strategy"]
         row["safety_ok"] = unsafe_runs[arm] == 0 if arm in unsafe_runs else None
-    out.update(breakeven=roots, pathway_rows=len(annual))
+    out.update(breakeven=roots, pathway_rows=len(annual), paired_contrasts=contrasts)
     args.out_dir.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(dir=args.out_dir) as tmp:
         root = Path(tmp)
@@ -1081,7 +1131,8 @@ def _stage1b_contrasts(summary, pairs):
 def verify_native_co2(root, summary, decisions=None, runs=None, seeds=None):
     """Compare complete-clearance pairs to the Stage 1B run table and contrasts or Stage 2C site means."""
     if root is None:
-        return
+        return dict(status="NOT_CHECKED", n_distinct_native_runs=0, n_pairs_checked=0, root=None)
+    seen_paths = set()
     stored = indexed(runs, "strategy", "corridor_id", "seed") if runs is not None else {}
     masks = dict(summary.get("catchment_sha256_by_corridor", {}))
     zones = ("catchment_total", "system_total")
@@ -1092,6 +1143,7 @@ def verify_native_co2(root, summary, decisions=None, runs=None, seeds=None):
             path = path.with_suffix(".json.gz")
         require(path.is_file(), f"Missing native run {path}")
         run = ledger(path)
+        seen_paths.add(path.resolve())
         key = arm, cid, str(seed)
         mask = run["catchment_sha256"]
         require((run["strategy"], run.get("corridor_id", cid), str(run["seed"])) == key
@@ -1134,6 +1186,8 @@ def verify_native_co2(root, summary, decisions=None, runs=None, seeds=None):
                         f"Stage 2C native CO2 mismatch at {arm}/{cid} {metric}")
     if decisions is None:
         _stage1b_contrasts(summary, pairs)
+    return dict(status="VERIFIED_NATIVE", n_distinct_native_runs=len(seen_paths),
+                n_pairs_checked=len(pairs), root=str(root))
 
 
 def tournament(summary, runs):
@@ -1322,6 +1376,33 @@ def metropolitan_panel(fig, position, title, macro):
     return ax
 
 
+def cordon_accumulation(series, focal):
+    """Integrate fixed-route paired cordon mass at the end of each 15-minute bin."""
+    bins = range(28, 40)
+    selected = [r for r in series if r["strategy"] in (focal, "grg_h_v8") and r["behavior"] == "F"
+                and r["coupling_mode"] == "two_way_closed_loop" and number(r["pt_g_pkm"]) == 0
+                and r.get("delta_micro_cordon_co2_kg") not in (None, "") and number(r["bin_15m"]) in bins]
+    arms = groupby(selected, "strategy")
+    if focal not in arms:
+        return []
+    rows = []
+    for arm in (focal, "grg_h_v8"):
+        for seed, observations in sorted(groupby(arms[arm], "seed").items()):
+            ordered = sorted(observations, key=lambda r: number(r["bin_15m"]))
+            require([number(r["bin_15m"]) for r in ordered] == list(bins),
+                    f"Incomplete fixed-route cordon series for {arm}/{seed}")
+            case = dict(strategy=arm, seed=seed, behavior="F", coupling_mode="two_way_closed_loop", pt_g_pkm=0)
+            rows.append(dict(**case, bin_15m=None, hour=7., delta_micro_cordon_co2_kg=None,
+                             cumulative_delta_micro_cordon_co2_kg=0.))
+            total = 0.
+            for t, r in zip(bins, ordered):
+                delta = number(r["delta_micro_cordon_co2_kg"])
+                total += delta
+                rows.append(dict(**case, bin_15m=t, hour=(t+1)/4, delta_micro_cordon_co2_kg=delta,
+                                 cumulative_delta_micro_cordon_co2_kg=total))
+    return rows
+
+
 def cross_scale(data, pairs, focal, macro, series):
     extras = "stage0b_ngsim" in data or "stage1b_mfd" in data
     fig = Figure(1, "From individual vehicles to the metropolitan network   ·   " + arm_name(focal),
@@ -1339,6 +1420,17 @@ def cross_scale(data, pairs, focal, macro, series):
         ax.autoscale_view()
         ax.set_aspect("equal", adjustable="box")
         fig.fig.colorbar(layer, ax=ax, label="ΔCO₂ (kg)", shrink=.72)
+    elif accumulated := cordon_accumulation(data.get("stage3a_series", []), focal):
+        ax = fig.panel(0, "Delayed cordon accumulation (07:00–10:00)", accumulated,
+                       "Hour", "Cumulative ΔCO₂ (kg)")
+        for arm, rows in groupby(accumulated, "strategy").items():
+            for i, track in enumerate(groupby(rows, "seed").values()):
+                ax.plot(values(track, "hour"), values(track, "cumulative_delta_micro_cordon_co2_kg"),
+                        color=RED if arm == focal else BLUE, ls="-", label=arm_name(arm) if not i else None)
+        ax.axvline(8., color=INK, ls="--", lw=.8, label="Advice ends 08:00")
+        ax.set_xticks([7, 8, 9, 10])
+        reference(ax)
+        legend(ax, 3)
     else:
         ax = fig.panel(0, "Effect of clearance", subset, "Fixed window ΔCO₂ (kg)", "Through clearance (kg)")
         ax.scatter(values(subset, "fixed_kg"), values(subset, "delta_kg"), s=9, c=BLUE, alpha=.75)
@@ -1473,6 +1565,13 @@ def mechanism(causal, detectors=None, trajectories=None):
         ax.bar(i, fmean(y), color=COLORS[i], alpha=.65, width=.6)
         ax.scatter(i + np.linspace(-.17, .17, len(y)), y, color=INK, s=6)
     ax.set_xticks(range(4), ["Gap\ntermination", "Slot\nloss", "Signal\nfirst", "Slot\nfirst"])
+    queue = causal.get("overall", {}).get("metrics", {}).get("queue_veh_s", {})
+    if "rescue_gate" in causal and "phase_extension_rescue_fraction" in queue:
+        signal = causal["rescue_gate"]["mechanisms"]["signal_gap_out"]
+        for row in interventions:
+            row.update(conditional_phase_ext_rescue=signal["rho_m"],
+                       unrestricted_phase_ext_rescue=queue["phase_extension_rescue_fraction"],
+                       idm_consistent=signal["idm_consistent"])
     ax = fig.panel(5, "Single-cycle interventions", interventions, "Change in queue (vehicle-seconds)")
     for i, rows in enumerate(groupby(interventions, "cell").values()):
         x = values(rows, "queue_veh_s")
@@ -1796,12 +1895,23 @@ def climate(data, focal, macro, time_bins=None):
     observed = values(roots, "omega_obs") * 100
     ax.axvspan(min(observed), max(observed), color=SKY, alpha=.2)
     labels = []
+    has_plug_in = False
     for i, (arm, group) in enumerate(levels.items()):
         r = group[0]
-        labels.append(arm_name(arm) + ("" if r["n_identified"] else " (undefined)"))
-        if r["n_identified"]:
-            ax.plot(100*np.array([r["omega_star_ci025"], r["omega_star_ci975"]]), [i, i], color=INK, lw=1.4)
-            ax.plot(100*r["omega_star_median"], i, "o", color=RED, ms=4)
+        if not r["n_identified"]:
+            labels.append(arm_name(arm) + " (undefined)")
+            continue
+        labels.append(f"{arm_name(arm)} ({100*r['n_identified']/r['n_draws']:.0f}% id.)")
+        ax.plot(100*np.array([r["omega_star_ci025"], r["omega_star_ci975"]]), [i, i], color=INK, lw=1.4)
+        median, = ax.plot(100*r["omega_star_median"], i, "o", color=RED, ms=4, zorder=5)
+        if r.get("plug_in_omega_star") is not None:
+            plug_in, = ax.plot(100*r["plug_in_omega_star"], i, "D", mfc="white", mec=BLUE, ms=3.5, zorder=4)
+            if not has_plug_in:
+                median.set_label("Cond. median")
+                plug_in.set_label("Plug-in")
+                has_plug_in = True
+    if has_plug_in:
+        legend(ax, 2)
     ax.update_datalim([(min(observed), 0), (max(observed), len(levels)-1)])
     ax.set_yticks(range(len(levels)), labels)
     ax.margins(y=.12)
@@ -1865,18 +1975,38 @@ def framework(data):
         sub = [r for r in sites if flag(r["certified"]) == decision and r["R_upper95"] not in ("", None)]
         ax.scatter(values(sub, "R_upper95"), 100*values(sub, "cdr"), s=11, color=(RED, BLUE)[i], label=label, alpha=.7)
     legend(ax)
-    policies = [dict(policy=k, **{f: r[f] for f in ("n_eligible", "n_deployed", "covered_vkt_share",
-                                                    "catchment_co2_delta_kg", "system_co2_delta_kg")})
-                for k, r in data["stage2c_summary"]["policies"].items()]
-    ax = fig.panel(2, "Network  ·  deployment alternatives", policies,
+    summary = data["stage2c_summary"]
+    policies = [dict(policy=k, deployment_mode="isolated",
+                     **{f: r[f] for f in ("n_eligible", "n_deployed", "covered_vkt_share",
+                                          "catchment_co2_delta_kg", "system_co2_delta_kg")})
+                for k, r in summary["policies"].items()]
+    simultaneous = []
+    for arm, trials in summary.get("simultaneous", {}).items():
+        for name, key in (("unconditional_all", arm + "_everywhere"), ("certified_simultaneous", "certified_" + arm)):
+            if name not in trials:
+                continue
+            policy = summary["policies"].get(key, {})
+            share = 1. if name == "unconditional_all" else policy.get("covered_vkt_share")
+            simultaneous.append(dict(policy=key, strategy=arm, deployment_mode="simultaneous", configuration=name,
+                                     n_eligible=policy.get("n_eligible"), n_deployed=trials[name].get("n_deployed"),
+                                     covered_vkt_share=share, system_co2_delta_kg=trials[name]["system_co2_delta_kg"]))
+    ax = fig.panel(2, "Network  ·  deployment alternatives", policies + simultaneous,
                    "Eligible distance covered (%)", "System ΔCO₂ (kg)")
-    labels = {True: "Certified", False: "Uncertified"}
+    labels = {True: "Certified (isol.)", False: "Uncertified (isol.)"}
     for row in policies:
         if row["covered_vkt_share"] is not None:
             certified = row["policy"].startswith("certified_")
             ax.scatter(100*fraction(row["covered_vkt_share"]), number(row["system_co2_delta_kg"]),
                        marker="D" if certified else "o", s=17, color=GREEN if certified else BLUE,
                        label=labels.pop(certified, None))
+    if simultaneous:
+        # Munich supplies certified VKT only for GRG and GRG-H. Keep unmeasured shares off the percent scale.
+        shares = [row["covered_vkt_share"] for row in simultaneous]
+        if None in shares:
+            ax.axvline(112.5, color="#778899", lw=.65, ls=":")
+            ax.set_xticks([0, 25, 50, 75, 100, 125], ["0", "25", "50", "75", "100", "N/A"])
+        ax.scatter([125 if x is None else 100*fraction(x) for x in shares],
+                   values(simultaneous, "system_co2_delta_kg"), marker="^", color=RED, s=20, label="Simultaneous")
     reference(ax)
     legend(ax, 2)
     effects = [dict(strategy=arm, regime=k, **v) for arm, panel in data["stage4_ledger"]["effects"].items()
@@ -1942,10 +2072,10 @@ def build_figures(args):
     one, two = data["stage1b_summary"], data["stage2c_summary"]
     predictions = data.get("stage2c_predictions", {})
     masks = certified_masks(two, data["stage2c_table"], predictions)
-    verify_native_co2(native_root(args.inputs_json.parent / manifest["stage1b_summary"], one["corridors"]),
-                      one, runs=data["stage1b_runs"])
-    verify_native_co2(native_root(args.inputs_json.parent / manifest["stage2c_summary"], masks["grg_v8"]),
-                      two, data["stage2c_table"], seeds=predictions.get("seeds"))
+    s1b_root = native_root(args.inputs_json.parent / manifest["stage1b_summary"], one["corridors"])
+    s2c_root = native_root(args.inputs_json.parent / manifest["stage2c_summary"], masks["grg_v8"])
+    s1b_receipt = verify_native_co2(s1b_root, one, runs=data["stage1b_runs"])
+    s2c_receipt = verify_native_co2(s2c_root, two, data["stage2c_table"], seeds=predictions.get("seeds"))
     causal = data["stage1c_summary"]
     focal = causal["focal_arm"]
     macro, series = metropolitan(data, focal)
@@ -1960,7 +2090,7 @@ def build_figures(args):
         framework(data).save(root)
         for path in root.iterdir():
             path.replace(args.out_dir / path.name)
-    return dict(verdict="FIGURES_BUILT")
+    return dict(verdict="FIGURES_BUILT", native_verification=dict(stage1b=s1b_receipt, stage2c=s2c_receipt))
 
 
 def main(argv=None):

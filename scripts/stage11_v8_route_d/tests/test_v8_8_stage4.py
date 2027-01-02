@@ -5,6 +5,7 @@ import json
 import subprocess
 import sys
 from pathlib import Path
+from types import SimpleNamespace
 
 import numpy as np
 import pytest
@@ -19,6 +20,7 @@ FOCAL = "glidepath_ead_v8"
 ARMS = [FOCAL, "pure_red_v8", "grg_v8", "grg_h_v8"]
 SITES = ["s1", "s2", "v1", "v2"]
 OUTLIER = 8123.75
+UNCHECKED = dict(status="NOT_CHECKED", n_distinct_native_runs=0, n_pairs_checked=0, root=None)
 
 
 def cli(name, **kwargs):
@@ -147,6 +149,8 @@ def test_grammar_and_optional_stages(inputs, tmp_path):
     assert cli("compute-sustainability-ledger", **inputs, n_draws=50) == 0
     out = s.ledger(tmp_path / s.SUSTAINABILITY)
     assert out["missing_exposures"] == ["nyc/Staten Island"]
+    assert out["native_verification"] == dict(stage1b=UNCHECKED, stage2c=UNCHECKED,
+                                               stage3b="VERIFIED_SUMMARY_ONLY")
     assert set(out["effects"]) == set(ARMS)
     assert sum(r["vkt_km"] for r in out["activity"]) == pytest.approx(1e9)
 
@@ -182,6 +186,21 @@ def test_full_pathways_bounds_signed_energy_and_omega(inputs, tmp_path):
     assert 0 < float(r["probability_exceed"]) < 1
     assert float(r["probability_exceed"]) == int(r["n_exceed"]) / 10000
     assert float(r["omega_star_ci025"]) < float(r["omega_star_ci975"])
+    estimates = s.indexed(out["breakeven"], "strategy", "exposure")
+    assert estimates[FOCAL, "berlin"]["plug_in_omega_star"] == pytest.approx(.25)
+    assert estimates["grg_h_v8", "berlin"]["plug_in_omega_star"] is None
+    for r in estimates.values():
+        assert r["identified_fraction"] == r["n_identified"] / out["n_draws"]
+    contrasts = s.indexed(out["paired_contrasts"], "treatment", "grid", "ev")
+    totals = {(r["strategy"], r["grid"], r["ev"]): float(r["cumulative_mt"])
+              for r in rows if r["year"] == "2050"}
+    assert contrasts.keys() == {key for key in totals if key[0] != FOCAL}
+    for (arm, grid, ev), r in contrasts.items():
+        delta = totals[arm, grid, ev] - totals[FOCAL, grid, ev]
+        assert r["comparator"] == FOCAL and r["delta_cumulative_2050_mt"] == pytest.approx(delta)
+        if arm == "grg_h_v8":  # Both strategies have constant responses within each regime.
+            assert [r["ci025_mt"], r["ci975_mt"]] == pytest.approx([delta, delta])
+            assert r["prob_favorable"] == 1 and r["favorable_point_and_ci"] is True
 
 
 @pytest.mark.parametrize("key,field,hold", [
@@ -364,6 +383,34 @@ def test_auditor_mapped_headlines_and_separate_ambient_measurement(tmp_path):
     assert not audit_result(tmp_path, prose)
 
 
+@pytest.mark.parametrize("literal", [
+    "+999 kg", "4/120 events", "7/120", "18/24", "3,729/10,000", "−190×", "19.8x", "0.999 AUROC",
+    "+123.2 g/km", "5 g km^-1", "4 g km⁻¹", "666 kWh", "7 Wh/km", "0.63 TWh", "3 MtCO₂e", "5 tons",
+    "6 veh-s", "5 veh s", "2 vehicle-seconds", "0.9 Spearman", "42 MAE", "10 RMSE", "100 vkm",
+    "p = 0.0014", "p<.05", "p > 0.6", "AUROC=0.999", "MAE = 5.4"])
+def test_auditor_unmapped_units_fractions_and_statistics(tmp_path, literal):
+    issues = audit_result(tmp_path, "[claim:C1] −4.2% per completed trip.\n" + literal)
+    assert issues[0]["line"] == 2 and "Unmapped quantitative claim" in issues[0]["reason"]
+
+
+@pytest.mark.parametrize("phrase", [
+    "Strictly dominates", "permanent gridlock", "validated universal threshold",
+    "successful prospective prediction", "all outcomes within sham noise", "certification eliminated collapse"])
+def test_auditor_prohibited_phrases(tmp_path, phrase):
+    issues = audit_result(tmp_path, "[claim:C1] −4.2% per completed trip.\n" + phrase)
+    assert issues == [dict(claim_id=None, line=2, reason=f"Prohibited overclaim phrase {phrase!r}")]
+
+
+def test_auditor_mapped_statistics_and_non_results(tmp_path):
+    prose = ("[claim:C1] −4.2 kg per completed trip. HBEFA4 emissions include PM10 and PM₁₀.\n\n"
+             "Ambient PM₂.₅ and PM2.5 in 2025–2050 or 2025/2050. "
+             "See https://example.org/4/120, https://example.org/?page=7/120, results/7/120.csv and 18/24/summary.json.")
+    assert not audit_result(tmp_path, prose)
+    for text in ("p = 0.0014 [claim:C1]", "AUROC = [claim:C1] 0.0014", "MAE = 0.0014 [C1]"):
+        assert not audit_result(tmp_path, text + " per completed trip.", .0014)
+    assert not audit_result(tmp_path, "[claim:C1] 4/120 events per completed trip.", 4)
+
+
 def metropolitan_inputs(converged):
     horizons, series, failures = [], [], []
     for seed in (1, 2, 3):
@@ -544,7 +591,18 @@ def assert_rendered_text_fits(fig, monkeypatch):
         for previous, other in boxes:
             assert not box.overlaps(other), (fig.i, previous, t.get_text())
         boxes.append((t.get_text(), box))
+    for ax in fig.fig.axes:
+        if ax.axison:
+            for bounds, limits in ((ax.dataLim.intervalx, ax.get_xlim()), (ax.dataLim.intervaly, ax.get_ylim())):
+                assert min(limits) <= bounds[0] and max(limits) >= bounds[1], (fig.i, bounds, limits)
     return renderer
+
+
+def render_both_dpis(fig, monkeypatch):
+    fig.fig.set_dpi(300)
+    assert_rendered_text_fits(fig, monkeypatch)
+    fig.fig.set_dpi(100)
+    return assert_rendered_text_fits(fig, monkeypatch)
 
 
 @pytest.mark.filterwarnings("error::UserWarning")
@@ -560,7 +618,7 @@ def test_figures_and_source_data(inputs, tmp_path, monkeypatch, capsys, converge
     titles = {1: "Matched metropolitan effects", 5: "Additive contributions"}
 
     def inspect(fig, root):
-        renderer = assert_rendered_text_fits(fig, monkeypatch)
+        renderer = render_both_dpis(fig, monkeypatch)
         if fig.i in titles:
             title = titles[fig.i] + ("" if converged else " (nonconverged)")
             ax = next(a for a in fig.fig.axes if " ".join(a.get_title(loc="left").split()).endswith(title))
@@ -662,6 +720,152 @@ def test_figures_and_source_data(inputs, tmp_path, monkeypatch, capsys, converge
             assert image.info["dpi"][0] == pytest.approx(300, abs=.1)
             assert image.size == (2160, 2700)
             image.load()
+
+
+def source_rows(fig, letter):
+    fields, *rows = fig.book[f"Fig {fig.i}{letter}"].iter_rows(min_row=2, values_only=True)
+    return [dict(zip(fields, row)) for row in rows]
+
+
+def check_upgraded_panels(fig, *, real):
+    if fig.i == 1:
+        ax = fig.fig.axes[0]
+        assert ax.get_title(loc="left").endswith("Delayed cordon accumulation (07:00–10:00)")
+        tracks = [line for line in ax.lines if line.get_linestyle() == "-"]
+        assert [line.get_color() for line in tracks] == [s.RED]*3 + [s.BLUE]*3
+        stop, = [line for line in ax.lines if line.get_label() == "Advice ends 08:00"]
+        assert stop.get_linestyle() == "--" and list(stop.get_xdata()) == [8, 8]
+        rows = source_rows(fig, "a")
+        assert len(rows) == 6*13
+        key = "cumulative_delta_micro_cordon_co2_kg"
+        for line, start in zip(tracks, range(0, len(rows), 13)):
+            series = rows[start:start+13]
+            assert line.get_xdata() == pytest.approx(np.arange(7, 10.25, .25))
+            assert line.get_ydata() == pytest.approx(s.values(series, key))
+            increments = s.values(series[1:], "delta_micro_cordon_co2_kg")
+            assert line.get_ydata() == pytest.approx(np.r_[0, np.cumsum(increments)])
+        if real:
+            totals = [sum(r[key] for r in rows if r["strategy"] == FOCAL and r["hour"] == h) for h in (8, 10)]
+            assert 1 - totals[0]/totals[1] == pytest.approx(.95, abs=.00005)
+        else:
+            assert tracks[0].get_ydata()[-1] == 12 and tracks[-1].get_ydata()[-1] == -36
+    if fig.i == 2:
+        rows = source_rows(fig, "f")
+        assert {r["cell"] for r in rows} == set(range(9, 14))
+        for r in rows:
+            assert r["conditional_phase_ext_rescue"] == pytest.approx(.375282, abs=1e-6)
+            assert r["unrestricted_phase_ext_rescue"] == pytest.approx(-.890616, abs=1e-6)
+            assert r["idm_consistent"] is False
+    if fig.i == 5:
+        ax = fig.fig.axes[5]
+        labels = [label.get_text() for label in ax.get_yticklabels()]
+        assert ("GRG-H (37% id.)" if real else s.arm_name(FOCAL) + " (100% id.)") in labels
+        assert [t.get_text() for t in ax.get_legend().texts] == ["Cond. median", "Plug-in"]
+        diamonds = [line for line in ax.lines if line.get_marker() == "D"]
+        assert diamonds and all(d.get_markerfacecolor() == "white" and d.get_markeredgecolor() == s.BLUE
+                                and d.get_zorder() == 4 for d in diamonds)
+        assert diamonds[0].get_xdata()[0] == pytest.approx(10.66 if real else 25., abs=.001)
+    if fig.i == 6:
+        ax = fig.fig.axes[2]
+        rows = source_rows(fig, "c")
+        modes = s.groupby(rows, "deployment_mode")
+        assert len(modes["isolated"]) == (13 if real else 3)
+        trials = modes["simultaneous"]
+        assert len(trials) == (8 if real else 2)
+        assert all(row["covered_vkt_share"] == 1 for row in trials if row["configuration"] == "unconditional_all")
+        certified = {row["strategy"]: row["covered_vkt_share"] for row in trials
+                     if row["configuration"] == "certified_simultaneous"}
+        assert certified["grg_h_v8"] == pytest.approx(.66454934 if real else .45)
+        if real:
+            assert certified[FOCAL] is certified["pure_red_v8"] is None
+            assert ax.get_xticklabels()[-1].get_text() == "N/A"
+        assert {t.get_text() for t in ax.get_legend().texts} == {
+            "Certified (isol.)", "Uncertified (isol.)", "Simultaneous"}
+        points, = [artist for artist in ax.collections if artist.get_label() == "Simultaneous"]
+        assert points.get_offsets()[:, 1].data == pytest.approx(s.values(trials, "system_co2_delta_kg"))
+
+
+@pytest.mark.filterwarnings("error::UserWarning")
+def test_upgraded_figure_inputs(inputs, tmp_path, monkeypatch):
+    manifest = figure_inputs(tmp_path, inputs)
+    series = [dict(r, delta_micro_cordon_co2_kg=None) for r in s.ledger(tmp_path / "series.csv")]
+    for r in list(reversed(series)):
+        if 28 <= int(r["bin_15m"]) < 40:
+            for arm, sign in ((FOCAL, 1), ("grg_h_v8", -1)):
+                series.append(dict(r, strategy=arm, behavior="F", delta_micro_cordon_co2_kg=sign*int(r["seed"])))
+    put(tmp_path, "series.csv", series)
+    causal = s.read_json(tmp_path / "causal.json")
+    causal["rescue_gate"] = dict(mechanisms=dict(signal_gap_out=dict(rho_m=.375282, idm_consistent=False)))
+    causal["overall"] = dict(metrics=dict(queue_veh_s=dict(phase_extension_rescue_fraction=-.890616)))
+    put(tmp_path, "causal.json", causal)
+    two = s.read_json(inputs["stage2c_summary"])
+    two["simultaneous"] = dict(grg_h_v8=dict(unconditional_all=dict(system_co2_delta_kg=51),
+                                             certified_simultaneous=dict(system_co2_delta_kg=-15)))
+    put(tmp_path, "two.json", two)
+
+    def inspect(fig, root):
+        render_both_dpis(fig, monkeypatch)
+        check_upgraded_panels(fig, real=False)
+        fig.fig.clear()
+
+    monkeypatch.setattr(s.Figure, "save", inspect)
+    receipt = s.build_figures(SimpleNamespace(inputs_json=manifest, out_dir=tmp_path / "art"))
+    assert receipt == dict(verdict="FIGURES_BUILT", native_verification=dict(stage1b=UNCHECKED, stage2c=UNCHECKED))
+
+
+@pytest.mark.filterwarnings("error::UserWarning")
+def test_real_berlin_contrasts_and_figure_manifest(tmp_path, monkeypatch):
+    import matplotlib as mpl
+    manifest = (Path(__file__).resolve().parents[3] / "workflow/03_diagnosis"
+                / "batch_003_tier2_p0_closure_and_stage1b_1c_execution/stage4_results/STAGE4_FIGURE_INPUTS.json")
+    paths = {k: manifest.parent / v for k, v in s.read_json(manifest).items()}
+    if not paths["stage0b_exposure"].exists():
+        pytest.skip("The local Stage 0B observation archive is unavailable")
+    # The Munich decision panel has different sites from the four Berlin fleet corridors.
+    berlin = {k: paths[k] for k in ("stage0b_exposure", "stage1b_summary", "stage1b_runs",
+                                    "stage1c_summary", "stage3b_summary")}
+    assert cli("compute-sustainability-ledger", out_dir=tmp_path, **berlin) == 0
+    stage = s.ledger(tmp_path / s.SUSTAINABILITY)
+    assert stage["native_verification"]["stage3b"] == "VERIFIED_SUMMARY_ONLY"
+    assert len(stage["paired_contrasts"]) == 27
+    paired = [r for r in stage["paired_contrasts"] if r["treatment"] == "grg_h_v8"]
+    assert len(paired) == 9 and all(r["comparator"] == FOCAL and r["favorable_point_and_ci"] for r in paired)
+    aps, = [r for r in paired if r["grid"] == "APS_announced" and r["ev"] == "central_ev"]
+    assert [aps[k] for k in ("delta_cumulative_2050_mt", "ci025_mt", "ci975_mt", "prob_favorable")] == pytest.approx(
+        [-.01118, -.02158, -.00185, .9939], abs=5e-6)
+    grg = next(r for r in stage["breakeven"] if r["strategy"] == "grg_h_v8")
+    assert grg["plug_in_omega_star"] == pytest.approx(.1066, abs=1e-6)
+    assert grg["identified_fraction"] == 3729/10000
+
+    def inspect(fig, root):
+        render_both_dpis(fig, monkeypatch)
+        if fig.i == 1:
+            assert fig.fig.axes[0].get_title(loc="left").endswith("Effect of clearance")
+        if fig.i == 5:
+            assert fig.fig.axes[5].get_legend() is None
+        if fig.i in (2, 6):
+            check_upgraded_panels(fig, real=True)
+        fig.fig.clear()
+
+    monkeypatch.setattr(s.Figure, "save", inspect)
+    receipt = s.build_figures(SimpleNamespace(inputs_json=manifest, out_dir=tmp_path / "art"))
+    assert receipt["native_verification"] == dict(stage1b=UNCHECKED, stage2c=UNCHECKED)
+    # The original CSV predates the micro delta. Its cordon_car_co2_kg is account_cordon's micro total.
+    data = {k: s.ledger(v) for k, v in paths.items() if k not in ("stage4_ledger", "stage4_pathways")}
+    data.update(stage4_ledger=stage, stage4_pathways=s.ledger(tmp_path / s.PATHWAYS))
+    fixed = [r for r in data["stage3a_series"] if r["behavior"] == "F" and r["coupling_mode"] == "two_way_closed_loop"
+             and float(r["pt_g_pkm"]) == 0 and 28 <= int(r["bin_15m"]) < 40]
+    baseline = s.indexed([r for r in fixed if r["strategy"] == s.BASE], "seed", "bin_15m")
+    for r in fixed:
+        untreated = baseline[r["seed"], r["bin_15m"]]
+        r["delta_micro_cordon_co2_kg"] = float(r["cordon_car_co2_kg"]) - float(untreated["cordon_car_co2_kg"])
+    macro, series = s.metropolitan(data, FOCAL)
+    pairs = s.tournament(data["stage1b_summary"], data["stage1b_runs"])
+    with mpl.rc_context(s.STYLE):
+        for fig in (s.cross_scale(data, pairs, FOCAL, macro, series), s.climate(data, FOCAL, macro, series)):
+            render_both_dpis(fig, monkeypatch)
+            check_upgraded_panels(fig, real=True)
+            fig.fig.clear()
 
 
 def test_omission_and_held_figure_input(inputs, tmp_path):
@@ -942,6 +1146,7 @@ def test_native_berlin_interpolation_and_nonpassenger_tailpipe(inputs, tmp_path,
     inputs["stage3b_summary"] = put(path.parent, "fleet.json", fleet)
     assert cli("compute-sustainability-ledger", **inputs, n_draws=32) == 0
     output = s.ledger(tmp_path / s.SUSTAINABILITY)
+    assert output["native_verification"]["stage3b"] == "VERIFIED_NATIVE"
     nonpc = 1000 * (2*residual) / 100
     for kind, pc in (("stable", -4.), ("vulnerable", 12.)):
         r = output["effects"][FOCAL][kind]
@@ -971,6 +1176,7 @@ def test_nonpositive_draws_remain_in_probability_bounds():
     samples = [np.array([[-1., 0, 0], [1., 0, 0], [-1., 0, 0]]), np.array([[1., 0, 0], [2., 0, 0], [0., 0, 0]])]
     result, = s.breakeven("example", samples, {"city": dict(n=3, omega_obs=.75)})
     assert result["n_draws"] == 3 and result["n_identified"] == 1
+    assert result["identified_fraction"] == 1/3 and result["plug_in_omega_star"] is None
     assert result["probability_lower"] == 1/3 and result["probability_upper"] == 1
     assert result["n_exceed"] == 1
 
@@ -1092,7 +1298,16 @@ def test_native_stage1b_stage2c_treatment_reconciliation(tmp_path, stage, zone):
         args["decisions"] = [dict(strategy=arm, corridor_id=site, catchment_complete=-1, system_complete=2)]
     elif stage == "1B with runs":
         args["runs"] = rows
-    s.verify_native_co2(tmp_path, summary, **args)
+    assert s.verify_native_co2(None, summary, **args) == UNCHECKED
+    receipt = s.verify_native_co2(tmp_path, summary, **args)
+    assert receipt == dict(status="VERIFIED_NATIVE", n_distinct_native_runs=10, n_pairs_checked=5, root=str(tmp_path))
+    if stage == "2C":
+        for seed in seeds:
+            other = s.ledger(folder / f"{arm}_seed{seed}.json")
+            put(folder, f"grg_h_v8_seed{seed}.json", dict(other, strategy="grg_h_v8"))
+        decisions = args["decisions"] + [dict(args["decisions"][0], strategy="grg_h_v8")]
+        shared = s.verify_native_co2(tmp_path, summary, decisions)
+        assert shared["n_pairs_checked"] == 10 and shared["n_distinct_native_runs"] == 15
     path = folder / f"{arm}_seed2001.json"
     run = s.ledger(path)
     run["complete_clearance"]["emissions_live"][zone]["co2_kg"] = 130

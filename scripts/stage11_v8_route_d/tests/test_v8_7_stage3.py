@@ -164,6 +164,9 @@ def test_scaled_reference_panel(tmp_path):
     assert all(r["sumo_safety_ok"] and r["sumo_safety_events"] == ZERO for r in summary["service"])
     unsafe = {r["behavior"]: r["base_safety_events"] for r in summary["service"] if not r["base_safety_ok"]}
     assert unsafe == {"R": EVENTS, "A": dict(collisions_total=2, teleports_total=2)}
+    for r in summary["horizons"]:
+        if r["strategy"] == strategy and r["coupling_mode"] == s.CLOSED and r["seed"] == 1002:
+            assert r["sham_comparison_eligible"] is (r["behavior"] not in unsafe)
     assert all(r["base_safety_events"] == ZERO for r in summary["service"] if r["base_safety_ok"])
     assert summary["scaled_base_safety_events_by_arm"] == {
         "no_eco": dict(ZERO, n_unsafe_arms=0), s.SHAM: dict(ZERO, n_unsafe_arms=0),
@@ -236,6 +239,10 @@ def test_scored_treatment_and_legacy_panel(tmp_path, scored_run):
     assert summary["status"] == "COMPLETE" and summary["safety_ok"] is False
     unsafe = [r for r in summary["service"] if not r["sumo_safety_ok"]]
     assert len(unsafe) == 1 and unsafe[0]["sumo_safety_events"] == EVENTS
+    peak, = [r for r in summary["horizons"] if r["strategy"] == FOCAL and r["coupling_mode"] == s.CLOSED
+             and r["behavior"] == "A" and r["seed"] == 1001 and r["horizon"] == "peak" and r["pt_g_pkm"] == 0]
+    assert peak["exceeds_sham_noise"] is peak["raw_exceeds_sham_limit"] is True
+    assert peak["sham_comparison_eligible"] is False and peak["sham_decision"] is None
     assert summary["safety_events_by_arm"] == {
         "no_eco": dict(ZERO, n_unsafe_arms=0), s.SHAM: dict(ZERO, n_unsafe_arms=0),
         FOCAL: dict(EVENTS, n_unsafe_arms=1)}
@@ -610,6 +617,48 @@ def scaled_base_panel(tmp_path, behavior="A", demand=99.42, unfinished=0):
     s._csv(isolated, [dict(strategy=FOCAL, seed=seed, bin_15m=i, delta_i_kg=-1.)
                       for seed, i in itertools.product(s.SEEDS, s.PEAK)])
     return "evaluate-stage3a", "--out-root", tmp_path, "--strategies", FOCAL, "--isolated-deltas", isolated
+
+
+def test_sham_decisions_and_cordon_substitution(tmp_path):
+    args = scaled_base_panel(tmp_path)
+    # The sham maximum is 1 kg, but the three-seed decision limit is about 2.48 kg.
+    for seed, shift in zip(s.SEEDS, (-1., 0., 1.)):
+        baseline = micro_totals(mass=14., tail=5.) if seed == 1003 else micro_totals()
+        for mode, arm, offset in ((s.CLOSED, "no_eco", 0.), (s.SHAM, s.SHAM, shift)):
+            path = s._arm_path(tmp_path, "F", mode, arm, seed)
+            item = s._read(path)
+            item["accounting"] = s.account_cordon(city(shift=offset), baseline)
+            s._write(path, item)
+
+    assert cli(*args) == 1
+    summary = s._read(tmp_path / "STAGE3A_CORDON_MATSIM_SUMMARY.json")
+    assert summary["status"] == "NONCONVERGED"
+    disclosure = summary["coupling_scope_disclosure"]
+    assert disclosure["classification"] == "hybrid_metropolitan_sensitivity"
+    assert "frozen 07:00-08:00 departure cohort" in disclosure["note"]
+    for window, total in (("peak", 34.), ("peak_complete_clearance", 43.)):
+        assert disclosure["untreated_F_substitution"][window] == pytest.approx(
+            dict(macro_cordon_mean_kg=12., micro_cordon_mean_kg=total / 3, macro_over_micro_ratio=36. / total))
+
+    peak = {r["seed"]: r for r in summary["horizons"] if r["strategy"] == FOCAL and r["behavior"] == "F"
+            and r["coupling_mode"] == s.CLOSED and r["pt_g_pkm"] == 0 and r["horizon"] == "peak"}
+    bins = {(int(r["seed"]), int(r["bin_15m"])): r for r in csv_rows(tmp_path / "STAGE3A_15MIN_TRAJECTORIES.csv")
+            if r["strategy"] == FOCAL and r["behavior"] == "F" and r["coupling_mode"] == s.CLOSED
+            and r["pt_g_pkm"] == "0"}
+    for seed, decision in ((1001, None), (1002, True), (1003, False)):
+        row = peak[seed]
+        assert row["raw_exceeds_max_abs_sham"] is True
+        assert row["raw_exceeds_sham_limit"] is (seed != 1003)
+        assert row["sham_comparison_eligible"] is (seed != 1001)
+        assert row["sham_decision"] is decision
+        assert row["exceeds_sham_noise"] is (decision is True)
+        for field in ("raw_exceeds_max_abs_sham", "raw_exceeds_sham_limit", "sham_comparison_eligible",
+                      "sham_decision", "exceeds_sham_noise"):
+            assert bins[seed, 28][field] == ("" if row[field] is None else str(row[field]))
+    assert float(bins[1003, 28]["micro_cordon_co2_kg"]) == 16.
+    assert float(bins[1003, 28]["delta_micro_cordon_co2_kg"]) == 2.
+    assert float(bins[1003, 32]["micro_cordon_co2_kg"]) == 2.
+    assert float(bins[1003, 32]["delta_micro_cordon_co2_kg"]) == -3.
 
 
 @pytest.mark.parametrize("behavior,demand,unfinished", [("A", 99.42, 0), ("R", 100.13, 5)])

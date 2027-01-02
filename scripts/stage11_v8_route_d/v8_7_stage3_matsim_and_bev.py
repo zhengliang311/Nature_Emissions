@@ -1169,6 +1169,18 @@ def _stage3a_tables(args):
                    paired_arms=len(panel), horizons=[], service=[], safety_events_by_arm=safety,
                    scaled_base_safety_events_by_arm=base_safety, scaled_warmup_safety_events_by_arm=warmup_safety,
                    cordon_collapse_by_arm=collapse, scaled_base_cordon_collapse_by_arm=base_collapse)
+    untreated = [panel[CLOSED, "no_eco", "F", seed]["accounting"] for seed in args.seeds]
+    substitution = {}
+    for window in ("peak", "peak_complete_clearance"):
+        macro_mean = statistics.fmean(a[window]["co2_kg"]["macro_cordon"] for a in untreated)
+        micro_mean = statistics.fmean(a[window]["co2_kg"]["micro_cordon"] for a in untreated)
+        substitution[window] = dict(macro_cordon_mean_kg=macro_mean, micro_cordon_mean_kg=micro_mean,
+                                    macro_over_micro_ratio=macro_mean / micro_mean if micro_mean else None)
+    summary["coupling_scope_disclosure"] = dict(
+        classification="hybrid_metropolitan_sensitivity",
+        note="SUMO simulates a frozen 07:00-08:00 departure cohort through clearance while MATSim injects demand "
+             "across the full clearance window; both fixed-window and clearance-substituted totals are archived.",
+        untreated_F_substitution=substitution)
     for (mode, arm, beh, seed), item in panel.items():
         service = item["system_metrics"]
         events = item["sumo_safety_events"]
@@ -1212,7 +1224,9 @@ def _stage3a_tables(args):
                                        **{k: service[k] for k in ("stuck_car_events", "stuck_events_total",
                                                                   "uncompleted_legs", "mode_legs", "pt_completed_legs",
                                                                   "pt_total_travel_s")}))
-    summary["safety_ok"] = all(row["sumo_safety_ok"] and row["base_safety_ok"] for row in summary["service"])
+    service_safety = {(r["coupling_mode"], r["strategy"], r["behavior"], r["seed"]):
+                      bool(r["sumo_safety_ok"] and r["base_safety_ok"]) for r in summary["service"]}
+    summary["safety_ok"] = all(service_safety.values())
     summary["sumo_all_cleared"] = not any(row["cordon_collapsed"] or row["scaled_base_collapsed"]
                                           for row in summary["service"])
     series = []
@@ -1246,6 +1260,9 @@ def _stage3a_tables(args):
                                  if arm in args.strategies else None)
                     qualified = (converged is not False and last["sumo_cleared"] is not False
                                  and (b == "F" or item["converged_strict"] is True))
+                    raw_exceeds = bool(abs(effect) > noise[b]["sham_limit_kg"])
+                    eligible = bool(qualified and service_safety[mode, arm, b, seed])
+                    micro = account["co2_kg"]["micro_cordon"]
                     row = dict(strategy=arm, coupling_mode=mode, behavior=b, seed=seed,
                                horizon=h if h in horizons else "15min", bin_15m=None if h in horizons else h,
                                pt_g_pkm=pt, pt_pkm=account["pt_pkm"], co2_kg=account[metric], delta_kg=effect,
@@ -1255,9 +1272,14 @@ def _stage3a_tables(args):
                                **{k: account[k]["coupled"] for k in ENERGY[1:]}, **parts, **noise[b],
                                **{"delta_" + k: account[k]["coupled"] - baseline[k]["coupled"] for k in ENERGY[1:]},
                                exceeds_sham_noise=qualified and not within, ablation_minus_two_way_kg=gap,
-                               paired_loop_converged=converged)
+                               paired_loop_converged=converged,
+                               raw_exceeds_sham_limit=raw_exceeds,
+                               raw_exceeds_max_abs_sham=bool(abs(effect) > noise[b]["max_abs_sham_kg"]),
+                               sham_comparison_eligible=eligible, sham_decision=raw_exceeds if eligible else None,
+                               micro_cordon_co2_kg=micro,
+                               delta_micro_cordon_co2_kg=micro - baseline["co2_kg"]["micro_cordon"])
                     if h in horizons:
-                        for part in ("micro_cordon", "macro_cordon", "macro_outside"):
+                        for part in ("macro_cordon", "macro_outside"):
                             mass = account["co2_kg"][part]
                             row[f"{part}_co2_kg"] = mass
                             row[f"delta_{part}_co2_kg"] = mass - baseline["co2_kg"][part]

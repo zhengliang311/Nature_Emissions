@@ -1,0 +1,14 @@
+{
+  "verified_on": "2027-01-02",
+  "stage1b_berlin": {
+    "status": "VERIFIED_NATIVE",
+    "n_distinct_native_runs": 1235,
+    "n_pairs_checked": 1170
+  },
+  "stage2c_munich_isolated": {
+    "status": "VERIFIED_NATIVE",
+    "n_distinct_native_runs": 600,
+    "n_pairs_checked": 480,
+    "note": "Isolated 96 site-arm pairs x 5 seeds + 120 shared baseline runs = 600 distinct native runs; 130 simultaneous-deployment runs evaluated separately in STAGE2C_MUNICH_SUMMARY.json['simultaneous']."
+  }
+}

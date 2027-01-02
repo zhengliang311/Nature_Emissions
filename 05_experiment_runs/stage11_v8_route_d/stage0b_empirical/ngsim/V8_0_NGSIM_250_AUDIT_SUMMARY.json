@@ -1,0 +1,43 @@
+{
+  "audit_mode": "independent_raw_trajectory_waveform_verification",
+  "n_rows": 250,
+  "n_verified": 250,
+  "pass_rate": 1.0,
+  "failure_counts": {
+    "bracket_verified": 0,
+    "pre_release_stop_verified": 0,
+    "forward_motion_verified": 0,
+    "lane_change_flag_verified": 0,
+    "blocked_flag_verified": 0,
+    "censored_flag_verified": 0
+  },
+  "by_stratum": {
+    "saturated": {
+      "n_rows": 68,
+      "n_verified": 68,
+      "pass_rate": 1.0,
+      "failure_counts": {
+        "bracket_verified": 0,
+        "pre_release_stop_verified": 0,
+        "forward_motion_verified": 0,
+        "lane_change_flag_verified": 0,
+        "blocked_flag_verified": 0,
+        "censored_flag_verified": 0
+      }
+    },
+    "startup": {
+      "n_rows": 182,
+      "n_verified": 182,
+      "pass_rate": 1.0,
+      "failure_counts": {
+        "bracket_verified": 0,
+        "pre_release_stop_verified": 0,
+        "forward_motion_verified": 0,
+        "lane_change_flag_verified": 0,
+        "blocked_flag_verified": 0,
+        "censored_flag_verified": 0
+      }
+    }
+  },
+  "limitations": "Automated raw-trajectory verification only. No human video review was performed. The sampled stop lines and release times remain trajectory-derived proxies."
+}
