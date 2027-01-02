@@ -1,0 +1,253 @@
+[
+  {
+    "num": 4,
+    "title": "Energy and emissions impacts of a freeway-based dynamic eco-driving system",
+    "venue": "Transportation Research Part D: Transport and Environment",
+    "vol": "14",
+    "page": "400-410",
+    "year": "2009",
+    "doi": "10.1016/j.trd.2009.01.004",
+    "authors": [
+      "Barth, Matthew",
+      "Boriboonsomsin, Kanok"
+    ]
+  },
+  {
+    "num": 7,
+    "title": "Mitigating metropolitan carbon emissions with dynamic eco-driving at scale",
+    "venue": "Transportation Research Part C: Emerging Technologies",
+    "vol": "179",
+    "page": "105146",
+    "year": "2025",
+    "doi": "10.1016/j.trc.2025.105146",
+    "authors": [
+      "Jayawardana, Vindula",
+      "Freydt, Baptiste",
+      "Qu, Ao",
+      "Hickert, Cameron",
+      "Sanchez, Edgar",
+      "Tang, Catherine",
+      "Taylor, Mark",
+      "Leonard, Blaine",
+      "Wu, Cathy"
+    ]
+  },
+  {
+    "num": 8,
+    "title": "Future reductions of China’s transport emissions impacted by changing driving behaviour",
+    "venue": "Nature Sustainability",
+    "vol": "6",
+    "page": "1228-1236",
+    "year": "2023",
+    "doi": "10.1038/s41893-023-01173-x",
+    "authors": [
+      "Xia, Yingji",
+      "Liao, Chenlei",
+      "Chen, Xiqun",
+      "Zhu, Zheng",
+      "Chen, Xiaorui",
+      "Wang, Lixing",
+      "Jiang, Rui",
+      "Stettler, Marc E. J.",
+      "Angeloudis, Panagiotis",
+      "Gao, Ziyou"
+    ]
+  },
+  {
+    "num": 11,
+    "title": "Characterising Green Light Optimal Speed Advisory trajectories for platoon-based optimisation",
+    "venue": "Transportation Research Part C: Emerging Technologies",
+    "vol": "82",
+    "page": "43-62",
+    "year": "2017",
+    "doi": "10.1016/j.trc.2017.06.014",
+    "authors": [
+      "Stebbins, Simon",
+      "Hickman, Mark",
+      "Kim, Jiwon",
+      "Vu, Hai L."
+    ]
+  },
+  {
+    "num": 15,
+    "title": "Existence of urban-scale macroscopic fundamental diagrams: Some experimental findings",
+    "venue": "Transportation Research Part B: Methodological",
+    "vol": "42",
+    "page": "759-770",
+    "year": "2008",
+    "doi": "10.1016/j.trb.2008.02.002",
+    "authors": [
+      "Geroliminis, Nikolas",
+      "Daganzo, Carlos F."
+    ]
+  },
+  {
+    "num": 21,
+    "title": "Eco-Cooperative Adaptive Cruise Control at Signalized Intersections Considering Queue Effects",
+    "venue": "IEEE Transactions on Intelligent Transportation Systems",
+    "vol": "",
+    "page": "1-11",
+    "year": "2016",
+    "doi": "10.1109/tits.2016.2613740",
+    "authors": [
+      "Yang, Hao",
+      "Rakha, Hesham",
+      "Ala, Mani Venkat"
+    ]
+  },
+  {
+    "num": 22,
+    "title": "Performance study of a Green Light Optimized Speed Advisory (GLOSA) application using an integrated cooperative ITS simulation platform",
+    "venue": "2011 7th International Wireless Communications and Mobile Computing Conference",
+    "vol": "",
+    "page": "918-923",
+    "year": "2011",
+    "doi": "10.1109/iwcmc.2011.5982524",
+    "authors": [
+      "Katsaros, Konstantinos",
+      "Kernchen, Ralf",
+      "Dianati, Mehrdad",
+      "Rieck, David"
+    ]
+  },
+  {
+    "num": 25,
+    "title": "Congested traffic states in empirical observations and microscopic simulations",
+    "venue": "Physical Review E",
+    "vol": "62",
+    "page": "1805-1824",
+    "year": "2000",
+    "doi": "10.1103/physreve.62.1805",
+    "authors": [
+      "Treiber, Martin",
+      "Hennecke, Ansgar",
+      "Helbing, Dirk"
+    ]
+  },
+  {
+    "num": 26,
+    "title": "Clockwise hysteresis loops in the Macroscopic Fundamental Diagram: An effect of network instability",
+    "venue": "Transportation Research Part B: Methodological",
+    "vol": "45",
+    "page": "643-655",
+    "year": "2011",
+    "doi": "10.1016/j.trb.2010.11.006",
+    "authors": [
+      "Gayah, Vikash V.",
+      "Daganzo, Carlos F."
+    ]
+  },
+  {
+    "num": 28,
+    "title": "Urban network gridlock: Theory, characteristics, and dynamics",
+    "venue": "Transportation Research Part C: Emerging Technologies",
+    "vol": "36",
+    "page": "480-497",
+    "year": "2013",
+    "doi": "10.1016/j.trc.2013.07.002",
+    "authors": [
+      "Mahmassani, Hani S.",
+      "Saberi, Meead",
+      "Zockaie, Ali"
+    ]
+  },
+  {
+    "num": 30,
+    "title": "Traffic Simulation for All: A Real World Traffic Scenario from the City of Bologna",
+    "venue": "Lecture Notes in Mobility",
+    "vol": "",
+    "page": "47-60",
+    "year": "2015",
+    "doi": "10.1007/978-3-319-15024-6_4",
+    "authors": [
+      "Bieker, Laura",
+      "Krajzewicz, Daniel",
+      "Morra, AntonioPio",
+      "Michelacci, Carlo",
+      "Cartolano, Fabio"
+    ]
+  },
+  {
+    "num": 38,
+    "title": "Policy and society related implications of automated driving: A review of literature and directions for future research",
+    "venue": "Journal of Intelligent Transportation Systems",
+    "vol": "21",
+    "page": "324-348",
+    "year": "2017",
+    "doi": "10.1080/15472450.2017.1291351",
+    "authors": [
+      "Milakis, Dimitris",
+      "van Arem, Bart",
+      "van Wee, Bert"
+    ]
+  },
+  {
+    "num": 39,
+    "title": "A Review on Energy, Environmental, and Sustainability Implications of Connected and Automated Vehicles",
+    "venue": "",
+    "vol": "",
+    "page": "",
+    "year": "None",
+    "doi": "10.1021/acs.est.8b00127.s001",
+    "authors": []
+  },
+  {
+    "num": 40,
+    "title": "Dissipation of stop-and-go waves via control of autonomous vehicles: Field experiments",
+    "venue": "Transportation Research Part C: Emerging Technologies",
+    "vol": "89",
+    "page": "205-221",
+    "year": "2018",
+    "doi": "10.1016/j.trc.2018.02.005",
+    "authors": [
+      "Stern, Raphael E.",
+      "Cui, Shumo",
+      "Delle Monache, Maria Laura",
+      "Bhadani, Rahul",
+      "Bunting, Matt",
+      "Churchill, Miles",
+      "Hamilton, Nathaniel",
+      "Haulcy, R’mani",
+      "Pohlmann, Hannah",
+      "Wu, Fangyu",
+      "Piccoli, Benedetto",
+      "Seibold, Benjamin",
+      "Sprinkle, Jonathan",
+      "Work, Daniel B."
+    ]
+  },
+  {
+    "num": 42,
+    "title": "Microscopic Traffic Simulation using SUMO",
+    "venue": "2018 21st International Conference on Intelligent Transportation Systems (ITSC)",
+    "vol": "",
+    "page": "2575-2582",
+    "year": "2018",
+    "doi": "10.1109/itsc.2018.8569938",
+    "authors": [
+      "Lopez, Pablo Alvarez",
+      "Wiessner, Evamarie",
+      "Behrisch, Michael",
+      "Bieker-Walz, Laura",
+      "Erdmann, Jakob",
+      "Flotterod, Yun-Pang",
+      "Hilbrich, Robert",
+      "Lucken, Leonhard",
+      "Rummel, Johannes",
+      "Wagner, Peter"
+    ]
+  },
+  {
+    "num": 45,
+    "title": "The Lean 4 Theorem Prover and Programming Language",
+    "venue": "Lecture Notes in Computer Science",
+    "vol": "",
+    "page": "625-635",
+    "year": "2021",
+    "doi": "10.1007/978-3-030-79876-5_37",
+    "authors": [
+      "Moura, Leonardo de",
+      "Ullrich, Sebastian"
+    ]
+  }
+]

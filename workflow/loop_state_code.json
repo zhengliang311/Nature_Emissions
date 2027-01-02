@@ -1,13 +1,13 @@
 {
   "schema_version": 4,
   "loop_id": "loop_53626cb183",
-  "state_version": 7,
+  "state_version": 9,
   "project_name": "Nature_Emissions",
   "wsl_project_root": "E:\\papers\\Nature_Emissions",
   "roadmap_md": "E:\\papers\\Nature_Emissions\\workflow\\ROADMAP.md",
-  "status": "running",
+  "status": "active",
   "current_round": 3,
-  "rounds_since_human_ack": 2,
+  "rounds_since_human_ack": 3,
   "open_issues": [],
   "rounds": [
     {
@@ -105,6 +105,65 @@
       "recorded_at": "2026-12-28T23:23:25+0800",
       "review_kind": "auto",
       "p0_escalation_stage": "codex_astra_ultra",
+      "perf_detour_stage": "normal"
+    },
+    {
+      "round": 3,
+      "batch": "03_diagnosis/batch_004_tier2_p0_closure_and_stage1b_1c_execution",
+      "verdict": "code_stage_complete",
+      "p0_count": 0,
+      "p1_count": 0,
+      "ledger_p0_count": 0,
+      "ledger_p1_count": 0,
+      "unresolved_prev_count": 0,
+      "resolved_ids": [],
+      "added_issues": [],
+      "new_issues_count": 0,
+      "new_direction_proposed": false,
+      "disagreement_status": "aligned",
+      "goal_achieved": true,
+      "roadmap_updated": true,
+      "strategic_fork": false,
+      "commit_sha": "74927767cd614cee3da9b34ba6f1e0eae215c4fd",
+      "tests_verified": true,
+      "tier1_verdict": "pass",
+      "tier2_verdict": "code_stage_complete",
+      "evidence_files": [
+        {
+          "path": "E:\\papers\\Nature_Emissions\\workflow\\03_diagnosis\\batch_004_tier2_p0_closure_and_stage1b_1c_execution\\05_plan_fidelity_and_integrity_audit.md",
+          "name": "05_plan_fidelity_and_integrity_audit.md",
+          "size_bytes": 23783,
+          "sha256": "2ea0b1891c4cfdcd4af45c81f090035d66b6aa6db37a0d1d641ad44877a13a4b",
+          "sha256_asserted": false,
+          "in_active_batch": true,
+          "cross_batch_violation": false,
+          "verified": true
+        },
+        {
+          "path": "E:\\papers\\Nature_Emissions\\workflow\\03_diagnosis\\batch_004_tier2_p0_closure_and_stage1b_1c_execution\\06_web_pro_code_stage_complete_signoff.md",
+          "name": "06_web_pro_code_stage_complete_signoff.md",
+          "size_bytes": 34314,
+          "sha256": "75f0a34a907eb6231ae77e34825c7250a4a71cd102179c2a1bf27a1733321385",
+          "sha256_asserted": false,
+          "in_active_batch": true,
+          "cross_batch_violation": false,
+          "verified": true
+        },
+        {
+          "path": "E:\\papers\\Nature_Emissions\\workflow\\03_diagnosis\\batch_004_tier2_p0_closure_and_stage1b_1c_execution\\07_neon_triage_and_code_stage_closure.md",
+          "name": "07_neon_triage_and_code_stage_closure.md",
+          "size_bytes": 6037,
+          "sha256": "97a45f35ee4110113ad72b552f414c780d184c7426b6fde76dde1af6b08baba1",
+          "sha256_asserted": false,
+          "in_active_batch": true,
+          "cross_batch_violation": false,
+          "verified": true
+        }
+      ],
+      "summary": "All 10 stages complete, Tier-2 6.3 Astra Pro P0-01..P0-04 closed offline (265/265 pytest, 6/6 visual QA PASS, standalone GitHub mirror repro 18/18 PASS); cleared for paper-writing-relay.",
+      "recorded_at": "2027-01-02T20:39:33+0800",
+      "review_kind": "auto",
+      "p0_escalation_stage": "normal",
       "perf_detour_stage": "normal"
     }
   ],
@@ -205,7 +264,7 @@
     "roadmap_anchor": "workflow/ROADMAP.md",
     "note": "Antigravity (Gemini) drives breakthroughs & owns final decisions; GPT (Codex Tier-1 + ChatGPT 6.3 Astra Pro Tier-2) guards rigor against cheating, leakage, and shortcuts. Concrete P0 bugs/leaks/ledger mismatches MUST be fixed; overly conservative scope cuts may be overruled with written rationale. Every round cross-checks workflow/ROADMAP.md and may explicitly propose a ROADMAP_UPDATE if an initial framing proved too vague or flawed."
   },
-  "updated_at": "2027-01-02T19:56:38+0800",
+  "updated_at": "2027-01-02T20:39:34+0800",
   "last_seen_skill_name": "research-relay-workflow",
   "last_seen_skill_sha256": "33edf3fe7690f7455904b23df1b8d4949bf9ae8646151f25e3476419e10e511c",
   "active_batch": "03_diagnosis/batch_004_tier2_p0_closure_and_stage1b_1c_execution",
@@ -223,21 +282,17 @@
   ],
   "last_stop_reasons": [],
   "p0_escalation": {
-    "triggered": true,
-    "stage": "codex_astra_ultra",
+    "triggered": false,
+    "stage": "normal",
     "loop_type": "code",
     "primary_coder": "neon_harness_codex_astra_ultra",
     "max_carbon_p0_attempts": 0,
     "max_astra_p0_attempts": 2,
-    "consecutive_p0_rounds": 2,
+    "consecutive_p0_rounds": 0,
     "failed_carbon_cycles": 0,
-    "astra_failed_cycles": 1,
-    "triggers": [
-      "consecutive_p0_round_streak"
-    ],
-    "reasons": [
-      "2 consecutive rounds ended with P0 > 0 (1 consecutive fix cycle(s) failed to clear P0s)"
-    ],
+    "astra_failed_cycles": 0,
+    "triggers": [],
+    "reasons": [],
     "stuck_p0_ids": [],
     "recommended_fixer": "codex_workspace_write",
     "recommended_model": "gpt-6.3-astra",
@@ -268,7 +323,7 @@
     "resume_main_loop": true
   },
   "plan_fidelity_audit": {
-    "head_sha": "ab5cad9983e36e467ad089269e3476330fff04c1",
+    "head_sha": "74927767cd614cee3da9b34ba6f1e0eae215c4fd",
     "dirty_code_lines_at_audit": 0,
     "plan_compared_ok": true,
     "no_cheating_ok": true,
@@ -311,9 +366,9 @@
     "trace_abs_path": null,
     "trace_sha256": null,
     "trace_bytes": null,
-    "web_reviewed": false,
+    "web_reviewed": true,
     "all_passed": true,
-    "notes": "All 10 stages + 6/6 NS Figures + Lean4 (8/8) + FASTSim (10/10) + Stage 1B/2C HPC raw-run verify_native_co2 PASS; Fork 2 Analysis honest limits documented (Stage 1C 37.53%, Stage 2A crossover, Stage 2C PREDICTION_GATES_NOT_MET, Stage 3A NONCONVERGED + sham envelope).",
-    "recorded_at": "2027-01-02T19:56:38+0800"
+    "notes": "Tier-2 6.3 Astra Pro reviewed & all 4 offline P0s closed (265/265 pytest, 18/18 standalone GitHub main mirror repro).",
+    "recorded_at": "2027-01-02T20:38:19+0800"
   }
 }

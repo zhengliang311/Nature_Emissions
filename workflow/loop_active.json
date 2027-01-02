@@ -1,5 +1,5 @@
 {
-  "active_loop_type": "code",
-  "state_file": "loop_state_code.json",
-  "updated_at": "2027-01-02T19:56:38+0800"
+  "active_loop_type": "paper",
+  "state_file": "loop_state_paper.json",
+  "updated_at": "2027-01-02T20:40:40+0800"
 }

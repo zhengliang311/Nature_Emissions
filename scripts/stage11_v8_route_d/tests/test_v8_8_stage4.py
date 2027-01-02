@@ -369,12 +369,27 @@ def test_auditor_unmapped_results(tmp_path, extra, reason):
     assert audit_result(tmp_path, mapped + " " + extra)
 
 
-@pytest.mark.parametrize("label", ["PM2.5", "**PM**_2.5", "*PM*₂.₅", "`PM`<sub>2.5</sub>", "PM\n₂.₅"])
+@pytest.mark.parametrize("label", ["PM2.5", "**PM**_2.5", "*PM*₂.₅", "`PM`<sub>2.5</sub>", "PM\n₂.₅",
+                                   r"$\mathrm{PM}_{2.5}$", "$PM_{2.5}$", "$PM_2.5$"])
 def test_auditor_wrapped_particulate_labels(tmp_path, label):
     source = "[claim:C1] −4.2% per completed trip. HBEFA4 emissions include\n"
     issues = audit_result(tmp_path, source + label)
     assert issues[0]["line"] == 2 and "Incorrect PM2.5" in issues[0]["reason"]
     assert not audit_result(tmp_path, source + "SUMO PMx_abs as **PM**<sub>10</sub>.")
+
+
+def test_auditor_tex_pm10_and_ambient_measurement(tmp_path):
+    prose = (r"[claim:C1] −4.2% per completed trip. SUMO PMx_abs as $\mathrm{PM}_{10}$."
+             "\n\n" r"Ambient concentration of $\mathrm{PM}_{2.5}$.")
+    assert not audit_result(tmp_path, prose)
+
+
+def test_auditor_distinguishes_explicit_ambient_contrast_from_mislabelling(tmp_path):
+    prefix = r"[claim:C1] −4.2% per completed trip. HBEFA4 mass is $\mathrm{PM}_{10}$ "
+    contrast = prefix + r"and is never equated with ambient $\mathrm{PM}_{2.5}$."
+    assert not audit_result(tmp_path, contrast)
+    wrong = prefix + r"and includes a separate $\mathrm{PM}_{2.5}$ output."
+    assert any("Incorrect PM2.5" in i["reason"] for i in audit_result(tmp_path, wrong))
 
 
 def test_auditor_mapped_headlines_and_separate_ambient_measurement(tmp_path):
@@ -747,6 +762,14 @@ def check_upgraded_panels(fig, *, real):
         if real:
             totals = [sum(r[key] for r in rows if r["strategy"] == FOCAL and r["hour"] == h) for h in (8, 10)]
             assert 1 - totals[0]/totals[1] == pytest.approx(.95, abs=.00005)
+            mfd = source_rows(fig, "h")
+            assert {r["corridor_id"] for r in mfd} == {"berlin_mitte_c01"}
+            assert {r["strategy"] for r in mfd} == {FOCAL}
+            tracks = s.groupby(mfd, "seed")
+            assert len(tracks) == 5
+            assert all(len(track) == 180 and max(s.values(track, "t_s")) == 30600 for track in tracks.values())
+            title = fig.fig.axes[-1].get_title(loc="left")
+            assert "5 GlidePath" in title and "08:30 clearance cap" in title
         else:
             assert tracks[0].get_ydata()[-1] == 12 and tracks[-1].get_ydata()[-1] == -36
     if fig.i == 2:
@@ -767,22 +790,38 @@ def check_upgraded_panels(fig, *, real):
         assert diamonds[0].get_xdata()[0] == pytest.approx(10.66 if real else 25., abs=.001)
     if fig.i == 6:
         ax = fig.fig.axes[2]
-        rows = source_rows(fig, "c")
-        modes = s.groupby(rows, "deployment_mode")
-        assert len(modes["isolated"]) == (13 if real else 3)
-        trials = modes["simultaneous"]
+        trials = source_rows(fig, "c")
         assert len(trials) == (8 if real else 2)
+        assert ax.get_yscale() == "asinh"
+        sum_key = f"isolated_sum_{trials[0]['n_eligible']}_kg"
+        for row in trials:
+            assert row[sum_key] == pytest.approx(row["isolated_mean_kg"] * row["n_eligible"])
+            assert row["non_additivity_gap_kg"] == pytest.approx(row["simultaneous_total_kg"] - row[sum_key])
+            assert json.loads(row["non_additivity_gap_ci95_kg"]) == [
+                row["non_additivity_gap_ci025_kg"], row["non_additivity_gap_ci975_kg"]]
         assert all(row["covered_vkt_share"] == 1 for row in trials if row["configuration"] == "unconditional_all")
         certified = {row["strategy"]: row["covered_vkt_share"] for row in trials
                      if row["configuration"] == "certified_simultaneous"}
         assert certified["grg_h_v8"] == pytest.approx(.66454934 if real else .45)
         if real:
             assert certified[FOCAL] is certified["pure_red_v8"] is None
-            assert ax.get_xticklabels()[-1].get_text() == "N/A"
+            assert [t.get_text() for t in ax.get_xticklabels()] == ["GlidePath", "GRG-H", "GRG", "Plain red"]
+            gp = next(r for r in trials if r["policy"] == FOCAL + "_everywhere")
+            assert [gp[sum_key], gp["simultaneous_total_kg"], gp["non_additivity_gap_ci025_kg"],
+                    gp["non_additivity_gap_ci975_kg"]] == pytest.approx([6615.2455, -120.8289, -20287.04, 3336.48],
+                                                                      abs=.005)
         assert {t.get_text() for t in ax.get_legend().texts} == {
             "Certified (isol.)", "Uncertified (isol.)", "Simultaneous"}
-        points, = [artist for artist in ax.collections if artist.get_label() == "Simultaneous"]
-        assert points.get_offsets()[:, 1].data == pytest.approx(s.values(trials, "system_co2_delta_kg"))
+        for label, subset, key in (("Uncertified (isol.)", trials[::2], sum_key),
+                                   ("Certified (isol.)", trials[1::2], sum_key),
+                                   ("Simultaneous", trials, "simultaneous_total_kg")):
+            points, = [artist for artist in ax.collections if artist.get_label() == label]
+            assert points.get_offsets()[:, 1].data == pytest.approx(s.values(subset, key))
+        intervals = [c.get_segments() for c in ax.collections if hasattr(c, "get_segments")]
+        for segments, subset, prefix in zip(intervals, [trials[::2], trials[1::2], trials],
+                                          ["isolated_sum", "isolated_sum", "simultaneous_total"], strict=True):
+            expected = np.array([[r[prefix + "_ci025_kg"], r[prefix + "_ci975_kg"]] for r in subset])
+            assert np.asarray(segments)[:, :, 1] == pytest.approx(expected)
 
 
 @pytest.mark.filterwarnings("error::UserWarning")
@@ -799,8 +838,16 @@ def test_upgraded_figure_inputs(inputs, tmp_path, monkeypatch):
     causal["overall"] = dict(metrics=dict(queue_veh_s=dict(phase_extension_rescue_fraction=-.890616)))
     put(tmp_path, "causal.json", causal)
     two = s.read_json(inputs["stage2c_summary"])
-    two["simultaneous"] = dict(grg_h_v8=dict(unconditional_all=dict(system_co2_delta_kg=51),
-                                             certified_simultaneous=dict(system_co2_delta_kg=-15)))
+    two["policies"]["grg_h_v8_everywhere"] = dict(n_deployed=4, n_eligible=4, covered_vkt_share=1,
+                                                   system_co2_delta_kg=150)
+
+    def trial(n, total, isolated):
+        metrics = dict(system_co2_delta_kg=total, sum_isolated_deltas_kg=isolated,
+                       non_additivity_gap_kg=total-isolated)
+        return dict(n_deployed=n, **metrics, paired_seed_ci95={k: [v-15, v+25] for k, v in metrics.items()})
+
+    two["simultaneous"] = dict(grg_h_v8=dict(unconditional_all=trial(4, 51, 600),
+                                             certified_simultaneous=trial(2, -15, -4)))
     put(tmp_path, "two.json", two)
 
     def inspect(fig, root):
@@ -839,18 +886,14 @@ def test_real_berlin_contrasts_and_figure_manifest(tmp_path, monkeypatch):
 
     def inspect(fig, root):
         render_both_dpis(fig, monkeypatch)
-        if fig.i == 1:
-            assert fig.fig.axes[0].get_title(loc="left").endswith("Effect of clearance")
-        if fig.i == 5:
-            assert fig.fig.axes[5].get_legend() is None
-        if fig.i in (2, 6):
+        if fig.i in (1, 2, 5, 6):
             check_upgraded_panels(fig, real=True)
         fig.fig.clear()
 
     monkeypatch.setattr(s.Figure, "save", inspect)
     receipt = s.build_figures(SimpleNamespace(inputs_json=manifest, out_dir=tmp_path / "art"))
     assert receipt["native_verification"] == dict(stage1b=UNCHECKED, stage2c=UNCHECKED)
-    # The original CSV predates the micro delta. Its cordon_car_co2_kg is account_cordon's micro total.
+    # Cross-check the stored deltas against the underlying fixed-route cordon masses.
     data = {k: s.ledger(v) for k, v in paths.items() if k not in ("stage4_ledger", "stage4_pathways")}
     data.update(stage4_ledger=stage, stage4_pathways=s.ledger(tmp_path / s.PATHWAYS))
     fixed = [r for r in data["stage3a_series"] if r["behavior"] == "F" and r["coupling_mode"] == "two_way_closed_loop"
@@ -858,13 +901,20 @@ def test_real_berlin_contrasts_and_figure_manifest(tmp_path, monkeypatch):
     baseline = s.indexed([r for r in fixed if r["strategy"] == s.BASE], "seed", "bin_15m")
     for r in fixed:
         untreated = baseline[r["seed"], r["bin_15m"]]
-        r["delta_micro_cordon_co2_kg"] = float(r["cordon_car_co2_kg"]) - float(untreated["cordon_car_co2_kg"])
+        assert float(r["delta_micro_cordon_co2_kg"]) == pytest.approx(
+            float(r["cordon_car_co2_kg"]) - float(untreated["cordon_car_co2_kg"]))
+        del r["delta_micro_cordon_co2_kg"]
+    for row in stage["breakeven"]:
+        del row["plug_in_omega_star"]
     macro, series = s.metropolitan(data, FOCAL)
     pairs = s.tournament(data["stage1b_summary"], data["stage1b_runs"])
     with mpl.rc_context(s.STYLE):
         for fig in (s.cross_scale(data, pairs, FOCAL, macro, series), s.climate(data, FOCAL, macro, series)):
             render_both_dpis(fig, monkeypatch)
-            check_upgraded_panels(fig, real=True)
+            if fig.i == 1:
+                assert fig.fig.axes[0].get_title(loc="left").endswith("Effect of clearance")
+            if fig.i == 5:
+                assert fig.fig.axes[5].get_legend() is None
             fig.fig.clear()
 
 

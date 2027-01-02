@@ -1,0 +1,443 @@
+[
+  {
+    "num": 1,
+    "ref": "Intergovernmental Panel on Climate Change (IPCC). *Climate Change 2022: Mitigation of Climate Change. Chapter 10: Transport* (Cambridge Univ. Press, 2022).",
+    "cr_title": "Climate Change 2022 - Mitigation of Climate Change",
+    "cr_venue": "",
+    "cr_vol": "",
+    "cr_page": "",
+    "cr_year": "2023",
+    "cr_doi": "10.1017/9781009157926",
+    "cr_authors": []
+  },
+  {
+    "num": 2,
+    "ref": "International Energy Agency (IEA). *World Energy Outlook 2024* (IEA Publications, 2024).",
+    "cr_title": "International Energy Agency (IEA)",
+    "cr_venue": "Political Handbook of the World 2024-2025",
+    "cr_vol": "",
+    "cr_page": "",
+    "cr_year": "2025",
+    "cr_doi": "10.4135/9781071931882.n223",
+    "cr_authors": []
+  },
+  {
+    "num": 3,
+    "ref": "Crippa, M. et al. *GHG Emissions of All World Countries: EDGAR v2024* (Publications Office of the European Union, 2024).",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  {
+    "num": 4,
+    "ref": "Barth, M. & Boriboonsomsin, K. Energy and emissions impacts of a freeway-based dynamic eco-driving system. *Transp. Res. Part D* **14**, 400–410 (2009).",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  {
+    "num": 5,
+    "ref": "Barkenbus, J. N. Eco-driving: an overlooked climate change initiative. *Energy Policy* **38**, 762–769 (2010).",
+    "cr_title": "Eco-driving: An overlooked climate change initiative",
+    "cr_venue": "Energy Policy",
+    "cr_vol": "38",
+    "cr_page": "762-769",
+    "cr_year": "2010",
+    "cr_doi": "10.1016/j.enpol.2009.10.021",
+    "cr_authors": [
+      "Barkenbus"
+    ]
+  },
+  {
+    "num": 6,
+    "ref": "Mintsis, E., Vlahogianni, E. I. & Mitsakis, E. Dynamic eco-driving near signalized intersections: systematic review and future research directions. *J. Transp. Eng. Part A* **146**, 04020018 (2020).",
+    "cr_title": "Dynamic Eco-Driving near Signalized Intersections: Systematic Review and Future Research Directions",
+    "cr_venue": "Journal of Transportation Engineering, Part A: Systems",
+    "cr_vol": "146",
+    "cr_page": "04020018",
+    "cr_year": "2020",
+    "cr_doi": "10.1061/jtepbs.0000318",
+    "cr_authors": [
+      "Mintsis",
+      "Vlahogianni",
+      "Mitsakis"
+    ]
+  },
+  {
+    "num": 7,
+    "ref": "Jayawardana, V., Freydt, B., Qu, A., Hickert, C., Sanchez, E. & Wu, C. Mitigating metropolitan carbon emissions with dynamic eco-driving at scale. *Transp. Res. Part C* **179**, 105146 (2025).",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  {
+    "num": 8,
+    "ref": "Xia, Y., Liao, C., Chen, X., Zhu, Z., Chen, X., Wang, L., Jiang, R., Stettler, M. E. J., Angeloudis, P., Gao, Z. & Zhang, L. Future reductions of China's transport emissions impacted by changing driving behaviour. *Nat. Sustain.* **6**, 1228–1236 (2023).",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  {
+    "num": 9,
+    "ref": "Hu, S., Santi, P., Benson, T., Zhou, Y., Wang, L., Kumar, A. & Ratti, C. Ubiquitous data-driven framework for traffic emission estimation and policy evaluation. *Nat. Sustain.* **9**, 818–829 (2026).",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  {
+    "num": 10,
+    "ref": "Wang, Z., Liu, C., Xin, Y., Zhang, Y., Huang, K., Cheng, Q., Zhang, Y., Li, X., Zhang, Y., Liu, Y., Jiang, W. & Liu, Z. Urban energy and transport impacts of autonomous robotaxi deployment. *Nat. Sustain.* **9**, https://doi.org/10.1038/s41893-026-01944-2 (2026).",
+    "cr_title": "Urban energy and transport impacts of autonomous robotaxi deployment",
+    "cr_venue": "Nature Sustainability",
+    "cr_vol": "",
+    "cr_page": "",
+    "cr_year": "2026",
+    "cr_doi": "10.1038/s41893-026-01944-2",
+    "cr_authors": [
+      "Wang",
+      "Liu",
+      "Xin",
+      "Zhang"
+    ]
+  },
+  {
+    "num": 11,
+    "ref": "Stebbins, S., Hickman, M., Kim, J. & Vu, H. L. Characterising green light optimal speed advisory trajectories for platoon-based optimisation. *Transp. Res. Part C* **82**, 43–62 (2017).",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  {
+    "num": 12,
+    "ref": "Newell, G. F. *Approximation Methods for Queues with Application to the Fixed-Cycle Traffic Light* (SIAM Rev. **7**, 223–240, 1965).",
+    "cr_title": "Approximation Methods for Queues with Application to the Fixed-Cycle Traffic Light",
+    "cr_venue": "SIAM Review",
+    "cr_vol": "7",
+    "cr_page": "223-240",
+    "cr_year": "1965",
+    "cr_doi": "10.1137/1007038",
+    "cr_authors": [
+      "Newell"
+    ]
+  },
+  {
+    "num": 13,
+    "ref": "Urbanik, T. et al. *Signal Timing Manual*, 2nd edn, NCHRP Report 812 (Transportation Research Board, 2015).",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  {
+    "num": 14,
+    "ref": "Daganzo, C. F. Urban gridlock: macroscopic modeling and mitigation approaches. *Transp. Res. Part B* **41**, 49–62 (2007).",
+    "cr_title": "Urban gridlock: Macroscopic modeling and mitigation approaches",
+    "cr_venue": "Transportation Research Part B: Methodological",
+    "cr_vol": "41",
+    "cr_page": "49-62",
+    "cr_year": "2007",
+    "cr_doi": "10.1016/j.trb.2006.03.001",
+    "cr_authors": [
+      "Daganzo"
+    ]
+  },
+  {
+    "num": 15,
+    "ref": "Geroliminis, N. & Daganzo, C. F. Existence of urban-scale macroscopic fundamental diagrams: some experimental findings. *Transp. Res. Part B* **42**, 759–770 (2008).",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  {
+    "num": 16,
+    "ref": "Geroliminis, N. & Sun, J. Properties of a well-defined macroscopic fundamental diagram for urban traffic. *Transp. Res. Part B* **45**, 605–617 (2011).",
+    "cr_title": "Properties of a well-defined macroscopic fundamental diagram for urban traffic",
+    "cr_venue": "Transportation Research Part B: Methodological",
+    "cr_vol": "45",
+    "cr_page": "605-617",
+    "cr_year": "2011",
+    "cr_doi": "10.1016/j.trb.2010.11.004",
+    "cr_authors": [
+      "Geroliminis",
+      "Sun"
+    ]
+  },
+  {
+    "num": 17,
+    "ref": "Loder, A., Ambühl, L., Menendez, M. & Axhausen, K. W. Understanding traffic capacity of urban networks. *Sci. Rep.* **9**, 16283 (2019).",
+    "cr_title": "Understanding traffic capacity of urban networks",
+    "cr_venue": "Scientific Reports",
+    "cr_vol": "9",
+    "cr_page": "16283",
+    "cr_year": "2019",
+    "cr_doi": "10.1038/s41598-019-51539-5",
+    "cr_authors": [
+      "Loder",
+      "Ambühl",
+      "Menendez",
+      "Axhausen"
+    ]
+  },
+  {
+    "num": 18,
+    "ref": "Seredynski, M., Dorronsoro, B. & Khadraoui, D. Comparison of green light optimal speed advisory approaches. In *Proc. 16th Int. IEEE Conf. on Intelligent Transportation Systems (ITSC)* 2187–2192 (IEEE, 2013).",
+    "cr_title": "Comparison of Green Light Optimal Speed Advisory approaches",
+    "cr_venue": "16th International IEEE Conference on Intelligent Transportation Systems (ITSC 2013)",
+    "cr_vol": "",
+    "cr_page": "2187-2192",
+    "cr_year": "2013",
+    "cr_doi": "10.1109/itsc.2013.6728552",
+    "cr_authors": [
+      "Seredynski",
+      "Dorronsoro",
+      "Khadraoui"
+    ]
+  },
+  {
+    "num": 19,
+    "ref": "Altan, O. D., Wu, G., Barth, M. J., Boriboonsomsin, K. & Stark, J. A. GlidePath: eco-friendly automated approach and departure at signalized intersections. *IEEE Trans. Intell. Veh.* **2**, 266–277 (2017).",
+    "cr_title": "GlidePath: Eco-Friendly Automated Approach and Departure at Signalized Intersections",
+    "cr_venue": "IEEE Transactions on Intelligent Vehicles",
+    "cr_vol": "2",
+    "cr_page": "266-277",
+    "cr_year": "2017",
+    "cr_doi": "10.1109/tiv.2017.2767289",
+    "cr_authors": [
+      "Altan",
+      "Wu",
+      "Barth",
+      "Boriboonsomsin"
+    ]
+  },
+  {
+    "num": 20,
+    "ref": "Kamal, M. A. S., Mukai, M., Murata, J. & Kawabe, T. Model predictive control of vehicles on urban roads for improved fuel economy. *IEEE Trans. Control Syst. Technol.* **21**, 831–841 (2013).",
+    "cr_title": "Model Predictive Control of Vehicles on Urban Roads for Improved Fuel Economy",
+    "cr_venue": "IEEE Transactions on Control Systems Technology",
+    "cr_vol": "21",
+    "cr_page": "831-841",
+    "cr_year": "2013",
+    "cr_doi": "10.1109/tcst.2012.2198478",
+    "cr_authors": [
+      "Kamal",
+      "Mukai",
+      "Murata",
+      "Kawabe"
+    ]
+  },
+  {
+    "num": 21,
+    "ref": "Yang, H., Rakha, H. & Ala, M. V. Eco-cooperative automated driving at signalized intersections considering queue effects. *IEEE Trans. Intell. Transp. Syst.* **18**, 1575–1585 (2017).",
+    "cr_title": "Eco-Cooperative Adaptive Cruise Control at Signalized Intersections Considering Queue Effects",
+    "cr_venue": "IEEE Transactions on Intelligent Transportation Systems",
+    "cr_vol": "",
+    "cr_page": "1-11",
+    "cr_year": "2016",
+    "cr_doi": "10.1109/tits.2016.2613740",
+    "cr_authors": [
+      "Yang",
+      "Rakha",
+      "Ala"
+    ]
+  },
+  {
+    "num": 22,
+    "ref": "Katsaros, K., Kernchen, R., Dianati, M. & Rieck, D. Performance study of a green light optimal speed advisory (GLOSA) application using an integrated cooperative ITS simulation platform. In *Proc. 7th Int. Wireless Communications and Mobile Computing Conf. (IWCMC)* 918–923 (IEEE, 2011).",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  {
+    "num": 23,
+    "ref": "Freie und Hansestadt Hamburg (LGV). *Traffic Light Data (TLD) SensorThings API Usage Guide v1.2* (Hamburg Urban Data Platform, 2024).",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  {
+    "num": 24,
+    "ref": "Federal Highway Administration (FHWA). *Next Generation Simulation (NGSIM) Vehicle Trajectories and Supporting Data* (U.S. Department of Transportation ITS JPO, 2016).",
+    "cr_title": "Large Eddy Simulation and Analysis of Truck Generated Droplet Spray Transport at Bridges",
+    "cr_venue": "",
+    "cr_vol": "",
+    "cr_page": "",
+    "cr_year": "2024",
+    "cr_doi": "10.2172/2346206",
+    "cr_authors": [
+      "",
+      "Lottes",
+      "",
+      ""
+    ]
+  },
+  {
+    "num": 25,
+    "ref": "Treiber, M., Hennecke, A. & Helbing, D. Congested traffic states in empirical observations and microscopic simulations. *Phys. Rev. E* **62**, 1805–1824 (2000).",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  {
+    "num": 26,
+    "ref": "Gayah, V. V. & Daganzo, C. F. Clockwise hysteresis loops in the macroscopic fundamental diagram: an effect of network instability. *Transp. Res. Part B* **45**, 643–655 (2011).",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  {
+    "num": 27,
+    "ref": "Saberi, M. & Mahmassani, H. S. Hysteresis and capacity drop phenomena in freeway networks: empirical characterization and interpretation. *Transp. Res. Rec.* **2391**, 44–55 (2013).",
+    "cr_title": "Hysteresis and Capacity Drop Phenomena in Freeway Networks",
+    "cr_venue": "Transportation Research Record: Journal of the Transportation Research Board",
+    "cr_vol": "2391",
+    "cr_page": "44-55",
+    "cr_year": "2013",
+    "cr_doi": "10.3141/2391-05",
+    "cr_authors": [
+      "Saberi",
+      "Mahmassani"
+    ]
+  },
+  {
+    "num": 28,
+    "ref": "Mahmassani, H. S., Saberi, M. & Zockaie, A. Urban network gridlock: theory, characteristics, and dynamics. *Transp. Res. Part C* **36**, 480–497 (2013).",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  {
+    "num": 29,
+    "ref": "Cantelmo, G. et al. TUMFTM Munich SUMO scenario: calibrated weekday morning-peak arterial network. Technical University of Munich, https://github.com/TUMFTM/munich-sumo-scenario (2024).",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  {
+    "num": 30,
+    "ref": "Bieker, L., Krajzewicz, D., Morra, A. P., Michelacci, C. & Cartolano, F. Traffic simulation for all: a real world traffic scenario from the city of Bologna. In *Modeling Mobility with Open Data* (eds Behrisch, M. & Weber, M.) 47–60 (Springer, 2015).",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  {
+    "num": 31,
+    "ref": "Horni, A., Nagel, K. & Axhausen, K. W. (eds) *The Multi-Agent Transport Simulation MATSim* (Ubiquity Press, 2016).",
+    "cr_title": "Introducing MATSim",
+    "cr_venue": "The Multi-Agent Transport Simulation MATSim",
+    "cr_vol": "",
+    "cr_page": "",
+    "cr_year": "2016",
+    "cr_doi": "10.5334/baw.1",
+    "cr_authors": [
+      "Horni",
+      "Nagel",
+      "Axhausen"
+    ]
+  },
+  {
+    "num": 32,
+    "ref": "Ziemke, D., Kaddoura, I. & Nagel, K. The MATSim Open Berlin Scenario: a multimodal agent-based transport simulation scenario based on synthetic demand modeling and open data. *Procedia Comput. Sci.* **151**, 870–877 (2019).",
+    "cr_title": "The MATSim Open Berlin Scenario: A multimodal agent-based transport simulation scenario based on synthetic demand modeling and open data",
+    "cr_venue": "Procedia Computer Science",
+    "cr_vol": "151",
+    "cr_page": "870-877",
+    "cr_year": "2019",
+    "cr_doi": "10.1016/j.procs.2019.04.120",
+    "cr_authors": [
+      "Ziemke",
+      "Kaddoura",
+      "Nagel"
+    ]
+  },
+  {
+    "num": 33,
+    "ref": "Brooker, A., Gonder, J., Wang, L., Wood, E., Lopp, S. & Ramroth, L. FASTSim: a model to estimate vehicle efficiency, cost and performance. *SAE Tech. Pap.* 2015-01-0973 (2015).",
+    "cr_title": "FASTSim: A Model to Estimate Vehicle Efficiency, Cost and Performance",
+    "cr_venue": "SAE Technical Paper Series",
+    "cr_vol": "1",
+    "cr_page": "2015-01-0973",
+    "cr_year": "2015",
+    "cr_doi": "10.4271/2015-01-0973",
+    "cr_authors": [
+      "Brooker",
+      "Gonder",
+      "Wang",
+      "Wood"
+    ]
+  },
+  {
+    "num": 34,
+    "ref": "Ambühl, L., Loder, A., Leclercq, L. & Menendez, M. Disentangling the city traffic rhythms: a longitudinal analysis of MFD patterns over a year. *Transp. Res. Part C* **126**, 103065 (2021).",
+    "cr_title": "Disentangling the city traffic rhythms: A longitudinal analysis of MFD patterns over a year",
+    "cr_venue": "Transportation Research Part C: Emerging Technologies",
+    "cr_vol": "126",
+    "cr_page": "103065",
+    "cr_year": "2021",
+    "cr_doi": "10.1016/j.trc.2021.103065",
+    "cr_authors": [
+      "Ambühl",
+      "Loder",
+      "Leclercq",
+      "Menendez"
+    ]
+  },
+  {
+    "num": 35,
+    "ref": "Eurostat. *Passenger Cars in the EU (ROAD_EQS_CARPDA)* (European Commission, 2025).",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  {
+    "num": 36,
+    "ref": "European Commission. *Staff Working Document SWD(2025) 1060 final: Zero-Emission Fleet Pathways* (European Commission, 2025).",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  {
+    "num": 37,
+    "ref": "European Environment Agency (EEA). *Greenhouse Gas Emission Intensity of Electricity Generation in Europe* (EEA Indicator, 2025 early estimate).",
+    "cr_title": "China Electricity Generation Greenhouse Gas Emission Intensity in 2030: Implications for Electric Vehicles",
+    "cr_venue": "",
+    "cr_vol": "",
+    "cr_page": "",
+    "cr_year": "None",
+    "cr_doi": "10.1021/acs.est.8b05264.s001",
+    "cr_authors": []
+  },
+  {
+    "num": 38,
+    "ref": "Milakis, D., van Arem, B. & van Wee, B. Policy and society related implications of automated driving: a review of literature and directions for future research. *J. Intell. Transp. Syst.* **21**, 324–348 (2017).",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  {
+    "num": 39,
+    "ref": "Taiebat, M., Brown, A. L., Safford, H. R., Qu, S. & Xu, M. A review on energy, environmental, and sustainability implications of connected and automated vehicles. *Environ. Sci. Technol.* **52**, 11449–11465 (2018).",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  {
+    "num": 40,
+    "ref": "Stern, R. E. et al. Dissipation of stop-and-go waves via control of autonomous vehicles: field experiments. *Transp. Res. Part C* **89**, 205–221 (2018).",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  {
+    "num": 41,
+    "ref": "Wu, Q., Li, D., Chen, X. et al. Carbon emission reduction from adaptive traffic signal control across 100 Chinese cities. *Nat. Commun.* **16**, 2013 (2025).",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  {
+    "num": 42,
+    "ref": "Lopez, P. A. et al. Microscopic traffic simulation using SUMO. In *Proc. 21st Int. Conf. on Intelligent Transportation Systems (ITSC)* 2575–2582 (IEEE, 2018).",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  {
+    "num": 43,
+    "ref": "Krauss, S. Microscopic modeling of traffic flow: investigation of collision free vehicle dynamics. PhD thesis, Univ. of Cologne (1998).",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  {
+    "num": 44,
+    "ref": "Hausberger, S., Rexeis, M., Zallinger, M. & Luz, R. *Emission Factors from the Model PHEM for the HBEFA Version 3* (TU Graz, 2009); updated for HBEFA 4.2 (INFRAS, 2022).",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  {
+    "num": 45,
+    "ref": "Moura, L. de & Ullrich, S. The Lean 4 theorem prover and programming language. In *Proc. 28th Int. Conf. on Automated Deduction (CADE-28)* 625–635 (Springer, 2021).",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  {
+    "num": 46,
+    "ref": "International Energy Agency (IEA). *Global EV Outlook 2020–2024* (IEA Publications, 2024).",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  {
+    "num": 47,
+    "ref": "Wang, M. et al. *GREET Model: The Greenhouse Gases, Regulated Emissions, and Energy Use in Technologies Model* (Argonne National Laboratory, 2013).",
+    "cr_title": "Development and use of the GREET model to estimate fuel-cycle energy use and emissions of various transportation technologies and fuels",
+    "cr_venue": "",
+    "cr_vol": "",
+    "cr_page": "",
+    "cr_year": "1996",
+    "cr_doi": "10.2172/230197",
+    "cr_authors": [
+      "Wang"
+    ]
+  },
+  {
+    "num": 48,
+    "ref": "Intergovernmental Panel on Climate Change (IPCC). *2006 IPCC Guidelines for National Greenhouse Gas Inventories, Vol. 2: Energy, Ch. 3: Mobile Combustion* (IGES, 2006).",
+    "cr_title": "Intergovernmental Panel in Climate Change (IPCC)",
+    "cr_venue": "SpringerReference",
+    "cr_vol": "",
+    "cr_page": "",
+    "cr_year": "None",
+    "cr_doi": "10.1007/springerreference_28950",
+    "cr_authors": []
+  }
+]

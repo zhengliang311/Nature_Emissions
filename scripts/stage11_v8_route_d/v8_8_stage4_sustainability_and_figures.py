@@ -108,8 +108,10 @@ _BANNED_PHRASES = re.compile(
 _JARGON = re.compile(r"v8_\w*|\bt\d{3,}(?=\b|_)|run[-_]shard|pytest|slurm_node|within_0_2_percent"
                      r"|cohort_conservation_ok|INTEGRITY_HOLD|CENSORED_HOLD|ACCOUNTING_V[12]"
                      r"|tripinfo_conservation|catchment_sha256|grg(?:_h)?_v8|pure_red_v8", re.I)
-_PM_FINE = re.compile(r"\bPM\s*[2₂]\s*\.\s*[5₅](?!\d)", re.I)
-_PM_COARSE = re.compile(r"\bPM\s*(?:10|₁₀)(?!\d)", re.I)
+# Markdown normalization may already have stripped the TeX subscript underscore.
+_PM_PREFIX = r"\bPM\s*\}?\s*_?\s*\{?\s*"
+_PM_FINE = re.compile(_PM_PREFIX + r"[2₂]\s*\.\s*[5₅](?!\d)", re.I)
+_PM_COARSE = re.compile(_PM_PREFIX + r"(?:10|₁₀)(?!\d)", re.I)
 
 
 def _claim_target(spec, base, cache):
@@ -250,6 +252,11 @@ def audit_claims(args):
                     report(cid, i, "SUMO PMx_abs requires the PM10 label")
         if any(pmx or particulate for _, _, _, pmx, particulate in paragraph):
             for label in _PM_FINE.finditer(text):
+                # An explicit distinction from ambient PM2.5 is not a label for PMx_abs.
+                before = text[:label.start()]
+                if _PM_COARSE.search(before) and re.search(
+                        r"\b(?:never|not)(?:\s+equated\s+with)?\s+ambient\s*\$?(?:\\mathrm\{)?$", before, re.I):
+                    continue
                 _, cid, i, _, _ = paragraph[text.count("\n", 0, label.start())]
                 report(cid, i, "HBEFA4 particulate mass is PM10. Incorrect PM2.5 label")
     for cid in sorted(mapping.keys() - seen):
@@ -1325,11 +1332,15 @@ def mfd_panel(fig, position, runs, focal):
             w = r["complete_clearance"]
             require(not w["mfd_anomalies_count"] and flag(w["reconciliation"]["within_0_2_percent"]),
                     "Unreconciled MFD")
-            rows.extend(dict(p, strategy=focal, corridor_id=r["catchment_sha256"], seed=r["seed"])
+            rows.extend(dict(p, strategy=focal, corridor_id=r["corridor_id"], seed=r["seed"])
                         for p in w["mfd_30s_series"])
         else:
             rows.append(r)
-    ax = fig.panel(position, "MFD trajectories through clearance", rows,
+    n_tracks = len({(r["corridor_id"], r["seed"]) for r in rows})
+    hour, minute = divmod(int(max(values(rows, "t_s")) // 60), 60)
+    label = "GlidePath" if focal == "glidepath_ead_v8" else arm_name(focal)
+    title = f"{n_tracks} {label} MFD trajectories\nThrough the {hour:02d}:{minute:02d} clearance cap"
+    ax = fig.panel(position, title, rows,
                    "Accumulation (vehicles)", "Production (vehicle-km/h)")
     for i, (seed, group) in enumerate(groupby(rows, "seed").items()):
         for j, points in enumerate(groupby(group, "corridor_id").values()):
@@ -1935,6 +1946,72 @@ def climate(data, focal, macro, time_bins=None):
     return fig
 
 
+def deployment_panel(fig, summary):
+    """Pair each network total with the sum for the same deployment mask."""
+    policies = summary["policies"]
+    n = policies[BASE]["n_eligible"]
+    sum_key = f"isolated_sum_{n}_kg"
+    rows = []
+    for arm, trials in summary.get("simultaneous", {}).items():
+        for name, key in (("unconditional_all", arm + "_everywhere"), ("certified_simultaneous", "certified_" + arm)):
+            if name not in trials:
+                continue
+            trial = trials[name]
+            policy = policies.get(key, {})
+            isolated = number(trial["sum_isolated_deltas_kg"])
+            simultaneous = number(trial["system_co2_delta_kg"])
+            gap = number(trial["non_additivity_gap_kg"])
+            require(math.isclose(simultaneous - isolated, gap, abs_tol=1e-8),
+                    f"Inconsistent non-additivity gap for {key}")
+            row = dict(policy=key, strategy=arm, configuration=name, n_eligible=n,
+                       n_deployed=trial["n_deployed"], covered_vkt_share=policy.get("covered_vkt_share"),
+                       isolated_mean_kg=isolated/n, **{sum_key: isolated},
+                       simultaneous_total_kg=simultaneous, non_additivity_gap_kg=gap)
+            for prefix, metric in (("isolated_sum", "sum_isolated_deltas_kg"),
+                                   ("simultaneous_total", "system_co2_delta_kg"),
+                                   ("non_additivity_gap", "non_additivity_gap_kg")):
+                lo, hi = trial["paired_seed_ci95"][metric]
+                row[prefix + "_ci025_kg"], row[prefix + "_ci975_kg"] = lo, hi
+            row["non_additivity_gap_ci95_kg"] = json.dumps(trial["paired_seed_ci95"]["non_additivity_gap_kg"])
+            rows.append(row)
+    if not rows:
+        # Isolated-only ledgers have no matched network trial.
+        rows = [dict(policy=k, n_eligible=n, covered_vkt_share=p["covered_vkt_share"],
+                     isolated_mean_kg=p["system_co2_delta_kg"],
+                     **{sum_key: n * p["system_co2_delta_kg"]}) for k, p in policies.items()]
+        ax = fig.panel(2, "Network  ·  sum of isolated effects", rows,
+                       "Eligible distance covered (%)", "System ΔCO₂ (kg)")
+        ax.scatter(100*values(rows, "covered_vkt_share"), values(rows, sum_key), s=17, color=BLUE)
+        reference(ax)
+        return
+
+    ax = fig.panel(2, f"Network  ·  {n}-corridor totals and 95% CIs", rows,
+                   "All sites (left)  ·  Certified subset (right)", "System ΔCO₂ (kg, asinh)")
+    arms = list(groupby(rows, "strategy"))
+    centers = np.array([arms.index(r["strategy"]) for r in rows])
+    certified = np.array([r["configuration"] == "certified_simultaneous" for r in rows])
+    x = centers + np.where(certified, .21, -.21)
+    reference(ax)
+    for i in range(1, len(arms)):
+        ax.axvline(i-.5, color="#CCD4DA", lw=.6, zorder=0)
+    for mask, offset, key, prefix, marker, color, label in (
+            (~certified, -.075, sum_key, "isolated_sum", "o", BLUE, "Uncertified (isol.)"),
+            (certified, -.075, sum_key, "isolated_sum", "D", GREEN, "Certified (isol.)"),
+            (np.ones(len(rows), bool), .075, "simultaneous_total_kg", "simultaneous_total", "^", RED, "Simultaneous")):
+        positions = x[mask] + offset
+        lower, upper = (values(rows, prefix + suffix)[mask] for suffix in ("_ci025_kg", "_ci975_kg"))
+        ax.vlines(positions, lower, upper, color=color, lw=.8, alpha=.8)
+        ax.plot(positions, lower, "_", positions, upper, "_", color=color, ms=3, mew=.7)
+        ax.scatter(positions, values(rows, key)[mask], color=color, marker=marker, s=14, zorder=3, label=label)
+    ax.set_yscale("asinh", linear_width=100)
+    ticks = [v for v in (-5000, -1000, -200, 0, 200, 1000, 5000, 20000)
+             if ax.get_ylim()[0] <= v <= ax.get_ylim()[1]]
+    ax.set_yticks(ticks, [f"{v:,}".replace("-", "−") for v in ticks])
+    ax.minorticks_off()
+    ax.set_xticks(range(len(arms)), ["GlidePath" if a == "glidepath_ead_v8" else arm_name(a) for a in arms])
+    legend(ax, 2)
+
+
 def framework(data):
     from matplotlib.patches import Rectangle
     fig = Figure(6, "A network-level framework for eco-driving certification", (1, 1, .85, .45))
@@ -1975,40 +2052,7 @@ def framework(data):
         sub = [r for r in sites if flag(r["certified"]) == decision and r["R_upper95"] not in ("", None)]
         ax.scatter(values(sub, "R_upper95"), 100*values(sub, "cdr"), s=11, color=(RED, BLUE)[i], label=label, alpha=.7)
     legend(ax)
-    summary = data["stage2c_summary"]
-    policies = [dict(policy=k, deployment_mode="isolated",
-                     **{f: r[f] for f in ("n_eligible", "n_deployed", "covered_vkt_share",
-                                          "catchment_co2_delta_kg", "system_co2_delta_kg")})
-                for k, r in summary["policies"].items()]
-    simultaneous = []
-    for arm, trials in summary.get("simultaneous", {}).items():
-        for name, key in (("unconditional_all", arm + "_everywhere"), ("certified_simultaneous", "certified_" + arm)):
-            if name not in trials:
-                continue
-            policy = summary["policies"].get(key, {})
-            share = 1. if name == "unconditional_all" else policy.get("covered_vkt_share")
-            simultaneous.append(dict(policy=key, strategy=arm, deployment_mode="simultaneous", configuration=name,
-                                     n_eligible=policy.get("n_eligible"), n_deployed=trials[name].get("n_deployed"),
-                                     covered_vkt_share=share, system_co2_delta_kg=trials[name]["system_co2_delta_kg"]))
-    ax = fig.panel(2, "Network  ·  deployment alternatives", policies + simultaneous,
-                   "Eligible distance covered (%)", "System ΔCO₂ (kg)")
-    labels = {True: "Certified (isol.)", False: "Uncertified (isol.)"}
-    for row in policies:
-        if row["covered_vkt_share"] is not None:
-            certified = row["policy"].startswith("certified_")
-            ax.scatter(100*fraction(row["covered_vkt_share"]), number(row["system_co2_delta_kg"]),
-                       marker="D" if certified else "o", s=17, color=GREEN if certified else BLUE,
-                       label=labels.pop(certified, None))
-    if simultaneous:
-        # Munich supplies certified VKT only for GRG and GRG-H. Keep unmeasured shares off the percent scale.
-        shares = [row["covered_vkt_share"] for row in simultaneous]
-        if None in shares:
-            ax.axvline(112.5, color="#778899", lw=.65, ls=":")
-            ax.set_xticks([0, 25, 50, 75, 100, 125], ["0", "25", "50", "75", "100", "N/A"])
-        ax.scatter([125 if x is None else 100*fraction(x) for x in shares],
-                   values(simultaneous, "system_co2_delta_kg"), marker="^", color=RED, s=20, label="Simultaneous")
-    reference(ax)
-    legend(ax, 2)
+    deployment_panel(fig, data["stage2c_summary"])
     effects = [dict(strategy=arm, regime=k, **v) for arm, panel in data["stage4_ledger"]["effects"].items()
                for k, v in panel.items()]
     ax = fig.panel(3, "Climate  ·  paired regime responses", effects, "Fuel vehicle ΔCO₂ (g/km)", "Battery change (Wh/km)")

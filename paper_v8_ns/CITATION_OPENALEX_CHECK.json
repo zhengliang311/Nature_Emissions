@@ -1,0 +1,373 @@
+[
+  {
+    "num": 3,
+    "title": "Indicators of Global Climate Change 2024: annual update of key indicators of the state of the climate system and human influence",
+    "year": 2025,
+    "venue": "Earth system science data",
+    "vol": "17",
+    "pages": "2641-2680",
+    "doi": "https://doi.org/10.5194/essd-17-2641-2025",
+    "authors": [
+      "Piers M. de F. Forster",
+      "Chris Smith",
+      "Tristram Walsh",
+      "William F. Lamb",
+      "Robin Lamboll"
+    ]
+  },
+  {
+    "num": 4,
+    "title": "Data-based speed-limit-respecting eco-driving system",
+    "year": 2014,
+    "venue": "Transportation Research Part C: Emerging Technologies",
+    "vol": "44",
+    "pages": "253-264",
+    "doi": "https://doi.org/10.1016/j.trc.2014.04.009",
+    "authors": [
+      "Evgenia Suzdaleva",
+      "Iván Nagy"
+    ]
+  },
+  {
+    "num": 7,
+    "title": "",
+    "year": "",
+    "venue": "",
+    "vol": "",
+    "pages": "-",
+    "doi": "",
+    "authors": []
+  },
+  {
+    "num": 8,
+    "title": "Transport Mission Mitigation of Personalized Daily Commuting in China",
+    "year": 2024,
+    "venue": "Ecosystem Health and Sustainability",
+    "vol": "2024",
+    "pages": "0247-None",
+    "doi": "https://doi.org/10.34133/ehs.0247",
+    "authors": [
+      "Sudan Sun",
+      "Yuhong Gao",
+      "Yingji Xia",
+      "Xiqun Michael Chen"
+    ]
+  },
+  {
+    "num": 9,
+    "title": "",
+    "year": "",
+    "venue": "",
+    "vol": "",
+    "pages": "-",
+    "doi": "",
+    "authors": []
+  },
+  {
+    "num": 11,
+    "title": "Real-Time Implementation of Green Light Optimal Speed Advisory for Electric Vehicles",
+    "year": 2020,
+    "venue": "Vehicles",
+    "vol": "2",
+    "pages": "35-54",
+    "doi": "https://doi.org/10.3390/vehicles2010003",
+    "authors": [
+      "Lior Simchon",
+      "Raul Rabinovici"
+    ]
+  },
+  {
+    "num": 13,
+    "title": "",
+    "year": "",
+    "venue": "",
+    "vol": "",
+    "pages": "-",
+    "doi": "",
+    "authors": []
+  },
+  {
+    "num": 15,
+    "error": "<urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1032)>"
+  },
+  {
+    "num": 21,
+    "title": "Cooperative Eco-Driving at Signalized Intersections in a Partially Connected and Automated Vehicle Environment",
+    "year": 2019,
+    "venue": "IEEE Transactions on Intelligent Transportation Systems",
+    "vol": "21",
+    "pages": "2029-2038",
+    "doi": "https://doi.org/10.1109/tits.2019.2911607",
+    "authors": [
+      "Ziran Wang",
+      "Guoyuan Wu",
+      "Matthew J. Barth"
+    ]
+  },
+  {
+    "num": 22,
+    "title": "Real-Time Implementation of Green Light Optimal Speed Advisory for Electric Vehicles",
+    "year": 2020,
+    "venue": "Vehicles",
+    "vol": "2",
+    "pages": "35-54",
+    "doi": "https://doi.org/10.3390/vehicles2010003",
+    "authors": [
+      "Lior Simchon",
+      "Raul Rabinovici"
+    ]
+  },
+  {
+    "num": 23,
+    "title": "",
+    "year": "",
+    "venue": "",
+    "vol": "",
+    "pages": "-",
+    "doi": "",
+    "authors": []
+  },
+  {
+    "num": 25,
+    "title": "Empirical Features of Congested Traffic States and Their Implications for Traffic Modeling",
+    "year": 2007,
+    "venue": "Transportation Science",
+    "vol": "41",
+    "pages": "135-166",
+    "doi": "https://doi.org/10.1287/trsc.1070.0192",
+    "authors": [
+      "Martin Schönhof",
+      "Dirk Helbing"
+    ]
+  },
+  {
+    "num": 26,
+    "title": "A three-dimensional macroscopic fundamental diagram for mixed bi-modal urban networks",
+    "year": 2014,
+    "venue": "Transportation Research Part C: Emerging Technologies",
+    "vol": "42",
+    "pages": "168-181",
+    "doi": "https://doi.org/10.1016/j.trc.2014.03.004",
+    "authors": [
+      "Nikolas Geroliminis",
+      "Nan Zheng",
+      "Konstantinos Ampountolas"
+    ]
+  },
+  {
+    "num": 28,
+    "title": "A discounted recursive logit model for dynamic gridlock network analysis",
+    "year": 2017,
+    "venue": "Transportation Research Part C: Emerging Technologies",
+    "vol": "85",
+    "pages": "509-527",
+    "doi": "https://doi.org/10.1016/j.trc.2017.10.001",
+    "authors": [
+      "Yuki Oyama",
+      "Eiji Hato"
+    ]
+  },
+  {
+    "num": 29,
+    "title": "",
+    "year": "",
+    "venue": "",
+    "vol": "",
+    "pages": "-",
+    "doi": "",
+    "authors": []
+  },
+  {
+    "num": 30,
+    "title": "From Sensors Data to Urban Traffic Flow Analysis",
+    "year": 2019,
+    "venue": "IEEE International Smart Cities Conference (ISC2)",
+    "vol": null,
+    "pages": "478-485",
+    "doi": "https://doi.org/10.1109/isc246665.2019.9071639",
+    "authors": [
+      "Laura Po",
+      "Federica Rollo",
+      "Chiara Bachechi",
+      "Alberto Corni"
+    ]
+  },
+  {
+    "num": 35,
+    "title": "",
+    "year": "",
+    "venue": "",
+    "vol": "",
+    "pages": "-",
+    "doi": "",
+    "authors": []
+  },
+  {
+    "num": 36,
+    "title": "Market creation without market authority: Ex-ante evidence from European emissions trading",
+    "year": 2026,
+    "venue": "MADOC (University of Mannheim)",
+    "vol": null,
+    "pages": "None-None",
+    "doi": null,
+    "authors": [
+      "Jan Abrell",
+      "Sebastian Rausch"
+    ]
+  },
+  {
+    "num": 37,
+    "title": "Urban Sprawl in Europe. Joint EEA-FOEN report. No 11/2016.",
+    "year": 2016,
+    "venue": "",
+    "vol": null,
+    "pages": "None-None",
+    "doi": "https://doi.org/10.2800/143470",
+    "authors": [
+      "Ernest Ireneusz Hennig",
+      "Tomáš Soukup",
+      "Erika Orlitová",
+      "Christian Schwick",
+      "Felix Kienast"
+    ]
+  },
+  {
+    "num": 38,
+    "title": "Implications of automated vehicles for physical road environment: A comprehensive review",
+    "year": 2022,
+    "venue": "Transportation Research Part E: Logistics and Transportation Review",
+    "vol": "169",
+    "pages": "102989-102989",
+    "doi": "https://doi.org/10.1016/j.tre.2022.102989",
+    "authors": [
+      "Oguz Tengilimoglu",
+      "Oliver Carsten",
+      "Zia Wadud"
+    ]
+  },
+  {
+    "num": 39,
+    "title": "Impact of Environmental Conditions on the Degree of Efficiency and Operating Range of PV-Powered Electric Vehicles",
+    "year": 2022,
+    "venue": "Applied Sciences",
+    "vol": "12",
+    "pages": "1232-None",
+    "doi": "https://doi.org/10.3390/app12031232",
+    "authors": [
+      "Christian Schuss",
+      "Tapio Fabritius"
+    ]
+  },
+  {
+    "num": 40,
+    "title": "Simulating the effectiveness of wave dissipation by FollowerStopper autonomous vehicles",
+    "year": 2021,
+    "venue": "Transportation Research Part C: Emerging Technologies",
+    "vol": "123",
+    "pages": "102954-102954",
+    "doi": "https://doi.org/10.1016/j.trc.2020.102954",
+    "authors": [
+      "Liam Cummins",
+      "Yuchao Sun",
+      "Mark A Reynolds"
+    ]
+  },
+  {
+    "num": 41,
+    "title": "Integrating adaptive signal control and autonomous vehicles for urban congestion relief and carbon reduction",
+    "year": 2026,
+    "venue": "Research Square",
+    "vol": null,
+    "pages": "None-None",
+    "doi": "https://doi.org/10.21203/rs.3.rs-9996386/v1",
+    "authors": [
+      "Jianjun Wu",
+      "Shaopeng Zhong",
+      "Xiaorong Lian",
+      "Ao Liu",
+      "Le Xu"
+    ]
+  },
+  {
+    "num": 42,
+    "title": "Low-Cost Urban Test Scenario Generation Using Microscopic Traffic Simulation",
+    "year": 2020,
+    "venue": "IEEE Access",
+    "vol": "8",
+    "pages": "123398-123407",
+    "doi": "https://doi.org/10.1109/access.2020.3006073",
+    "authors": [
+      "Bingjian Yue",
+      "Shuming Shi",
+      "Shuo Wang",
+      "Nan Lin"
+    ]
+  },
+  {
+    "num": 43,
+    "title": "Unsupervised tracking of time-evolving data streams and an application to short-term urban traffic flow forecasting",
+    "year": 2018,
+    "venue": "CINECA IRIS Institutial Research Information System (University of Genoa)",
+    "vol": null,
+    "pages": "None-None",
+    "doi": "https://doi.org/10.15167/abdullatif-amr-rashad-ahmed_phd2018-05-23",
+    "authors": [
+      "Amr Rashad Ahmed Abdullatif"
+    ]
+  },
+  {
+    "num": 44,
+    "title": "",
+    "year": "",
+    "venue": "",
+    "vol": "",
+    "pages": "-",
+    "doi": "",
+    "authors": []
+  },
+  {
+    "num": 45,
+    "title": "A Prime-Generated Formalization of Nagata's Factoriality Theorem in Lean 4",
+    "year": 2026,
+    "venue": "arXiv",
+    "vol": null,
+    "pages": "None-None",
+    "doi": "https://doi.org/10.48550/arxiv.2604.05238",
+    "authors": [
+      "Arthur Freitas Ramos",
+      "Ruy J. G. B. de Queiroz",
+      "Anjolina G. de Oliveira"
+    ]
+  },
+  {
+    "num": 46,
+    "title": "IEA EBC Annex83 Positive Energy Districts",
+    "year": 2021,
+    "venue": "Buildings",
+    "vol": "11",
+    "pages": "130-None",
+    "doi": "https://doi.org/10.3390/buildings11030130",
+    "authors": [
+      "Åsa Hedman",
+      "Hassam ur Rehman",
+      "Andrea Gabaldón",
+      "Adriano Bisello",
+      "Vicky Albert-Seifried"
+    ]
+  },
+  {
+    "num": 47,
+    "title": "Life Cycle Greenhouse Gas Emissions of Brazilian Sugar Cane Ethanol Evaluated with the GREET Model Using Data Submitted to RenovaBio",
+    "year": 2023,
+    "venue": "Environmental Science & Technology",
+    "vol": "57",
+    "pages": "11814-11822",
+    "doi": "https://doi.org/10.1021/acs.est.2c08488",
+    "authors": [
+      "Xinyu Liu",
+      "Hoyoung Kwon",
+      "Michael Wang",
+      "D. E. O'Connor"
+    ]
+  }
+]
